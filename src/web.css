@@ -334,4 +334,23 @@ body { padding-top: env(safe-area-inset-top, 0px); }
   .a-item [data-sim] .chips { padding-block: 8px; margin-block: -8px; } /* room for the chips’ hit area inside the horizontal scroller */
   :where(.hero-cred summary)::after { inset: -10px; }
   .car-nav .btn { min-width: 44px; }
+  :where(.fig-cap [data-act="figzoom"])::after { inset: -13px -8px -3px; } /* .fig clips its overflow 3 px under « Agrandir »: the 44 px hit area grows upward */
+}
+
+/* ===== night of 13 Dec. 2026 (W) ===== */
+/* fiche screens: previous / next on one line, a long fiche title is cut with an ellipsis (it never pushes « Comprendre → » under the tab bar) */
+.fiche-nav { flex-wrap: nowrap; }
+.fiche-nav .btn { min-width: 0; }
+.fiche-nav [data-fprev] { flex: 0 1000 auto; }
+.fiche-nav [data-fnext] { flex: 0 1 auto; margin-left: auto; }
+.fsn-l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+/* home: module cards (8 modules); no cover band while a module has no checked open image */
+.stack.mod-body { gap: 4px; padding: 12px 14px 14px; }
+.mod-card.nocover { grid-template-rows: auto; }
+@media (max-width: 600px) {
+  .mod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 2 columns on phones: the home stays short with 8 modules */
+  .mod-card { grid-template-rows: 64px auto; }
+  .mod-card.nocover { grid-template-rows: auto; }
+  .stack.mod-body { padding: 10px 10px 12px; }
+  .mod-card .mod-t { font-size: var(--fs-md); line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
 }

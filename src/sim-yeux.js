@@ -262,6 +262,7 @@
   /* ---------- one simulator instance ---------- */
   function mount(el, opt) {
     opt = opt || {};
+    if (el.__syStop) { try { el.__syStop(); } catch (e) { } }   // one simulator per element
     var sim = opt.sim === 'cover' ? 'cover' : 'pupilles', compact = !!opt.compact, uid = ++uidN, alive = true, raf = 0, last = 0, io = null, visible = true;
     var c, m, F, code, mode = 'dpar', ans = {}, answered = false, revealed = false, tally = { ok: 0, n: 0 }, tech = {}, drag = false, lastSay = '', sayT = 0, ffTimer = 0, reCheck = 0;
     var st = { lamp: null, occ: null, occA: 1, hirsch: false, lift: false, under: false };
@@ -560,7 +561,7 @@
       tools();
     }
     function dispose() {
-      if (!alive) return; alive = false; cancelAnimationFrame(raf); clearTimeout(reCheck); clearTimeout(ffTimer);
+      if (!alive) return; alive = false; cancelAnimationFrame(raf); clearTimeout(reCheck); clearTimeout(ffTimer); el.removeEventListener('click', onClick); if (el.__syStop === dispose) el.__syStop = null;
       document.removeEventListener('visibilitychange', onVis);
       try { if (io) io.disconnect(); } catch (e) { }
       if (W.__sy && W.__sy.el === el) W.__sy = null;
@@ -580,6 +581,7 @@
       el.addEventListener('click', onClick); document.addEventListener('visibilitychange', onVis);
       if ('IntersectionObserver' in W) { io = new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; if (visible) { last = 0; kick(); } }); io.observe(stg); }
       paint(performance.now() / 1000); tools(); card(); hud(0);
+      el.__syStop = dispose;
       W.__sy = { el: el, sim: sim, ready: true, code: function () { return code; }, kase: function () { return c; }, model: function () { return m; }, truth: truth, right: isRight, act: function (a) { var b = U.$('[data-a="' + a + '"]', el); if (b) b.click(); }, answer: function (o) { ans = o; card(); check(); }, next: next, tech: function () { return tech; } };
     } catch (e) {
       alive = false; try { console.error('sim-yeux', e); } catch (x) { }

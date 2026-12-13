@@ -266,7 +266,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   { dx: "Monocular diplopia", clue: "Persists when the other eye is covered: an optical cause (cataract, astigmatism, dry eye)." }
  ],
  redFlags: [
-  "Any recent third nerve palsy: CT or MR angiography the same day; immediately if the pupil is dilated or there is headache",
+  "Any recent third nerve palsy: angiography the same day; immediately if dilated pupil or headache",
   "Several nerves involved, a neurological deficit or papilledema: imaging immediately",
   "Age 50 or over, headache or jaw pain: ESR, CRP, platelets (GCA)"
  ],
@@ -274,8 +274,8 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   vignette: "Woman, 52: severe headache since yesterday, right lid drooping, double vision. Right pupil dilated.",
   algo: [
    { q: "Diplopia gone with one eye covered?", yes: "", yesGo: 1, no: "Monocular diplopia: optical cause, routine exam." },
-   { q: "Ptosis or eye down and out?", yes: "", yesGo: 2, no: "", noGo: 3 },
-   { q: "Pupil involved or headache?", yes: { t: "Possible aneurysm: CT angiography immediately.", urgent: true }, no: { t: "Any recent third nerve palsy: CT or MR angiography the same day.", urgent: true } },
+   { q: "Third nerve palsy: ptosis, eye out?", yes: "", yesGo: 2, no: "", noGo: 3 },
+   { q: "Pupil involved or headache?", yes: { t: "Possible aneurysm: CT angiography immediately.", urgent: true }, no: { t: "CT or MR angiography the same day; if normal: microvascular follow-up.", urgent: true } },
    { q: "Several nerves, neurological deficit, papilledema?", yes: { t: "Brain imaging immediately.", urgent: true }, no: "", noGo: 4 },
    { q: "Age 50 or over, diabetes or hypertension?", yes: "Isolated fourth or sixth: ESR, CRP, MRI; recovery expected within 3 months.", no: "Younger, no risk factors: prompt brain MRI." }
   ],
@@ -302,7 +302,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: cover one eye (binocular diplopia?), pupils, lids, eye movements, fundus; from age 50, ESR and CRP. Any recent third nerve palsy: CT angiography the same day, immediately if the pupil is involved.",
    "**Emergency, neurology, ophthalmology**: CT angiography or MRI depending on the picture; patch or prism for the diplopia."
   ],
-  refer: "Refer to the emergency department: immediately for a third nerve palsy with pupil involvement, headache or several nerves, because an aneurysm can rupture; any other recent third nerve palsy, the same day for CT angiography. Isolated fourth or sixth nerve palsy in a vascular patient: within 24 h to ophthalmology.",
+  refer: "Refer to the emergency department: immediately for a third nerve palsy with pupil involvement, headache or several nerves (an aneurysm can rupture); any other recent third nerve palsy, the same day. Isolated fourth or sixth palsy in a vascular patient: within 24 h to ophthalmology.",
   pitfall: [
    "**A normal pupil** taken as a guarantee: a pupil-sparing third nerve palsy, especially a partial one, can hide an aneurysm.",
    "**Sixth nerve palsy** without a fundus exam: the papilledema of raised pressure goes unnoticed."
@@ -675,8 +675,8 @@ G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
  "n-paralysies": {
   essentials: [
    "Diplopia that **stops with one eye covered**: muscle or nerve.",
-   "**Third nerve, dilated pupil**: aneurysm until proven otherwise; **CT angiography immediately**.",
-   "**Any recent third nerve palsy**: CT or MR angiography **the same day**, even if the pupil is spared.",
+   "**Dilated pupil**: aneurysm, **CT angiography immediately**.",
+   "**Any recent third nerve palsy**: angiography **the same day**, even pupil-sparing.",
    "**Fourth**: higher eye, **head tilted to the healthy side**.",
    "**Sixth**: no abduction; **fundus**: raised pressure?"
   ],
@@ -824,7 +824,7 @@ Object.assign(G.OPH_EN.quiz, {
   stem: "A 47-year-old woman: severe headache for 2 days, then double vision. Right ptosis, right eye down and out, right pupil 7 mm and poorly reactive. What do you do?",
   options: ["Brain CT angiography immediately", "Blood sugar and review in 3 months: probably microvascular", "Ice test for myasthenia", "Outpatient MRI in a few weeks"],
   explain: "Third nerve palsy with pupil involvement and headache: posterior communicating artery aneurysm until proven otherwise. CT angiography immediately; a rupture can kill.",
-  deep: "**What it is:** a complete right third nerve palsy with a dilated pupil. **Why an aneurysm:** the pupil fibres run on the surface of the nerve; compression from outside hits them early. **What to do:** CT angiography (or MR angiography) the same day, neurosurgery or coiling. **The trap:** being reassured by vascular risk factors; pupil involvement or headache calls for vascular imaging.",
+  deep: "**What it is:** a complete right third nerve palsy with a dilated pupil. **Why an aneurysm:** the pupil fibres run on the surface of the nerve; compression from outside hits them early. **What to do:** CT angiography (or MR angiography) the same day, neurosurgery or coiling. **The trap:** being reassured by vascular risk factors. Even with a normal pupil, any recent third nerve palsy needs vascular imaging the same day; pupil involvement or headache: immediately.",
   why: ["Correct: pupil involvement and headache mean an aneurysm until proven otherwise.", "Trap: diabetic ischemia often spares the pupil; here it is dilated.", "Myasthenia never affects the pupil.", "A few weeks lets an aneurysm rupture."]
  },
  "F-008": {
@@ -889,5 +889,12 @@ Object.assign(G.OPH_EN.quiz, {
   explain: "Sudden right homonymous hemianopia: left hemisphere stroke until proven otherwise. Emergency immediately, like any stroke; this is not the glaucoma.",
   deep: "**Why not glaucoma:** its defect respects the horizontal meridian and progresses slowly; here, the defect stops at the vertical meridian and the same half is missing in both eyes. **Where:** behind the chiasm, on the left (tract, radiations or occipital cortex). **What to do:** stroke centre immediately, imaging, thrombolysis or thrombectomy depending on timing.",
   why: ["Trap: a defect stopping at the vertical meridian is not glaucomatous.", "Correct: homonymous and sudden = stroke, emergency immediately.", "MRI of the sella is for a bitemporal defect.", "A stroke cannot wait 24 h."]
+ },
+ "F-017": {
+  stem: "A 72-year-old diabetic: since yesterday, drooping left lid and double vision. Left eye down and out; pupils equal and reactive; no pain. What do you do?",
+  options: ["Review in 3 months: typical microvascular third nerve palsy", "Blood sugar and aspirin, no imaging", "CT or MR angiography the same day", "Ice test for myasthenia"],
+  explain: "A spared pupil makes ischemia more likely but does not rule out an aneurysm: any recent third nerve palsy needs vascular imaging the same day.",
+  deep: "**What it is:** a pupil-sparing left third nerve palsy in a vascular patient, the classic picture of microvascular ischemia. **Why image anyway:** an aneurysm can spare the pupil early, especially in a partial palsy, and a prospective series found another cause in about 1 in 6 patients presumed microvascular (Tamhankar, 2013). **What to do:** CT or MR angiography the same day; if normal, control the risk factors and expect recovery within 3 months.",
+  why: ["Trap: waiting 3 months without imaging risks missing an aneurysm.", "Risk factors get treated, but this does not replace vascular imaging.", "Correct: any recent third nerve palsy, even pupil-sparing, needs vascular imaging the same day.", "Myasthenia can mimic a third nerve palsy, but an aneurysm is ruled out first."]
  }
 });

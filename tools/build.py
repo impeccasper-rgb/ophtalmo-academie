@@ -88,7 +88,7 @@ def js(path):
 parts = []
 parts.append('<title>Ocelle · l’ophtalmologie en images</title>')
 parts.append('<meta name="claude:viewport-fit-sides" content="cover">')
-parts.append('<meta name="description" content="Apprends à voir le signe qui compte : cornée, glaucome et examens, en images, cas et jeux. Gratuit, sans pub.">')
+parts.append('<meta name="description" content="Apprends à voir le signe qui compte, de l’urgence à la rétine : images, cas et simulateurs d’examen. Gratuit, sans pub, en français et en anglais.">')
 parts.append('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>')
 parts.append('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">')
 parts.append('<style>\n' + '\n'.join(open(os.path.join(SRC, c), encoding='utf-8').read() for c in ['styles.css', 'investigations.css'] + SIMS_CSS + ['labo.css', 'tree.css', 'web.css'] if os.path.exists(os.path.join(SRC, c))) + '\n</style>')

@@ -116,6 +116,7 @@
     for (x = -40; x <= 40; x += 10) { if (x >= baldL[0] && x <= baldL[1]) continue; var y1 = ly(x); s += P('M' + x + ',' + n1(y1) + ' q' + n1(x * 0.04) + ',4 ' + n1(x * 0.06) + ',6', 'none', INK, 1.1, ' stroke-linecap="round"'); }
     s += P(upper, 'none', INK, 2) + P(lower, 'none', INK, 1.6);
     if (o.orifices) for (x = -44; x <= 44; x += 8) s += O(x, n1(ly(x) - 1.6), 1.1, o.hlOrif ? FL : I2, o.hlOrif ? EDGE : null, 0.6);
+    if (o.hlSclera) s += flE(0, n1(-(mrd + 22) / 2), 20, n1(Math.max(4, (mrd - 22) / 2 + 2)));
     if (o.mrdLine) { s += flP('M0,-1 L0,' + n1(-mrd + 1), 2.4) + Tb(8, n1(-mrd / 2 + 4), 'MRD1', 'start'); }
     if (o.nodule) { s += E(14, n1(uy(14) - 14), 11, 8, REDW, I2, 1.2) + E(11, n1(uy(14) - 17), 4, 2.4, SURF, null, 0, ' fill-opacity=".8"'); if (o.hlNod) s += flE(14, n1(uy(14) - 14), 16, 12); }
     if (o.stye) { s += E(-24, n1(uy(-24) - 3), 9, 7, REDW, RED, 1) + O(-24, n1(uy(-24) - 2), 2.8, HY, INK, 0.8); if (o.hlStye) s += flO(-24, n1(uy(-24) - 3), 12); }
@@ -330,7 +331,7 @@
   reg('o-tumeurs-paupiere', [
     [front({ orifices: true, margin: [0, 24, 58, 9] }, 180, 92, 1.75), 'Bord libre normal : cils alignés, orifices des glandes en rang'],
     [front({ orifices: true, bcc: true, hlBcc: true }, 180, 92, 1.75), 'Basocellulaire nodulaire : nodule perlé, télangiectasies'],
-    [front({ orifices: true, bcc: true, ulcer: true, baldL: [-44, -16], hlBald: true }, 180, 92, 1.75), 'Il s’ulcère et ronge le bord libre ; les cils tombent'],
+    ['<g transform="translate(52 4) scale(1.6)">' + margin({ bcc: true, hl: true }) + '</g>', 'Il s’ulcère et ronge le bord libre ; les cils tombent'],
     [front({ seb: true, bald: [8, 32], hlSeb: true }, 180, 92, 1.75), 'Carcinome sébacé : faux chalazion qui récidive, paupière épaissie'],
     [front({ orifices: true, bcc: true, ulcer: true, baldL: [-44, -16], margin: [-30, 28, 26, 18], dash: true }, 180, 92, 1.75), 'Biopsie, puis exérèse à marges contrôlées (Mohs)']
   ], {
@@ -356,14 +357,34 @@
     'Dacryocystite : le sac infecté gonfle sous le tendon canthal': 'Dacryocystitis: the infected sac swells below the canthal tendon'
   });
 
+  /* ---------- kit O6: close-up of the lower lid margin (normal or nodular basal cell carcinoma), frame 160 × 118 ---------- */
+  function margin(o) {
+    o = o || {}; var s = '', t = !!o.bcc, cx = 80, cy = 66;
+    s += R(0, 0, 160, 118, SUNK, null, 0); // lid skin
+    s += P('M0,0 L160,0 L160,40 Q80,46 0,40 Z', SURF, null, 0); // globe (conjunctiva)
+    s += P('M40,0 Q80,40 120,0', CW, C, 1.2); // lower part of the iris
+    var mg = t ? 'M0,40 Q30,44 56,44 Q70,52 80,53 Q90,52 104,44 Q130,44 160,40' : 'M0,40 Q80,46 160,40';
+    s += P(mg, 'none', INK, 2); // lid margin
+    for (var x = 6; x <= 154; x += 8) { if (t && x > 50 && x < 110) continue; s += O(x, 44.5 - Math.abs(x - 80) * 0.05, 1.3, I2); } // meibomian openings
+    for (x = 4; x <= 156; x += 6) { if (t && x > 50 && x < 110) continue; var y0 = 48 - Math.abs(x - 80) * 0.05; s += P('M' + x + ',' + n1(y0) + ' q' + (x < 80 ? -3 : 3) + ',7 ' + (x < 80 ? -5 : 5) + ',13', 'none', INK, 1.4, ' stroke-linecap="round"'); } // lashes
+    if (t) {
+      s += E(cx, cy, 28, 20, SURF, I2, 1.4) + E(cx, cy, 25, 17, 'none', SURF, 5) + E(cx, cy, 25, 17, 'none', I3, 0.8, ' stroke-opacity=".5"'); // rolled pearly border
+      s += P('M' + (cx - 20) + ',' + (cy - 11) + ' q8,-7 18,-8', 'none', '#fff', 2.2, ' stroke-linecap="round" stroke-opacity=".85"') + P('M' + (cx + 8) + ',' + (cy + 15) + ' q9,-2 15,-9', 'none', '#fff', 1.8, ' stroke-linecap="round" stroke-opacity=".7"'); // pearly sheen
+      s += P('M' + (cx - 26) + ',' + (cy + 2) + ' q5,-4 9,0 t9,1 M' + (cx + 16) + ',' + (cy - 10) + ' q4,3 8,1 t6,4 M' + (cx - 6) + ',' + (cy + 18) + ' q4,-3 8,0', 'none', RED, 1.1); // telangiectasias
+      s += E(cx, cy + 1, 11, 7.5, I3, INK, 1, ' fill-opacity=".9"') + E(cx - 3, cy, 4, 2.4, HY, null, 0, ' fill-opacity=".9"') + E(cx + 4, cy + 3, 3, 1.8, HY, null, 0, ' fill-opacity=".8"'); // central ulcer, crust
+      if (o.hl) s += flE(cx, cy - 4, 36, 26);
+    } else if (o.hl) s += flE(80, 46, 70, 10);
+    return s;
+  }
+
   /* ---------- « Voir » schematics without a photo: Figures.oculo({ type: 'oculo', view }) for the compare blocks (normal vs pathological) ---------- */
   var VIEWS = {
     'ptosis-normal': ['f', { mrdLine: true }, 'Paupière normale : MRD1 de 4 à 5 mm'],
     'ptosis-apo': ['f', { mrd: 7, crease: 50, mrdLine: true }, 'Ptosis aponévrotique : MRD1 réduit, pli haut'],
     'ted-normal': ['f', {}, 'La paupière couvre le haut du limbe'],
-    'ted-retraction': ['f', { mrd: 30 }, 'Rétraction : sclère visible au-dessus du limbe'],
-    'lid-normal': ['f', { orifices: true }, 'Bord libre normal'],
-    'lid-bcc': ['f', { orifices: true, bcc: true, ulcer: true, baldL: [-44, -16] }, 'Basocellulaire : nodule perlé ulcéré, cils perdus'],
+    'ted-retraction': ['f', { mrd: 33, hlSclera: true }, 'Rétraction : sclère visible au-dessus du limbe'],
+    'lid-normal': ['m', {}, 'Bord libre normal'],
+    'lid-bcc': ['m', { bcc: true, hl: true }, 'Basocellulaire : nodule perlé ulcéré, cils perdus'],
     'lacri-normal': ['l', {}, 'Drainage normal vers le nez'],
     'lacri-dacryo': ['l', { block: true, sac: true, infect: true }, 'Dacryocystite : sac bouché, infecté']
   };
@@ -373,11 +394,11 @@
     'Drainage normal vers le nez': 'Normal drainage into the nose', 'Dacryocystite : sac bouché, infecté': 'Dacryocystitis: blocked, infected sac' });
   function oculoFigure(fig) {
     var v = VIEWS[fig && fig.view]; if (!v) return { svg: '', cap: '' };
-    var inner = v[0] === 'f' ? front(v[1], 80, 62, 1) : lacri(v[1]), vb = v[0] === 'f' ? '0 0 160 118' : '60 0 300 200', cap = fx0(v[2]);
+    var inner = v[0] === 'f' ? front(v[1], 80, 62, 1) : v[0] === 'm' ? margin(v[1]) : lacri(v[1]), vb = v[0] === 'l' ? '60 0 300 200' : '0 0 160 118', cap = fx0(v[2]);
     return { svg: '<svg viewBox="' + vb + '" role="img" aria-label="' + esc(cap) + '" focusable="false">' + inner + '</svg>', cap: cap };
   }
   W.OPH.oculoFigure = oculoFigure;
   if (typeof Figures !== 'undefined' && !Figures.oculo) Figures.oculo = oculoFigure;
 
-  W.MechOculo = { kit: { orbit: orbit, lid: lid, lid2: lid2, front: front, lacri: lacri, svg: svg } };
+  W.MechOculo = { kit: { orbit: orbit, lid: lid, lid2: lid2, front: front, lacri: lacri, margin: margin, svg: svg } };
 })();

@@ -108,9 +108,9 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  definition: "The wall of the eye is opened full thickness by a sharp object or a violent blow. Any pressure can push its contents out: protect, do not touch.",
  anatomy: { text: "The eye’s shell is the cornea in front and the sclera. It is thinnest at the limbus and just behind the insertions of the rectus muscles: that is where a blow bursts the globe. The iris or vitreous moves into the breach and often plugs it." },
  compare: {
-  title: "Fluorescein under cobalt blue: normal or Seidel?",
-  normal: { caption: "Normal: an even green film" },
-  patho: { caption: "Positive Seidel: aqueous washes the fluorescein away", reveal: ["Leaking aqueous dilutes the fluorescein: a dark stream edged with bright green.", "Positive Seidel: a full-thickness wound, open globe.", "Obvious wound: do not look for it; shield and ophthalmologist immediately."] }
+  title: "Front view: normal or open globe?",
+  normal: { caption: "Round pupil, iris inside the chamber" },
+  patho: { caption: "Pupil peaked toward the wound, iris out", reveal: ["Peaked pupil: it points to 4 o’clock, where the iris is drawn into the wound.", "A small brown mass at the limbus: iris out through the wound; do not touch it.", "Open globe: rigid shield without pressure, nil by mouth, CT, ophthalmologist immediately."] }
  },
  causal: {
   title: "From the blow to the lost eye",
@@ -265,7 +265,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { q: "Red, painful eye?", yes: { t: "Angle closure, endophthalmitis, keratitis: ophthalmologist immediately.", urgent: true }, no: "", noGo: 1 },
    { q: "Both eyes, same half of the field?", yes: { t: "Possible occipital stroke: neurological emergency, stroke code.", urgent: true }, no: "", noGo: 2 },
    { q: "Over 50 with signs of arteritis?", yes: { t: "GCA: ESR, CRP, platelets; corticosteroids without delay.", urgent: true }, yesGo: 3, no: "", noGo: 3 },
-   { q: "Transient, vision back to normal?", yes: { t: "Amaurosis fugax, a TIA of the eye: stroke work-up immediately.", urgent: true }, no: { t: "CRAO, detachment, vitreous, AION: immediately; neuritis: within 24 h.", urgent: true } }
+   { q: "Transient, vision back to normal?", yes: { t: "Amaurosis fugax, a TIA of the eye: stroke work-up immediately.", urgent: true }, no: { t: "Ophthalmologist immediately; typical neuritis: within 24 h.", urgent: true } }
   ],
   phases: [
    { phase: "medical", items: ["CRAO, amaurosis fugax: stroke centre without delay; ESR, CRP, platelets from age 50", "Suspected GCA: high-dose corticosteroids without delay (CRAO topic)"] },
@@ -301,6 +301,11 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  oneLiner: "Tense proptosis, an RAPD and a very high IOP after trauma or surgery: canthotomy and cantholysis without waiting for imaging.",
  definition: "Blood collects behind the eye, in an orbit closed by bone and the lids. The pressure crushes the optic nerve: decompress within 2 hours.",
  anatomy: { text: "The orbit is a bony cone open only at the front, where the canthal tendons attach the lids to the rim. Its volume cannot grow: a few millilitres of blood are enough to push the eye forward until the lids hold it back, then the pressure rises." },
+ compare: {
+  title: "From above: normal orbit or haemorrhage?",
+  normal: { caption: "Globe in place, slack nerve" },
+  patho: { caption: "Blood behind the eye, globe pushed forward", reveal: ["Blood (red) behind the eye: the bony box is full.", "Globe pushed forward against tense lids, optic nerve stretched.", "Tense proptosis with an RAPD or raised IOP: canthotomy and cantholysis, without waiting for CT."] }
+ },
  causal: {
   title: "A closed box filling up",
   steps: [
@@ -395,6 +400,11 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  oneLiner: "Diplopia on upgaze, numb cheek: CT, no nose blowing; a child with a white eye who vomits: trapdoor, urgent surgery.",
  definition: "A blow to the eye raises the pressure in the orbit and breaks its floor into the maxillary sinus. In a child, the bone snaps shut like a trapdoor on the muscle: a surgical emergency.",
  anatomy: { text: "The orbital floor is the roof of the maxillary sinus: a very thin bone crossed by the infraorbital nerve (V2), which gives sensation to the cheek and upper lip. The inferior rectus lies just above it. In children, the bone is pliable: it bends and springs back." },
+ compare: {
+  title: "Coronal section: normal floor or fracture?",
+  normal: { caption: "Intact floor, inferior rectus above it" },
+  patho: { caption: "Floor pushed down into the sinus", reveal: ["The floor is broken and pushed down into the maxillary sinus.", "Fat and the inferior rectus drop into the fracture: the eye no longer looks up.", "The infraorbital nerve (yellow dot) runs in the floor: numb cheek."] }
+ },
  causal: {
   title: "From the blow to the trapdoor",
   steps: [

@@ -311,8 +311,8 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     vignette: "Femme de 52 ans : céphalée intense depuis hier, paupière droite tombée, vision double. Pupille droite dilatée.",
     algo: [
       { q: "La diplopie disparaît-elle en cachant un œil ?", yes: "", yesGo: 1, no: "Diplopie monoculaire : cause optique, examen de routine." },
-      { q: "Ptosis ou œil en bas et en dehors ?", yes: "", yesGo: 2, no: "", noGo: 3 },
-      { q: "Pupille atteinte ou céphalée ?", yes: { t: "Anévrisme possible : angio-TDM immédiatement.", urgent: true }, no: { t: "Tout III récent : angio-TDM ou angio-IRM le jour même.", urgent: true } },
+      { q: "Paralysie du III : ptosis, œil en dehors ?", yes: "", yesGo: 2, no: "", noGo: 3 },
+      { q: "Pupille atteinte ou céphalée ?", yes: { t: "Anévrisme possible : angio-TDM immédiatement.", urgent: true }, no: { t: "Angio-TDM ou angio-IRM le jour même ; normale : suivi microvasculaire.", urgent: true } },
       { q: "Plusieurs nerfs, déficit neurologique, œdème papillaire ?", yes: { t: "Imagerie cérébrale immédiatement.", urgent: true }, no: "", noGo: 4 },
       { q: "50 ans ou plus, diabète ou hypertension ?", yes: "IV ou VI isolé : VS, CRP, IRM ; récupération attendue en 3 mois.", no: "Plus jeune, sans terrain : IRM cérébrale rapide." }
     ],

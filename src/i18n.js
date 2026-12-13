@@ -365,7 +365,7 @@ function G_OPH() { return (window.OPH = window.OPH || {}); }
     'home.plan': ['Plan', 'Plan'], 'home.plandone': ['Plan terminé : bravo. Révise tes erreurs.', 'Plan complete: well done. Review your mistakes.'],
     'home.modA.d': ['Anatomie, examen, imagerie, rétine et cristallin', 'Anatomy, exam, imaging, retina and lens'],
     'home.mod.d': ['{n} fiches · stage du {d}', '{n} topics · rotation on {d}'], 'home.tounlock': [' · à déverrouiller', ' · to unlock'],
-    'home.eyebrow': ['Ocelle · ophtalmologie en images', 'Ocelle · ophthalmology you can see'], 'home.h1': ['Cornée, glaucome et rétine', 'Cornea, glaucoma and retina'],
+    'home.eyebrow': ['Ocelle · ophtalmologie en images', 'Ocelle · ophthalmology you can see'], 'home.h1': ['L’ophtalmologie, signe par signe', 'Ophthalmology, sign by sign'],
     'home.lead': ['Apprends à voir le signe qui compte. Voir <span aria-hidden="true">→</span> Comprendre <span aria-hidden="true">→</span> Décider, en images et en jeux.', 'Learn to see the sign that matters. See <span aria-hidden="true">→</span> Understand <span aria-hidden="true">→</span> Decide, through images and games.'],
     'hero.credit': ['Crédit et licence de la photo', 'Photo credit and licence'], 'home.today': ['Séance du jour · {n} cartes', 'Today’s session · {n} cards'],
     'home.level.h': ['Quel niveau souhaites-tu atteindre ?', 'What level are you aiming for?'],
@@ -376,7 +376,7 @@ function G_OPH() { return (window.OPH = window.OPH || {}); }
     'home.mod.h': ['Choisis ton module', 'Choose your module'],
     /* module A / module view / capsule */
     'modA.eyebrow': ['Module A · fondations', 'Module A · foundations'],
-    'modA.lead': ['Tout ce qu’il faut pour comprendre les modules cornée et glaucome : anatomie, physiologie, examen et lecture des images. Commence ici, dans l’ordre.', 'Everything you need for the cornea and glaucoma modules: anatomy, physiology, examination and image reading. Start here, in order.'],
+    'modA.lead': ['Tout ce qu’il faut pour comprendre les autres modules : anatomie, physiologie, examen et lecture des images. Commence ici, dans l’ordre.', 'Everything you need for the other modules: anatomy, physiology, examination and image reading. Start here, in order.'],
     'modA.start': ['Commencer : A1 Anatomie', 'Start: A1 Anatomy'], 'mod.quiz': ['Quiz du module {m}', 'Module {m} quiz'], 'mod.adaptive': ['Module {m} · série adaptative', 'Module {m} · adaptive set'],
     'st.read': ['lu', 'read'], 'st.started': ['commencé', 'started'],
     'aside.reviewreport': ['Révision et signalement', 'Review and reporting'], 'a.showall': ['Tout afficher sur cette page', 'Show everything on this page'],

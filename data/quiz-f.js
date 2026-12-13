@@ -135,7 +135,7 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
     ],
     answer: 0,
     explain: "III avec pupille atteinte et céphalée : anévrisme de la communicante postérieure jusqu’à preuve du contraire. Angio-TDM immédiatement ; une rupture peut tuer.",
-    deep: "**Ce que c’est :** un III droit complet avec pupille dilatée. **Pourquoi l’anévrisme :** les fibres de la pupille courent à la surface du nerf ; une compression par dehors les touche tôt. **Quoi faire :** angio-TDM (ou angio-IRM) le jour même, neurochirurgie ou embolisation. **Le piège :** se rassurer d’un terrain vasculaire ; une pupille atteinte ou une céphalée imposent l’imagerie vasculaire.",
+    deep: "**Ce que c’est :** un III droit complet avec pupille dilatée. **Pourquoi l’anévrisme :** les fibres de la pupille courent à la surface du nerf ; une compression par dehors les touche tôt. **Quoi faire :** angio-TDM (ou angio-IRM) le jour même, neurochirurgie ou embolisation. **Le piège :** se rassurer d’un terrain vasculaire. Même à pupille normale, tout III récent demande une imagerie vasculaire le jour même ; pupille atteinte ou céphalée : immédiatement.",
     why: [
       "Exact : pupille atteinte et céphalée, c’est un anévrisme jusqu’à preuve du contraire.",
       "Piège : l’ischémie du diabète épargne souvent la pupille ; ici, elle est dilatée.",
@@ -321,6 +321,26 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Exact : homonyme et brutal = AVC, urgence immédiatement.",
       "L’IRM de la selle sert au déficit bitemporal.",
       "Un AVC ne peut pas attendre 24 h."
+    ]
+  },
+  {
+    id: "F-017", module: "F", topic: "n-paralysies", type: "cat", level: 2, trap: true,
+    stem: "Diabétique de 72 ans : depuis hier, paupière gauche tombante et vision double. Œil gauche en bas et en dehors ; pupilles égales et réactives ; aucune douleur. Que fais-tu ?",
+    figure: null,
+    options: [
+      "Revoir dans 3 mois : III microvasculaire typique",
+      "Glycémie et aspirine, sans imagerie",
+      "Angio-TDM ou angio-IRM le jour même",
+      "Test à la glace pour une myasthénie"
+    ],
+    answer: 2,
+    explain: "Une pupille épargnée rend l’ischémie plus probable, mais n’exclut pas l’anévrisme : tout III récent demande une imagerie vasculaire le jour même.",
+    deep: "**Ce que c’est :** un III gauche à pupille épargnée chez un patient vasculaire, le tableau classique de l’ischémie microvasculaire. **Pourquoi l’imagerie quand même :** un anévrisme peut épargner la pupille au début, surtout si l’atteinte est partielle, et une série prospective trouve une autre cause chez environ 1 patient sur 6 présumé microvasculaire (Tamhankar, 2013). **Quoi faire :** angio-TDM ou angio-IRM le jour même ; si elle est normale, contrôle du terrain et récupération attendue en 3 mois.",
+    why: [
+      "Piège : attendre 3 mois sans imagerie, c’est risquer de manquer un anévrisme.",
+      "Le terrain se traite, mais il ne remplace pas l’imagerie vasculaire.",
+      "Exact : tout III récent, même à pupille épargnée, demande une imagerie vasculaire le jour même.",
+      "Une myasthénie peut imiter un III, mais on élimine d’abord l’anévrisme."
     ]
   }
 ]);

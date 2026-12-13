@@ -341,5 +341,23 @@
     'À jeun': 'Nil by mouth', 'Antiémétique': 'Antiemetic', 'Tétanos': 'Tetanus', 'Antibio IV': 'IV antibiotic', 'TDM, pas d’IRM': 'CT, no MRI'
   });
 
+  /* ---------- « Voir » figures without a photo: Figures.urg (type 'urg', param cas), same pattern as Figures.neuro (module F) ---------- */
+  function urgFigure(fig) {
+    var CASES = {
+      'oeil-normal': function () { return { svg: front({ lidsLine: true }), cap: 'Œil normal de face' }; },
+      'globe-ouvert': function () { return { svg: front({ wound: 35, prolapse: true, pupil: 'peaked' }), cap: 'Œil blessé de face, à comparer' }; },
+      'orbite-normale': function () { return { svg: orbit({}), cap: 'Orbite normale vue d’en haut' }; },
+      'hematome': function () { return { svg: orbit({ blood: 1, prop: true }), cap: 'Orbite après la chute, à comparer' }; },
+      'plancher-normal': function () { return { svg: coronal({}), cap: 'Orbite et sinus en coupe frontale' }; },
+      'fracture': function () { return { svg: coronal({ broken: true }), cap: 'Orbite après le coup, à comparer' }; }
+    };
+    var f = CASES[fig && fig.cas], out = f ? f() : { svg: '', cap: '' };
+    return { svg: '<svg viewBox="0 0 252 200" role="img" aria-label="' + esc(fx0(out.cap)) + '" focusable="false">' + out.svg + '</svg>', cap: fx0(out.cap) };
+  }
+  addEN({ 'Œil normal de face': 'Normal eye, front view', 'Œil blessé de face, à comparer': 'Injured eye, front view: compare', 'Orbite normale vue d’en haut': 'Normal orbit seen from above',
+    'Orbite après la chute, à comparer': 'Orbit after the fall: compare', 'Orbite et sinus en coupe frontale': 'Orbit and sinus, coronal section', 'Orbite après le coup, à comparer': 'Orbit after the blow: compare', 'Médial': 'Medial', 'Latéral': 'Lateral', 'Sinus maxillaire': 'Maxillary sinus' });
+  W.OPH.urgFigure = urgFigure;
+  if (typeof Figures !== 'undefined' && !Figures.urg) Figures.urg = urgFigure;
+
   W.MechUrgences = { kit: { front: front, path: path, fields: fields, orbit: orbit, gauge: gauge, coronal: coronal, upgaze: upgaze, heart: heart, pupils: pupils, verdict: verdict, svg: svg } };
 })();

@@ -55,10 +55,11 @@
     return ent ? Lazy.loadSim(ent).then(function () { if (!(W.OPH && OPH.simYeux && OPH.simYeux.engine)) throw new Error('engine'); }) : Promise.reject(new Error('engine'));
   }
   function mount(el, opt) {
+    if (el.__syStop) { try { el.__syStop(); } catch (e) { } }   // one simulator per element
     var alive = true, stop = null;
     el.innerHTML = '<p class="small muted" role="status">' + E(S('Chargement du simulateur…', 'Loading the simulator…')) + '</p>';
     need().then(function () { if (alive) stop = run(el, opt || {}); }, function () { if (alive) el.innerHTML = '<div class="callout amber small">' + E(S('Ce simulateur n’a pas pu démarrer ici.', 'This simulator could not start here.')) + '</div>'; });
-    return function () { alive = false; if (stop) stop(); };
+    return (el.__syStop = function () { alive = false; if (stop) stop(); el.__syStop = null; });
   }
   function run(el, opt) {
     var G = OPH.simYeux.engine, uid = G.nextUid(), compact = !!opt.compact, c, code, F, t = { x: 0, y: 0 }, lift = false, tilt = 0, ans = {}, answered = false, revealed = false, seen = {}, tally = { ok: 0, n: 0 }, drag = false;
@@ -119,7 +120,7 @@
       if (!answered) h += '<div class="sy-form" role="group" aria-label="' + E(S('Ta conclusion', 'Your conclusion')) + '">' + FIELDS().map(function (f) { return '<div class="sy-frow' + (f.off ? ' off' : '') + '"><span class="sy-fk">' + E(f.l) + '</span><div class="seg sy-seg" role="group" aria-label="' + E(f.l) + '">' + f.o.map(function (o) { return '<button type="button" data-f="' + f.k + '" data-v="' + o[0] + '" aria-pressed="' + (ans[f.k] === o[0]) + '"' + (f.off ? ' disabled' : '') + '>' + E(o[1]) + '</button>'; }).join('') + '</div></div>'; }).join('') +
         '<button type="button" class="btn primary sy-go" data-a="check"' + (ans.a && (ans.a === 'normal' || ans.eye) ? '' : ' disabled') + '>' + E(S('Comparer à la note attendue', 'Compare with the expected note')) + '</button></div>';
       else {
-        var ok = right(), n9 = Object.keys(seen).length, tag = function (on, tx) { return '<span class="tag plain' + (on ? ' ok' : '') + '">' + E((on ? '✓ ' : '○ ') + tx) + '</span>'; };
+        var ok = right(), n9 = Object.keys(seen).filter(function (k) { return /^-?\d,-?\d$/.test(k); }).length, tag = function (on, tx) { return '<span class="tag plain' + (on ? ' ok' : '') + '">' + E((on ? '✓ ' : '○ ') + tx) + '</span>'; };
         h += '<div class="feedback ' + (ok ? 'ok' : 'bad') + '" role="status"><div class="verdict">' + E(ok ? S('Bien vu !', 'Nice catch!') : S('Pas tout à fait', 'Not quite')) + '</div><p class="small sy-notes"><span>' + E(S('Ta note :', 'Your note:')) + ' <b>' + E(note(ans)) + '</b></span><span>' + E(S('Note attendue :', 'Expected note:')) + ' <b>' + E(note(truth())) + '</b></span></p></div>' +
           '<div class="callout sy-rev"><div class="eyebrow">' + E(S('Signe décisif', 'Decisive sign')) + '</div><p>' + E(P(c.sign)) + '</p><p class="small">' + E(P(c.next)) + '</p></div>' +
           '<p class="small sy-gest">' + E(S('Tes gestes :', 'Your moves:')) + ' ' + tag(n9 >= 9, S('les 9 positions', 'all 9 positions') + ' (' + n9 + ')') + (c.kind === 'iii' ? ' ' + tag(seen.lift, S('paupière soulevée', 'lid lifted')) : '') + (c.kind === 'iv' ? ' ' + tag(seen['tilt-1'] && seen.tilt1, S('tête inclinée des deux côtés', 'head tilted both ways')) : '') + '</p>' +

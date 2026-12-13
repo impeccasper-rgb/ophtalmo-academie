@@ -1,6 +1,6 @@
-# STATUS-I1 (images E + H) — 05:27
+# STATUS-I1 (images E + H) — 06:04
 - Fait : 28 entrées E/H actives dans imgsrc3/sources.json (IMG3-083 à 112 sauf 089, 096, 097, 103, 105, 107, 108 ; + 129, 130, 135, 137, 138). Licences avec version (relues dans le XML JATS de PMC pour les « CC BY » sans version : 104 et 109 = CC BY 2.0 ; 110, 111, 137 = CC BY 4.0). 7 entrées retirées (règle 3 par Voir, imagerie secondaire, histologie) et inscrites dans `excluded`.
 - Voir proposés : u-globe-ouvert IMG3-101 (Seidel positif, signe net) ou IMG3-100 (pupille irrégulière, signe discret : pas de vraie « goutte ») ; u-hematome-retrobulbaire IMG3-083 ; u-fracture-orbite IMG3-084 ; u-oeil-rouge IMG3-135 ; o-chalazion IMG3-093 ; o-tumeurs-paupiere IMG3-104 ; o-orbitopathie-thyroidienne IMG3-106 (TDM) ou IMG3-138 (signe clinique) ; o-ptosis IMG3-137 ; o-larmoiement IMG3-110.
 - Pré-mesures de points chauds sur les sources dans IMAGES-E.md / IMAGES-H.md (colonne Point chaud), à confirmer sur les fichiers téléchargés.
-- En attente : run media.yml 49096930275 (parti à 5 h 12, correctif S3 du coordinateur) toujours en cours à 5 h 27 (étape de téléchargement). Ensuite : Read de IMG3-100, 087 en premier, puis tous les autres ; poids total publié ici.
+- En attente : run media.yml 49100678195 (parti à 5 h 53 avec le correctif E-utilities du coordinateur), étape de téléchargement en cours à 6 h 04. Les runs de 4 h 55 et 5 h 12 ont été annulés (trop lents). Navigateur intégré déconnecté depuis 5 h 53 : plus de recherche possible, seulement la vérification des fichiers. Ensuite : Read de IMG3-100, 087 en premier, puis tous les autres ; poids total publié ici.
 - Besoin des autres : rien.

@@ -10,3 +10,14 @@
 **Confirmation (critique passe 2), o-cellulite réglée :** `treatment.refer` = « Référer en ophtalmologie : immédiatement, avec l’ORL, devant un signe orbitaire ; dans les 24 h si une préseptale ne s’améliore pas après 24 à 48 h d’antibiotique oral. » Contrôle partout « revoir dans 24 à 48 h ».
 
 **05 h 40** (critique passe 3) : schémas de repli posés. `Figures.oculo` + type `oculo` ajouté à `FIG` de tools/validate.js (1 ligne, comme `pedia`) ; blocs compare (normal / pathologique, « Révéler les anomalies ») dans o-ptosis, o-tumeurs-paupiere, o-orbitopathie-thyroidienne, o-larmoiement, FR + EN. validate.js complet OK, wordcount OK, captures 390 sans erreur console. Dès que mes gates --fast passent : o-chalazion, o-ptosis, o-tumeurs-paupiere entrent dans ORDER.H, puis une seule exécution de gates pour confirmer (retrait si échec). o-orbitopathie ensuite, o-larmoiement en dernier.
+
+**05 h 42** : gates --fast **OK à 5 h 40** (0 problème, validate OK). ORDER.H = o-cellulite, o-chalazion, o-ptosis, o-tumeurs-paupiere (4 fiches ; module H prêt à être rendu visible). Une seule exécution de gates --fast de confirmation est en file (lancée 5 h 41) ; si elle échoue, je retire les 3 ajouts. o-orbitopathie-thyroidienne entrera après cette confirmation, o-larmoiement en dernier.
+
+**05 h 58** (critique passe 4)
+- Confirmation : l’exécution partagée de tests/run.py terminée à 5 h 56 (arbre avec ORDER.H à 4 fiches depuis 5 h 41) : **0 problème**.
+- Point 1 corrigé : le repli de o-tumeurs-paupiere est un gros plan du bord libre inférieur avec bord perlé roulé, reflets, télangiectasies, ulcère central croûteux, encoche et cils absents (madarose), boucle fluo sur la lésion ; même gros plan à l’étape 3 du mécanisme. Captures 390 FR, 0 erreur console.
+- Point 2 noté : OPH-018 reste le Voir de o-chalazion ; IMG3-096 seulement après rapatriement des images et contrôle des visages par le critique.
+- **o-orbitopathie-thyroidienne ajoutée à ORDER.H** (complète, repli compare « rétraction palpébrale », validate OK) ; ma seule exécution de gates --fast en file (depuis 5 h 41) la vérifiera ; retrait si échec.
+- o-larmoiement : complète et validée (FR + EN, 2 QCM, repli « dacryocystite »), **gardée hors catalogue** : je l’ajoute seulement sur ton feu vert.
+
+**06 h 05** : **gates --fast OK à 6 h 04** (0 problème) avec ORDER.H = o-cellulite, o-chalazion, o-ptosis, o-tumeurs-paupiere, o-orbitopathie-thyroidienne (5 fiches). Repli de o-orbitopathie amélioré : la bande de sclère au-dessus du limbe est marquée au fluo. o-larmoiement prête, hors catalogue, en attente de ton feu vert. Plus aucune exécution de gates de ma part sauf correction demandée.

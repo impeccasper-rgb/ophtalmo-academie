@@ -30,7 +30,7 @@ StatPearls (NCBI) n'a pas pu être consulté depuis le conteneur (page reCAPTCHA
 | V9 | [Cover tests: direct, indirect, cover-uncover, alternate](https://www.youtube.com/watch?v=oLY3R6U060g) (Insight Ophthalmology) | Description : « the principle behind cover tests is the breaking of fusion ». |
 | V10 | [Hirschberg test explained](https://www.youtube.com/watch?v=pXRkfOh0lfQ) (Dr Babita) | Repérée ; procédure et lecture du reflet. |
 | V11 | [Corneal light reflex test](https://www.youtube.com/watch?v=j57G7N1CnOE) (Med School Made Easy) | Repérée. |
-| V12 | [How to test extraocular movements](https://www.youtube.com/watch?v=MsBDVW-gdF0) (Kellogg Eye Center) | Repérée pour la motilité (non construite cette nuit). |
+| V12 | [How to test extraocular movements](https://www.youtube.com/watch?v=MsBDVW-gdF0) (Kellogg Eye Center) | Repérée, non transcrite : la motilité s'appuie sur les fiches F et l'enseignement classique (§ M). |
 
 ## 2. Tableau de consensus et paramètres du moteur
 
@@ -134,6 +134,8 @@ StatPearls (NCBI) n'a pas pu être consulté depuis le conteneur (page reCAPTCHA
 - Lampe alternée : « regarde au loin », « éteins la lumière », « balance vite », « environ 2 secondes par œil », « les deux pupilles se dilatent » (V1 : *fix on a distant object*, *lights off*, *swing quickly*, *pausing on each eye for around 2 seconds*, *both pupils dilate*).
 - Échappement : *constrict briskly then relax a little* (V1) ; dans le simulateur, « la légère redilatation sous la lampe est l'échappement normal, symétrique ».
 - Test de l'écran : *cover-uncover*, *cross-cover*, *take up fixation*, *breaking of fusion* (V7, V9) ; dans le simulateur : « prendre la fixation », « revient quand on le découvre ».
+- Technique de la lampe (V2) : *hold the light at that eye for two to three seconds*, *illuminate each pupil for the same amount of time*, *hold the light directly in front of the eye … not to pivot it*, *look for an initial response … as well as the speed of dilation* ; gradation *mild, moderate, severe* (dans le simulateur : léger, modéré, sévère).
+- Test de l'écran (V8, traduction automatique) : « l'œil découvert va bouger pour prendre la fixation », « mouvement de récupération », « vergence fusionnelle », « l'obturateur est rapidement alterné entre les deux yeux », « obturateur Spielmann translucide ».
 
 ## 4. Erreurs fréquentes et réponse du simulateur
 | Erreur | D'où | Ce que fait le simulateur |

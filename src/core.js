@@ -63,20 +63,21 @@ var MODS = {
   'H': { 'pre': 'o-', 'bonus': 'o-bonus', 'file': 'oculo' }
 };
 var CLIN = ['B', 'C', 'D', 'E', 'F', 'G', 'H'];
-var LIVE_MODULES = ['A', 'B', 'C', 'D'];
+var LIVE_MODULES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 /* simulators listed in the Lab and offered in the fiches (ids of OPH.sims, docs/nuit/CONTRAT-SIMS.md), in display order: the first is the Lab's
    featured simulator. The routes of the others work, for review. */
-var LIVE_SIMS = ['bscan'];
+var LIVE_SIMS = ['pupilles', 'cover', 'reflet', 'bscan'];
 
-/* Pedagogical order (never skip steps): foundations first, then simple → complex. A fiche is in the catalogue only when its id is here. */
+/* Pedagogical order (never skip steps): foundations first, then simple → complex. A fiche is in the catalogue only when its id is here,
+   and every id here has a fiche (tools/validate.js). Planned for D, not written yet: r-cscr (after r-dmla), r-hcq (after r-cscr). */
 var ORDER = {
   'B': ['c-secheresse', 'c-surface', 'c-erosion', 'c-bacterienne', 'c-atypiques', 'c-herpes', 'c-peripherie', 'c-pterygion', 'c-depots', 'c-keratocone', 'c-dystrophies', 'c-fuchs', 'c-greffe', 'c-brulure'],
   'C': ['g-gpao', 'g-hto', 'g-gpn', 'g-papille', 'g-fermeture', 'g-crise', 'g-pxf', 'g-pigmentaire', 'g-neovasculaire', 'g-secondaires', 'g-cristallin', 'g-dev', 'g-postop'],
-  'D': ['r-dpv', 'r-decollement', 'r-oacr', 'r-ovr', 'r-diabete', 'r-hta', 'r-dmla', 'r-cscr', 'r-hcq', 'r-endophtalmie'],
+  'D': ['r-dpv', 'r-decollement', 'r-oacr', 'r-ovr', 'r-diabete', 'r-hta', 'r-dmla', 'r-endophtalmie'],
   'E': ['u-oeil-rouge', 'u-vision-brutale', 'u-globe-ouvert', 'u-hyphema'],
   'F': ['n-oedeme-papillaire', 'n-noia', 'n-nevrite', 'n-paralysies'],
   'G': ['p-leucocorie', 'p-strabisme', 'p-amblyopie', 'p-rop', 'p-conjonctivite-nn', 'p-larmoiement-bebe'],
-  'H': ['o-cellulite', 'o-chalazion', 'o-ptosis', 'o-tumeurs-paupiere']
+  'H': ['o-cellulite', 'o-chalazion', 'o-ptosis', 'o-tumeurs-paupiere', 'o-orbitopathie-thyroidienne']
 };
 var Mods = {
   live: function (m) { return LIVE_MODULES.indexOf(m) >= 0; },

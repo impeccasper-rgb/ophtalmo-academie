@@ -186,7 +186,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { q: "Œil rouge et douloureux ?", yes: { t: "Crise d’angle, endophtalmie, kératite : ophtalmologiste immédiatement.", urgent: true }, no: "", noGo: 1 },
       { q: "Les deux yeux, même moitié du champ ?", yes: { t: "AVC occipital possible : urgence neurologique, code AVC.", urgent: true }, no: "", noGo: 2 },
       { q: "Plus de 50 ans avec signes d’artérite ?", yes: { t: "ACG : VS, CRP, plaquettes ; corticoïdes sans attendre.", urgent: true }, yesGo: 3, no: "", noGo: 3 },
-      { q: "Transitoire, vision revenue ?", yes: { t: "Amaurose fugace, AIT de l’œil : bilan d’AVC immédiatement.", urgent: true }, no: { t: "OACR, décollement, vitré, NOIA : immédiatement ; névrite : dans les 24 h.", urgent: true } }
+      { q: "Transitoire, vision revenue ?", yes: { t: "Amaurose fugace, AIT de l’œil : bilan d’AVC immédiatement.", urgent: true }, no: { t: "Ophtalmologiste immédiatement ; névrite typique : dans les 24 h.", urgent: true } }
     ],
     phases: [
       { phase: "medical", items: ["OACR, amaurose fugace : centre d’AVC sans délai ; VS, CRP, plaquettes dès 50 ans", "ACG suspectée : corticoïdes à haute dose sans attendre (fiche OACR)"] },
@@ -236,10 +236,10 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     text: "La coque de l’œil est faite de la cornée en avant et de la sclère. Elle est plus mince au limbe et juste derrière l’insertion des muscles droits : c’est là qu’un choc fait éclater le globe. L’iris ou le vitré s’engagent dans la brèche et la bouchent souvent."
   },
   compare: {
-    title: "Fluorescéine au bleu cobalt : normal ou Seidel ?",
-    normal: { figure: { type: "fluo", pattern: "normal" }, caption: "Normal : film vert uniforme" },
-    patho: { figure: { type: "fluo", pattern: "seidel" }, caption: "Seidel positif : la fluorescéine est balayée par l’humeur aqueuse",
-      reveal: ["L’humeur aqueuse qui fuit dilue la fluorescéine : ruisseau sombre bordé de vert vif.", "Seidel positif : plaie de pleine épaisseur, globe ouvert.", "Plaie évidente : ne pas le chercher ; coque et ophtalmologiste immédiatement."] }
+    title: "De face : normal ou globe ouvert ?",
+    normal: { figure: { type: "urg", cas: "oeil-normal" }, caption: "Pupille ronde, iris dans la chambre" },
+    patho: { figure: { type: "urg", cas: "globe-ouvert" }, caption: "Pupille en goutte vers la plaie, iris sorti",
+      reveal: ["Pupille en goutte : elle pointe vers 4 h, là où l’iris est attiré dans la plaie.", "Petite masse brune au limbe : de l’iris sorti par la plaie ; ne pas y toucher.", "Globe ouvert : coque rigide sans pression, à jeun, TDM, ophtalmologiste immédiatement."] }
   },
   causal: {
     title: "Du choc à l’œil perdu",
@@ -348,6 +348,12 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   anatomy: {
     text: "L’orbite est un cône osseux ouvert seulement en avant, où les tendons canthaux attachent les paupières au rebord. Son volume ne peut pas grossir : quelques millilitres de sang suffisent pour pousser l’œil en avant jusqu’à ce que les paupières le retiennent, puis la pression monte."
   },
+  compare: {
+    title: "Vue d’en haut : orbite normale ou hématome ?",
+    normal: { figure: { type: "urg", cas: "orbite-normale" }, caption: "Globe en place, nerf souple" },
+    patho: { figure: { type: "urg", cas: "hematome" }, caption: "Sang derrière l’œil, globe poussé en avant",
+      reveal: ["Sang en rouge derrière l’œil : la boîte osseuse est pleine.", "Globe poussé en avant contre les paupières tendues, nerf optique étiré.", "Proptose tendue avec DPAR ou PIO élevée : canthotomie et cantholyse, sans attendre la TDM."] }
+  },
   causal: {
     title: "Une boîte fermée qui se remplit",
     steps: [
@@ -454,6 +460,12 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   definition: "Un choc sur l’œil fait monter la pression dans l’orbite et casse son plancher vers le sinus maxillaire. Chez l’enfant, l’os se referme comme une trappe sur le muscle : urgence chirurgicale.",
   anatomy: {
     text: "Le plancher de l’orbite est le toit du sinus maxillaire : un os très mince, traversé par le nerf infraorbitaire (V2), qui donne la sensibilité de la joue et de la lèvre supérieure. Le muscle droit inférieur repose juste au-dessus. Chez l’enfant, l’os est souple : il plie et revient en place."
+  },
+  compare: {
+    title: "Coupe frontale : plancher normal ou fracture ?",
+    normal: { figure: { type: "urg", cas: "plancher-normal" }, caption: "Plancher intact, droit inférieur au-dessus" },
+    patho: { figure: { type: "urg", cas: "fracture" }, caption: "Plancher enfoncé dans le sinus",
+      reveal: ["Plancher cassé et enfoncé dans le sinus maxillaire.", "Graisse et droit inférieur descendent dans la fracture : l’œil ne monte plus.", "Le nerf infraorbitaire (point jaune) passe dans le plancher : joue engourdie."] }
   },
   causal: {
     title: "Du choc à la trappe",

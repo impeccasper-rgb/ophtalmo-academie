@@ -1,4 +1,15 @@
+# PRÊT À POUSSER (6 h 05)
+Arbre avec E à H visibles (`LIVE_MODULES` = A à H) : `bash tools/gates.sh --fast` **OK à 6 h 04** (construction de 5 h 59 qui contient l'état publié : tests/run.py 0 problème sur 59 fiches, 269 QCM, toutes les routes ; validate.js OK, revérifié à 6 h 05). Détail des 5 points ci-dessous.
+**6 h 07 : `LIVE_SIMS = ['pupilles', 'cover', 'reflet', 'bscan']`** (src/core.js, une ligne). Ton message de commit de 5 h 25 annonce « le Labo avec 3 simulateurs », mais la production n'en listait qu'un (le B-scan) : les 3 n'étaient joignables que par leur route. Feu vert du critique (passe 2) ; lampe alternée en vedette. Garde, motilité et voies optiques restent hors liste. Pour revenir en arrière : remettre `['bscan']`.
+
 # CÂBLAGE FAIT (4 h 52)
+
+## Mise en visibilité de E à H (5 h 57, demande du coordinateur, tout dans le même état de l'arbre)
+1. Cartes d'accueil : E = IMG3-060 (hyphéma, CC BY-SA 2.5), F = IMG3-028 (œdème papillaire, CC BY 3.0) ; G et H sans bande (aucune image libre contrôlée pour eux). Grille de 2 colonnes sous 600 px : accueil à 390 px = 2 137 px avec 8 modules (2 153 px avant avec 4).
+2. `home.h1` « L’ophtalmologie, signe par signe » / "Ophthalmology, sign by sign" ; `DESC` (méta, og, manifeste) et la méta de tools/build.py au nouveau texte ; `modA.lead` ne cite plus « cornée et glaucome ». Restent, volontairement : la carte « Cas en images » (décrit son contenu réel : cornée, glaucome, général) et launch/LANDING.md (texte marketing, hors site).
+3. Compteur D : l'accueil disait 8 parce que 8 fiches existent ; `ORDER.D` listait aussi `r-cscr` et `r-hcq`, jamais écrites. Retirées d'`ORDER` (notées en commentaire), et validate.js vérifie maintenant pour **tous** les modules que chaque id d'`ORDER` a sa fiche.
+4. Navigation entre écrans : précédent et suivant sur une ligne, libellé long coupé par une ellipse (titre complet en infobulle) ; `u-globe-ouvert/voir` à 390 px : les deux boutons à 711 px, la barre d'onglets à 780 px.
+5. `LIVE_MODULES = ['A','B','C','D','E','F','G','H']`. Vérifié à 390 et 1280 px (FR) et 390 px (EN) : accueil, module-e à module-h, Apprendre, Progression, QCM (257), recherche, Labo, Ce soir ou lundi, Réviser : 0 erreur console, 0 débordement. `LIVE_SIMS` inchangé (`['bscan']`) : à toi d'ajouter `'pupilles', 'cover', 'reflet'` (feu vert passe 2) si tu veux qu'ils partent avec E à H.
 
 ## Mode d'emploi pour E, F, G, H (5 lignes)
 1. **Catalogue** : une fiche finie (FR + EN + QCM) entre au catalogue quand son id est dans `ORDER['F']` (src/core.js, `ORDER`). Hors `ORDER`, sa route marche pour la relecture (`#n-xxx/voir`) mais elle n'apparaît dans aucune liste ni aucun compteur.
@@ -58,6 +69,11 @@ Méthode : `python3 weight.py <site>` compte les `<script src>` d'index.html (gz
 - À la construction : lignes de commentaire, blocs de commentaire qui commencent et finissent une ligne, indentation et lignes vides retirés. Aucun renommage, aucune réécriture de code. Sûr parce qu'aucune chaîne du projet ne court sur plusieurs lignes (pas de gabarit `…`, pas de `\` en fin de ligne : sinon le fichier est laissé tel quel), et chaque fichier allégé est compilé par Node ; en cas d'erreur, ou sans Node, l'original part. L'URL (`?v=`) reste le hachage de la source. Désactivable : `OCELLE_NO_SLIM=1`.
 - Mesures (gzip 6) : premier chargement FR **901,0 Ko (−3,8 % contre la base de 936,3)** ; tout js/ 1 675,8 Ko (+20,3 %, contre +23,5 % sans l'allègement) : environ 4 à 6 fiches de marge de plus sous le plafond de +25 %.
 - Vérifié sur la version allégée : 17 routes en FR/EN/1280 sans erreur, 107 routes à 360 px (sombre, clair), 96 écrans EN des modules E à H, mode Voir monté, B-scan, pupilles, garde. `bash tools/gates.sh` complet lancé à 5 h 36 (file d'attente de 6).
+
+## 5 h 52
+- Cibles tactiles : « Agrandir » des figures (Voir et Comprendre des fiches sans photo) ne faisait que 40 px au toucher (la figure coupe son débordement). Correction dans src/web.css : zone de toucher agrandie vers le haut. Vérifié : toutes les cibles ≥ 44 px sur 105 routes (fiches E à H, simulateurs, Labo, « Ce soir ou lundi ? »).
+- tests/run.py attend la fin d'un chargement à la demande avant de juger une route (évite un faux « vue presque vide »).
+- **File d'attente des gates** : 5 à 6 instances en attente, 15 à 25 min avant d'obtenir le verrou (tests/run.py dure ~4 min avec 59 fiches). Proposition, **non appliquée sans ton accord** : ne garder le verrou que pour la construction et une copie privée de site/ (≈ 40 s), puis lancer run.py et test_site (`--site <copie>`) hors verrou. Gain : la file disparaît. Risque : plusieurs Chrome en même temps, tests plus lents (le B-scan WebGL surtout). Remplacement atomique (`mv`), sans casser les instances en cours.
 
 ## En cours
 - Contrôle de poids et intégration toutes les 20 min (gates, routes, i18n, console, 360 px, cibles 44 px, CRITIQUE-NUIT).

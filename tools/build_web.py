@@ -154,8 +154,8 @@ def sims_index(names):
 VENDOR = ['three-0.159.0']   # pinned local libraries (no CDN: CSP 'self', offline, iOS); loaded on demand by src/bscan-sim.js
 THEME_LIGHT, THEME_DARK, COBALT, BRAND_BG = '#1f2cff', '#1a23d9', '#1f2cff', '#1F2CFF'
 TITLE = {'fr': 'Ocelle · l’ophtalmologie en images', 'en': 'Ocelle · ophthalmology in images'}
-DESC = {'fr': 'Apprends à voir le signe qui compte : cornée, glaucome, rétine et examens, en images, cas et jeux. Gratuit, sans pub.',
-        'en': 'Learn to see the sign that matters: cornea, glaucoma, retina and eye investigations through images, cases and games. Free, no ads.'}
+DESC = {'fr': 'Apprends à voir le signe qui compte, de l’urgence à la rétine : images, cas et simulateurs d’examen. Gratuit, sans pub, en français et en anglais.',
+        'en': 'Learn to see the sign that matters, from the emergency room to the retina: images, cases and exam simulators. Free, ad-free, in French and English.'}
 
 
 def read(p):

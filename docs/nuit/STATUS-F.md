@@ -1,10 +1,10 @@
 # STATUS F · Neuro-ophtalmologie
 
-**5 h 29**
-- Fait : 6 fiches complètes FR + EN, 16 QCM avec EN, HY, mécanismes, FACTS § J. `ORDER.F` = n-oedeme-papillaire, n-noia, n-nevrite, n-paralysies (gates OK à 5 h 20). n-horner et n-champ-visuel : prêts, validate.js 0 erreur, j'attends le verrou de gates (file de 7 passes) avant de les ajouter.
-- Critique passe 1, correction 2 : `n-oedeme-papillaire/voir` ouvre maintenant sur IMG3-028 (CC BY 3.0, libre, déjà au dépôt), point chaud central + choix ; carrousel ramené à 3 (OPH-220 retiré). Je passerai à IMG3-063 ou 065 dès leur arrivée (surveillance active). `n-noia` : OPH-274 en attendant IMG3-136 ou 069.
-- Ajouts : `PREREQ` des fiches F (liens vers A3 Examen, pas de paragraphe sur la voie du réflexe) ; règle SAAQ vérifiée sur LégisQuébec (art. 10 : < 30° d'un côté du méridien vertical = incompatible) et précisée dans n-champ-visuel.
-- Simulateur : cibles tactiles portées à 44 px ; verdict en 3 lignes (juste : la règle ; faux : la règle qui distingue + « ton choix donnerait »).
+**5 h 52**
+- **Critique passe 3, correction 1 (MAJEUR) faite** : n-paralysies, tout III récent → angio-TDM ou angio-IRM le jour même, immédiatement si pupille atteinte ou céphalée. Arbre réécrit (« Ptosis ou œil en bas et en dehors ? » → « Pupille atteinte ou céphalée ? » oui : immédiatement / non : le jour même), drapeau, `refer`, tests, levier, perle, piège, HY (essentiel + triage d'un III à pupille épargnée), QCM F-007 corrigé, F-017 ajouté ; FR et EN ; FACTS § J sourcé (Tamhankar 2013 vérifié). validate 0 erreur, délais FR/EN 0 problème, wordcount dans les plafonds (comp 118/117, déc 165/175).
+- Correction 2 : `n-paralysies` → `voir: {sim:'pupilles', cas:'iii-od'}`, schéma gardé en repli. Correction 3 : n-nevrite reste « dans les 24 h » (E s'aligne).
+- Gates : ma passe de 5 h 22 a obtenu le verrou à 5 h 46 puis a été coupée à 5 h 50 par mon propre `timeout` (il comptait l'attente) : aucun résultat. Relancée une seule fois à 5 h 52, sans limite. Elle valide l'état actuel (n-paralysies corrigée comprise) ; ensuite n-horner et n-champ-visuel dans `ORDER.F`. Si elle ne passe pas avant 6 h 15, je retire n-paralysies d'`ORDER.F` comme demandé.
+- Images libres (IMG3-063/065/113/136/069/115) : toujours pas au dépôt ; surveillance active. n-oedeme-papillaire ouvre déjà sur IMG3-028 (libre).
 - Bloqué : rien.
 
 ## Autocritique, une ligne par fiche (wordcount, captures 390 px des 4 écrans, relecture clinique)

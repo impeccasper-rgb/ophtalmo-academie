@@ -434,7 +434,7 @@ Views.progression = {
 /* ---------- apprendre hub (all modules, visual) ---------- */
 // D: openly licensed (CC BY-SA 4.0) retinal detachment; C: a real optic disc photo (not an OCT print under the title); E–H: catalogue id to fill by
 // the module agent (open licence preferred), empty = plain cover
-var COVER = { A: 'OPH-192', B: 'OPH-001', C: 'OPH-131', D: 'IMG3-034', E: '', F: '', G: '', H: '' };
+var COVER = { A: 'OPH-192', B: 'OPH-001', C: 'OPH-131', D: 'IMG3-034', E: 'IMG3-060', F: 'IMG3-028', G: '', H: '' }; // E: hyphema (CC BY-SA 2.5), F: papilledema (CC BY 3.0); G, H: no band until an open image is checked
 function coverStyle(m) { return COVER[m] ? 'background-image:url(' + Photo.src(COVER[m]) + ')' : ''; }
 var THUMB_ALIAS = { 'a-physiologie': 'a-gonioscopie', 'a-examen': 'a-lampe', 'a-imagerie': 'a-oct', 'a-retine': 'a5-retinopathie-diabetique' };
 function thumbFor(key) {

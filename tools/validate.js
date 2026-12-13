@@ -56,6 +56,7 @@ const FIG = {
   oculo: { view: v => typeof v === 'string' && /^[a-z0-9-]+$/.test(v) }, // drawn oculoplastic schematics for « Voir » without a photo (src/figures-oculo.js, Figures.oculo), module H
   pedia: { view: v => typeof v === 'string' && /^[a-z0-9-]+$/.test(v) }, // drawn pediatric schematics (src/figures-pedia.js, Figures.pedia), module G
   neuro: { cas: v => ['regard-normal','iii-od','horner-og-lumiere','horner-og-noir','pupilles-normales','lampe-od-normal','dpar-od','pupilles-noir','vf-normal','vf-bitemporal'].includes(v) }, // src/figures-neuro.js (Figures.neuro), module F
+  urg: { cas: v => ['oeil-normal','globe-ouvert','orbite-normale','hematome','plancher-normal','fracture'].includes(v) }, // src/figures-urgences.js (Figures.urg), module E
 };
 
 let errors = [], warnings = [];
@@ -162,6 +163,7 @@ function checkFiches(list, OPH) {
       continue;
     }
     if (present.length) for (const id of FICHE_IDS[m]) if (!present.includes(id)) E('fiches ' + m, 'missing fiche ' + id);
+    if (present.length) for (const id of CORE.ORDER[m] || []) if (!present.includes(id)) E('ORDER ' + m, `${id} is in ORDER (src/core.js) but has no fiche in data/`);
     if (present.length) {
       const b = OPH.bonus && OPH.bonus[m];
       if (!Array.isArray(b) || b.length < 6 || b.length > 8) E('bonus ' + m, 'needs 6–8 items');

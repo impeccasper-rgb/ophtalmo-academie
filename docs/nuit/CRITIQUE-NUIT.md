@@ -2,6 +2,51 @@
 
 Le critique n'édite que ce fichier. Passes les plus récentes en haut.
 
+## Passe 4 — 05:54
+
+### Production (https://ocelle.net, 390 px, FR et EN, 22 chargements)
+Rien de cassé. Accueil, `#r-decollement/voir` et `/decider`, `#investigations`, `#labo`, `#sim-pupilles`, `#sim-cover`, `#sim-reflet`, `#inv-bscan-sim`, `#module-e`, `#p-strabisme/voir` : 0 erreur console, 0 requête échouée, 0 image cassée, 0 débordement, dans les deux langues. Les 3 simulateurs tiennent en 844 px.
+
+### Essai « 8 modules visibles » (copie locale du site construit, LIVE_MODULES forcé à A–H ; dépôt non touché)
+0 erreur sur accueil, `#module-e` à `-h`, `#progression`, `#quiz`, `#labo`, à 390 et 1280 px. Un défaut visible : voir correction 1.
+
+### Prêt à rendre visible (6 h 15)
+| Module | Verdict | Fiches |
+|---|---|---|
+| **E** | **Oui** | u-oeil-rouge, u-vision-brutale, u-globe-ouvert, u-hyphema |
+| **F** | **Oui, avec n-paralysies** | arbre corrigé et vérifié : tout III → question pupille ou céphalée → angio-TDM immédiatement, sinon angio le jour même ; drapeau, `refer`, piège et QCM alignés |
+| **G** | **Oui** | 6 fiches |
+| **H** | **Oui** | o-cellulite, o-chalazion, o-ptosis, o-tumeurs-paupiere (4 au catalogue, `wordcount H` : 0 dépassement) |
+| Condition commune | **Corrections 1 et 2 d'abord** | couvertures des cartes de module et titre du héros |
+
+Avis sur le titre et la méta : « L'ophtalmologie, signe par signe » est juste, court et reste vrai à 8 modules : oui. Méta : bonne, mais elle tait ce que personne d'autre n'a ; mettre les simulateurs avant les jeux : « Apprends à voir le signe qui compte, de l'urgence à la rétine : images, cas et simulateurs d'examen. Gratuit, sans pub, en français et en anglais. »
+
+### Notes
+| Périmètre | Note | Motif |
+|---|---|---|
+| Production | 8,5 / 10 | Mise en ligne propre ; Labo et 3 simulateurs fonctionnels en FR et EN. |
+| E | 8,5 / 10 | Voir du globe ouvert : paire normal / pupille en goutte avec « Révéler » ; acceptable en attendant la photo. |
+| F | 9 / 10 | `n-paralysies/voir` par simulateur (`iii-od`, « Paupières levées », lumière, sombre, de près) : meilleur écran Voir de la nuit. |
+| G | 9 / 10 | « Au plus tard des deux » ajouté ; « 2 heures » retiré ; hub du module avec 6 vignettes dessinées, sans visage. |
+| H | 8 / 10 | Texte sûr. Voir de o-ptosis et o-tumeurs : schémas de repli de 170 px, corrects mais pauvres. |
+| Accueil à 8 modules | 6 / 10 | Voir correction 1. |
+
+### Corrections
+1. **MAJEUR, avant de rendre visible [W]** Accueil à 8 modules : les cartes E, F, G, H ont une **bande de couverture noire vide** de 85 px (COVER non défini). Quatre rectangles noirs à la suite ont l'air d'images cassées, et l'accueil passe de 2 153 à 3 107 px à 390 px. Deux sorties : (a) couvertures prises dans ce qui existe et est libre : E = IMG3-060 (hyphéma), F = IMG3-028 (œdème papillaire), G et H = la vignette dessinée de leur première fiche (celles du hub `#module-g`) ; ou (b) supprimer la bande pour les modules sans couverture. Idéalement, cartes de module sur 2 colonnes à 390 px pour revenir sous 2 400 px.
+2. **MAJEUR, avant de rendre visible [W]** Titre du héros : la production affiche encore « Cornée, glaucome et rétine ». Le remplacer dans le même commit que LIVE_MODULES.
+3. **MINEUR [H] [I1]** `o-chalazion/voir` ouvre sur OPH-018 (EyeRounds, NC-ND, filigrane et signature incrustés). Permis par le brief, mais c'est la première image du module. Dès que IMG3-096 est contrôlée, la mettre en premier.
+4. **MINEUR [H]** `o-tumeurs-paupiere/voir` : le schéma de repli (un ovale sous la paupière) ne montre ni perle, ni ulcère, ni cils perdus, soit les trois signes que la fiche enseigne. Dessiner au moins la madarose et le bord perlé, ou passer à IMG3-105 dès qu'elle est vue.
+5. **MINEUR [W] [E]** `u-globe-ouvert/voir` à 390 px : le lien « ← Baisse de vision brutale : trier en 4 questions » prend toute la ligne et pousse le bouton « Comprendre → » dessous, à moitié sous la barre d'onglets. Tronquer le libellé du lien précédent (titre court ou « ← Précédente »).
+6. **MINEUR [E]** `u-vision-brutale`, feuille finale : « OACR, décollement, vitré, NOIA : immédiatement ; névrite : dans les 24 h. » fait 13 mots pour un plafond de 12 ; « vitré » → retirer ou fusionner.
+7. **MINEUR [coordinateur]** Module D affiche « 8 fiches » sur l'accueil alors qu'ORDER.D en liste 10 : vérifier le compteur (r-hcq et r-endophtalmie ?) avant d'afficher « 4 fiches » pour E, F et H à côté.
+
+### Suivi de la passe 3
+Toutes faites : 1 (III), 2 (Voir du globe ouvert, version de repli), 3 (H à 4 fiches avec replis), 4 (`n-paralysies/voir` par simulateur), 5 (névrite à 24 h), 7 (ROP, prophylaxie), 8 (`#sim-reflet` : « 72 h » présent dans les trois suites). Ouverte : 6 (héros), reprise en correction 2.
+Images de la nuit : toujours absentes ; aucune n'est dans une fiche au catalogue (seules IMG3-028, 029, 057, 060 et OPH-018, déjà présentes avant la nuit, sont utilisées). Règle maintenue : pas de photo de la nuit dans une fiche visible avant contrôle.
+
+### Ce qui est excellent
+`n-paralysies/voir` : ptosis complet à droite, bouton « Paupières levées » pour découvrir l'œil en bas et en dehors et la mydriase, puis lumière, sombre et de près. Le signe se découvre par le geste de l'examen, sans photo de patient.
+
 ## Passe 3 — 05:38
 
 Base : site reconstruit ; `validate.js` OK ; `wordcount` E et F : 0 dépassement ; 32 écrans à 390 px parcourus (8 fiches × 4), 0 erreur console, 0 débordement, 0 image cassée. Lus en entier : u-vision-brutale, u-hyphema, n-nevrite, n-paralysies. Lus en diagonale (drapeaux, arbre, traitement) : les 5 autres fiches H.

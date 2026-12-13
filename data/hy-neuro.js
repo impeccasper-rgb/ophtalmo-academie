@@ -50,7 +50,7 @@ Object.assign(G.OPH.hy, {
   "n-paralysies": {
     essentials: [
       "Diplopie qui **cesse en cachant un œil** : muscle ou nerf.",
-      "**III avec pupille dilatée** : anévrisme jusqu’à preuve du contraire, **angio-TDM immédiatement**.",
+      "**Pupille dilatée** : anévrisme, **angio-TDM immédiatement**.",
       "**Tout III récent** : angio-TDM ou angio-IRM **le jour même**, même pupille épargnée.",
       "**IV** : œil plus haut, **tête penchée du côté sain**.",
       "**VI** : abduction perdue ; **fond d’œil** pour chercher une HTIC."

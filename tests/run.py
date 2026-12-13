@@ -160,6 +160,8 @@ try:
             for r in routes:
                 errs.clear()
                 page.evaluate("h => { location.hash = h }", r)
+                try: page.wait_for_function("() => !document.querySelector('#view .lazy-wait')", timeout=6000)  # on-demand files (src/labo.js) still loading
+                except Exception: pass
                 page.wait_for_timeout(250)
                 txt = page.inner_text('#view')
                 over = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")

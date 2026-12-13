@@ -34,10 +34,11 @@
     return ent ? Lazy.loadSim(ent).then(function () { if (!(W.OPH && OPH.simYeux && OPH.simYeux.engine)) throw new Error('engine'); }) : Promise.reject(new Error('engine'));
   }
   function mount(el, opt) {
+    if (el.__syStop) { try { el.__syStop(); } catch (e) { } }   // one simulator per element
     var alive = true, stop = null;
     el.innerHTML = '<p class="small muted" role="status">' + E(S('load', 'Chargement du simulateur…', 'Loading the simulator…')) + '</p>';
     need().then(function () { if (alive) stop = run(el, opt || {}); }, function () { if (alive) el.innerHTML = '<div class="callout amber small">' + E(S('fail', 'Ce simulateur n’a pas pu démarrer ici.', 'This simulator could not start here.')) + '</div>'; });
-    return function () { alive = false; if (stop) stop(); };
+    return (el.__syStop = function () { alive = false; if (stop) stop(); el.__syStop = null; });
   }
   function run(el, opt) {
     var G = OPH.simYeux.engine, uid = G.nextUid(), compact = !!opt.compact, c, code, F, st, ans = {}, answered = false, revealed = false, tally = { ok: 0, n: 0 }, tech = {};
