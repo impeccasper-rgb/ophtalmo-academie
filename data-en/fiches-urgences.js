@@ -1,0 +1,877 @@
+// English overlay for module E (emergencies and trauma): fiches, high-yield layer, photos, quiz.
+// Same keys as the French sources (data/fiches-urgences.js, data/hy-urgences.js, data/ext-urgences.js, data/quiz-e.js); arrays replace the French ones.
+var G = (typeof window !== 'undefined') ? window : globalThis;
+G.OPH_EN = G.OPH_EN || {};
+
+G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
+"u-oeil-rouge": {
+ title: "Red eye: triage in 5 questions",
+ oneLiner: "Most red eyes are benign; five questions pick out the ones that threaten sight and must be referred immediately.",
+ definition: "Most red eyes are benign: conjunctivitis, subconjunctival haemorrhage, episcleritis. Reduced vision, real pain, an abnormal pupil or cornea mean the eye itself is involved.",
+ anatomy: { text: "The conjunctiva covers the sclera and the inside of the lids; its vessels move with it and redden mostly toward the fornices. The deeper ciliary vessels surround the limbus: a ring of redness there signals inflammation of the cornea, iris or ciliary body." },
+ causal: {
+  title: "From harmless red to sight-threatening red",
+  steps: [
+   { label: "Diffuse redness, normal vision", detail: "Dilated conjunctival vessels, redder toward the fornices: viral, bacterial or allergic conjunctivitis.", kind: "signe" },
+   { label: "A sharply bordered red patch", detail: "Blood under the conjunctiva, with no pain or vision loss: subconjunctival haemorrhage, benign.", kind: "signe" },
+   { label: "A red ring at the limbus", detail: "Ciliary injection: the inflammation is inside the eye (iritis, keratitis, angle closure), often with photophobia.", kind: "mecanisme" },
+   { label: "Hazy cornea or a white spot", detail: "Oedema (angle closure) or an infiltrate (keratitis, especially with contact lenses): vision drops.", kind: "lesion" },
+   { label: "Abnormal pupil", detail: "Small and irregular (iritis), mid-dilated and fixed (angle closure), peaked (open globe).", kind: "complication" }
+  ],
+  levers: [
+   { at: 0, label: "Supportive care", detail: "Conjunctivitis: compresses, artificial tears, hand hygiene; topical antibiotic only if the discharge is purulent." },
+   { at: 2, label: "Slit lamp immediately", detail: "As soon as a sign involves the eye itself: limbal ring, cornea, pupil, vision." },
+   { at: 4, label: "Immediately", detail: "A fixed pupil with pain and halos (angle closure) or a peaked pupil after trauma (open globe)." }
+  ]
+ },
+ risk: [
+  "Contact lens wear (especially overnight or in pools)",
+  "Recent eye surgery or intravitreal injection",
+  "Trauma, hammering or grinding without eye protection",
+  "Hyperopia, age over 50, East Asian or Inuit origin (angle closure)",
+  "Autoimmune disease (uveitis, scleritis); newborn (ophthalmia neonatorum)"
+ ],
+ presentation: [
+  "Benign: diffuse redness, discharge, gritty feeling, vision that clears with blinking",
+  "Subconjunctival haemorrhage: a bright red, painless patch, often noticed in the mirror",
+  "Serious: deep pain, photophobia, halos, nausea, vision that stays blurred",
+  "Serious: a red ring at the limbus, a dull or white cornea, an abnormal pupil"
+ ],
+ exam: {
+  signs: [
+   { sign: "Acuity of each eye, with glasses or a pinhole", why: "Low acuity that does not improve with a pinhole is not benign." },
+   { sign: "Ciliary injection (limbal ring)", why: "Inflammation of the cornea or uvea; conjunctivitis reddens mostly at the periphery." },
+   { sign: "A small irregular, fixed mid-dilated or peaked pupil", why: "Iritis, angle closure, open globe: none of them is conjunctivitis." },
+   { sign: "Cornea: white spot, fluorescein uptake, hazy look", why: "Infiltrate (keratitis), dendrite (herpes), abrasion; hazy oedema (angle closure)." },
+   { sign: "Consensual photophobia", why: "Light in the healthy eye hurts the affected eye: iritis or keratitis rather than conjunctivitis." }
+  ],
+  tests: [
+   { test: "Fluorescein under cobalt blue", when: "Every painful red eye, every contact lens wearer", read: "Green uptake: epithelial defect; branching = herpes; white spot under the uptake = infiltrate." },
+   { test: "IOP", when: "Pain, halos, mid-dilated pupil; never if an open globe is possible", read: "Very high IOP with a fixed pupil and hazy cornea: angle closure." },
+   { test: "Swabs (Gram, culture, PCR)", when: "Newborn; copious purulent discharge; contact lens wearer with an infiltrate", read: "Guide treatment (gonococcus, chlamydia, Pseudomonas)." }
+  ]
+ },
+ ddx: [
+  { dx: "Viral conjunctivitis", clue: "Watering, gritty feeling, preauricular node; the other eye often follows within days." },
+  { dx: "Bacterial conjunctivitis", clue: "Purulent discharge, lids stuck in the morning; hyperacute and copious = gonococcus, urgent." },
+  { dx: "Allergic conjunctivitis", clue: "Itching first and foremost, both eyes, atopic background." },
+  { dx: "Subconjunctival haemorrhage", clue: "A sharply bordered bright red patch, painless, normal vision." },
+  { dx: "Episcleritis or scleritis", clue: "Episcleritis: sectoral redness, little pain. Scleritis: deep pain that wakes the patient at night, violaceous hue; urgent." }
+ ],
+ redFlags: [
+  "Reduced vision, real pain or photophobia: ophthalmologist immediately",
+  "Abnormal pupil, hazy cornea or a white spot: slit lamp immediately",
+  "Contact lenses, trauma or projectile, newborn: never treat blind"
+ ],
+ cat: {
+  vignette: "A 24-year-old contact lens wearer: red, painful right eye since yesterday, photophobia. A small white spot on the cornea.",
+  algo: [
+   { q: "Trauma, projectile or chemical?", yes: { t: "Chemical: irrigate first. Wound: shield, refer immediately.", urgent: true }, no: "", noGo: 1 },
+   { q: "Newborn, or contact lens wearer?", yes: { t: "Slit lamp immediately; remove the lenses.", urgent: true }, no: "", noGo: 2 },
+   { q: "Reduced vision, real pain or photophobia?", yes: "", yesGo: 3, no: "", noGo: 4 },
+   { q: "Fixed pupil, or hazy or white cornea?", yes: { t: "Angle closure or keratitis: ophthalmologist immediately.", urgent: true }, no: { t: "Iritis, scleritis, herpes: ophthalmologist immediately.", urgent: true } },
+   { q: "A flat, sharply bordered red patch?", yes: "Subconjunctival haemorrhage: reassure, check the BP.", no: "Conjunctivitis or episcleritis: supportive care; review if worse." }
+  ],
+  phases: [
+   { phase: "observation", items: ["Subconjunctival haemorrhage: reassure; clears in 2–3 weeks; BP, INR if on warfarin", "Viral conjunctivitis: cold compresses, artificial tears, hand hygiene; contagious for about 2 weeks"] },
+   { phase: "medical", items: ["Bacterial conjunctivitis: topical antibiotic; contact lens wearer: cover Pseudomonas", "Keratitis, iritis, angle closure: treated by the ophthalmologist (dedicated topics)"] },
+   { phase: "suivi", items: ["Review if not better in 7–10 days, if vision drops or if pain appears"] }
+  ],
+  local: "In Quebec, an optometrist can see a red eye without referral and refers to the ophthalmologist as needed. Serious cases go to a centre’s eye emergency, often after a call to the on-call ophthalmologist."
+ },
+ treatments: [
+  { name: "Supportive care (viral conjunctivitis)", how: "Cold compresses, artificial tears, hand hygiene, no contact lenses or eye make-up.", why: "Adenovirus: resolves on its own in 1 to 3 weeks.", pros: "No side effects.", cons: "Does not shorten the infection; highly contagious.", cx: "Subepithelial infiltrates: hazy vision for weeks." },
+  { name: "Topical antibiotic (bacterial conjunctivitis)", how: "Antibiotic drops or ointment for a few days (e.g. polymyxin B-trimethoprim, erythromycin).", why: "Purulent discharge; contact lens wearer: a fluoroquinolone that covers Pseudomonas.", pros: "Slightly faster recovery.", cons: "Useless in viral or allergic conjunctivitis.", cx: "Contact allergy." },
+  { name: "Subconjunctival haemorrhage", how: "No treatment; artificial tears if irritated.", why: "The blood clears in 2 to 3 weeks.", pros: "Benign.", cons: "Recurrences: look for hypertension, a bleeding disorder, INR on warfarin.", cx: "After trauma: look for an open globe." }
+ ],
+ pearls: [
+  { q: "How do you tell the redness of conjunctivitis from that of iritis?", a: "Conjunctivitis reddens mostly at the periphery and toward the fornices. Iritis makes a red ring around the cornea (ciliary injection), with photophobia and a small pupil." },
+  { q: "Why never prescribe anaesthetic drops to take home?", a: "They relieve pain and so hide worsening; repeated, they stop the epithelium from healing and can lead to severe keratitis, sometimes requiring a corneal graft. They are for examining only." },
+  { q: "Purulent red eye in a 4-day-old newborn: what do you fear?", a: "Gonococcal ophthalmia neonatorum (2 to 5 days after birth, copious discharge, possible perforation) or chlamydial (5 to 14 days). Swabs, systemic treatment, ophthalmologist and paediatrician immediately." }
+ ],
+ treatment: {
+  first: [
+   "**You**: acuity of each eye, pupils, fluorescein; remove contact lenses. No red flag: treat the benign cause.",
+   "**Ophthalmologist**: slit lamp, IOP, treatment of the cause (keratitis, iritis, angle closure)."
+  ],
+  refer: "Refer to ophthalmology: immediately for reduced vision, real pain, photophobia, an abnormal pupil or cornea, contact lenses, trauma or a newborn; otherwise, regular follow-up with the family doctor, and review if not better in 7–10 days.",
+  pitfall: [
+   "**Anaesthetic drops to take home** (tetracaine, proparacaine): they hide keratitis and erode the epithelium; for examining only.",
+   "**Blind corticosteroids**: they worsen herpetic or fungal keratitis and raise IOP; never without a slit lamp."
+  ],
+  qc: ["An optometrist sees red eyes without referral and refers to the ophthalmologist.", "Recurrent subconjunctival haemorrhage: BP, INR if on warfarin."]
+ }
+},
+"u-globe-ouvert": {
+ title: "Open globe: laceration or rupture",
+ oneLiner: "Trauma with a peaked pupil or a positive Seidel: rigid shield without pressure, nil by mouth, CT, ophthalmologist immediately; nothing in the eye.",
+ definition: "The wall of the eye is opened full thickness by a sharp object or a violent blow. Any pressure can push its contents out: protect, do not touch.",
+ anatomy: { text: "The eye’s shell is the cornea in front and the sclera. It is thinnest at the limbus and just behind the insertions of the rectus muscles: that is where a blow bursts the globe. The iris or vitreous moves into the breach and often plugs it." },
+ compare: {
+  title: "Fluorescein under cobalt blue: normal or Seidel?",
+  normal: { caption: "Normal: an even green film" },
+  patho: { caption: "Positive Seidel: aqueous washes the fluorescein away", reveal: ["Leaking aqueous dilutes the fluorescein: a dark stream edged with bright green.", "Positive Seidel: a full-thickness wound, open globe.", "Obvious wound: do not look for it; shield and ophthalmologist immediately."] }
+ },
+ causal: {
+  title: "From the blow to the lost eye",
+  steps: [
+   { label: "Sharp object or violent blow", detail: "A cut, a high-speed projectile (hammering metal, grinder) or a direct blow (fist, ball, fall).", kind: "cause" },
+   { label: "The wall opens", detail: "A wound at the point of impact, or a burst where the sclera is thin: limbus, behind the muscles.", kind: "mecanisme" },
+   { label: "The contents come out", detail: "Aqueous leaks (Seidel), the iris moves into the wound: peaked pupil, flat chamber.", kind: "lesion" },
+   { label: "Any pressure makes it worse", detail: "A pressure patch, palpation, retching: the iris, lens or vitreous can be pushed out.", kind: "complication" },
+   { label: "Infection, loss of the eye", detail: "Endophthalmitis (especially with a foreign body), retinal detachment; rarely, sympathetic ophthalmia of the other eye.", kind: "complication" }
+  ],
+  levers: [
+   { at: 3, label: "Shield, nil by mouth, antiemetic", detail: "A rigid shield resting on the bone, nothing under it; analgesia and an antiemetic to prevent retching." },
+   { at: 4, label: "IV antibiotic, tetanus", detail: "Systemic prophylaxis per the local protocol; tetanus brought up to date." },
+   { at: 2, label: "Closure in the OR", detail: "The ophthalmologist closes the wound, usually within 24 h, and removes any foreign body." }
+  ]
+ },
+ risk: [
+  "Hammering metal, grinding, trimming without safety glasses",
+  "Fireworks, BB or air guns",
+  "Assault; an older person falling onto the corner of furniture",
+  "Previous eye surgery (corneal graft): the scar gives way more easily"
+ ],
+ presentation: [
+  "Trauma, then pain and often marked vision loss",
+  "A peaked pupil pointing to the wound; brown tissue (iris) at the surface",
+  "A flat or abnormally deep anterior chamber, hyphaema",
+  "Dense, bulging subconjunctival haemorrhage all around the cornea",
+  "Sometimes few signs: a small self-sealed wound, a hidden foreign body"
+ ],
+ exam: {
+  signs: [
+   { sign: "Peaked (irregular) pupil", why: "The iris is drawn toward the wound: highly suggestive of an open globe." },
+   { sign: "Positive Seidel test", why: "Leaking aqueous dilutes the fluorescein into a green stream; pointless if the wound is obvious." },
+   { sign: "360° haemorrhagic chemosis", why: "Can hide a scleral rupture under the conjunctiva." },
+   { sign: "Abnormal anterior chamber, hyphaema", why: "Flat (anterior leak) or too deep (posterior rupture)." },
+   { sign: "Do not measure the IOP", why: "Tonometry presses on the eye; a normal IOP rules nothing out." }
+  ],
+  tests: [
+   { test: "Visual acuity, even rough", when: "On arrival, without pressing on the eye", read: "Prognostic value; record it before any intervention." },
+   { test: "Non-contrast thin-slice orbital CT", when: "Any possible open globe, especially after a projectile", read: "Globe contour, air, metallic foreign body; imperfect sensitivity (≈ 74%)." },
+   { test: "MRI", when: "Never while a metallic foreign body is possible", read: "Metal can move and tear the eye." }
+  ]
+ },
+ ddx: [
+  { dx: "Corneal abrasion", clue: "Fluorescein uptake without a stream, round pupil, normal chamber (Erosion topic)." },
+  { dx: "Simple subconjunctival haemorrhage", clue: "Flat, limited, no vision loss; bulging at 360° after a blow, it raises fear of a rupture." },
+  { dx: "Hyphaema after a contusion", clue: "Closed globe: blood in the chamber, round pupil; same precautions until proven otherwise." },
+  { dx: "Superficial corneal foreign body", clue: "Visible at the surface, Seidel negative; high-speed projectile: look for an intraocular foreign body." }
+ ],
+ redFlags: [
+  "Peaked pupil, brown tissue at the surface, positive Seidel: open globe",
+  "High-speed projectile (hammer, grinder): intraocular foreign body until proven otherwise",
+  "360° haemorrhagic chemosis after a blow: possible hidden rupture"
+ ],
+ cat: {
+  vignette: "A 38-year-old man hammering metal without glasses: pain, blurred vision, a pupil peaked toward 4 o’clock.",
+  algo: [
+   { q: "Peaked pupil, extruded tissue or Seidel?", yes: { t: "Open globe: rigid shield, ophthalmologist immediately.", urgent: true }, yesGo: 2, no: "", noGo: 1 },
+   { q: "High-speed projectile or 360° chemosis?", yes: { t: "Possible open globe: same precautions.", urgent: true }, yesGo: 2, no: "Probably closed globe: full exam, dedicated topics." },
+   { q: "Object stuck in the eye?", yes: { t: "Do not remove it: stabilise it without pressure; CT.", urgent: true }, no: { t: "Shield, nil by mouth, orbital CT; never MRI if metal.", urgent: true } }
+  ],
+  phases: [
+   { phase: "medical", items: ["Rigid shield, nil by mouth, head up 30°, analgesia, antiemetic", "IV antibiotic prophylaxis per the local protocol; tetanus up to date"] },
+   { phase: "chirurgie", items: ["Wound closure in the OR, usually within 24 h; removal of an intraocular foreign body"] },
+   { phase: "suivi", items: ["Watch for endophthalmitis, retinal detachment, glaucoma; safety glasses afterwards", "Any vision loss in the other eye: seek care (sympathetic ophthalmia, rare)"] }
+  ],
+  local: "In Quebec, transfer goes to a centre with an on-call ophthalmologist and an operating room; work injury: CNESST forms. CSA-certified safety glasses prevent most of these wounds."
+ },
+ treatments: [
+  { name: "Protection and preparation", how: "Rigid shield resting on the bone, nil by mouth, head raised, analgesia, antiemetic, tetanus.", why: "Keep the contents in and prepare for the OR.", pros: "Simple, done by the whole team.", cons: "Does not replace closure.", cx: "Pressure patch or retching: the contents come out." },
+  { name: "Systemic antibiotic prophylaxis", how: "Broad-spectrum IV antibiotic per the local protocol (often vancomycin and ceftazidime for 48 h).", why: "Prevent post-traumatic endophthalmitis, especially with a foreign body.", pros: "Lowers the infection risk.", cons: "Agent and duration vary between centres.", cx: "Antibiotic side effects." },
+  { name: "Surgical closure", how: "Suture of the cornea or sclera in the OR, foreign body removal, sometimes vitrectomy.", why: "Every open globe.", pros: "Restores a watertight eye; done early, usually within 24 h.", cons: "Several operations are often needed.", cx: "Endophthalmitis, detachment, glaucoma, shrunken eye." }
+ ],
+ pearls: [
+  { q: "Why a rigid shield and not a patch?", a: "A pressure patch presses on the globe and can push the iris, lens or vitreous out through the wound. The shield rests on the orbital bone without touching the eye." },
+  { q: "Why an antiemetic straight away?", a: "Vomiting suddenly raises the pressure in the eye and can push its contents out. Same reason for analgesia and for never forcing the lids open." },
+  { q: "Possible metallic foreign body: which imaging?", a: "Non-contrast thin-slice orbital CT. Never MRI while metal is possible: it can move and tear the eye." }
+ ],
+ treatment: {
+  first: [
+   "**You**: acuity; rigid shield with nothing under it; nil by mouth, analgesia, antiemetic, tetanus; IV antibiotic per the protocol; orbital CT.",
+   "**Ophthalmologist**: closure in the OR, usually within 24 h; foreign body removal."
+  ],
+  refer: "Refer to ophthalmology: immediately, as soon as an open globe is possible; call without waiting for imaging, and put nothing in the eye.",
+  pitfall: [
+   "**Ointment, drops or a pressure patch**: nothing should enter the eye or press on it before closure.",
+   "**Removing an impaled object**: it may be plugging the wound; stabilise it, and the ophthalmologist removes it in the OR."
+  ],
+  qc: ["Transfer to a centre with an on-call ophthalmologist and an operating room.", "Work injury: CNESST forms."]
+ }
+},
+"u-vision-brutale": {
+ title: "Sudden vision loss: triage in 4 questions",
+ oneLiner: "Pain, one eye or both, transient or not, over 50: four questions locate the problem and set the delay.",
+ definition: "Sudden vision loss comes from the eye’s media, the retina, the optic nerve or the brain. Almost every cause is referred immediately; central retinal artery occlusion is managed like a stroke.",
+ anatomy: { text: "Light crosses the cornea, lens and vitreous; the retina turns it into a signal that the optic nerve carries to the chiasm, then the visual pathways carry to the occipital cortex. A lesion in front of the chiasm affects one eye; behind it, both eyes, on the same side of the field." },
+ causal: {
+  title: "From eye to brain: where is the fault?",
+  steps: [
+   { label: "Media: blood in the vitreous", detail: "Diabetic retinopathy, retinal tear, trauma: veiled vision, dull red reflex, no clear RAPD.", kind: "lesion" },
+   { label: "Retina: blocked artery or detachment", detail: "Central retinal artery occlusion (painless, white retina), vein occlusion, detachment (curtain).", kind: "lesion" },
+   { label: "Optic nerve: RAPD", detail: "AION (arteritic over 50) or optic neuritis (young adult, pain on eye movement).", kind: "lesion" },
+   { label: "Behind the chiasm: both eyes", detail: "Occipital stroke: the same half of the field lost in both eyes, normal pupils and fundus.", kind: "complication" },
+   { label: "Over 50: arteritis", detail: "Giant cell arteritis can take the other eye within days without corticosteroids.", kind: "complication" }
+  ],
+  levers: [
+   { at: 1, label: "CRAO: like a stroke", detail: "Immediate emergency at a stroke centre: MRI, carotids, heart rhythm." },
+   { at: 4, label: "Steroids without waiting", detail: "Probable GCA: ESR, CRP, platelets and corticosteroids without waiting for the biopsy." },
+   { at: 3, label: "Stroke code", detail: "Sudden hemianopia: neurological emergency." }
+  ]
+ },
+ risk: [
+  "Over 50, hypertension, diabetes, atrial fibrillation, carotid stenosis",
+  "High myopia, cataract surgery (detachment)",
+  "Long-standing diabetes (vitreous haemorrhage)",
+  "Hyperopia (angle closure); young adult, multiple sclerosis (neuritis)"
+ ],
+ presentation: [
+  "Painless, one eye: CRAO, vein occlusion, detachment, vitreous haemorrhage, AION",
+  "Painful: angle closure (red eye, halos), endophthalmitis, neuritis (pain on eye movement)",
+  "Transient, one eye, a few minutes: amaurosis fugax, the TIA of the eye",
+  "Both eyes, same side of the field: occipital stroke"
+ ],
+ exam: {
+  signs: [
+   { sign: "RAPD on the swinging-flashlight test", why: "Present: much of the retina or the optic nerve; absent: media, macula alone or brain." },
+   { sign: "Finger confrontation fields, each eye", why: "Curtain (detachment), altitudinal defect (AION), same half in both eyes (brain)." },
+   { sign: "Red reflex and fundus", why: "Dull reflex: blood in the vitreous; white retina, cherry-red spot: CRAO; swollen disc: AION." },
+   { sign: "Red eye, hazy cornea, mid-dilated pupil", why: "Angle closure: measure the IOP." },
+   { sign: "Signs of arteritis over 50", why: "Headache, scalp tenderness, jaw claudication, shoulder pain: GCA until proven otherwise." }
+  ],
+  tests: [
+   { test: "ESR, CRP, platelets", when: "From age 50, for CRAO, AION or unexplained loss", read: "Raised: GCA likely; corticosteroids without waiting for the biopsy." },
+   { test: "Stroke work-up (diffusion MRI, carotids, rhythm)", when: "CRAO, amaurosis fugax, hemianopia", read: "The same work-up as a stroke, without delay." },
+   { test: "B-scan ultrasound", when: "Fundus hidden (blood, dense cataract)", read: "Retina detached or not under the haemorrhage." }
+  ]
+ },
+ ddx: [
+  { dx: "Migraine aura", clue: "Shimmering zigzags in both eyes that spread and vanish within 20–30 min." },
+  { dx: "Papilloedema", clue: "Visual obscurations lasting seconds, headache, two swollen discs (neuro module)." },
+  { dx: "Gradual loss noticed suddenly", clue: "Cataract or AMD in one eye discovered by covering the other: was the onset truly sudden?" },
+  { dx: "Functional loss", clue: "Normal, consistent objective exam; a diagnosis of exclusion." }
+ ],
+ redFlags: [
+  "Painless loss in one eye, RAPD or white retina: stroke of the eye, immediately",
+  "Over 50 with headache or jaw claudication: ESR, CRP, corticosteroids without delay",
+  "Same half of the field lost in both eyes: stroke, neurological emergency"
+ ],
+ cat: {
+  vignette: "A 71-year-old man with atrial fibrillation: painless loss of vision in the right eye 2 h ago, right RAPD.",
+  algo: [
+   { q: "Red, painful eye?", yes: { t: "Angle closure, endophthalmitis, keratitis: ophthalmologist immediately.", urgent: true }, no: "", noGo: 1 },
+   { q: "Both eyes, same half of the field?", yes: { t: "Possible occipital stroke: neurological emergency, stroke code.", urgent: true }, no: "", noGo: 2 },
+   { q: "Over 50 with signs of arteritis?", yes: { t: "GCA: ESR, CRP, platelets; corticosteroids without delay.", urgent: true }, yesGo: 3, no: "", noGo: 3 },
+   { q: "Transient, vision back to normal?", yes: { t: "Amaurosis fugax, a TIA of the eye: stroke work-up immediately.", urgent: true }, no: { t: "CRAO, detachment, vitreous, AION: immediately; neuritis: within 24 h.", urgent: true } }
+  ],
+  phases: [
+   { phase: "medical", items: ["CRAO, amaurosis fugax: stroke centre without delay; ESR, CRP, platelets from age 50", "Suspected GCA: high-dose corticosteroids without delay (CRAO topic)"] },
+   { phase: "escalade", items: ["Detachment, vitreous haemorrhage, angle closure, endophthalmitis: ophthalmologist immediately (dedicated topics)", "Typical optic neuritis: ophthalmologist within 24 h; AION: rule out GCA first (work-up per the neuro module)"] }
+  ],
+  local: "In Quebec, a CRAO or amaurosis fugax seen in clinic goes to the emergency department of a designated stroke centre; the on-call ophthalmologist is called in parallel. The dedicated topics detail each cause."
+ },
+ treatments: [
+  { name: "Stroke pathway (CRAO, amaurosis fugax, hemianopia)", how: "Emergency at a stroke centre: diffusion MRI, carotids, heart rhythm, secondary prevention.", why: "The same disease as a stroke, with the same risk in the following days.", pros: "Prevents a brain stroke.", cons: "Vision in the affected eye rarely recovers.", cx: "Delay if the patient is sent to an outpatient clinic." },
+  { name: "Corticosteroids for GCA", how: "High-dose corticosteroids without delay, then temporal artery biopsy within 2 weeks.", why: "Protect the other eye.", pros: "Very effective at preventing bilateral blindness.", cons: "Side effects of long treatment.", cx: "Diabetes, osteoporosis, infections." },
+  { name: "Referral to the ophthalmologist", how: "Depending on the cause: laser, surgery, injections, IOP lowering.", why: "Detachment, vitreous haemorrhage, angle closure, endophthalmitis, neuritis.", pros: "Treats the cause, without delay.", cons: "Depends on a dilated exam.", cx: "Depends on the cause." }
+ ],
+ pearls: [
+  { q: "Why look for an RAPD in sudden vision loss?", a: "It locates the lesion: present, much of the retina or the optic nerve is involved; absent, think of the media (blood in the vitreous), the macula alone or the brain." },
+  { q: "Loss of vision in one eye for 5 minutes yesterday, normal today: do you reassure?", a: "No. Amaurosis fugax is a TIA of the retina, with the same stroke risk in the following days. Stroke work-up without delay and, from age 50, ESR and CRP." },
+  { q: "A 75-year-old with sudden loss in one eye and jaw claudication: when do you give corticosteroids?", a: "Straight away, without waiting for the biopsy: giant cell arteritis can take the other eye within days. The biopsy remains valid within 2 weeks." }
+ ],
+ treatment: {
+  first: [
+   "**You**: acuity, RAPD, finger fields of each eye, red reflex; from age 50, ESR, CRP, platelets.",
+   "**By cause**: stroke centre (CRAO, amaurosis fugax, hemianopia), corticosteroids (GCA), ophthalmologist (the rest)."
+  ],
+  refer: "Refer: immediately, like a stroke, for CRAO or amaurosis fugax; immediately to ophthalmology for other sudden losses, except typical optic neuritis (within 24 h); corticosteroids without delay if GCA is possible.",
+  pitfall: [
+   "**Reassuring amaurosis fugax** because vision came back: it is a TIA, and the stroke work-up cannot wait.",
+   "**Waiting for the biopsy** before corticosteroids in a patient over 50 with signs of arteritis: the other eye can be lost."
+  ],
+  qc: ["CRAO seen in clinic: emergency department of a designated stroke centre, ophthalmologist informed.", "GCA corticosteroid doses: see the CRAO topic."]
+ }
+},
+"u-hematome-retrobulbaire": {
+ title: "Retrobulbar haemorrhage",
+ oneLiner: "Tense proptosis, an RAPD and a very high IOP after trauma or surgery: canthotomy and cantholysis without waiting for imaging.",
+ definition: "Blood collects behind the eye, in an orbit closed by bone and the lids. The pressure crushes the optic nerve: decompress within 2 hours.",
+ anatomy: { text: "The orbit is a bony cone open only at the front, where the canthal tendons attach the lids to the rim. Its volume cannot grow: a few millilitres of blood are enough to push the eye forward until the lids hold it back, then the pressure rises." },
+ causal: {
+  title: "A closed box filling up",
+  steps: [
+   { label: "Bleeding behind the eye", detail: "Trauma, lid, orbital or sinus surgery, retrobulbar injection; an anticoagulant makes it worse.", kind: "cause" },
+   { label: "The box cannot expand", detail: "Bone behind and on the sides, lids held by the canthal tendons in front: the pressure rises.", kind: "mecanisme" },
+   { label: "The eye is pushed forward", detail: "Tense proptosis, hard lids that are hard to open, resistance to retropulsion.", kind: "signe" },
+   { label: "The optic nerve suffers", detail: "Very high IOP, RAPD, limited eye movements, falling vision.", kind: "lesion" },
+   { label: "Permanent vision loss", detail: "The nerve and retina tolerate this pressure only briefly: act within 2 hours.", kind: "complication" }
+  ],
+  levers: [
+   { at: 1, label: "Canthotomy and cantholysis", detail: "Cut the lateral canthus, then the inferior crus of the lateral canthal tendon: the lid lets go and the orbit decompresses." },
+   { at: 3, label: "Do not wait for imaging", detail: "The diagnosis is clinical; CT comes after decompression." },
+   { at: 4, label: "Acetazolamide as an adjunct", detail: "Can lower IOP, but must never delay the procedure." }
+  ]
+ },
+ risk: [
+  "Facial or orbital trauma",
+  "Lid, orbital or sinus surgery; retrobulbar injection",
+  "Anticoagulant or antiplatelet drug, bleeding disorder",
+  "Coughing, vomiting or straining after surgery"
+ ],
+ presentation: [
+  "Severe pain behind the eye, nausea",
+  "Proptosis, tense bruised lids that are hard to open",
+  "Falling vision, double vision, limited eye movements",
+  "Subconjunctival haemorrhage, chemosis"
+ ],
+ exam: {
+  signs: [
+   { sign: "Tense proptosis, resistance to retropulsion", why: "The orbit is full: the eye can no longer move back." },
+   { sign: "RAPD", why: "The optic nerve is suffering: a sign of absolute urgency." },
+   { sign: "Reduced acuity", why: "Vision loss in progress; record acuity before and after the procedure." },
+   { sign: "Very high IOP", why: "Reflects the pressure in the orbit; do not measure it if the globe may be open." },
+   { sign: "Limited eye movements", why: "Herald optic nerve damage, even with a normal IOP." }
+  ],
+  tests: [
+   { test: "Acuity, pupils, IOP", when: "Any orbital trauma with proptosis", read: "Vision loss, RAPD or raised IOP with proptosis: immediate decompression." },
+   { test: "Orbital CT", when: "After decompression, or if in doubt with intact vision", read: "A collection behind the eye, globe stretched backward, associated fracture." }
+  ]
+ },
+ ddx: [
+  { dx: "Open globe", clue: "Peaked pupil, Seidel, 360° chemosis: canthotomy contraindicated; shield and ophthalmologist." },
+  { dx: "Orbital fracture", clue: "Enophthalmos rather than proptosis, diplopia on upgaze, numb cheek." },
+  { dx: "Orbital cellulitis", clue: "Fever, sinusitis, onset over days rather than minutes (oculoplastics module)." },
+  { dx: "Lid haematoma alone", clue: "Swollen lids but a soft orbit, normal vision and pupils." }
+ ],
+ redFlags: [
+  "Tense proptosis after trauma or surgery: retrobulbar haemorrhage",
+  "Vision loss, RAPD or raised IOP with proptosis: canthotomy without waiting for imaging",
+  "On an anticoagulant: bleeding more frequent and more abundant"
+ ],
+ cat: {
+  vignette: "A 78-year-old man on apixaban fell on his face: left eye proptotic and hard, tense lids, vision 6/60, left RAPD.",
+  algo: [
+   { q: "Tense proptosis after trauma or surgery?", yes: "", yesGo: 1, no: "Another cause: fracture, cellulitis, open globe (dedicated topics)." },
+   { q: "Possible open globe?", yes: { t: "No canthotomy: rigid shield, ophthalmologist immediately.", urgent: true }, no: "", noGo: 2 },
+   { q: "Vision loss, RAPD or raised IOP?", yes: { t: "Canthotomy and cantholysis now, before the CT.", urgent: true }, yesGo: 3, no: { t: "CT and ophthalmologist immediately; re-examine often.", urgent: true } },
+   { q: "Vision and IOP better after the procedure?", yes: "Orbital CT; monitor vision and pupils.", no: { t: "Check the inferior cantholysis, then cut the superior crus.", urgent: true } }
+  ],
+  phases: [
+   { phase: "medical", items: ["Possible adjunct: IV acetazolamide 500 mg, without delaying the procedure", "Anticoagulant: management discussed with the team according to its indication"] },
+   { phase: "chirurgie", items: ["Lateral canthotomy and inferior cantholysis at the bedside, under local anaesthesia: the sight-saving step", "Evacuation of the haematoma in the OR if the pressure stays high"] },
+   { phase: "suivi", items: ["Repeat acuity, pupils and IOP; the canthal wound is repaired later, usually without difficulty"] }
+  ],
+  local: "In Quebec, the procedure is done by a trained emergency physician or the on-call ophthalmologist. If vision is falling, decompress before any transfer: the useful window is counted in hours."
+ },
+ treatments: [
+  { name: "Lateral canthotomy and inferior cantholysis", how: "Local anaesthetic with adrenaline, clamp the canthus for 20 seconds to 2 minutes, a 1 to 2 cm incision, then cut the inferior crus of the lateral canthal tendon.", why: "Vision loss, RAPD, raised IOP or tense proptosis after trauma or surgery.", pros: "At the bedside, in minutes; drops the orbital pressure.", cons: "Invasive; contraindicated if the globe may be open.", cx: "Bleeding, infection, injury to the lacrimal gland or lateral rectus, lid malposition." },
+  { name: "Medical adjunct", how: "IV acetazolamide 500 mg; sometimes an IV corticosteroid.", why: "Lower the IOP alongside the procedure.", pros: "Simple.", cons: "Never replaces decompression.", cx: "Depends on the drug." },
+  { name: "Surgical evacuation", how: "Drainage of the haematoma or decompression in the OR.", why: "Pressure that stays high after cantholysis.", pros: "Treats the cause.", cons: "Operating room, delay.", cx: "Depends on the procedure." }
+ ],
+ pearls: [
+  { q: "Why not wait for the CT?", a: "The diagnosis is clinical and the optic nerve suffers within hours: act within 2 hours. CT comes after decompression." },
+  { q: "What exactly do you cut?", a: "The lateral canthus over 1 to 2 cm, then the inferior crus of the lateral canthal tendon, aiming down toward the rim. The lower lid must become free; if not, the cantholysis is incomplete." },
+  { q: "When is canthotomy contraindicated?", a: "When the globe may be open (irregular pupil, hyphaema, herniated iris, Seidel): the contraindication is absolute. Rigid shield and ophthalmologist immediately." }
+ ],
+ treatment: {
+  first: [
+   "**You**: acuity, pupils, IOP; if vision loss, RAPD or raised IOP with proptosis, canthotomy and inferior cantholysis now, then CT.",
+   "**Ophthalmologist**: completes the decompression, evacuates the haematoma in the OR if needed."
+  ],
+  refer: "Refer to ophthalmology: immediately, calling while decompression is being prepared; do not wait for imaging or transfer if vision is falling.",
+  pitfall: [
+   "**Waiting for the CT** before canthotomy: the optic nerve is lost while waiting.",
+   "**Canthotomy on an open globe**: absolute contraindication; look first for an irregular pupil, hyphaema, Seidel."
+  ],
+  qc: ["Decompress before any transfer if vision is falling.", "On an anticoagulant: management discussed with the team, after the procedure."]
+ }
+},
+"u-fracture-orbite": {
+ title: "Orbital floor fracture",
+ oneLiner: "Diplopia on upgaze, numb cheek: CT, no nose blowing; a child with a white eye who vomits: trapdoor, urgent surgery.",
+ definition: "A blow to the eye raises the pressure in the orbit and breaks its floor into the maxillary sinus. In a child, the bone snaps shut like a trapdoor on the muscle: a surgical emergency.",
+ anatomy: { text: "The orbital floor is the roof of the maxillary sinus: a very thin bone crossed by the infraorbital nerve (V2), which gives sensation to the cheek and upper lip. The inferior rectus lies just above it. In children, the bone is pliable: it bends and springs back." },
+ causal: {
+  title: "From the blow to the trapdoor",
+  steps: [
+   { label: "Direct blow to the eye", detail: "Ball, fist, elbow, knee: the pressure in the orbit rises suddenly.", kind: "cause" },
+   { label: "The floor gives way", detail: "The thinnest bone breaks into the maxillary sinus; fat and muscle can slip into it.", kind: "mecanisme" },
+   { label: "Muscle caught, nerve injured", detail: "Diplopia on upgaze, numb cheek and upper lip (V2), air in the orbit.", kind: "signe" },
+   { label: "Child: the trapdoor closes", detail: "The pliable bone springs back and pinches the inferior rectus: few external signs, white eye.", kind: "lesion" },
+   { label: "Pinched muscle, vagal reflex", detail: "Nausea, vomiting, bradycardia (oculocardiac reflex); the muscle suffers if it stays pinched.", kind: "complication" }
+  ],
+  levers: [
+   { at: 2, label: "No nose blowing", detail: "For 4 to 6 weeks: sinus air would pass into the orbit." },
+   { at: 4, label: "Urgent surgery", detail: "Trapdoor with an entrapped muscle: release it ideally within 24 to 48 h, earlier the younger the child." },
+   { at: 1, label: "Delayed surgery", detail: "Adult without entrapment: wait at least 14 days; operate if disabling diplopia persists." }
+  ]
+ },
+ risk: [
+  "Ball or contact sports, punch, fall",
+  "Child or teenager: trapdoor fracture",
+  "Road accident, assault"
+ ],
+ presentation: [
+  "Double vision looking up or down",
+  "Numb cheek, side of the nose and upper lip",
+  "Swollen lids that crackle after nose blowing (air)",
+  "Sunken eye (enophthalmos), often a few days later",
+  "Child: white eye, nausea, vomiting, pain on eye movement"
+ ],
+ exam: {
+  signs: [
+   { sign: "Limited elevation, diplopia on upgaze", why: "Inferior rectus or fat caught in the fracture." },
+   { sign: "Cheek hypoaesthesia (V2)", why: "The infraorbital nerve runs in the floor." },
+   { sign: "Lid or orbital emphysema", why: "Sinus air passes through the fracture." },
+   { sign: "Enophthalmos", why: "Orbital contents escape into the sinus; often delayed." },
+   { sign: "Nausea, bradycardia on eye movement", why: "Oculocardiac reflex: entrapped muscle, especially in children." }
+  ],
+  tests: [
+   { test: "Full eye examination", when: "Every orbital fracture", read: "Rule out first an open globe, hyphaema, detachment, retrobulbar haemorrhage." },
+   { test: "Thin-slice orbital CT with coronal reconstructions", when: "Diplopia, hypoaesthesia, enophthalmos or a major blow", read: "Fracture, herniated fat or muscle; a trapdoor can look almost normal." }
+  ]
+ },
+ ddx: [
+  { dx: "Swelling without fracture", clue: "Movements limited by swelling, no hypoaesthesia; better within days." },
+  { dx: "Retrobulbar haemorrhage", clue: "Tense proptosis rather than enophthalmos, raised IOP, RAPD." },
+  { dx: "Open globe", clue: "Peaked pupil, Seidel: takes priority over the fracture." },
+  { dx: "Ocular motor nerve palsy", clue: "Diplopia without a fracture, often after head trauma (neuro module)." }
+ ],
+ redFlags: [
+  "Child with a white eye, nausea or bradycardia on eye movement: trapdoor, urgent surgery",
+  "Vision loss, RAPD or tense proptosis: look for an open globe or retrobulbar haemorrhage",
+  "Elevation impossible and pain on eye movement: entrapped muscle"
+ ],
+ cat: {
+  vignette: "A 12-year-old boy kneed in the face at soccer: white right eye that no longer looks up, nausea, pulse 48.",
+  algo: [
+   { q: "Vision loss, RAPD or tense proptosis?", yes: { t: "Open globe or retrobulbar haemorrhage: dedicated topics, immediately.", urgent: true }, no: "", noGo: 1 },
+   { q: "Child, white eye, nausea or bradycardia?", yes: { t: "Trapdoor: CT, orbital surgeon immediately.", urgent: true }, no: "", noGo: 2 },
+   { q: "Elevation impossible or sharp pain on movement?", yes: { t: "Entrapped muscle: CT, orbital surgeon immediately.", urgent: true }, no: "", noGo: 3 },
+   { q: "Diplopia, numb cheek or enophthalmos?", yes: "CT; no nose blowing; ophthalmologist this week.", no: "Contusion: full eye exam, return advice." }
+  ],
+  phases: [
+   { phase: "observation", items: ["No nose blowing; avoid forceful sneezing, straining, swimming and diving for 4 to 6 weeks"] },
+   { phase: "medical", items: ["A short prednisone course is sometimes given for swelling (0.75 to 1 mg/kg/day, 5 to 7 days); antibiotic as the team decides"] },
+   { phase: "chirurgie", items: ["Trapdoor or severe entrapment: release the muscle ideally within 24 to 48 h", "Adult without entrapment: wait at least 14 days; operate if disabling diplopia persists"] },
+   { phase: "suivi", items: ["Review within the week: diplopia, enophthalmos, cheek sensation"] }
+  ],
+  local: "In Quebec, depending on the centre, orbital fractures are repaired by ophthalmology (oculoplastics), plastic surgery or maxillofacial surgery. A child with a trapdoor is transferred without delay to a paediatric centre."
+ },
+ treatments: [
+  { name: "Sinus precautions", how: "No nose blowing; avoid forceful sneezing, straining, swimming and diving for 4 to 6 weeks.", why: "Every floor fracture, which opens the orbit onto the sinus.", pros: "Prevents emphysema and orbital infection.", cons: "Restrictive.", cx: "Orbital emphysema." },
+  { name: "Urgent release (trapdoor)", how: "Surgery: free the pinched muscle and repair the floor.", why: "Child with a trapdoor, severe entrapment, oculocardiac reflex.", pros: "Prevents muscle fibrosis and permanent diplopia.", cons: "General anaesthesia without waiting.", cx: "Residual diplopia, hypoaesthesia." },
+  { name: "Delayed repair (adult)", how: "Floor implant after at least 2 weeks.", why: "Disabling diplopia still present 2 to 3 weeks after the injury.", pros: "Lets the swelling settle; diplopia often improves on its own.", cons: "Unnecessary for many.", cx: "Infection, implant displacement, rarely vision loss." }
+ ],
+ pearls: [
+  { q: "A child after a blow to the eye: white eye, vomiting, CT almost normal. Do you reassure?", a: "No. In a trapdoor fracture the bone springs back and the CT can look normal: entrapment is a clinical diagnosis. Limited elevation, nausea, bradycardia: urgent surgery." },
+  { q: "Why is the cheek numb?", a: "The infraorbital nerve (V2) runs in the orbital floor: the fracture stretches or compresses it. It supplies the cheek, the side of the nose and the upper lip." },
+  { q: "Why forbid nose blowing?", a: "The fracture opens the orbit onto the sinus: blowing pushes air and germs into it; the lids swell and crackle, and the orbit can become infected." }
+ ],
+ treatment: {
+  first: [
+   "**You**: acuity, pupils, eye movements, cheek sensation; rule out an open globe and retrobulbar haemorrhage; thin-slice orbital CT.",
+   "**Orbital surgeon**: releases a trapdoor without waiting; otherwise decides after about 2 weeks."
+  ],
+  refer: "Refer: immediately for a child with a trapdoor (white eye, nausea, bradycardia) or any entrapment; this week for an adult fracture without entrapment.",
+  pitfall: [
+   "**Trusting the white eye and an almost normal CT** in a child: the trapdoor goes unnoticed and the muscle suffers.",
+   "**Nose blowing** in the following weeks: sinus air passes into the orbit."
+  ],
+  qc: ["Depending on the centre: ophthalmology (oculoplastics), plastic or maxillofacial surgery.", "Child with a trapdoor: transfer without delay to a paediatric centre."]
+ }
+},
+"u-hyphema": {
+ title: "Traumatic hyphaema",
+ oneLiner: "Blood in the anterior chamber after a blow: rule out an open globe, IOP, sickle cell, head up; ophthalmologist immediately.",
+ definition: "A blow to the eye tears a vessel of the iris or angle: blood settles at the bottom of the anterior chamber. The dangers: rebleeding in the first days and a rising IOP.",
+ anatomy: { text: "The anterior chamber, between the cornea and the iris, holds the aqueous humour, which drains through the trabecular meshwork in the angle. A blow suddenly stretches the iris and angle: a small vessel tears, and red cells can clog the meshwork." },
+ causal: {
+  title: "From the blow to a clogged meshwork",
+  steps: [
+   { label: "Blow to the eye", detail: "Ball, hockey puck, fist, elastic cord: the globe is squashed from front to back.", kind: "cause" },
+   { label: "A vessel tears", detail: "A tear of the iris or ciliary body in the angle; blood falls to the bottom of the chamber.", kind: "lesion" },
+   { label: "Blood blocks the outflow", detail: "Red cells and clot clog the meshwork: the IOP rises.", kind: "mecanisme" },
+   { label: "Rebleeding", detail: "Mostly within the first 5 days, often worse than the first bleed.", kind: "complication" },
+   { label: "Stained cornea, damaged nerve", detail: "A lasting high IOP stains the cornea with blood and damages the optic nerve, faster in sickle cell disease.", kind: "complication" }
+  ],
+  levers: [
+   { at: 3, label: "Head up, shield, rest", detail: "Blood settles low, away from the visual axis; no aspirin or NSAIDs, which promote rebleeding." },
+   { at: 2, label: "Lower the IOP", detail: "Topical beta-blocker first; in sickle cell, no carbonic anhydrase inhibitor and no hyperosmotic agent." },
+   { at: 4, label: "Anterior chamber washout", detail: "Uncontrolled IOP, a total hyphaema that persists, a cornea starting to stain: surgery." }
+  ]
+ },
+ risk: [
+  "Ball and stick sports (hockey, squash, baseball), elastic cords, projectile toys",
+  "Sickle cell disease or trait",
+  "Anticoagulant, antiplatelet drug, aspirin"
+ ],
+ presentation: [
+  "Blurred vision after a blow, sometimes markedly reduced",
+  "Blood layered at the bottom of the chamber; sometimes only suspended (microhyphaema)",
+  "Pain, photophobia; nausea if the IOP rises"
+ ],
+ exam: {
+  signs: [
+   { sign: "Blood level in the chamber (grade I to IV)", why: "Under a third, a third to a half, over a half, total: guides follow-up." },
+   { sign: "IOP", why: "Can rise over hours or days; measure it unless an open globe is possible." },
+   { sign: "Signs of an open globe", why: "Peaked pupil, Seidel, 360° chemosis: they come first (Open globe topic)." },
+   { sign: "Dark total hyphaema", why: "A clot that blocks aqueous flow: very high IOP, cornea at risk." }
+  ],
+  tests: [
+   { test: "Sickle cell screening", when: "At-risk patient (African or Caribbean origin) with unknown status", read: "Positive: lower IOP thresholds, no carbonic anhydrase inhibitor or hyperosmotic agent." },
+   { test: "Orbital CT", when: "Violent blow, possible open globe or fracture", read: "Foreign body, fracture, globe contour." },
+   { test: "Gonioscopy, later", when: "After resorption, by the ophthalmologist", read: "Angle recession: risk of glaucoma years later." }
+  ]
+ },
+ ddx: [
+  { dx: "Open globe", clue: "Peaked pupil, Seidel, 360° chemosis: shield, no IOP." },
+  { dx: "Spontaneous hyphaema", clue: "No trauma: new vessels (diabetes, vein occlusion), lens implant, anticoagulant; look for the cause." },
+  { dx: "Hypopyon", clue: "A white-yellow level of pus, not blood: endophthalmitis, keratitis, uveitis (dedicated topics)." }
+ ],
+ redFlags: [
+  "Peaked pupil or positive Seidel: treat as an open globe first",
+  "Raised IOP, total or dark hyphaema: ophthalmologist immediately",
+  "Sickle cell disease or trait: lower IOP thresholds, no carbonic anhydrase inhibitor"
+ ],
+ cat: {
+  vignette: "A 14-year-old boy hit in the right eye by a hockey puck: blurred vision, blood level in the lower third of the chamber.",
+  algo: [
+   { q: "Peaked pupil, Seidel or 360° chemosis?", yes: { t: "Open globe: shield, no IOP, ophthalmologist immediately.", urgent: true }, no: "", noGo: 1 },
+   { q: "Sickle cell disease or trait?", yes: { t: "No CAI or hyperosmotic agent; lower IOP thresholds.", urgent: true }, yesGo: 2, no: "", noGo: 2 },
+   { q: "Raised IOP or total hyphaema?", yes: { t: "Topical beta-blocker, ophthalmologist immediately.", urgent: true }, yesGo: 3, no: "Head up, shield, rest; ophthalmologist immediately.", noGo: 3 },
+   { q: "New bleeding in the following days?", yes: { t: "Review immediately: IOP, possible washout.", urgent: true }, no: "Close reviews over the first 5 days." }
+  ],
+  phases: [
+   { phase: "observation", items: ["Head raised 45° or more, rigid shield, relative rest; analgesia without aspirin or NSAIDs"] },
+   { phase: "medical", items: ["Topical cycloplegic and corticosteroid as the ophthalmologist decides", "Raised IOP: topical beta-blocker first; sickle cell: avoid CAIs, hyperosmotics and apraclonidine"] },
+   { phase: "chirurgie", items: ["Chamber washout if IOP is uncontrolled (≥ 50 mmHg for over 5 days; > 25 mmHg for over 24 h in sickle cell), a total hyphaema persists or the cornea starts to stain"] },
+   { phase: "suivi", items: ["Close reviews over the first 5 days (rebleeding); long term, cataract, angle recession, glaucoma"] }
+  ],
+  local: "In Quebec, a traumatic hyphaema is seen without delay by the on-call ophthalmologist; most patients are then followed as outpatients with close visits."
+ },
+ treatments: [
+  { name: "General measures", how: "Head raised 45° or more, rigid shield, relative rest, acetaminophen rather than aspirin or NSAIDs.", why: "Every traumatic hyphaema.", pros: "Blood settles away from the axis; less rebleeding.", cons: "Restrictive for a few days.", cx: "None." },
+  { name: "Topical treatment", how: "Cycloplegic (spasm, photophobia) and corticosteroid as the ophthalmologist decides; beta-blocker if the IOP rises.", why: "Inflammation, raised IOP.", pros: "Simple, outpatient.", cons: "Needs close follow-up.", cx: "Depends on the drug." },
+  { name: "Anterior chamber washout", how: "Removal of the blood in the OR.", why: "Uncontrolled IOP, a persistent total hyphaema, a cornea starting to stain.", pros: "Protects the optic nerve and cornea.", cons: "Needed in about 5% of cases.", cx: "Rebleeding, lens injury." }
+ ],
+ pearls: [
+  { q: "Why ask whether the patient has sickle cell disease or trait?", a: "Sickled red cells clog the meshwork more easily and the optic nerve tolerates IOP less well. Avoid carbonic anhydrase inhibitors and hyperosmotic agents, and operate earlier (IOP > 25 mmHg for over 24 h)." },
+  { q: "When does rebleeding happen?", a: "Mostly within the first 5 days, and it is often worse than the first bleed: hence the rest and the close reviews." },
+  { q: "Why no aspirin or NSAIDs for the pain?", a: "They raise the risk of rebleeding. Give acetaminophen." }
+ ],
+ treatment: {
+  first: [
+   "**You**: acuity, rule out an open globe, IOP, sickle cell; head up, shield, analgesia without aspirin or NSAIDs.",
+   "**Ophthalmologist**: grade, IOP, cycloplegic and corticosteroid; close reviews over the first 5 days."
+  ],
+  refer: "Refer to ophthalmology: immediately for any traumatic hyphaema; rebleeding and IOP are watched closely over the first 5 days.",
+  pitfall: [
+   "**Carbonic anhydrase inhibitor** (acetazolamide, dorzolamide) in sickle cell disease or trait: it promotes sickling in the eye.",
+   "**Aspirin or NSAIDs** for the pain: they promote rebleeding."
+  ],
+  qc: ["On-call ophthalmologist without delay; follow-up often as an outpatient.", "Sport: eye protection (visor or cage in hockey)."]
+ }
+}
+});
+
+G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
+ "u-oeil-rouge": {
+  essentials: [
+   "**Five questions**: vision, real pain or photophobia, pupil, cornea, context (contact lenses, trauma, newborn).",
+   "**Diffuse** redness, normal vision, no pain: conjunctivitis, subconjunctival haemorrhage or episcleritis.",
+   "**Red ring at the limbus**, hazy cornea or abnormal pupil: the eye itself is involved, **immediately**.",
+   "**Contact lenses** and a painful red eye: keratitis until proven otherwise; remove the lens.",
+   "Never **anaesthetic drops to take home** or **corticosteroids** without a slit lamp."
+  ],
+  cloze: [
+   "Redness in a ring around the cornea: [[ciliary]] injection, the inflammation is inside the eye.",
+   "Fixed mid-dilated pupil, hazy cornea, halos and nausea: acute [[angle]] closure.",
+   "Contact lens wearer with a white infiltrate: cover [[Pseudomonas]].",
+   "A 3-day-old newborn with copious purulent discharge: think of [[gonococcus|Neisseria gonorrhoeae|N. gonorrhoeae|gonorrhea|gonorrhoea]].",
+   "[[Anaesthetic|Anesthetic]] drops are for examining, never to take home."
+  ],
+  triage: [
+   { s: "A 55-year-old man: a bright red patch on the sclera on waking, no pain, normal vision.", u: "routine", why: "Subconjunctival haemorrhage: reassure, check the BP; review if it recurs." },
+   { s: "A 62-year-old hyperopic woman: very painful red eye, halos, vomiting, fixed mid-dilated pupil.", u: "urgent", why: "Angle closure: IOP, treatment and ophthalmologist immediately." },
+   { s: "A 30-year-old contact lens wearer: red eye, pain and photophobia for 12 h.", u: "urgent", why: "Keratitis to fear: remove the lens, ophthalmologist immediately." }
+  ],
+  cues: ["Fixed mid-dilated pupil, hazy cornea, red eye", "Flat painless red patch, normal vision"]
+ },
+ "u-globe-ouvert": {
+  essentials: [
+   "**Peaked pupil**, brown tissue, positive Seidel: **open globe**.",
+   "**Rigid shield** on the bone; **no pressure, no drops, no ointment**.",
+   "**Nil by mouth**, **antiemetic**, analgesia, tetanus, IV antibiotic.",
+   "**Thin-slice CT**; **never MRI** if metal is possible.",
+   "Impaled object: **do not remove it**; ophthalmologist **immediately**."
+  ],
+  cloze: [
+   "Leaking aqueous dilutes the fluorescein: a positive [[Seidel]] test.",
+   "The pupil points toward the wound: a [[peaked|teardrop]] pupil.",
+   "Possible metallic foreign body: orbital [[CT|CT scan]], never MRI.",
+   "An [[antiemetic|anti-emetic]] keeps retching from pushing the eye’s contents out.",
+   "After a blow, a subconjunctival haemorrhage bulging over [[360]]° can hide a rupture."
+  ],
+  triage: [
+   { s: "A 29-year-old man using a grinder without glasses: mild pain, vision 6/9, a tiny corneal wound.", u: "urgent", why: "High-speed projectile: possible intraocular foreign body; shield, CT, ophthalmologist immediately." },
+   { s: "An 81-year-old woman fell onto the corner of a table: 360° haemorrhagic chemosis, light perception only.", u: "urgent", why: "Probable globe rupture hidden under the conjunctiva: shield, nil by mouth, CT, ophthalmologist immediately." },
+   { s: "A 14-year-old, fingernail in the eye: linear fluorescein uptake, round pupil, Seidel negative.", u: "rapide", why: "Corneal abrasion: treatment and review per the Erosion topic, return advice." }
+  ],
+  cues: ["Peaked pupil after a hammer blow", "A green fluorescein stream on a blue background"]
+ },
+ "u-vision-brutale": {
+  essentials: [
+   "**Four questions**: pain, one eye or both, transient or not, over 50 with arteritis.",
+   "Painless, one eye, **RAPD**, white retina: **stroke of the eye**, stroke centre immediately.",
+   "**Amaurosis fugax** back to normal: a TIA, stroke work-up **without delay**.",
+   "From **age 50**: ESR, CRP, platelets; **corticosteroids** without delay if arteritis is possible.",
+   "Same half of the field lost **in both eyes**: occipital stroke, normal fundus."
+  ],
+  cloze: [
+   "Transient loss of vision in one eye for a few minutes: amaurosis [[fugax]].",
+   "A media problem, such as blood in the [[vitreous]], gives little or no RAPD.",
+   "The same half of the field lost in both eyes: [[homonymous]] hemianopia.",
+   "Jaw claudication at 75 with vision loss: [[giant cell]] arteritis.",
+   "Fundus hidden behind a vitreous haemorrhage: [[B-scan|ultrasound|B-scan ultrasound]]."
+  ],
+  triage: [
+   { s: "A 68-year-old woman: a black veil over the left eye for 5 minutes yesterday, normal exam today.", u: "urgent", why: "Amaurosis fugax, a TIA: stroke work-up without delay; ESR and CRP from age 50." },
+   { s: "A 58-year-old diabetic man: veiled vision in the right eye since this morning, dull red reflex, no RAPD.", u: "urgent", why: "Probable vitreous haemorrhage: ophthalmologist immediately, B-scan to see the retina." },
+   { s: "A 30-year-old woman: blurred right eye for 3 days, pain on eye movement, right RAPD.", u: "rapide", why: "Probable optic neuritis: ophthalmologist within 24 h; work-up per the neuro-ophthalmology module." }
+  ],
+  cues: ["Painless loss in one eye, RAPD, cherry-red spot", "A black veil for 5 minutes, back to normal"]
+ },
+ "u-hematome-retrobulbaire": {
+  essentials: [
+   "**Tense proptosis** after trauma or surgery: retrobulbar haemorrhage.",
+   "Vision loss, **RAPD** or **raised IOP**: **canthotomy and cantholysis** now.",
+   "**Do not wait for imaging**: CT comes after.",
+   "Cut the **inferior crus** of the lateral canthal tendon; the lid becomes free.",
+   "**Possible open globe**: canthotomy contraindicated."
+  ],
+  cloze: [
+   "Tense proptosis, RAPD and IOP 50 mmHg after a fall: [[canthotomy|lateral canthotomy]] and cantholysis without waiting for CT.",
+   "You cut the [[inferior]] crus of the lateral canthal tendon.",
+   "The useful window to decompress the orbit is counted in [[hours]]: act within 2 hours.",
+   "Irregular pupil and positive Seidel: canthotomy is [[contraindicated]].",
+   "An [[anticoagulant|anticoagulants]] makes the haematoma more frequent and larger."
+  ],
+  triage: [
+   { s: "A 78-year-old man on apixaban fell: left eye proptotic and hard, vision 6/60, left RAPD.", u: "urgent", why: "Retrobulbar haemorrhage with nerve damage: canthotomy and cantholysis now, CT afterward." },
+   { s: "A 60-year-old woman, 2 h after blepharoplasty: increasing pain, tense lids, falling vision.", u: "urgent", why: "Orbital haemorrhage after surgery: decompression and surgeon or ophthalmologist immediately." },
+   { s: "A 25-year-old man punched in the eye: swollen bruised lids, soft orbit, vision 6/6, normal pupils.", u: "rapide", why: "Lid haematoma with no orbital sign: full eye exam, CT if a fracture is suspected." }
+  ],
+  cues: ["Tense proptosis, hard lids, RAPD after a fall", "Cut the inferior crus of the lateral canthal tendon"]
+ },
+ "u-fracture-orbite": {
+  essentials: [
+   "Floor fracture: **diplopia on upgaze**, **numb cheek** (V2), emphysema, enophthalmos.",
+   "Always rule out first an **open globe** and a **retrobulbar haemorrhage**.",
+   "**Child**, **white eye**, nausea, **bradycardia**: trapdoor, **urgent surgery**.",
+   "Thin-slice **CT**; a trapdoor can look normal on CT.",
+   "**No nose blowing** for 4 to 6 weeks; adult without entrapment: delayed surgery."
+  ],
+  cloze: [
+   "The [[infraorbital|infra-orbital|V2]] nerve runs in the floor: numb cheek.",
+   "Muscle pinched in the trapdoor: bradycardia from the [[oculocardiac|oculo-cardiac]] reflex.",
+   "Trapdoor fracture in a child: a [[white]] eye, few external signs.",
+   "After a floor fracture: no nose [[blowing]].",
+   "The muscle most often entrapped is the [[inferior]] rectus."
+  ],
+  triage: [
+   { s: "A 12-year-old boy kneed in the face: white right eye that no longer looks up, nausea, pulse 48.", u: "urgent", why: "Trapdoor fracture with an entrapped muscle: CT and urgent surgery." },
+   { s: "A 35-year-old man punched 2 days ago: numb cheek, slight diplopia on upgaze, normal vision.", u: "rapide", why: "Floor fracture without severe entrapment: CT, no nose blowing, ophthalmologist this week." },
+   { s: "A 40-year-old woman: lids that crackle after blowing her nose, the day after a blow; normal vision and movements.", u: "rapide", why: "Emphysema from a fracture: CT, no more nose blowing, full eye exam." }
+  ],
+  cues: ["Child, white eye, vomiting, elevation impossible", "Numb cheek and diplopia on upgaze after a punch"]
+ },
+ "u-hyphema": {
+  essentials: [
+   "Blood at the bottom of the chamber after a blow: **rule out an open globe first**.",
+   "Measure the **IOP**; ask about **sickle cell** disease or trait.",
+   "**Head up** (45° or more), **shield**, rest; **no aspirin or NSAIDs**.",
+   "Sickle cell: **no carbonic anhydrase inhibitor or hyperosmotic agent**.",
+   "**Rebleeding** mostly within the **first 5 days**: ophthalmologist immediately, then close reviews."
+  ],
+  cloze: [
+   "Blood layered in the anterior chamber: [[hyphaema|hyphema]].",
+   "Rebleeding happens mostly within the first [[5|five]] days.",
+   "In sickle cell disease, avoid [[acetazolamide]], which promotes sickling.",
+   "Head raised [[45]]° or more: blood settles away from the visual axis.",
+   "Later, [[gonioscopy]] looks for angle recession."
+  ],
+  triage: [
+   { s: "A 14-year-old boy hit by a hockey puck: blood level in the lower third of the chamber.", u: "urgent", why: "Traumatic hyphaema: rule out an open globe, IOP, head up, shield; ophthalmologist immediately." },
+   { s: "A 22-year-old woman with sickle cell trait: small hyphaema after a blow, IOP 30 mmHg.", u: "urgent", why: "Lower thresholds in sickle cell: topical beta-blocker, no acetazolamide; ophthalmologist immediately." },
+   { s: "A 30-year-old man, hyphaema 3 days ago, followed as an outpatient: vision dropping again tonight.", u: "urgent", why: "Probable rebleed: review immediately, IOP." }
+  ],
+  cues: ["Blood level at the bottom of the chamber", "Sickle cell trait: no acetazolamide"]
+ }
+});
+
+G.OPH_EN.photos = G.OPH_EN.photos || {};
+(function (P) {
+ var add = function (key, o) { P[key] = P[key] || {}; Object.keys(o).forEach(function (id) { P[key][id] = Object.assign(P[key][id] || {}, o[id]); }); };
+ add("u-oeil-rouge", {
+  "IMG3-054": { caption: "Red eye with a red flag: acute angle closure", look: "Look at the pupil, then at how clear the cornea is.", reveal: ["Mid-dilated, slightly oval pupil: in angle closure it no longer reacts to light.", "Dull, ground-glass cornea: oedema caused by a very high IOP.", "Redness right up to the limbus: this is not conjunctivitis. IOP and ophthalmologist immediately (Acute angle closure topic)."] },
+  "OPH-005": { caption: "Subconjunctival haemorrhage: reassure", look: "Look at the edges of the red patch, then at the cornea.", reveal: ["A bright red, flat, sharply bordered patch under the conjunctiva: blood, not dilated vessels.", "Clear cornea, round pupil: no red flag.", "Clears in 2 to 3 weeks. After trauma, a bulging patch all around the cornea calls for a search for an open globe."] },
+  "OPH-341": { caption: "Follicular conjunctivitis (lower lid pulled down)", look: "Look at the inner surface of the lower lid.", reveal: ["Follicles: small pale round bumps clustered in the lower fornix.", "They suggest viral (adenovirus) or chlamydial conjunctivitis.", "Normal vision, no real pain: supportive care and hand hygiene."] }
+ });
+ add("u-vision-brutale", {
+  "IMG3-034": { caption: "Vision loss with a curtain: retinal detachment from a tear", look: "Look for the tear in the lower half of the image.", reveal: ["Horseshoe tear at the bottom: liquid vitreous passes underneath and detaches the retina.", "Painless, one eye, a spreading curtain: ophthalmologist immediately (Retinal detachment topic).", "Unnatural colours: wide-field scanning-laser photo."] },
+  "IMG3-029": { caption: "Sudden painless vision loss: central retinal artery occlusion", look: "Look at the colour of the retina, then at the centre of the macula.", reveal: ["Cherry-red spot at the centre: the fovea, with no inner retina, shows the intact choroid.", "Pale retina all around: the inner layers lack oxygen.", "It is a stroke of the eye: stroke centre immediately; from age 50, ESR, CRP and platelets (CRAO topic)."] }
+ });
+ add("u-hyphema", {
+  "IMG3-060": { caption: "Traumatic hyphaema filling half of the anterior chamber", look: "Look at the lower half of the anterior chamber, behind the cornea.", reveal: ["Dark red blood settled in the lower half of the chamber, with a horizontal level: grade II hyphaema.", "Red conjunctiva: the blow was violent.", "Rule out an open globe, measure the IOP, ask about sickle cell; ophthalmologist immediately."] }
+ });
+ add("bonus-E", {
+  "OPH-366": { caption: "Metallic corneal foreign body at the slit lamp", look: "Follow the slit beam across the cornea.", reveal: ["A small dark dot in the superficial cornea: a metallic foreign body.", "Around an iron fragment, a rust ring forms and must also be removed.", "High-speed projectile: look for an intraocular foreign body (CT)."] },
+  "OPH-280": { caption: "Commotio retinae after a BB-gun injury (fundus montage)", look: "Compare the colour of the retina on the left of the montage with the macula.", reveal: ["A whitish area of peripheral retina: commotio retinae (Berlin oedema).", "No visible tear here, but a full dilated exam is mandatory.", "Often recovers on its own within a few weeks."] }
+ });
+})(G.OPH_EN.photos);
+
+G.OPH_EN.quiz = G.OPH_EN.quiz || {};
+Object.assign(G.OPH_EN.quiz, {
+ "E-001": {
+  stem: "A 34-year-old contact lens wearer: red, painful left eye since yesterday, photophobia. A small white spot is visible on the cornea. What do you do?",
+  options: ["Topical antibiotic, then review in a week", "Ophthalmologist immediately, lens removed", "Corticosteroid drops to calm the inflammation", "Anaesthetic drops for the night, review tomorrow"],
+  explain: "Contact lenses, pain, photophobia and a white spot: bacterial keratitis until proven otherwise. Remove the lens, ophthalmologist immediately for scraping and intensive antibiotics.",
+  deep: "**What it is:** probable bacterial keratitis; in contact lens wearers, Pseudomonas is the organism to fear, and it can perforate the cornea quickly. **Why immediately:** the ophthalmologist scrapes the infiltrate for culture and starts intensive antibiotics (Bacterial keratitis topic). **Traps:** a corticosteroid or take-home anaesthetic drops worsen the infection; keep the lens and its case for culture.",
+  why: ["A week lets a Pseudomonas ulcer progress; the drug and dose belong to the ophthalmologist.", "Correct: keratitis until proven otherwise; scraping and intensive antibiotics immediately.", "A corticosteroid without a slit lamp worsens infectious keratitis.", "Take-home anaesthetic drops hide worsening and damage the epithelium."]
+ },
+ "E-002": {
+  stem: "A 70-year-old man on apixaban: a bright red, flat, sharply bordered patch on the sclera of the right eye since this morning. No pain or discharge, acuity 6/6, clear cornea. What do you do?",
+  options: ["Ophthalmologist immediately, to be safe", "Topical antibiotic for 7 days", "Reassure and check the BP", "Stop apixaban until it clears"],
+  explain: "Subconjunctival haemorrhage: benign, no red flag. Reassure and check the BP; it clears in 2 to 3 weeks without treatment.",
+  deep: "**What it is:** blood under the conjunctiva, often after straining, coughing or on an anticoagulant. **Why reassure:** normal vision, no pain, clear cornea, normal pupil: no red flag. **What to check:** BP; INR on warfarin; a coagulation work-up if episodes recur. After trauma, a bulging patch all around the cornea calls for a search for an open globe.",
+  why: ["No red flag: no need for an urgent ophthalmologist.", "There is no infection: an antibiotic is useless.", "Correct: benign; the BP is worth checking, and recurrence deserves a work-up.", "The risk of stopping the anticoagulant far outweighs that of a subconjunctival haemorrhage."]
+ },
+ "E-003": {
+  stem: "A 41-year-old man: red right eye for 3 days, pain, photophobia, vision 6/12. Fluorescein negative. The redness forms a ring around the cornea and the right pupil is smaller. A colleague suggests corticosteroid drops. Your answer?",
+  options: ["Agreed: it is irritative conjunctivitis", "No: slit lamp first, immediately", "Agreed, with anaesthetic drops as well", "No: antibiotic alone, review in a week"],
+  explain: "Photophobia, ciliary injection, a small pupil: probable iritis. Steroids treat it, but only after a slit lamp exam rules out herpetic keratitis and measures the IOP.",
+  deep: "**What it is:** probable anterior uveitis (iritis): a red ring at the limbus, photophobia, miosis, slightly reduced vision. **The trap:** steroids treat iritis, but given blind they can worsen herpetic or fungal keratitis and raise IOP. **What to do:** ophthalmologist immediately; slit lamp (cells in the anterior chamber), IOP, then steroid and cycloplegic drops prescribed and followed by them.",
+  why: ["Conjunctivitis causes no limbal ring, photophobia or miosis.", "Correct: probable iritis; steroids come after the slit lamp, prescribed by the ophthalmologist.", "Take-home anaesthetic drops are always a mistake.", "This is not a bacterial infection, and a week lets the inflammation settle in."]
+ },
+ "E-004": {
+  stem: "A 38-year-old man was hammering a nail when something struck his right eye. Vision 6/24, pupil peaked toward 4 o’clock. What is the initial management?",
+  options: ["Pressure patch, then ophthalmologist the next morning", "Orbital MRI to locate the metal fragment", "Rigid shield, nil by mouth, CT; call ophthalmology", "Antibiotic ointment and a clinic visit tomorrow"],
+  explain: "Hammering metal and a peaked pupil: open globe with a possible foreign body. Rigid shield without pressure, nil by mouth, antiemetic, tetanus, IV antibiotic, orbital CT, ophthalmologist immediately.",
+  deep: "**What it is:** an open globe, probably from a metal fragment thrown at high speed; the pupil points to the wound. **What to do:** rigid shield resting on the bone, nothing under it; nil by mouth, analgesia, antiemetic, tetanus, IV antibiotic per the protocol; thin-slice orbital CT; ophthalmologist immediately for closure in the OR, usually within 24 h. **Traps:** pressure patch, ointment, MRI.",
+  why: ["A pressure patch presses on the globe and can push its contents out; waiting until morning delays closure.", "MRI can move a metal fragment and tear the eye: CT only.", "Correct: protect without pressure, prepare for the OR and call without waiting for imaging.", "Nothing should enter an open globe before closure, and this is an immediate emergency."]
+ },
+ "E-005": {
+  stem: "You have just placed a rigid shield over an eye with a corneal wound and prolapsing iris. The nurse suggests anaesthetic drops and antibiotic ointment for comfort. What do you answer?",
+  options: ["Yes to both, it is more comfortable", "Ointment only, to prevent infection", "Drops only, to examine the eye better", "Neither"],
+  explain: "Nothing goes into an open globe before closure: ointment can enter the eye, and any handling risks pushing its contents out. Antibiotics IV, analgesia systemic.",
+  deep: "**The trap:** trying to help with drops or ointment. **Why not:** ointment can enter the eye through the wound, and instilling drops means opening the lids, which presses on the globe. **What to do:** rigid shield, systemic analgesia and antiemetic, IV antibiotic per the protocol, ophthalmologist immediately.",
+  why: ["Both mean handling the eye, and ointment can enter through the wound.", "Prophylaxis is given IV; ointment can get into the eye.", "The detailed exam belongs to the ophthalmologist; opening the lids presses on the globe.", "Correct: nothing in the eye before closure; analgesia and antibiotics systemically."]
+ },
+ "E-006": {
+  stem: "An 81-year-old woman fell onto the corner of a table: left eye with a subconjunctival haemorrhage bulging all around the cornea; she sees only light. Round pupil, no visible wound. What do you fear?",
+  options: ["A benign subconjunctival haemorrhage", "A scleral rupture hidden under the conjunctiva", "A viral haemorrhagic conjunctivitis", "A simple eyelid contusion"],
+  explain: "A violent blow, 360° haemorrhagic chemosis and collapsed vision: hidden globe rupture until proven otherwise. Shield, nil by mouth, CT, ophthalmologist immediately.",
+  deep: "**What it is:** a probable globe rupture. The blow bursts the sclera where it is thin (limbus, behind the muscles); the intact conjunctiva and the blood over it hide the wound. **Clues:** bulging 360° haemorrhagic chemosis, very low vision, abnormal chamber. **What to do:** rigid shield, nil by mouth, antiemetic, orbital CT, ophthalmologist immediately; no tonometry.",
+  why: ["A benign haemorrhage is flat and limited, with no vision loss; everything here argues against it.", "Correct: the sclera bursts under an intact conjunctiva; the collapsed vision nearly confirms it.", "The setting is a direct blow, not an infection, and vision would not collapse.", "An eyelid contusion explains neither the 360° chemosis nor the vision loss."]
+ },
+ "E-007": {
+  stem: "A 68-year-old hypertensive woman: yesterday, a black veil covered the vision of her left eye for 5 minutes, then everything came back. This morning, exam and fundus are normal. What do you do?",
+  options: ["Reassure: vision and exam are normal", "Outpatient ophthalmology within a month", "Stroke work-up without delay; ESR and CRP", "Aspirin, then an outpatient MRI in a few weeks"],
+  explain: "Amaurosis fugax: a TIA of the retina, with the same stroke risk in the following days. Stroke work-up without delay and, from age 50, ESR and CRP for arteritis.",
+  deep: "**What it is:** amaurosis fugax, the TIA of the eye: an embolus (carotid, heart) briefly blocked the retinal artery. **Why without delay:** stroke risk is highest in the first days; the work-up (diffusion MRI, carotids, heart rhythm) is done as for a TIA. **From age 50:** ESR, CRP and platelets, because giant cell arteritis can also cause transient episodes.",
+  why: ["Trap: a normal exam after a TIA does not remove the stroke risk of the following days.", "A month misses the period when stroke risk is highest.", "Correct: a TIA of the retina; stroke work-up without delay, and arteritis to rule out.", "A work-up in a few weeks comes after the window when stroke is most likely."]
+ },
+ "E-008": {
+  stem: "A 66-year-old man: since this morning he bumps into things on his right. Acuity 6/6 in both eyes, normal pupils and fundus. On finger confrontation, the right half of the field is missing in both eyes. Where is the lesion?",
+  options: ["The right optic nerve", "The optic chiasm", "The left visual pathway, behind the chiasm", "The nasal retina of both eyes"],
+  explain: "The same half of the field lost in both eyes, with normal pupils and fundus: a lesion behind the chiasm, on the opposite side (left visual pathway). Sudden at 66: stroke until proven otherwise, neurological emergency.",
+  deep: "**Rule:** in front of the chiasm, a lesion affects one eye; behind it, it affects the same half of the field in both eyes (homonymous hemianopia), on the side opposite the lesion. **Clues:** normal pupils and fundus, because the pathway is hit after the retina and nerve. **What to do:** stroke code, brain imaging without delay; the patient must not drive.",
+  why: ["The right optic nerve would reduce vision in the right eye only, with an RAPD.", "The chiasm causes loss of both outer halves (bitemporal), not the same half.", "Correct: the same right half in both eyes = left visual pathway, behind the chiasm; stroke to fear.", "The nasal retina of both eyes matches both temporal fields, not the same half."]
+ },
+ "E-009": {
+  stem: "A 58-year-old diabetic man: since this morning, the right eye only counts fingers. Dull red reflex, fundus not visible, no clear RAPD. What does the absence of an RAPD suggest?",
+  options: ["Damage to the right optic nerve", "A media problem; the retina seems to work", "Central retinal artery occlusion", "A total detachment of the right retina"],
+  explain: "A media problem, even dense (vitreous haemorrhage), gives little or no RAPD: the retina still receives enough light. B-scan and ophthalmologist immediately to see the retina behind the blood.",
+  deep: "**Mechanism:** the RAPD measures how much signal the retina and nerve pass on. Blood in the vitreous scatters light without blocking it completely: little or no RAPD. **The trap:** severe loss without an RAPD is not optic nerve disease. A clear RAPD behind a haemorrhage would raise fear of a detached retina. **What to do:** B-scan, ophthalmologist immediately (tear, detachment, proliferative retinopathy).",
+  why: ["Optic nerve damage gives a clear RAPD.", "Correct: cloudy media scatter light; the retina and nerve still transmit.", "CRAO gives an RAPD and a white retina, with a red reflex often preserved.", "A total detachment gives a clear RAPD; that is exactly what the B-scan looks for."]
+ },
+ "E-010": {
+  stem: "A 78-year-old man on apixaban fell on his face 1 h ago: left eye proptotic, hard lids, vision 6/60, left RAPD, IOP 54 mmHg. No sign of an open globe. Next step?",
+  options: ["Orbital CT first, then decide from the image", "Canthotomy and cantholysis, now", "IV mannitol, then reassess in two hours", "Pressure patch to stop the bleeding"],
+  explain: "Tense proptosis, RAPD, very high IOP and falling vision: orbital compartment syndrome. Lateral canthotomy and inferior cantholysis now; CT comes after.",
+  deep: "**What it is:** a retrobulbar haemorrhage, favoured by the anticoagulant, in an orbit that cannot expand. **Why now:** the optic nerve is already suffering (RAPD, 6/60); the useful window is counted in hours, and the diagnosis is clinical. **What to do:** lateral canthotomy and inferior cantholysis at the bedside, then CT; acetazolamide only as an adjunct; ophthalmologist immediately.",
+  why: ["Waiting for the image lets the optic nerve deteriorate; the diagnosis is clinical.", "Correct: bedside decompression; CT will come after.", "Medical treatment never replaces decompression, and two hours is too long.", "A pressure patch raises the orbital pressure even more."]
+ },
+ "E-011": {
+  stem: "During canthotomy for a retrobulbar haemorrhage, which structure must be cut to free the lid and decompress the orbit?",
+  options: ["The inferior crus of the lateral canthal tendon", "The medial canthal tendon, near the tear ducts", "The lateral rectus, close to the globe", "The septum of the upper lid"],
+  explain: "You cut the lateral canthus, then the inferior crus of the lateral canthal tendon: the lower lid becomes free and the orbit decompresses.",
+  deep: "**Anatomy:** the canthal tendons attach the lids to the orbital rim; while they hold, the lid blocks the eye pushed forward. **The procedure:** a 1 to 2 cm incision of the lateral canthus, then cutting the inferior crus of the tendon, aiming down toward the rim. **Check:** the lower lid must become free; if the pressure stays high, cut the superior crus.",
+  why: ["Correct: the lower lid becomes free and the pressure drops.", "The medial tendon is far from the procedure and close to the tear ducts, which would be damaged.", "Cutting a rectus muscle does not open the orbit and damages motility.", "The septum is not what holds the eye; the procedure targets the lateral canthal tendon."]
+ },
+ "E-012": {
+  stem: "After a fall, a man has tense proptosis of the right eye, a peaked pupil and a hyphaema. IOP not measured. A colleague is preparing a canthotomy. What do you do?",
+  options: ["Help: proptosis demands decompression", "Stop it: shield, ophthalmologist", "Measure the IOP first with applanation", "Order an urgent orbital MRI first"],
+  explain: "A peaked pupil and hyphaema after a blow: probable open globe. Canthotomy is then contraindicated; rigid shield, nil by mouth, CT, ophthalmologist immediately.",
+  deep: "**The trap:** seeing the proptosis and forgetting to look for an open globe. **Why not:** on an open globe, canthotomy is an absolute contraindication; handling the orbit can push the eye’s contents out. **What to do:** rigid shield without pressure, nil by mouth, antiemetic, orbital CT (never MRI if metal is possible), ophthalmologist immediately.",
+  why: ["A peaked pupil and hyphaema raise fear of an open globe: absolute contraindication.", "Correct: probable open globe; protect, do not decompress.", "Tonometry presses on a possibly open globe.", "MRI is forbidden while a metallic foreign body is possible, and it delays care."]
+ },
+ "E-013": {
+  stem: "A 12-year-old boy kneed in the face at soccer: the right eye is white, without bruising, but no longer looks up; nausea, vomiting, pulse 48. What do you do?",
+  options: ["Ice and review in 2 weeks if diplopia persists", "CT and orbital surgeon immediately", "Antiemetic and discharge: simple concussion", "Brain MRI for a central cause of the vomiting"],
+  explain: "A white eye, elevation impossible, nausea and bradycardia in a child: trapdoor floor fracture with an entrapped muscle. CT and urgent surgery, ideally within 24 to 48 h.",
+  deep: "**What it is:** a trapdoor fracture: the child’s pliable bone opens, then snaps shut on the inferior rectus. **Why it misleads:** few external signs (white eye) and a CT that can look almost normal; nausea, vomiting and bradycardia come from the oculocardiac reflex. **What to do:** thin-slice orbital CT and orbital surgeon immediately; releasing the muscle early prevents fibrosis and permanent diplopia.",
+  why: ["Waiting lets the pinched muscle suffer: the trapdoor is an emergency.", "Correct: trapdoor with an entrapped muscle; urgent surgery.", "Trap: the vomiting and bradycardia come from the pinched muscle, not a concussion.", "The cause is in the orbit; MRI delays care and does not show the trapdoor better."]
+ },
+ "E-014": {
+  stem: "After a punch to the left eye, a man has a numb cheek, side of the nose and upper lip. Which structure is injured?",
+  options: ["The infraorbital nerve, a branch of V2", "The facial nerve within the parotid gland", "The optic nerve, compressed at the orbital apex", "The oculomotor nerve, in the cavernous sinus"],
+  explain: "The infraorbital nerve (V2) runs in the orbital floor: a floor fracture stretches or compresses it and numbs the cheek, side of the nose and upper lip.",
+  deep: "**Anatomy:** the orbital floor is the roof of the maxillary sinus; the infraorbital nerve, a branch of the maxillary nerve (V2), runs there before exiting below the orbit. **What it means:** cheek hypoaesthesia after a blow strongly suggests a floor fracture. **What to do:** full eye exam, orbital CT, no nose blowing.",
+  why: ["Correct: the infraorbital nerve crosses the floor; the cheek goes numb.", "The facial nerve is motor to the face; it does not give cheek sensation.", "The optic nerve carries vision, not cheek sensation.", "The third nerve is motor to the eye and lid; it does not give cheek sensation."]
+ },
+ "E-015": {
+  stem: "A 35-year-old man: right orbital floor fracture on CT after a punch. Mild diplopia on upgaze, normal vision and pupils, no bradycardia or sharp pain. What do you advise?",
+  options: ["Blow his nose often to clear the sinus", "No nose blowing for 4 to 6 weeks", "Surgery within 24 h for every floor fracture", "No follow-up: vision is normal"],
+  explain: "Without severe entrapment, you wait: sinus precautions (no nose blowing for 4 to 6 weeks) and ophthalmologist this week. Surgery only if disabling diplopia persists after 2 to 3 weeks.",
+  deep: "**What it is:** an adult floor fracture without severe entrapment. **Why wait:** the swelling settles and diplopia often improves on its own; operating at once adds nothing. **What to do:** no nose blowing, avoid straining for 4 to 6 weeks; review within the week; surgery if disabling diplopia persists 2 to 3 weeks after the injury.",
+  why: ["Nose blowing pushes sinus air into the orbit.", "Correct: sinus precautions, then reassessment this week.", "Urgent surgery is for a trapdoor and severe entrapment, not every fracture.", "Diplopia and enophthalmos must be reviewed: they decide on surgery."]
+ },
+ "E-016": {
+  stem: "A 14-year-old boy hit in the right eye by a hockey puck 1 h ago: blurred vision, blood level in the lower third of the anterior chamber, round pupil, no Seidel. What do you do?",
+  options: ["NSAID for the pain, then a clinic review in a week", "Shield, head up; ophthalmologist immediately", "Pressure patch and bed rest lying flat", "Reassure: the blood always clears on its own"],
+  explain: "Traumatic hyphaema: rigid shield, head up, rest, analgesia without aspirin or NSAIDs, IOP and sickle cell screening; ophthalmologist immediately, then close reviews over the first 5 days.",
+  deep: "**What it is:** a grade I hyphaema, closed globe (round pupil, Seidel negative). **The dangers:** rebleeding, mostly within the first 5 days, and a rising IOP when blood clogs the meshwork. **What to do:** shield, head raised 45° or more, rest, acetaminophen; IOP, sickle cell; ophthalmologist immediately.",
+  why: ["NSAIDs promote rebleeding, and a week leaves IOP and rebleeding unwatched.", "Correct: protect, let the blood settle, and have the eye seen without delay.", "A pressure patch presses on the eye, and lying flat lets the blood cover the pupil.", "The blood often clears, but rebleeding and IOP can cost the eye."]
+ },
+ "E-017": {
+  stem: "A 22-year-old woman with sickle cell trait: small hyphaema after an elbow to the eye, IOP 32 mmHg. Which drug must be avoided?",
+  options: ["Topical timolol", "Acetazolamide", "Oral acetaminophen", "Topical cycloplegic"],
+  explain: "In sickle cell disease or trait, carbonic anhydrase inhibitors (acetazolamide, dorzolamide) acidify the aqueous and promote sickling. Topical beta-blocker first; surgery earlier if IOP stays > 25 mmHg for over 24 h.",
+  deep: "**The trap:** the reflex “acetazolamide” for a high IOP. **Why not:** it acidifies the aqueous; sickled cells clog the meshwork even more, and the optic nerve tolerates IOP poorly. Hyperosmotic agents are also to be avoided. **What to do:** topical beta-blocker, ophthalmologist immediately; chamber washout if IOP exceeds 25 mmHg for over 24 h.",
+  why: ["A topical beta-blocker is the first choice to lower the IOP.", "Correct: acetazolamide promotes sickling in the eye.", "Acetaminophen is the analgesic to prefer (no aspirin or NSAIDs).", "A cycloplegic eases spasm and photophobia; it does not worsen sickling."]
+ },
+ "E-018": {
+  stem: "After a traumatic hyphaema, when does rebleeding most often happen?",
+  options: ["Within the first 5 days", "Only during the first few hours", "After 3 to 4 weeks, on return to sport", "Once the blood has fully cleared"],
+  explain: "Rebleeding happens mostly within the first 5 days and is often worse than the first bleed: rest, head up and close reviews during that period.",
+  deep: "**Mechanism:** the clot plugging the torn vessel retracts and dissolves over the following days; the vessel can then bleed again. **What it changes:** relative rest, head up, no aspirin or NSAIDs, and close reviews over the first 5 days; come back immediately if vision drops again.",
+  why: ["Correct: mostly within the first 5 days, often worse than the first bleed.", "The risk lasts several days, not just a few hours.", "The main risk comes much earlier.", "Once the blood has cleared, the main risk becomes angle-recession glaucoma."]
+ }
+});
+
+G.OPH_EN.bonus = Object.assign(G.OPH_EN.bonus || {}, {
+ E: [
+  { title: "Corneal foreign body", en: "Corneal foreign body", clue: "A particle stuck to the cornea after grinding or a gust of wind; a rust ring around an iron fragment; always evert the upper lid.", action: "Removal at the slit lamp by a trained physician or the ophthalmologist; high-speed projectile: orbital CT, never MRI (Erosion topic)." },
+  { title: "Eyelid laceration", en: "Eyelid laceration", clue: "A wound involving the lid margin or the inner corner (lacrimal canaliculus), or fat visible in the wound.", action: "Rule out an open globe first; lid margin, canaliculus or fat: repair by the ophthalmologist; tetanus." },
+  { title: "Ultraviolet keratitis", en: "Ultraviolet keratitis", clue: "Severe pain in both eyes a few hours after welding without a mask or a sunny day on snow; fine punctate keratitis.", action: "Lubricants, oral analgesia; never take-home anaesthetic drops; heals in 1 to 3 days, review if it does not." },
+  { title: "Traumatic iritis", en: "Traumatic iritis", clue: "In the days after a blow: photophobia, pain, ciliary injection, cells in the anterior chamber.", action: "Ophthalmologist: cycloplegic and topical corticosteroid, IOP check." },
+  { title: "Traumatic mydriasis", en: "Traumatic mydriasis", clue: "A larger, irregular pupil after a direct blow to the eye: torn iris sphincter.", action: "Before concluding, rule out a third nerve palsy (ptosis, diplopia, headache, head injury); otherwise no urgent treatment." },
+  { title: "Commotio retinae", en: "Commotio retinae", clue: "After a blow: whitish retina at the posterior pole or periphery, with no visible tear; vision sometimes reduced.", action: "Full dilated exam to look for a tear or detachment; often recovers on its own within a few weeks." }
+ ]
+});

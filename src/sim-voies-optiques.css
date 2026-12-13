@@ -1,0 +1,38 @@
+/* « Voies optiques » simulator (src/sim-voies-optiques.js). Tokens only; nothing moves by itself. */
+.vo-page { max-width: 560px; }
+.vo-body { display: flex; flex-direction: column; gap: 10px; }
+.vo-seg { display: inline-flex; gap: 0; border: 1px solid var(--line); border-radius: 999px; padding: 3px; align-self: flex-start; background: var(--surface); }
+.vo-seg button { min-height: 44px; min-width: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font: inherit; font-weight: 700; cursor: pointer; }
+.vo-seg button[aria-pressed="true"] { background: var(--cobalt); color: var(--chrome-ink); }
+.vo-head { display: flex; align-items: center; justify-content: space-between; }
+.vo-score { color: var(--ink-2); }
+.vo-q { margin: 0; }
+.vo-svg { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; touch-action: manipulation; }
+.vo-lab { fill: var(--ink-2); }
+.vo-hit { cursor: pointer; outline: none; }
+.vo-hit path { fill: none; stroke: transparent; stroke-width: 44; stroke-linecap: round; pointer-events: stroke; }
+.vo-hit circle { fill: transparent; stroke: transparent; pointer-events: all; }
+.vo-hit:hover path, .vo-hit:focus-visible path { stroke: var(--cobalt); stroke-opacity: .16; }
+.vo-hit:hover circle, .vo-hit:focus-visible circle { fill: var(--cobalt); fill-opacity: .16; }
+.vo-hit:focus-visible path, .vo-hit:focus-visible circle { stroke-dasharray: 4 4; }
+.vo-hit.sel path { stroke: var(--cobalt); stroke-opacity: .5; }
+.vo-hit.sel circle { fill: var(--cobalt); fill-opacity: .5; }
+.vo-hit.truth path { stroke: var(--fluo); stroke-opacity: .7; }
+.vo-hit.truth circle { fill: var(--fluo); fill-opacity: .6; stroke: var(--edge); stroke-width: 2; }
+.vo-hit.wrong path { stroke: var(--urgent); stroke-opacity: .6; stroke-dasharray: 8 7; }
+.vo-hit.wrong circle { fill: var(--urgent); fill-opacity: .5; }
+.vo-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.vo-row .btn { min-height: 44px; }
+.vo-pick { flex: 1 1 140px; }
+.vo-verdict { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+.vo-verdict.ok { border-color: var(--ok); }
+.vo-verdict.no { border-color: var(--urgent); }
+.vo-verdict p { margin: 0; }
+.vo-verdict .sticker { align-self: flex-start; }
+.vo-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vo-minifig { margin: 0; text-align: center; }
+.vo-mini { width: 100%; height: auto; display: block; }
+.vo-why { margin: 0; }
+@media (max-width: 360px) { .vo-cmp { grid-template-columns: 1fr; } }
+.vo-compact { display: flex; flex-direction: column; gap: 8px; }
+.vo-compact .vo-svg { max-height: 62vh; }

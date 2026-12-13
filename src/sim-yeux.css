@@ -1,0 +1,126 @@
+/* ===== Le Labo · simulateurs « yeux » (#sim-pupilles, #sim-cover, montage compact dans Voir) — identité v2 « Fluorescéine ».
+   La scène est un objet physique (peau, iris, lampe) : couleurs par jetons --t-* du thème et jetons locaux --sy-*.
+   Le fluo ne sert qu'au signe décisif (boucle du feutre, flèche décisive, bande du tracé) et au bouton principal. ===== */
+.sy {
+  --sy-pupil: #07070b; --sy-cat: #a9afb5; --sy-lash: #2a1a10; --sy-night: #02040c; --sy-metal: #a4acbd; --sy-metal-2: #5f6779; --sy-bulb: #fff6cf;
+  display: grid; gap: 12px; min-width: 0;
+}
+.sy-main { display: grid; gap: 8px; min-width: 0; align-content: start; }
+.sy-lead { max-width: 60ch; margin: 4px 0 0; }
+.sy-stage { scroll-margin-top: 76px; margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.sy-face-wrap { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; cursor: pointer; outline-offset: -3px; }
+.sy-face { display: block; width: 100%; height: auto; }
+.sy-stage figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; min-height: 2.6em; color: var(--ink-2); border-top: 1px solid var(--line); }
+.sy-sim { flex: none; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.sy-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sy-tools .btn.sm, .sy-seg button { min-height: 44px; }
+.sy-tools .btn.sm { padding-inline: 12px; }
+.sy .btn[aria-pressed="true"], .sy-seg button[aria-pressed="true"] { background: var(--cobalt-wash); color: var(--cobalt-ink); border-color: var(--cobalt); font-weight: 700; }
+.sy-reveal { margin-left: auto; }
+.sy-seg { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.sy-seg button { flex: 1 1 auto; min-width: 44px; border: 0; border-right: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 10px; font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+.sy-seg button:last-child { border-right: 0; }
+.sy-seg button[disabled] { cursor: default; color: var(--ink-3); }
+.sy-tools .sy-seg { flex: 1 1 220px; }
+.sy-trace { border-radius: 10px; background: var(--sunk); padding: 6px 8px 2px; }
+.sy-trace svg { display: block; width: 100%; height: auto; }
+.sy-tcap { margin: 2px 0 4px; color: var(--ink-2); }
+.sy-tcap mark { background: var(--fluo); color: var(--on-fluo); border-radius: 3px; padding: 0 3px; }
+.sy-k0, .sy-k1 { font-weight: 700; }
+.sy-k1 { color: var(--cobalt-ink); }
+.sy-signcap { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--cobalt-wash); color: var(--ink); }
+.sy-case { display: grid; gap: 10px; align-content: start; }
+.sy-stem { margin: 0; font-size: var(--fs-base); font-weight: 600; }
+.sy-form { display: grid; gap: 8px; }
+.sy-q { font-weight: 700; font-size: var(--fs-sm); }
+.sy-frow { display: grid; gap: 4px; }
+.sy-frow.off { opacity: .45; }
+.sy-fk { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.sy-mode { font-size: var(--fs-sm); flex: 1 1 auto; }
+.sy-go { min-height: 48px; }
+.sy-go[disabled] { opacity: .5; cursor: default; }
+.sy-notes { display: grid; gap: 2px; margin: 0; }
+.sy-rev p { margin: 4px 0 0; }
+.sy-gest { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sy-gest .tag.ok { color: var(--ok); background: var(--ok-wash); }
+.sy-end { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sy-end .btn { min-height: 44px; }
+
+/* ---- scene (user units = mm) ---- */
+.sy-skin { fill: var(--t-skin); }
+.sy-nose { fill: none; stroke: var(--t-lid); stroke-width: 1.4; stroke-linecap: round; opacity: .32; }
+.sy-brow { fill: none; stroke: var(--t-pigment); stroke-width: 1.5; stroke-linecap: round; opacity: .28; }
+.sy-crease { fill: none; stroke: var(--t-lid); stroke-width: .5; }
+.sy-s1 { stop-color: var(--t-sclera); }
+.sy-s2 { stop-color: var(--t-sclera-edge); }
+.sy-car { fill: var(--t-conj); }
+.sy-face.iris-brown { --sy-i1: #4a2c18; --sy-i2: #8c5c35; --sy-i3: #24140a; }
+.sy-face.iris-blue { --sy-i1: #3c5b7c; --sy-i2: #93b5cf; --sy-i3: #20354c; }
+.sy-face.iris-green { --sy-i1: #4f5d35; --sy-i2: #a6a46b; --sy-i3: #2c361d; }
+.sy-i1 { stop-color: var(--sy-i1, #4a2c18); }
+.sy-i2 { stop-color: var(--sy-i2, #8c5c35); }
+.sy-tex { fill: none; stroke: var(--sy-i3, #24140a); stroke-width: .2; opacity: .45; }
+.sy-limb { fill: none; stroke: var(--sy-i3, #24140a); stroke-width: .5; opacity: .85; }
+.sy-pup { fill: var(--sy-pupil); }
+.sy-pup.cat { fill: var(--sy-cat); }
+.sy-lsh { fill: none; stroke: #000; stroke-width: 2.2; opacity: .13; transform: translateY(.8px); }
+.sy-rf { fill: #fff; }
+.sy-rg { fill: #fff; opacity: .35; }
+.sy-lash { fill: none; stroke: var(--sy-lash); stroke-width: .75; stroke-linecap: round; }
+.sy-low { fill: none; stroke: var(--t-lid); stroke-width: .4; }
+.sy-epi { fill: var(--t-skin); }
+.sy-epil { fill: none; stroke: var(--t-lid); stroke-width: .5; stroke-linecap: round; }
+.sy-night { fill: var(--sy-night); }
+.sy-b1 { stop-color: var(--sy-bulb); stop-opacity: .6; }
+.sy-b2 { stop-color: var(--sy-bulb); stop-opacity: 0; }
+.sy-lamp { fill: var(--sy-metal); }
+.sy-lamp2 { fill: var(--sy-metal-2); }
+.sy-bulb { fill: var(--sy-bulb); }
+.sy-occ { fill: var(--cobalt); stroke: var(--edge); stroke-width: .5; }
+.sy-occ-hi { fill: none; stroke: #fff; stroke-opacity: .25; stroke-width: .5; }
+.sy-tagl rect { fill: var(--surface); opacity: .9; }
+.sy-tagl text { font-family: var(--font-mono); font-size: 2.9px; font-weight: 800; fill: var(--ink); text-anchor: middle; }
+.sy .mo-path { stroke-width: .9; }
+.sy .mo-path.halo { stroke-width: 1.9; }
+.sy-ar, .sy-arh { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sy-ar { stroke: #fff; stroke-width: .6; }
+.sy-ar.sign { stroke: var(--sign); stroke-width: .85; }
+.sy-arh { stroke: var(--sign-halo); stroke-width: 1.7; }
+.sy-ar.thin { stroke-width: .4; }
+.sy-arh.thin { stroke-width: 1; }
+.sy-stk rect { fill: var(--fluo); stroke: var(--edge); stroke-width: .3; }
+.sy-stk text { font-family: var(--font-body); font-size: 2.6px; font-weight: 800; fill: var(--on-fluo); text-anchor: middle; }
+/* trace */
+.sy-t0, .sy-t1 { fill: none; stroke-width: .5; stroke-linejoin: round; }
+.sy-t0 { stroke: var(--ink); }
+.sy-t1 { stroke: var(--cobalt); stroke-dasharray: 1.3 .8; }
+.sy-tl0 { fill: var(--ink-2); }
+.sy-tl1 { fill: var(--cobalt); }
+.sy-tmk { fill: var(--fluo); opacity: .55; }
+.sy-tax { fill: none; stroke: var(--ink-3); stroke-width: .25; }
+.sy-tt { font-family: var(--font-mono); font-size: 2.3px; fill: var(--ink-3); }
+
+/* ---- compact (écran Voir d'une fiche) ---- */
+.sy-compact { gap: 8px; }
+.sy-compact .sy-stage figcaption { min-height: 2.2em; }
+
+@media (max-width: 859px) {
+  /* phone: the gesture and the answer button stay on the first screen (critique passe 1) */
+  .sy-page { gap: 8px; }
+  .sy-page .phead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0; }
+  .sy { gap: 8px; }
+  .sy-main { gap: 6px; }
+  .sy-stage figcaption { font-size: var(--fs-xs); min-height: 0; padding: 5px 10px; }
+  .sy-tools { gap: 5px; }
+  .sy-tools > .btn.sm { flex: 1 1 auto; padding-inline: 8px; }
+  .sy-case.card { padding: 10px 12px; gap: 8px; }
+  .sy-stem { font-size: var(--fs-sm); }
+  .sy-form { gap: 6px; }
+  .sy-frow { grid-template-columns: 6.2em minmax(0, 1fr); align-items: center; gap: 6px; }
+  .sy-fk { letter-spacing: .04em; }
+  .sy-seg button { padding: 4px 6px; }
+}
+@media (min-width: 860px) {
+  .sy:not(.sy-compact) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: 18px; align-items: start; }
+  .sy:not(.sy-compact) .sy-case { position: sticky; top: 12px; }
+}

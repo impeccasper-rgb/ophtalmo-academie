@@ -1,0 +1,8 @@
+/* ===== Le Labo · 9 positions du regard (#sim-motilite). Mise en page de base : sim-yeux.css (chargée par sim-motilite.js). ===== */
+.sy .sy-tools.sym-tools { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; }
+.sym-grid { display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; }
+.sy .sym-grid .btn.sm { min-height: 44px; min-width: 44px; padding: 0; font-size: 18px; line-height: 1; }
+.sym-side { display: grid; gap: 6px; align-content: start; }
+.sym-side p { margin: 0; }
+.sym-tgt-h { fill: var(--edge); opacity: .55; }
+.sym-tgt-c { fill: var(--sy-bulb, #fff6cf); }

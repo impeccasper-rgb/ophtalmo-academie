@@ -1298,13 +1298,14 @@
       '<div class="phead"><div class="eyebrow">' + E(S('hub.eye', 'Investigations · observe, réponds, révèle', 'Investigations · observe, answer, reveal')) + '</div><h1>' + E(S('hub.h1', 'Lire les examens en ophtalmologie', 'Reading eye investigations')) + '</h1>' +
       '<p class="muted" style="max-width:62ch">' + E(S('hub.lead2', 'Un outil à manipuler, puis des images où tu trouves le signe.', 'A hands-on tool, then images where you find the sign.')) + '</p></div>' +
       (usingFixture() ? '<div class="callout amber small">' + E(S('fixture', 'Contenu de démonstration (le contenu pédagogique complet arrive bientôt).', 'Demo content (full teaching content coming soon).')) + '</div>' : '') +
+      (W.Labo ? W.Labo.hubSection() : '') + // Le Labo (src/labo.js): simulators first, the B-scan among them
       '<div class="inv-hub">' + list.map(function (inv) {
         var p = progressFor(inv), pct = p.n ? Math.round(100 * p.ok / p.n) : 0;
         return '<a class="card link inv-card" href="#inv-' + E(inv.id) + '">' + hubThumb(inv.id) + '<div class="inv-card-top"><svg viewBox="0 0 32 32" class="inv-ic" aria-hidden="true">' + (ICONS[inv.id] || ICONS.oct) + '</svg><span class="mono xs muted">' + E(inv.n || '') + '</span></div>' +
           '<b class="inv-card-t">' + PE(inv.title) + '</b>' + // one line per card (hub ≤ 120 words); the purpose is on the exam page
           '<span class="row tight"><span class="tag plain">' + p.n + ' ' + E(S('hub.imgs', 'images', 'images')) + '</span></span>' +
           (p.n ? '<span class="pbar' + (pct >= 60 ? ' ok' : '') + '" aria-label="' + E(p.ok + ' / ' + p.n) + '"><i style="width:' + pct + '%"></i></span>' : '') + '</a>';
-      }).join('') + (W.BscanSim ? W.BscanSim.hubCard() : '') + '</div>' + icHubCard() + '</div>';
+      }).join('') + (W.BscanSim && !W.Labo ? W.BscanSim.hubCard() : '') + '</div>' + icHubCard() + '</div>';
   }
   function listBlock(title, arr, cls) {
     if (!arr || !arr.length) return '';
@@ -1324,7 +1325,7 @@
     return '<div class="page inv-page inv-page2">' + crumbsH([[S('hub', 'Investigations', 'Investigations'), 'investigations'], [pick(inv.title), null]]) +
       '<div class="phead inv-phead"><h1>' + PE(inv.title) + '</h1>' + (inv.en_term && lang() !== 'en' ? '<div class="en">' + E(inv.en_term) + '</div>' : '') + '</div>' +
       (usingFixture() ? '<div class="callout amber small">' + E(S('fixture', 'Contenu de démonstration (le contenu pédagogique complet arrive bientôt).', 'Demo content (full teaching content coming soon).')) + '</div>' : '') +
-      (hasTool ? '<section class="stack inv-sec" id="inv-tool" aria-label="' + E(pick(TOOL_NAMES[inv.tool]) || S('tool', 'Outil interactif', 'Interactive tool')) + '"><h2 class="sr-only">' + E(pick(TOOL_NAMES[inv.tool]) || S('tool', 'Outil interactif', 'Interactive tool')) + '</h2><div data-invtool="' + E(inv.tool) + '"></div>' + (id === 'bscan' && W.BscanSim ? W.BscanSim.promo() : '') + '</section>' : '') +
+      (hasTool ? '<section class="stack inv-sec" id="inv-tool" aria-label="' + E(pick(TOOL_NAMES[inv.tool]) || S('tool', 'Outil interactif', 'Interactive tool')) + '"><h2 class="sr-only">' + E(pick(TOOL_NAMES[inv.tool]) || S('tool', 'Outil interactif', 'Interactive tool')) + '</h2><div data-invtool="' + E(inv.tool) + '"></div>' + (id === 'bscan' ? (W.BscanSim ? W.BscanSim.promo() : W.Labo ? W.Labo.promo('bscan') : '') : '') + '</section>' : '') +
       '<section class="stack inv-sec" id="inv-practice">' + secHead(S('k.practice', 'Pratique', 'Practice'), S('practice.h', 'Observe, réponds, révèle', 'Observe, answer, reveal') + ' · ' + items.length) + '<div data-invpractice></div></section>' +
       '<section class="inv-ref" aria-label="' + E(S('ref', 'Fiche de l’examen', 'Test summary')) + '"><h2 class="inv-ref-h">' + E(S('ref', 'Fiche de l’examen', 'Test summary')) + '</h2><div class="inv-folds">' +
       chip('why', S('why', 'À quoi ça sert', 'What it is for'), inv.why) + chip('how', S('how', 'Comment faire et lire', 'How to do and read it'), inv.how, true) +

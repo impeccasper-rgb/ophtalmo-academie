@@ -311,51 +311,17 @@ Sims.defs.edema = function (el) {
   upd();
 };
 
-/* ---------- RAPD (swinging flashlight) ---------- */
+/* ---------- RAPD (swinging flashlight): the Labo simulator (src/sim-yeux.js, agent S), mounted compact and loaded on demand.
+   It replaces the former mini-simulation (auto-swing, answer chosen beforehand, CSS-timed pupils): one version only. ---------- */
 Sims.defs.rapd = function (el) {
-  var lesions = { none: [fx('Aucune lésion'), 1, 1, 1, 1], no: [fx('Névrite optique gauche'), 1, 0.35, 1, 1], glau: [fx('Glaucome asymétrique (OD plus atteint)'), 0.7, 1, 1, 1], cat: [fx('Cataracte dense OD'), 0.97, 1, 1, 1], rd: [fx('Décollement de rétine étendu OS'), 1, 0.6, 1, 1], amau: [fx('Nerf optique gauche sectionné'), 1, 0, 1, 1], iii: [fx('Paralysie du NC III droit (efférent)'), 1, 1, 0, 1] };
-  var st = { les: 'none', light: null, swing: false, timer: 0, prev: null, msg: fx('Allume une lampe sur un œil, puis balance-la d’un œil à l’autre.') };
-  el.innerHTML = fx('<div class="simgrid"><div class="stack"><div class="fig" style="background:#0b0f1a"><div class="fig-body"><svg viewBox="0 0 520 220" data-rsvg role="img" aria-label="Pupilles du patient"></svg></div><div class="fig-cap" style="background:var(--surface)"><span>Tu fais face au patient : son œil droit (OD) est à ta gauche.</span><span class="schema-badge">Simulation pédagogique</span></div></div><div class="callout" data-rmsg aria-live="polite"></div></div>') +
-    fx('<div class="stack"><label class="small" for="rapd-les">Situation clinique</label><select id="rapd-les">') + Object.keys(lesions).map(function (k) { return '<option value="' + k + '">' + U.esc(lesions[k][0]) + '</option>'; }).join('') + '</select>' +
-    fx('<div class="row"><button class="btn" data-l="OD">Éclairer OD</button><button class="btn" data-l="OS">Éclairer OS</button><button class="btn" data-l="off">Éteindre</button><button class="btn primary" data-l="swing" aria-pressed="false">Balancement automatique</button></div>') +
-    fx('<div class="readout"><span class="u">Lecture</span><span class="small" data-rread></span></div><p class="small muted">Règle : un défaut afférent ne crée pas d’anisocorie, car chaque œil commande les deux pupilles (réflexe consensuel). Si une pupille est fixe (lésion efférente), observe l’autre pupille : c’est le RAPD « inverse ».</p></div></div>');
-  var svg = U.$('[data-rsvg]', el);
-  function diam(eye) { var L = lesions[st.les]; var drive = st.light ? (st.light === 'OD' ? L[1] : L[2]) : 0; var eff = eye === 'OD' ? L[3] : L[4]; return eff ? 7 - 4.2 * drive : 7.2; }
-  function draw() {
-    var h = '';
-    [['OD', 150], ['OS', 370]].forEach(function (e) {
-      var d = diam(e[0]), k = d / 7.2;
-      h += '<g><path d="M' + (e[1] - 110) + ',110 C ' + (e[1] - 60) + ',40 ' + (e[1] + 60) + ',40 ' + (e[1] + 110) + ',110 C ' + (e[1] + 60) + ',172 ' + (e[1] - 60) + ',172 ' + (e[1] - 110) + ',110 Z" fill="#f4f1ea"/>' +
-        '<circle cx="' + e[1] + '" cy="110" r="46" fill="#5d7f9e"/><g style="transform-box:fill-box;transform-origin:center;transform:scale(' + k.toFixed(3) + ');transition:transform .45s ease"><circle cx="' + e[1] + '" cy="110" r="30" fill="#0a0a0a"/></g>' +
-        '<circle cx="' + (e[1] - 14) + '" cy="96" r="5" fill="#fff" opacity=".8"/><text x="' + e[1] + '" y="200" text-anchor="middle" class="lbl lbl-b" style="fill:#e6ecf8">' + e[0] + ' · ' + d.toFixed(1).replace('.', ',') + ' mm</text>' +
-        (st.light === e[0] ? '<path d="M' + (e[1] - 30) + ',8 L' + (e[1] + 30) + ',8 L' + (e[1] + 10) + ',70 L' + (e[1] - 10) + ',70 Z" fill="#fff6c2" opacity=".55"/>' : '') + '</g>';
-    });
-    svg.innerHTML = h;
-    var L = lesions[st.les], a = Math.min(L[1], L[2]) / Math.max(L[1], L[2]), worse = L[1] < L[2] ? 'OD' : 'OS';
-    var grade = a > 0.9 ? fx('pas de RAPD significatif') : a > 0.7 ? fx('RAPD ') + worse + ' 1+' : a > 0.5 ? fx('RAPD ') + worse + ' 2+' : a > 0.3 ? fx('RAPD ') + worse + ' 3+' : a > 0 ? fx('RAPD ') + worse + ' 4+' : 'pupille amaurotique ' + worse;
-    if (L[3] === 0) grade = fx('pupille OD fixe (efférent) — juger le RAPD sur la pupille OS');
-    U.$('[data-rread]', el).textContent = grade + ' (gradation illustrative)';
-    U.$('[data-rmsg]', el).innerHTML = U.md(st.msg);
-  }
-  function light(eye) {
-    var L = lesions[st.les], prev = st.light; st.light = eye;
-    if (eye && prev && prev !== eye) {
-      var dPrev = prev === 'OD' ? L[1] : L[2], dNew = eye === 'OD' ? L[1] : L[2];
-      st.msg = dNew < dPrev - 0.08 ? fx('En passant sur **') + eye + fx('**, les deux pupilles se **dilatent** : l’influx afférent de ') + eye + fx(' est plus faible → **RAPD ') + eye + '**.' : dNew > dPrev + 0.08 ? fx('En revenant sur **') + eye + fx('**, les deux pupilles se contractent : cet œil transmet mieux la lumière.') : fx('Les pupilles restent stables : influx afférent symétrique.');
-      if (L[3] === 0) st.msg += fx(' La pupille OD ne bouge pas (paralysie efférente) : regarde la pupille OS.');
-    } else if (eye) st.msg = fx('Lumière sur **') + eye + fx('** : réflexe direct et consensuel. Balance maintenant vers l’autre œil (2–3 s par œil).');
-    else st.msg = fx('Pénombre : pupilles en mydriase relative.');
-    draw();
-  }
-  function stopSwing() { st.swing = false; clearInterval(st.timer); var b = U.$('[data-l="swing"]', el); if (b) b.setAttribute('aria-pressed', 'false'); }
-  Sims.on(el, 'click', '[data-l]', function (b) {
-    var l = b.getAttribute('data-l');
-    if (l === 'swing') { if (st.swing) { stopSwing(); return; } st.swing = true; b.setAttribute('aria-pressed', 'true'); light(st.light === 'OD' ? 'OS' : 'OD'); st.timer = setInterval(function () { light(st.light === 'OD' ? 'OS' : 'OD'); }, 2600); return; }
-    stopSwing(); light(l === 'off' ? null : l);
-  });
-  U.$('#rapd-les', el).addEventListener('change', function (e) { st.les = e.target.value; st.msg = fx('Situation : **') + lesions[st.les][0] + fx('**. Fais le test.'); draw(); });
-  draw();
-  return function () { clearInterval(st.timer); };
+  var en = window.I18N && I18N.lang === 'en', alive = true, stop = null;
+  el.innerHTML = '<div class="stack"><div data-rapd-sim><p class="small muted" role="status">' + (en ? 'Loading the simulator…' : 'Chargement du simulateur…') + '</p></div>' +
+    '<a class="btn sm" href="#sim-pupilles" data-rapd-full>' + (en ? 'Full simulator: random cases and anisocoria' : 'Simulateur complet : cas au hasard et anisocorie') + '</a></div>';
+  var box = el.querySelector('[data-rapd-sim]');
+  var go = function () { if (!alive) return; if (window.OPH && OPH.simYeux) stop = OPH.simYeux.mount(box, { sim: 'pupilles', cas: 'dpar-og', compact: true }); else box.innerHTML = ''; };
+  var ent = window.Lazy && Lazy.manifest && (Lazy.manifest.sims || []).filter(function (x) { return x.id === 'pupilles'; })[0];
+  if (window.OPH && OPH.simYeux) go(); else if (ent) Lazy.loadSim(ent).then(go, function () { if (alive) box.innerHTML = ''; }); else box.innerHTML = '';
+  return function () { alive = false; if (stop) stop(); };
 };
 
 /* ---------- gonioscopy simulator ---------- */

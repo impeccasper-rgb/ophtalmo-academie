@@ -78,7 +78,14 @@ Outils interactifs : A-scan (pics cornée/cristallin/rétine/sclère, mesure de 
 
 ## Build web
 `python3 tools/build_web.py` → `site/` : index.html complet (doctype, meta, manifest, icônes), CSS/JS concaténés, `img/`, `sw.js` (hors ligne), `404.html`.
-Inclut src : core, i18n, figures-a, figures-b, sims, quiz, learn, investigations, views, web ; css : styles, investigations, web ; data FR puis data-en.
+Inclut src : core, i18n, figures-a, figures-b, sims, quiz, learn, investigations, labo, motion, tree, figures-mech, figures-retine, privacy, views, web ; css : styles, investigations, bscan-sim, labo, tree, web ; data FR puis data-en (EN seulement si la page est en anglais).
+
+### Modules cliniques et chargement à la demande (nuit du 13 déc. 2026)
+- **Source unique** dans src/core.js : `MODS` (préfixe de fiche, sujet bonus des QCM, nom de fichier), `CLIN` (B à H), `ORDER` (le catalogue : une fiche hors `ORDER` n'apparaît nulle part, sa route marche), `LIVE_MODULES` (modules visibles sur l'accueil, le hub, le tiroir, la recherche, les QCM, la progression), `LIVE_SIMS` (simulateurs listés dans le Labo). Repris par i18n, learn, views, quiz, tools/validate*.js, tools/build*.py, tests/run.py.
+- **Modules après B à D** (E à H) : data/fiches-, quiz-, hy-, ext-<module>.js, src/figures-<module>.js et data-en/fiches-<module>.js ne sont pas des balises d'index.html. `tools/build_web.py` les liste dans `window.OPH_LAZY` (en tête de js/labo.js) avec, pour chaque module, le nombre de fiches au catalogue, leurs titres et les ids de QCM (accueil juste avant le chargement).
+- **Simulateurs** (src/sim-*.js, src/bscan-sim.js) : chargés sur leur route ou dans l'écran Voir d'une fiche (`voir: { sim, cas }`). Champs lus au build par Node sans DOM ; dépendance automatique vers sim-yeux.js. Contrat : docs/nuit/CONTRAT-SIMS.md.
+- **src/labo.js** : `Lazy` (chargeur, porte du routeur dans `Views.resolve`, surcouche EN et filtre de droits réappliqués à l'arrivée, préchargement des modules visibles 6 s après `load` ou dès qu'on touche la navigation), `Labo` (registre, `#labo`, tête de l'onglet Examens, boutons « Ouvrir le simulateur », mode Voir), `#ce-soir` (fiches publiées triées par `D.delai`).
+- Build mono-fichier (tools/build.py → dist/) : tout est en ligne, `OPH_LAZY` absent, rien n'attend.
 Liens de campagne : `https://<pages>/?lang=fr#<route>` (ex. le cas vedette).
 
 ## Règles

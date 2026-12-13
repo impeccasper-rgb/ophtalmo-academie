@@ -62,9 +62,9 @@ var HY = {
     return D.title(id);
   },
   href: function (id) { if (/^a5-/.test(id)) return 'a-retine'; if (/^phy-/.test(id)) return 'a-physiologie'; if (/^ex-/.test(id)) { var x = id.slice(3); return ['oct', 'topographie', 'champs-visuels', 'speculaire'].indexOf(x) >= 0 ? 'a-imagerie' : 'a-examen'; } return id; },
-  mod: function (id) { if (/^(a5|phy|ex)-/.test(id)) return 'A'; if (/^r-/.test(id)) return 'D'; if (id === 'b-bases' || /^c-/.test(id) && id !== 'c-bases') return 'B'; return 'C'; },
+  mod: function (id) { if (/^(a5|phy|ex)-/.test(id)) return 'A'; if (id === 'b-bases') return 'B'; if (id === 'c-bases') return 'C'; return Mods.ofId(id) || 'C'; }, // prefixes: MODS in src/core.js ('p-' never matches 'phy-')
   recog: function (rid) { return ((OPH.A && OPH.A.recog) || []).filter(function (r) { return r.id === rid; })[0] || null; },
-  keys: function (mod) { return Object.keys(OPH.hy || {}).filter(function (k) { return !mod || HY.mod(k) === mod; }); },
+  keys: function (mod) { return Object.keys(OPH.hy || {}).filter(function (k) { return (!mod || HY.mod(k) === mod) && Mods.keyOk(k); }); },
   essentials: function (id, title) {
     var h = HY.get(id); if (!h || !h.essentials) return '';
     return '<div class="hy-box"><div class="hy-h"><span class="hy-badge">High yield</span><b>' + U.esc(title || t('hy.title')) + '</b></div><ul class="hy-list">' + h.essentials.map(function (s) { return '<li>' + U.md(s) + '</li>'; }).join('') + '</ul></div>';
@@ -149,15 +149,16 @@ var SRS = {
     if (SRS._all) return SRS._all;
     var out = [];
     OPH.fiches.forEach(function (f) {
+      if (!Mods.ficheOk(f)) return; // modules not live (LIVE_MODULES) and fiches outside ORDER stay out of the review decks
       f.pearls.forEach(function (p, i) { out.push({ id: 'p:' + f.id + ':' + i, deck: 'patron', mod: f.module, ref: f.id, front: p.q, back: p.a }); });
       out.push({ id: 'r:' + f.id, deck: 'drapeaux', mod: f.module, ref: f.id, front: t('srs.redflags', { t: f.title }), list: f.redFlags });
       if (f.mnemonic) out.push({ id: 'm:' + f.id, deck: 'mnemo', mod: f.module, ref: f.id, front: f.mnemonic.title + ' (' + f.title + ')', back: f.mnemonic.text });
     });
     ((OPH.A && OPH.A.recog) || []).forEach(function (r) { if (r.pearl) out.push({ id: 'p:a5-' + r.id, deck: 'patron', mod: 'A', ref: 'a5-' + r.id, front: r.pearl.q, back: r.pearl.a }); });
-    Object.keys(OPH.hy || {}).forEach(function (k) { var h = OPH.hy[k]; if (h.essentials) out.push({ id: 'e:' + k, deck: 'essentiel', mod: HY.mod(k), ref: k, front: t('srs.essential', { t: HY.title(k) }), list: h.essentials }); });
+    Object.keys(OPH.hy || {}).forEach(function (k) { var h = OPH.hy[k]; if (h.essentials && Mods.keyOk(k)) out.push({ id: 'e:' + k, deck: 'essentiel', mod: HY.mod(k), ref: k, front: t('srs.essential', { t: HY.title(k) }), list: h.essentials }); });
     var keyTitle = function (k) { return /^a5-/.test(k) ? HY.title(k) : D.fiche(k) ? D.fiche(k).title : null; };
     Object.keys(OPH.photos || {}).forEach(function (k) {
-      var tt = keyTitle(k); if (!tt) return;
+      var tt = Mods.keyOk(k) && keyTitle(k); if (!tt) return;
       (OPH.photos[k] || []).forEach(function (p) { if (D.cat(p.id)) out.push({ id: 'i:' + k + ':' + p.id, deck: 'images', mod: /^a5-/.test(k) ? 'A' : D.fiche(k).module, ref: k, img: p.id, front: t('srs.whatimg'), hint: p.look, back: '**' + tt + '** : ' + p.caption, list: p.reveal }); });
     });
     var gl = OPH.glossary || {};
@@ -220,7 +221,7 @@ var ImgGame = {
   pool: function (mod) {
     var out = [], byPhoto = {};
     Object.keys(OPH.photos || {}).forEach(function (k) {
-      var m = /^a5-/.test(k) ? 'A' : (D.fiche(k) ? D.fiche(k).module : null); if (!m) return;
+      var m = /^a5-/.test(k) ? 'A' : (D.fiche(k) ? D.fiche(k).module : null); if (!m || !Mods.keyOk(k)) return;
       (OPH.photos[k] || []).forEach(function (p) { (byPhoto[p.id] = byPhoto[p.id] || []).push(k); if (!mod || m === mod) out.push({ key: k, p: p, mod: m }); });
     });
     out.forEach(function (x) { x.keys = byPhoto[x.p.id]; });
@@ -326,7 +327,7 @@ function reviewMeta(where) {
 }
 
 /* ---------- views: réviser hub and game routes ---------- */
-function modSeg(cur) { return '<div class="seg" data-modseg role="radiogroup" aria-label="Module">' + [['', t('modseg.all')], ['A', t('modseg.A')], ['B', t('modseg.B')], ['C', t('modseg.C')]].concat(D.ordered('D').length ? [['D', t('modseg.D')]] : []).map(function (x) { return '<button type="button" data-act="setmod" data-v="' + x[0] + '" aria-pressed="' + (cur === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
+function modSeg(cur) { return '<div class="seg" data-modseg role="radiogroup" aria-label="Module">' + [['', t('modseg.all')], ['A', t('modseg.A')]].concat(Mods.shown().map(function (m) { return [m, t('modseg.' + m)]; })).map(function (x) { return '<button type="button" data-act="setmod" data-v="' + x[0] + '" aria-pressed="' + (cur === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
 Actions['quiz-wrong'] = function () { var mod = Settings.get().mod; Quiz.start(mod ? { modules: [mod], wrong: true } : { wrong: true }, t('rev.wrong')); };
 Actions.setmod = function (el) { Settings.set('mod', el.getAttribute('data-v')); Router.refresh(true); };
 var DAILY = ['patron', 'images', 'drapeaux', 'essentiel'];
@@ -347,7 +348,7 @@ Views.reviser = {
       tile('jeu-images', '◉', t('game.img'), t('rev.img.d'), t('rev.nimg', { n: nImg })) +
       tile('triage', '⚑', t('game.tri'), t('rev.tri.d'), t('rev.nvig', { n: nTri })) +
       tile('associe', '⇄', t('game.match'), t('rev.match.d'), null) +
-      tile('quiz', '✓', t('rev.mcq'), t('rev.mcq.d'), t('rev.nq', { n: OPH.quiz.length })) +
+      tile('quiz', '✓', t('rev.mcq'), t('rev.mcq.d'), t('rev.nq', { n: Prog.qs().length })) +
       tile('cas', '➜', t('rev.cases'), t('rev.cases.d'), t('rev.ncases', { n: OPH.cases.length })) +
       tile('cartes-vocab', 'Aa', t('deck.vocab'), t('rev.vocab.d'), t('rev.nterms', { n: Object.keys(OPH.glossary || {}).length })) +
       '</div></div>';
@@ -402,8 +403,10 @@ document.addEventListener('click', function (ev) {
 Views.progression = {
   title: t('nav.progress'), render: function () {
     var all = Prog.stat(), ac = Prog.acuity(all.mastery), s = Settings.get();
-    var lines = [['A', 'l1', L.modules.A, 'module-a'], ['B', 'l2', L.modules.B, 'module-b'], ['C', 'l3', L.modules.C, 'module-c']].concat(D.ordered('D').length ? [['D', 'l4', L.modules.D, 'module-d']] : []).map(function (l) {
-      var st = Prog.stat(l[0]), a = Prog.acuity(st.mastery), opto = l[0] === 'A' ? 'A' : l[0] === 'B' ? 'B&nbsp;F' : l[0] === 'C' ? 'C&nbsp;P&nbsp;Z' : 'D&nbsp;E&nbsp;F&nbsp;P';
+    // optotype chart: one line per shown module, letters smaller line after line (l1…l8 in src/styles.css)
+    var OPTO = ['A', 'B&nbsp;F', 'C&nbsp;P&nbsp;Z', 'D&nbsp;E&nbsp;F&nbsp;P', 'E&nbsp;F&nbsp;P&nbsp;Z', 'F&nbsp;P&nbsp;Z&nbsp;E&nbsp;D', 'P&nbsp;Z&nbsp;E&nbsp;D&nbsp;F', 'Z&nbsp;E&nbsp;D&nbsp;F&nbsp;P&nbsp;C'];
+    var lines = ['A'].concat(Mods.shown()).map(function (m, i) { return [m, 'l' + Math.min(i + 1, 8), L.modules[m], 'module-' + m.toLowerCase(), OPTO[Math.min(i, 7)]]; }).map(function (l) {
+      var st = Prog.stat(l[0]), a = Prog.acuity(st.mastery), opto = l[4];
       return '<a class="chart-line ' + l[1] + '" href="#' + l[3] + '"><span class="opto">' + opto + '<small>Module ' + l[0] + ' · ' + l[2] + '</small></span><span class="acu">' + a.m + '<br><span class="xs">' + t('prog.line', { a: st.mastered, b: st.shaky, c: st.wrong }) + '</span></span></a>';
     }).join('');
     var c = SRS.counts(Object.keys(SRS.decks), ''), cl = Store.p.cloze || {}, clN = Object.keys(cl).length, clOk = Object.keys(cl).filter(function (k) { return cl[k].ok; }).length;
@@ -429,7 +432,10 @@ Views.progression = {
 };
 
 /* ---------- apprendre hub (all modules, visual) ---------- */
-var COVER = { A: 'OPH-192', B: 'OPH-001', C: 'OPH-131', D: 'IMG3-034' }; // D: openly licensed (CC BY-SA 4.0) retinal detachment // C: a real optic disc photo (not an OCT print under the title)
+// D: openly licensed (CC BY-SA 4.0) retinal detachment; C: a real optic disc photo (not an OCT print under the title); E–H: catalogue id to fill by
+// the module agent (open licence preferred), empty = plain cover
+var COVER = { A: 'OPH-192', B: 'OPH-001', C: 'OPH-131', D: 'IMG3-034', E: '', F: '', G: '', H: '' };
+function coverStyle(m) { return COVER[m] ? 'background-image:url(' + Photo.src(COVER[m]) + ')' : ''; }
 var THUMB_ALIAS = { 'a-physiologie': 'a-gonioscopie', 'a-examen': 'a-lampe', 'a-imagerie': 'a-oct', 'a-retine': 'a5-retinopathie-diabetique' };
 function thumbFor(key) {
   // real photo first (fiche photos, alias, a photo question on this topic), then the fiche's own schematic; never an empty tile
@@ -446,9 +452,10 @@ Views.apprendre = {
     var row = function (id, n, title, sub) { var dot = Prog.ficheDone(id) ? 'done' : (Prog.ficheSeen(id) ? 'seen' : ''); return '<a class="lrow" href="#' + id + '"><span class="lthumb">' + thumbFor(id) + '</span><span class="stack" style="gap:2px;min-width:0"><span class="xs mono muted">' + n + '</span><b>' + U.esc(title) + '</b>' + (sub ? '<span class="xs muted">' + U.esc(sub) + '</span>' : '') + '</span>' + Prog.dot(dot) + '</a>'; };
     var A = A_SECTIONS.map(function (s) { return row(s.id, s.n, s.title, s.blurb); }).join('');
     var mod = function (m) { var cap = CAPS[m]; return (cap ? row(cap, m + '0', t('nav.foundations'), t('learn.first')) : '') + D.ordered(m).map(function (f, i) { return row(f.id, m + (i + 1), I18N.title(f), ''); }).join(''); };
-    var col = function (m, title, html) { var s = Prog.stat(m); return '<section class="lcol"><div class="lcover" style="background-image:url(' + Photo.src(COVER[m]) + ')"><span class="eyebrow">Module ' + m + '</span><b>' + title + '</b><span class="xs">' + t('learn.mastered', { a: s.mastered, b: s.total }) + '</span></div><div class="stack" style="gap:6px">' + html + '</div></section>'; };
+    var col = function (m, title, html) { var s = Prog.stat(m); return '<section class="lcol"><div class="lcover" style="' + coverStyle(m) + '"><span class="eyebrow">Module ' + m + '</span><b>' + title + '</b><span class="xs">' + t('learn.mastered', { a: s.mastered, b: s.total }) + '</span></div><div class="stack" style="gap:6px">' + html + '</div></section>'; };
     return '<div class="page">' + crumbs([[t('nav.home'), 'accueil'], [t('nav.learn'), null]]) + '<div class="phead"><div class="eyebrow">' + t('learn.eyebrow') + '</div><h1>' + t('learn.h1') + '</h1><p class="muted">' + t('learn.lead') + '</p>' + depthSeg() + '</div>' +
-      (Views.investigations ? '<a class="card link inv-banner" href="#investigations"><span class="eyebrow">' + t('brand.method') + '</span><h3>' + t('nav.inv') + '</h3><span class="small muted">' + t('learn.inv.d') + '</span></a>' : '') + '<div class="lgrid">' + col('A', L.modules.A, A) + col('B', L.modules.B, mod('B')) + col('C', L.modules.C, mod('C')) + (D.ordered('D').length ? col('D', L.modules.D, mod('D')) : '') + '</div></div>';
+      (Views.investigations ? '<a class="card link inv-banner" href="#investigations"><span class="eyebrow">' + t('brand.method') + '</span><h3>' + t('nav.inv') + '</h3><span class="small muted">' + t('learn.inv.d') + '</span></a>' : '') +
+      (Views['ce-soir'] ? '<a class="labo-all" href="#ce-soir">' + (I18N.lang === 'en' ? 'Tonight or Monday? Topics by referral delay →' : 'Ce soir ou lundi ? Les fiches par délai de référence →') + '</a>' : '') + '<div class="lgrid">' + col('A', L.modules.A, A) + Mods.shown().map(function (m) { return col(m, L.modules[m], mod(m)); }).join('') + '</div></div>';
   }
 };
 
@@ -485,10 +492,12 @@ var Streak = {
 };
 var Daily = {
   pool: function () {
-    var out = [];
-    ((window.OPH && OPH.invPractice) || []).forEach(function (p) { if (p && p.options && p.options.length > 1) out.push({ kind: 'inv', id: p.id, item: p }); });
-    SRS.all().forEach(function (c) { if (c.deck === 'images' && c.img) out.push({ kind: 'card', id: c.id, card: c }); });
-    return out.sort(function (a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
+    // openly licensed images only (CC0, public domain, CC BY, CC BY-SA: catalogue lc = 'open') or own schematics; never a module loaded on
+    // demand (the image of the day must not change once it arrives); everything as before if nothing qualifies
+    var out = [], all = [], open = function (id) { var e = id && D.cat(id); return !!(e && e.lc === 'open'); };
+    ((window.OPH && OPH.invPractice) || []).forEach(function (p) { if (!p || !p.options || p.options.length < 2) return; var x = { kind: 'inv', id: p.id, item: p }, m = OPH.invMedia && OPH.invMedia[p.media]; all.push(x); if (!(m && m.kind === 'photo') || open(m.photo)) out.push(x); });
+    SRS.all().forEach(function (c) { if (c.deck !== 'images' || !c.img || (window.Lazy && Lazy.isLazy(c.mod))) return; var x = { kind: 'card', id: c.id, card: c }; all.push(x); if (open(c.img)) out.push(x); });
+    return (out.length ? out : all).sort(function (a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
   },
   today: function () { var p = Daily.pool(); return p.length ? p[U.hash('ocelle-' + Streak.iso()) % p.length] : null; },
   photoOf: function (d) {

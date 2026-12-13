@@ -1,0 +1,893 @@
+// English overlay for module F (neuro-ophthalmology): fiches, high-yield layer, photos, quiz.
+// Same keys as the French sources (data/fiches-neuro.js, data/hy-neuro.js, data/ext-neuro.js, data/quiz-f.js); arrays replace the French ones.
+var G = (typeof window !== 'undefined') ? window : globalThis;
+G.OPH_EN = G.OPH_EN || {};
+
+G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
+"n-oedeme-papillaire": {
+ title: "Papilledema and raised intracranial pressure",
+ oneLiner: "Two swollen discs: raised intracranial pressure until proven otherwise; blood pressure, then brain imaging the same day.",
+ definition: "Raised intracranial pressure swells both optic discs. A mass or cerebral venous sinus thrombosis must be ruled out the same day.",
+ anatomy: { text: "The optic nerve is bathed in cerebrospinal fluid (CSF): its sheath extends the meninges to the back of the globe. When CSF pressure rises, it compresses the nerve and blocks transport along the axons at the lamina cribrosa: the disc swells. Strictly speaking, papilledema is this swelling caused by raised intracranial pressure." },
+ causal: {
+  title: "From CSF pressure to a swollen disc",
+  steps: [
+   { label: "Raised intracranial pressure", detail: "Mass, cerebral venous sinus thrombosis, hydrocephalus, meningitis; otherwise idiopathic intracranial hypertension (IIH).", kind: "cause" },
+   { label: "Nerve sheath under pressure", detail: "Pressurised CSF distends the optic nerve sheath up to the globe.", kind: "mecanisme" },
+   { label: "Axonal transport blocked", detail: "At the lamina cribrosa, flow along the axons stops: the fibres swell.", kind: "mecanisme" },
+   { label: "Both discs swollen", detail: "Blurred margins, vessels veiled at the margin, flame hemorrhages; acuity stays normal for a long time.", kind: "signe" },
+   { label: "Optic atrophy", detail: "Untreated, the axons die: the field constricts, then central vision drops.", kind: "complication" }
+  ],
+  levers: [
+   { at: 0, label: "Imaging the same day", detail: "MRI with venography (otherwise CT with venography), before any lumbar puncture: mass, thrombosis, hydrocephalus." },
+   { at: 1, label: "Lumbar puncture next", detail: "Opening pressure in the lateral decubitus position and CSF analysis, only after imaging." },
+   { at: 4, label: "Protect the nerve", detail: "IIH: weight loss and acetazolamide; rapid visual loss: urgent surgery." }
+  ]
+ },
+ risk: [
+  "IIH: woman of childbearing age, obesity or recent weight gain",
+  "Drugs: tetracyclines (minocycline, doxycycline), isotretinoin and vitamin A, lithium, corticosteroid withdrawal",
+  "Cerebral venous sinus thrombosis: pregnancy, postpartum, hormonal contraception, thrombophilia",
+  "Brain tumour, hydrocephalus, meningitis"
+ ],
+ presentation: [
+  "Headache, worse lying down or on waking, nausea",
+  "Transient visual obscurations: vision blacks out for a few seconds on standing up or bending over",
+  "Pulsatile tinnitus (a \"whooshing\" in the ear)",
+  "Horizontal diplopia (sixth nerve palsy, abducens)",
+  "Acuity often normal early on"
+ ],
+ exam: {
+  signs: [
+   { sign: "Both discs swollen, vessels veiled at the margin", why: "The most reliable sign of true swelling: swollen fibres hide the vessels crossing the margin." },
+   { sign: "Flame hemorrhages, cotton-wool spots, engorged veins", why: "Active swelling; absent in the pseudo-swelling of drusen." },
+   { sign: "Spontaneous venous pulsation", why: "If present, raised pressure is unlikely; absent in 10 to 20% of normal people." },
+   { sign: "Enlarged blind spot on the visual field", why: "The first defect; then peripheral constriction, often inferonasal." },
+   { sign: "Limited abduction (sixth nerve palsy)", why: "A false localising sign: it reflects the pressure, not the site of the cause." }
+  ],
+  tests: [
+   { test: "Blood pressure", when: "Immediately, in front of two swollen discs", read: "180/120 mm Hg or more: hypertensive emergency, not raised intracranial pressure." },
+   { test: "Brain MRI with venography (otherwise CT with venography)", when: "The same day, in the emergency department", read: "Mass, hydrocephalus, thrombosis; IIH: empty sella, distended sheaths, narrowed transverse sinuses." },
+   { test: "Lumbar puncture", when: "After imaging, if it showed no mass", read: "Opening pressure of at least 25 cm of water in adults (28 in children) with normal CSF: IIH." },
+   { test: "Automated visual field, OCT of the disc", when: "At diagnosis, then at every visit", read: "They measure severity and guide treatment; acuity drops too late to serve as an alarm." },
+   { test: "B-scan, autofluorescence, OCT", when: "If pseudo-swelling (drusen) is possible", read: "Calcified drusen: highly echogenic, still visible at low gain." }
+  ]
+ },
+ ddx: [
+  { dx: "Optic disc drusen (pseudo-papilledema)", clue: "Lumpy disc, sharp vessels, no hemorrhage; confirmed on B-scan or autofluorescence." },
+  { dx: "Anterior ischemic optic neuropathy", clue: "One eye, sudden visual loss, RAPD: see the NAION fiche." },
+  { dx: "Optic neuritis with a swollen disc", clue: "One eye, pain on eye movement, RAPD, washed-out colours." },
+  { dx: "Malignant hypertensive retinopathy", clue: "Very high blood pressure, exudates, cotton-wool spots: hypertensive emergency." },
+  { dx: "Small crowded disc (hyperopia)", clue: "Stable congenital appearance, sharp vessels, no sign of active swelling." }
+ ],
+ redFlags: [
+  "Two swollen discs: blood pressure, then brain imaging immediately",
+  "Headache with vomiting, fever or a neurological deficit: emergency, immediately",
+  "Vision or visual field dropping: risk of blindness, neuro-ophthalmology immediately"
+ ],
+ cat: {
+  vignette: "Woman, 28, BMI 36: morning headaches for a month, vision blacking out on standing. Both discs swollen.",
+  algo: [
+   { q: "Vessels veiled at the disc margins?", yes: "", yesGo: 1, no: "Possible pseudo-swelling: confirm drusen (B-scan)." },
+   { q: "Blood pressure 180/120 mm Hg or more?", yes: { t: "Hypertensive emergency: emergency department immediately.", urgent: true }, no: { t: "Brain imaging the same day, before any puncture.", urgent: true }, noGo: 2 },
+   { q: "Mass, thrombosis or hydrocephalus?", yes: { t: "Treat the cause: neurosurgery or anticoagulation.", urgent: true }, no: "Lumbar puncture: opening pressure, CSF.", noGo: 3 },
+   { q: "Pressure ≥ 25 cm of water, normal CSF?", yes: "IIH: weight loss, acetazolamide.", yesGo: 4, no: "Look for another cause: neuro-ophthalmology." },
+   { q: "Vision or field dropping fast?", yes: { t: "Fulminant form: urgent surgery.", urgent: true }, no: "Close follow-up: visual field and OCT." }
+  ],
+  phases: [
+   { phase: "medical", items: ["IIH: weight loss of 5 to 10%; acetazolamide 500 mg twice daily, increased as tolerated (up to 4 g/day in the IIHTT trial)", "Stop the culprit drug (tetracycline, isotretinoin, vitamin A)", "Cerebral venous sinus thrombosis: anticoagulation, with neurology"] },
+   { phase: "chirurgie", items: ["Rapid visual loss or loss despite treatment: CSF shunt, optic nerve sheath fenestration or venous sinus stenting"] },
+   { phase: "suivi", items: ["Visual field and OCT at every visit; acuity drops late", "Pregnancy: acetazolamide is discussed with obstetrics; weight loss is deferred"] }
+  ],
+  local: "In Quebec, the optometrist or physician who sees two swollen discs sends the patient to a hospital emergency department the same day, for imaging. Neuro-ophthalmology is mostly found in university centres."
+ },
+ treatments: [
+  { name: "Weight loss", how: "Loss of 5 to 10% of body weight: supervised programme, sometimes bariatric surgery.", why: "IIH with excess weight: acts on the cause.", pros: "Can lead to remission.", cons: "Slow: on its own, it does not protect threatened vision.", cx: "Relapse if the weight comes back." },
+  { name: "Acetazolamide", how: "Carbonic anhydrase inhibitor: less CSF is produced. 500 mg twice daily to start, increased as tolerated.", why: "IIH with visual involvement.", pros: "With weight loss, improves the visual field (IIHTT trial).", cons: "Tingling, fatigue, metallic taste of fizzy drinks.", cx: "Kidney stones, metabolic acidosis.", pitfall: "Never replaces imaging: it treats proven IIH." },
+  { name: "Surgery: shunt, fenestration, venous stent", how: "CSF shunt, optic nerve sheath fenestration or stenting of a narrowed transverse sinus.", why: "Rapid visual loss (fulminant form) or loss that progresses despite treatment.", pros: "Protects vision quickly.", cons: "Specialised-centre procedures.", cx: "Shunt blockage or infection; stent thrombosis." }
+ ],
+ pearls: [
+  { q: "Acuity 6/6 (20/20) and two swollen discs: do you reassure?", a: "No. In raised intracranial pressure, acuity stays normal until late; loss starts in the periphery (enlarged blind spot, inferonasal field). The visual field and OCT measure severity." },
+  { q: "Why imaging before the lumbar puncture?", a: "Removing CSF in front of a mass or obstructive hydrocephalus can cause brain herniation. Imaging also looks for cerebral venous sinus thrombosis, which is treated with anticoagulation." },
+  { q: "Horizontal diplopia with raised pressure: is the lesion in the brainstem?", a: "Not necessarily. The sixth nerve has a long course and is stretched when pressure rises: a false localising sign that resolves when the pressure falls." }
+ ],
+ mnemonic: { title: "Two swollen discs: \"BP, scan, tap\"", text: "**BP** first (malignant hypertension), **scan** the same day (mass, thrombosis), **tap** (lumbar puncture) only afterwards." },
+ treatment: {
+  first: [
+   "**You**: blood pressure, acuity, confrontation fields, eye movements; ask about headache, obscurations, pulsatile tinnitus. Imaging the same day, never a lumbar puncture first.",
+   "**Neurology and ophthalmology**: lumbar puncture after imaging; IIH: weight loss, acetazolamide, visual field follow-up."
+  ],
+  refer: "Refer to the emergency department: immediately, for brain imaging that looks for a mass or thrombosis before any lumbar puncture; neuro-ophthalmology then follows the vision.",
+  pitfall: [
+   "**Lumbar puncture before imaging**: risk of herniation if there is a mass.",
+   "**Normal acuity** taken as a good sign: the visual field drops first, silently."
+  ],
+  qc: ["The optometrist or physician sends the patient to the emergency department the same day, not to an outpatient clinic."]
+ }
+},
+"n-noia": {
+ title: "Anterior ischemic optic neuropathy (AION)",
+ oneLiner: "Sudden painless visual loss with a swollen disc: from age 50, ESR, CRP and platelets, then corticosteroids the same day if arteritis is suspected.",
+ definition: "An infarct of the optic nerve head swells the disc and cuts off vision in one eye. From age 50, giant cell arteritis is the cause to rule out first.",
+ anatomy: { text: "The optic nerve head is supplied by the short posterior ciliary arteries, branches of the ophthalmic artery, not by the central retinal artery. A small crowded disc with no cup (the \"disc at risk\") packs the fibres into a narrow canal: ischemic swelling compresses itself there. In giant cell arteritis (GCA), inflammation blocks these ciliary arteries." },
+ causal: {
+  title: "From a crowded disc to an eye that no longer sees",
+  steps: [
+   { label: "Small crowded disc", detail: "Fibres packed into a narrow canal: the substrate of the non-arteritic form.", kind: "cause" },
+   { label: "Perfusion drops", detail: "Nocturnal hypotension, sleep apnea, diabetes; in GCA, ciliary arteries blocked by inflammation.", kind: "mecanisme" },
+   { label: "Infarct, swollen disc", detail: "The nerve swells, often in one sector; the swelling compresses neighbouring fibres.", kind: "mecanisme" },
+   { label: "Altitudinal field loss, RAPD", detail: "Half of the field lost, usually the lower half, often on waking; RAPD on the affected side.", kind: "signe" },
+   { label: "GCA: the fellow eye at risk", detail: "Without corticosteroids, arteritis can reach the other eye within days.", kind: "complication" }
+  ],
+  levers: [
+   { at: 4, label: "Corticosteroids the same day", detail: "Suspected GCA: ESR, CRP and platelets drawn, then corticosteroids without waiting for the biopsy." },
+   { at: 1, label: "Vascular risk factors", detail: "Non-arteritic form: screen for sleep apnea, control diabetes and blood pressure." },
+   { at: 2, label: "No proven treatment", detail: "Non-arteritic form: neither nerve surgery nor corticosteroids have been shown to restore vision." }
+  ]
+ },
+ risk: [
+  "GCA: age 50 or over (especially over 70), female sex, polymyalgia rheumatica",
+  "Non-arteritic form: small crowded disc, hypertension, diabetes, sleep apnea",
+  "Hypotension (nocturnal, surgery, blood loss); amiodarone, PDE5 inhibitors",
+  "Semaglutide: very rare adverse effect recognised by the European Medicines Agency (2025)"
+ ],
+ presentation: [
+  "Sudden, painless loss of vision in one eye, often on waking",
+  "Half of the field lost, most often the lower half",
+  "GCA: temporal headache, jaw pain when chewing, scalp tenderness, fever, weight loss, shoulder pain",
+  "GCA: vision dimming for a few minutes (amaurosis fugax) or diplopia before the loss"
+ ],
+ exam: {
+  signs: [
+   { sign: "RAPD on the affected side", why: "Optic nerve involvement, confirmed at the bedside without instruments." },
+   { sign: "Sectoral disc swelling, flame hemorrhage", why: "The usual look of the non-arteritic form: rather hyperemic swelling." },
+   { sign: "Pale swollen disc, \"chalk-white\"", why: "Strongly suggests GCA: corticosteroids the same day." },
+   { sign: "Fellow disc small, with no cup", why: "The substrate of the non-arteritic form; if it is missing after 50, think even more of GCA." },
+   { sign: "Hard, tender, pulseless temporal artery", why: "GCA; a normal artery does not rule it out." }
+  ],
+  tests: [
+   { test: "ESR, CRP, blood count (platelets)", when: "Immediately, from age 50", read: "Raised, or high platelets: GCA likely; a normal ESR does not exclude it." },
+   { test: "Temporal artery biopsy (or ultrasound: halo sign)", when: "Within 2 weeks of starting corticosteroids", read: "Granulomatous arteritis; a negative biopsy does not rule out highly probable GCA." },
+   { test: "Automated visual field", when: "At diagnosis, by the ophthalmologist", read: "Altitudinal or arcuate defect; the baseline for follow-up." },
+   { test: "Orbital MRI with gadolinium", when: "Atypical picture: pain, young age, worsening after 2 weeks", read: "Looks for neuritis, compression or infiltration of the nerve." }
+  ]
+ },
+ ddx: [
+  { dx: "Optic neuritis", clue: "Younger, pain on eye movement, recovery over a few weeks." },
+  { dx: "Central retinal artery occlusion", clue: "White retina, cherry-red spot; the same GCA emergency: see the CRAO fiche." },
+  { dx: "Papilledema (raised intracranial pressure)", clue: "Both discs swollen, acuity preserved: see the papilledema fiche." },
+  { dx: "Compressive optic neuropathy", clue: "Slow, progressive loss, disc often normal then pale: imaging." }
+ ],
+ redFlags: [
+  "Age 50 or over: ESR, CRP, platelets immediately; corticosteroids as soon as GCA is suspected",
+  "Pale swollen disc, headache, jaw pain: GCA until proven otherwise",
+  "Sudden loss of vision in one eye: ophthalmologist immediately"
+ ],
+ cat: {
+  vignette: "Woman, 76: vision in the right eye lost on waking; temporal headache and pain when chewing for 3 weeks.",
+  algo: [
+   { q: "Visual loss in one eye, swollen disc?", yes: "", yesGo: 1, no: "Normal disc: look for neuritis, CRAO or compression." },
+   { q: "Age 50 or over?", yes: { t: "ESR, CRP, platelets immediately.", urgent: true }, yesGo: 2, no: "Younger: optic neuritis first; MRI." },
+   { q: "GCA symptoms, pale disc or raised ESR/CRP?", yes: { t: "GCA: IV methylprednisolone, then prednisone; biopsy within 2 weeks.", urgent: true }, no: "Probable non-arteritic AION.", noGo: 3 },
+   { q: "Apnea, diabetes or hypertension poorly controlled?", yes: "Treat with the family doctor; screen for sleep apnea.", no: "Follow-up: visual field, fellow eye." }
+  ],
+  phases: [
+   { phase: "medical", items: ["Age 50 or over: ESR, CRP, platelets; GCA with visual loss: IV methylprednisolone 250–1000 mg/day for up to 3 days, then prednisone 40–60 mg/day (EULAR 2018)", "Non-arteritic form: no treatment has been shown to restore vision; screen for sleep apnea, control diabetes and blood pressure"] },
+   { phase: "suivi", items: ["GCA: rheumatology; corticosteroids tapered over months, bone protection; tocilizumab to spare corticosteroids", "Non-arteritic form: about 4 patients in 10 regain at least 3 lines within 6 months; the fellow eye is affected in about 15% within 5 years"] }
+  ],
+  local: "In Quebec, ESR, CRP and a blood count are ordered in the emergency department the same day. Temporal artery biopsy is done by a surgical service, depending on the hospital; it never delays corticosteroids."
+ },
+ treatments: [
+  { name: "High-dose corticosteroids (GCA)", how: "IV methylprednisolone 250–1000 mg/day for up to 3 days if vision is lost, then prednisone 40–60 mg/day, tapered over months.", why: "Suspected or proven GCA.", pros: "Protects the fellow eye.", cons: "Blood sugar, mood, sleep, infections.", cx: "Osteoporosis, diabetes, cataract, steroid-induced glaucoma.", pitfall: "Waiting for the biopsy before starting." },
+  { name: "Tocilizumab (GCA)", how: "Weekly subcutaneous anti-IL-6, prescribed by rheumatology.", why: "GCA: spare corticosteroids, prevent relapses.", pros: "More sustained remissions, less corticosteroid (GiACTA trial).", cons: "Cost; masks CRP during follow-up.", cx: "Infections; bowel perforation, rare." },
+  { name: "Vascular care (non-arteritic form)", how: "Screen for and treat sleep apnea; control diabetes and blood pressure, with the family doctor.", why: "Non-arteritic AION.", pros: "Reduces risk factors, perhaps for the fellow eye.", cons: "Does not restore lost vision.", cx: "Hypotension if blood pressure is lowered too far, especially in the evening." }
+ ],
+ pearls: [
+  { q: "Why corticosteroids before the biopsy?", a: "Untreated, GCA can reach the fellow eye within days. The biopsy remains interpretable for several weeks after corticosteroids are started: it is done within 2 weeks." },
+  { q: "Normal ESR at 78 with jaw pain when chewing: do you rule out GCA?", a: "No. A minority of patients with GCA have a normal ESR; CRP is more sensitive and the symptoms come first. Jaw claudication and a pale swollen disc: corticosteroids the same day." },
+  { q: "Why look at the fellow disc?", a: "A small crowded disc with no cup is the substrate of the non-arteritic form. If it is missing in a patient over 50, GCA becomes even more likely." }
+ ],
+ mnemonic: { title: "AION after 50: \"Blood, steroids, biopsy\"", text: "**Blood** (ESR, CRP, platelets) the same day, **steroids** as soon as GCA is suspected, **biopsy** within 2 weeks: never the other way round." },
+ treatment: {
+  first: [
+   "**You, now**: acuity, RAPD, GCA symptoms; from age 50, ESR, CRP, platelets the same day. Suspected GCA: corticosteroids without waiting.",
+   "**Ophthalmologist and rheumatology**: GCA with visual loss: IV methylprednisolone first, then prednisone; temporal artery biopsy or ultrasound."
+  ],
+  refer: "Refer to ophthalmology: immediately, because from age 50 GCA must be treated before it reaches the fellow eye.",
+  pitfall: [
+   "**Corticosteroids delayed** until the biopsy when GCA is suspected: the fellow eye can be lost.",
+   "**A normal ESR** taken as ruling it out: CRP, platelets and symptoms count just as much."
+  ],
+  qc: ["Temporal artery biopsy within 2 weeks of starting corticosteroids."]
+ }
+},
+"n-paralysies": {
+ title: "Third, fourth and sixth nerve palsies",
+ oneLiner: "Ptosis and a dilated pupil with diplopia: aneurysm until proven otherwise, CT angiography the same day. Fourth: head tilt; sixth: look for raised pressure.",
+ definition: "A palsy of a nerve to the eye muscles causes double vision. Third nerve palsy with a dilated pupil: aneurysm until proven otherwise.",
+ compare: {
+  title: "Primary gaze: normal or palsy?",
+  normal: { caption: "Normal primary gaze" },
+  patho: { caption: "Right eye to compare",
+   reveal: [
+    "Right upper lid drooping (ptosis): the levator is paralysed.",
+    "Right eye down and out: only the lateral rectus (sixth) and the superior oblique (fourth) still pull.",
+    "Dilated right pupil: the third nerve is compressed; aneurysm until proven otherwise, CT angiography the same day."
+   ] }
+ },
+ anatomy: { text: "The third nerve (oculomotor) drives four eye muscles, the lid levator and, through fibres running on its surface, pupil constriction. It passes close to the posterior communicating artery, where aneurysms arise. The fourth nerve (trochlear) drives the superior oblique, which depresses the eye when it is turned in. The sixth nerve (abducens) drives the lateral rectus, which turns the eye out; its long course along the skull base makes it sensitive to raised intracranial pressure." },
+ causal: {
+  title: "From nerve to diplopia",
+  steps: [
+   { label: "Pupil fibres on the surface", detail: "In the third nerve, the fibres that constrict the pupil run at the periphery of the nerve.", kind: "cause" },
+   { label: "Aneurysm: dilated pupil", detail: "A posterior communicating artery aneurysm compresses the nerve from outside: the pupil dilates early.", kind: "mecanisme" },
+   { label: "Diabetes: pupil spared", detail: "Small-vessel ischemia hits the core of the nerve and often spares the pupil; vascular imaging is still the rule.", kind: "mecanisme" },
+   { label: "Fourth: higher eye, head tilt", detail: "Vertical diplopia, worse looking down and to the opposite side; the head tilts to the healthy side.", kind: "signe" },
+   { label: "Sixth: no abduction, think pressure", detail: "Esotropia worse at distance and towards the affected side; a sixth nerve palsy can reflect raised pressure.", kind: "signe" }
+  ],
+  levers: [
+   { at: 1, label: "CT angiography same day", detail: "Any recent third nerve palsy: CT or MR angiography the same day, immediately if the pupil is involved or there is headache; then neurosurgery or coiling." },
+   { at: 2, label: "Vascular risk, MRI", detail: "Isolated fourth or sixth nerve palsy in a vascular patient: blood sugar, blood pressure, MRI; recovery expected within 3 months." },
+   { at: 4, label: "Fundus for a sixth", detail: "Look for papilledema: a sixth nerve palsy can be the first sign of raised intracranial pressure." }
+  ]
+ },
+ risk: [
+  "Aneurysm: headache, smoking, hypertension, polycystic kidney disease, family history",
+  "Microvascular disease: age 50 or over, diabetes, hypertension, dyslipidemia",
+  "Head trauma, even minor: the fourth nerve is the most vulnerable",
+  "Raised intracranial pressure, tumour, inflammation, infection; after 50, giant cell arteritis"
+ ],
+ presentation: [
+  "Binocular diplopia: it goes away when one eye is covered",
+  "Third: drooping lid, eye down and out, sometimes a dilated pupil and headache",
+  "Fourth: vertical or oblique diplopia, worse when reading or going downstairs; head tilt",
+  "Sixth: horizontal diplopia, worse at distance and towards the affected side"
+ ],
+ exam: {
+  signs: [
+   { sign: "Dilated, poorly reactive pupil on the side of the third nerve palsy", why: "Compression: aneurysm until proven otherwise, CT angiography immediately." },
+   { sign: "Ptosis, eye down and out, limited adduction and elevation", why: "Any recent third nerve palsy, even with a normal pupil: vascular imaging the same day." },
+   { sign: "Hypertropia increasing in opposite gaze and with head tilt to the same side", why: "Fourth nerve palsy (Parks-Bielschowsky three-step test)." },
+   { sign: "Limited abduction, esotropia worse at distance", why: "Sixth nerve palsy; look at the fundus for papilledema." },
+   { sign: "Several nerves involved, variable ptosis", why: "Cavernous sinus or orbital apex; variable ptosis: myasthenia gravis." }
+  ],
+  tests: [
+   { test: "Brain CT angiography (or MR angiography)", when: "Any recent third nerve palsy: the same day; immediately if the pupil is involved or there is headache", read: "Posterior communicating artery aneurysm: emergency neurosurgery or coiling." },
+   { test: "Brain MRI with gadolinium", when: "Palsy without a clear cause, young patient, several nerves, worsening", read: "Tumour, inflammation, demyelination, cavernous sinus disease." },
+   { test: "Blood sugar, HbA1c, blood pressure; from age 50, ESR and CRP", when: "The same day", read: "Microvascular risk; GCA can also cause diplopia." },
+   { test: "Fundus exam", when: "For every sixth nerve palsy", read: "Papilledema: raised intracranial pressure, imaging the same day." }
+  ]
+ },
+ ddx: [
+  { dx: "Myasthenia gravis", clue: "Ptosis and diplopia that vary during the day; the pupil is always normal." },
+  { dx: "Thyroid eye disease", clue: "A thickened, stiff muscle (often the inferior rectus), lid retraction, proptosis." },
+  { dx: "Old strabismus decompensating", clue: "Old photos with a head tilt (congenital fourth nerve palsy), large vertical fusional amplitude." },
+  { dx: "Orbital floor fracture", clue: "Trauma, limited elevation, numb cheek: Emergencies module." },
+  { dx: "Monocular diplopia", clue: "Persists when the other eye is covered: an optical cause (cataract, astigmatism, dry eye)." }
+ ],
+ redFlags: [
+  "Any recent third nerve palsy: CT or MR angiography the same day; immediately if the pupil is dilated or there is headache",
+  "Several nerves involved, a neurological deficit or papilledema: imaging immediately",
+  "Age 50 or over, headache or jaw pain: ESR, CRP, platelets (GCA)"
+ ],
+ cat: {
+  vignette: "Woman, 52: severe headache since yesterday, right lid drooping, double vision. Right pupil dilated.",
+  algo: [
+   { q: "Diplopia gone with one eye covered?", yes: "", yesGo: 1, no: "Monocular diplopia: optical cause, routine exam." },
+   { q: "Ptosis or eye down and out?", yes: "", yesGo: 2, no: "", noGo: 3 },
+   { q: "Pupil involved or headache?", yes: { t: "Possible aneurysm: CT angiography immediately.", urgent: true }, no: { t: "Any recent third nerve palsy: CT or MR angiography the same day.", urgent: true } },
+   { q: "Several nerves, neurological deficit, papilledema?", yes: { t: "Brain imaging immediately.", urgent: true }, no: "", noGo: 4 },
+   { q: "Age 50 or over, diabetes or hypertension?", yes: "Isolated fourth or sixth: ESR, CRP, MRI; recovery expected within 3 months.", no: "Younger, no risk factors: prompt brain MRI." }
+  ],
+  phases: [
+   { phase: "medical", items: ["Aneurysm: coiling or clipping in neurosurgery, as an emergency", "Microvascular: blood sugar, blood pressure, lipids; aspirin according to cardiovascular risk", "Diplopia: cover one eye (patch, frosted lens) while waiting for recovery"] },
+   { phase: "chirurgie", items: ["Diplopia stable for 6 months: prisms, botulinum toxin or strabismus surgery"] },
+   { phase: "suivi", items: ["Review progress; no recovery at 3 months, a new sign or worsening: MRI"] }
+  ],
+  local: "In Quebec, CT angiography is available in the emergency department of most hospitals; vascular neurosurgery is concentrated in tertiary centres, often after transfer."
+ },
+ treatments: [
+  { name: "Aneurysm treatment", how: "Endovascular coiling or surgical clipping.", why: "Third nerve palsy from a posterior communicating artery aneurysm.", pros: "Prevents rupture; the third nerve often partly recovers.", cons: "Neurosurgical centre, often after transfer.", cx: "Stroke, rupture during the procedure." },
+  { name: "Microvascular care", how: "Control blood sugar, blood pressure and lipids; cover one eye for diplopia; review progress.", why: "Isolated palsy in a vascular patient, imaging showing no other cause.", pros: "Spontaneous recovery, usually within 3 months.", cons: "Bothersome diplopia for weeks.", cx: "No recovery at 3 months: look for another cause." },
+  { name: "Prisms, botulinum toxin, surgery", how: "Prisms on the glasses; toxin into the opposing muscle; muscle surgery once the deviation has been stable for 6 months.", why: "Persistent diplopia.", pros: "Restores single vision in primary gaze.", cons: "The field of single vision remains limited.", cx: "Overcorrection, residual diplopia." }
+ ],
+ pearls: [
+  { q: "Why does the pupil matter in a third nerve palsy?", a: "The fibres that constrict the pupil run on the surface of the nerve. An aneurysm compressing from outside hits them early; diabetic ischemia hits the core and often spares them. But a normal pupil is not enough: any recent third nerve palsy needs vascular imaging the same day." },
+  { q: "Right hypertropia increasing on left gaze and right head tilt: which nerve?", a: "The right fourth nerve (right superior oblique). The patient tilts the head to the left, the healthy side, to keep single vision." },
+  { q: "Sixth nerve palsy in a young woman with headaches: first exam?", a: "The fundus. Papilledema points to raised intracranial pressure; the sixth nerve palsy is then a false localising sign. Imaging the same day." }
+ ],
+ mnemonic: { title: "Diplopia: \"Pupil, Pose, Papilla\"", text: "**Pupil** dilated: aneurysm; head **pose**: fourth; **papilla** with a sixth: raised pressure." },
+ treatment: {
+  first: [
+   "**You**: cover one eye (binocular diplopia?), pupils, lids, eye movements, fundus; from age 50, ESR and CRP. Any recent third nerve palsy: CT angiography the same day, immediately if the pupil is involved.",
+   "**Emergency, neurology, ophthalmology**: CT angiography or MRI depending on the picture; patch or prism for the diplopia."
+  ],
+  refer: "Refer to the emergency department: immediately for a third nerve palsy with pupil involvement, headache or several nerves, because an aneurysm can rupture; any other recent third nerve palsy, the same day for CT angiography. Isolated fourth or sixth nerve palsy in a vascular patient: within 24 h to ophthalmology.",
+  pitfall: [
+   "**A normal pupil** taken as a guarantee: a pupil-sparing third nerve palsy, especially a partial one, can hide an aneurysm.",
+   "**Sixth nerve palsy** without a fundus exam: the papilledema of raised pressure goes unnoticed."
+  ],
+  qc: ["Vascular neurosurgery is in tertiary centres: call before transferring."]
+ }
+},
+"n-nevrite": {
+ title: "Optic neuritis",
+ oneLiner: "Vision dropping in one eye over a few days, pain on eye movement, RAPD and washed-out red: MRI, then look for the signs of an atypical form.",
+ definition: "Inflammation of the optic nerve lowers vision in one eye over a few days, with pain on eye movement. It can reveal multiple sclerosis.",
+ compare: {
+  title: "Light swung from the left eye to the right eye",
+  normal: { caption: "Normal response" },
+  patho: { caption: "Response to compare",
+   reveal: [
+    "The light reaches the right eye and both pupils dilate instead of staying small.",
+    "This is a right RAPD: the right optic nerve carries less light.",
+    "Both pupils stay equal: the pathway that constricts them (the third nerve) is intact."
+   ] }
+ },
+ anatomy: { text: "The optic nerve carries about 1.2 million axons, wrapped in myelin behind the lamina cribrosa. In optic neuritis, inflammation demyelinates the nerve: conduction slows, then blocks. Most often the lesion lies behind the eye (retrobulbar) and the disc looks normal. The macular fibres, numerous and thin, suffer most: central vision and colours. The RAPD is explained in the Pupils capsule of module A." },
+ causal: {
+  title: "From inflammation to an eye that sees grey",
+  steps: [
+   { label: "Inflamed myelin", detail: "Lymphocytes against the myelin of the nerve: multiple sclerosis (MS), sometimes anti-MOG or anti-aquaporin-4 antibodies (NMO).", kind: "cause" },
+   { label: "Sheath pulled: pain", detail: "The swollen nerve pulls on its sheath, attached to the eye muscles: pain on eye movement.", kind: "mecanisme" },
+   { label: "Conduction blocked", detail: "Demyelinated fibres conduct poorly: blurred vision, dull colours, especially red.", kind: "mecanisme" },
+   { label: "RAPD, central scotoma", detail: "Less light signal from this eye: RAPD; the disc is normal in 2 cases out of 3.", kind: "signe" },
+   { label: "Recovery, then possible MS", detail: "Vision recovers over a few weeks; MRI lesions predict MS.", kind: "complication" }
+  ],
+  levers: [
+   { at: 0, label: "MRI with gadolinium", detail: "Brain and orbits: confirms neuritis and looks for MS lesions; anti-AQP4 and anti-MOG antibodies if atypical." },
+   { at: 2, label: "IV methylprednisolone", detail: "1 g/day for 3 days, then oral prednisone: faster recovery, same final vision (ONTT)." },
+   { at: 4, label: "Disease-modifying therapy", detail: "Neurology: early MS treatment reduces relapses when the MRI shows lesions." }
+  ]
+ },
+ risk: [
+  "Woman aged 18 to 45",
+  "Known MS, or a past neurological episode (numbness, weakness, vertigo, double vision)",
+  "Atypical forms: child (anti-MOG), Asian or African ancestry (NMO more frequent), recent infection or vaccine"
+ ],
+ presentation: [
+  "Vision dropping in one eye over a few hours to a few days",
+  "Pain behind the eye, worse on eye movement (about 9 patients in 10)",
+  "Dull colours, especially red",
+  "Vision dropping with heat or exercise (Uhthoff phenomenon)"
+ ],
+ exam: {
+  signs: [
+   { sign: "RAPD on the affected side", why: "Objective sign of nerve involvement; if it is missing, doubt (unless both eyes are affected)." },
+   { sign: "Washed-out red (red desaturation)", why: "A red object looks paler to the affected eye: a simple bedside test." },
+   { sign: "Central or centrocaecal scotoma", why: "The macular fibres are the most affected." },
+   { sign: "Normal disc (2 cases out of 3) or mildly swollen", why: "Retrobulbar most often; marked swelling with hemorrhages or exudates is atypical." }
+  ],
+  tests: [
+   { test: "MRI of the brain and orbits with gadolinium", when: "Promptly, within the following days", read: "Enhancing nerve; white matter lesions: high MS risk." },
+   { test: "Visual field, colour vision, OCT", when: "At diagnosis and during follow-up", read: "Central scotoma; OCT later shows fibre thinning." },
+   { test: "Anti-aquaporin-4 and anti-MOG antibodies", when: "Atypical, bilateral or severe form", read: "Positive: NMO or MOG antibody disease; treatment differs from MS." },
+   { test: "ESR, CRP from age 50; syphilis, sarcoidosis depending on context", when: "Atypical picture", read: "Looks for arteritis or another inflammatory cause." }
+  ]
+ },
+ ddx: [
+  { dx: "AION", clue: "Over 50, painless, on waking, sectoral swelling, altitudinal defect: see the AION fiche." },
+  { dx: "Compressive optic neuropathy", clue: "Slow, progressive, painless loss: MRI." },
+  { dx: "Leber hereditary optic neuropathy", clue: "Young man: painless loss in one eye, then the other within weeks." },
+  { dx: "Macular disease", clue: "No clear RAPD; an abnormality on fundus exam or macular OCT." },
+  { dx: "Toxic or nutritional optic neuropathy", clue: "Both eyes, slowly: alcohol and tobacco, B12 deficiency, ethambutol, methanol." }
+ ],
+ redFlags: [
+  "Both eyes, severe loss or no pain: atypical form, work-up immediately",
+  "Vision not recovering, or relapse when corticosteroids stop: look for NMO or anti-MOG",
+  "Age 50 or over: think AION and arteritis (ESR, CRP)"
+ ],
+ cat: {
+  vignette: "Woman, 27: blurred right eye for 3 days, pain when moving the eye, dull colours. Right RAPD.",
+  algo: [
+   { q: "Pain on movement, RAPD, washed-out red?", yes: "", yesGo: 1, no: "Another cause: retina, AION, compression; ophthalmology." },
+   { q: "Both eyes, severe loss or painless?", yes: { t: "Atypical form: MRI and antibodies immediately.", urgent: true }, no: "", noGo: 2 },
+   { q: "Age 50 or over?", yes: "Think AION and arteritis: ESR, CRP.", no: "Typical neuritis: prompt MRI.", noGo: 3 },
+   { q: "Severe loss or fast recovery wanted?", yes: "IV methylprednisolone for 3 days, then oral prednisone.", yesGo: 4, no: "Observation: vision often recovers on its own.", noGo: 4 },
+   { q: "White matter lesions on MRI?", yes: "High MS risk: neurology, disease-modifying therapy.", no: "Lower risk: follow the recovery." }
+  ],
+  phases: [
+   { phase: "medical", items: ["IV methylprednisolone 1 g/day for 3 days, then prednisone 1 mg/kg/day for 11 days (ONTT): faster recovery, same vision at 1 year", "Never oral prednisone alone at 1 mg/kg: more recurrences in the ONTT", "NMO or anti-MOG: early IV corticosteroids; plasma exchange if vision does not recover"] },
+   { phase: "suivi", items: ["Neurology: MRI and MS disease-modifying therapy if there are lesions", "Review after 3 to 4 weeks: vision should be recovering, otherwise reconsider the diagnosis"] }
+  ],
+  local: "In Quebec, a prompt MRI often goes through the emergency department or neurology; MS clinics are in university centres."
+ },
+ treatments: [
+  { name: "IV methylprednisolone, then oral prednisone", how: "1 g/day IV for 3 days, then prednisone 1 mg/kg/day for 11 days, tapered over 4 days (ONTT).", why: "Severe loss, only seeing eye, atypical form, need to recover fast.", pros: "Faster recovery.", cons: "No better final vision.", cx: "Insomnia, mood, blood sugar, heartburn.", pitfall: "Oral prednisone alone at 1 mg/kg: more recurrences." },
+  { name: "Observation", how: "No treatment; review after 3 to 4 weeks.", why: "Typical neuritis, moderate loss.", pros: "Avoids corticosteroids; vision usually recovers on its own.", cons: "Slower recovery.", cx: "An atypical form is missed if the patient is not reviewed." },
+  { name: "MS disease-modifying therapy", how: "Immunomodulator chosen by neurology (interferon beta, glatiramer or another).", why: "MRI lesions suggestive of MS.", pros: "Fewer relapses; conversion to MS delayed (CHAMPS trial).", cons: "Injections or blood monitoring.", cx: "Depending on the drug: flu-like symptoms, liver injury, infections." }
+ ],
+ pearls: [
+  { q: "Normal disc and vision loss in one eye in a young woman: do you reassure?", a: "No. In 2 neuritis cases out of 3, the inflammation lies behind the eye: the disc looks normal. The RAPD and washed-out red make the diagnosis at the bedside." },
+  { q: "Why avoid oral prednisone alone at 1 mg/kg?", a: "In the ONTT, this regimen did not speed recovery and increased recurrences. Give either IV methylprednisolone followed by prednisone, or nothing." },
+  { q: "Which signs suggest NMO or MOG antibody disease?", a: "Both eyes, very severe loss, marked disc swelling, no recovery after 3 weeks or a relapse when corticosteroids stop. Test anti-aquaporin-4 and anti-MOG antibodies." }
+ ],
+ mnemonic: { title: "Typical neuritis: \"Young, Pain, RAPD\"", text: "**Young** woman, **pain** on eye movement, **RAPD** and washed-out red: MRI; atypical sign: antibodies." },
+ treatment: {
+  first: [
+   "**You**: acuity, RAPD, a red object compared between the eyes, confrontation fields, fundus. Both eyes, severe loss or no pain: emergency, immediately.",
+   "**Ophthalmology and neurology**: MRI with gadolinium; IV methylprednisolone if the loss is severe; MS work-up."
+  ],
+  refer: "Refer to ophthalmology: within 24 h, to confirm and start the MRI; immediately if both eyes are affected, the loss is severe or a sign is atypical.",
+  pitfall: [
+   "**Oral prednisone alone at 1 mg/kg**: more recurrences in the ONTT.",
+   "**A normal disc** taken for a normal exam: neuritis is often retrobulbar."
+  ],
+  qc: ["A prompt MRI often goes through the emergency department or neurology; MS clinics are in university centres."]
+ }
+},
+"n-horner": {
+ title: "Horner syndrome and anisocoria",
+ oneLiner: "Larger difference in the dark: the small pupil is the sick one (Horner); in the light, the large one. Painful Horner: carotid dissection.",
+ definition: "Damage to the sympathetic pathway makes one pupil small and the lid droop. Acute and painful: carotid dissection until proven otherwise.",
+ compare: {
+  title: "Both pupils in the dark",
+  normal: { caption: "Equal pupils in the dark" },
+  patho: { caption: "Pupils to compare",
+   reveal: [
+    "Smaller left pupil: in the dark, it dilates poorly.",
+    "Left upper lid slightly lower (1 to 2 mm).",
+    "Abnormal small pupil and mild ptosis: left Horner; neck pain or headache = dissection, imaging immediately."
+   ] }
+ },
+ anatomy: { text: "The sympathetic pathway to the eye has three neurons: from the hypothalamus to the cervicothoracic spinal cord, then from the cord to the superior cervical ganglion via the lung apex, then along the internal carotid artery to the orbit. It dilates the pupil and slightly lifts the lid (Müller muscle). A lesion anywhere along this long course causes Horner syndrome: brainstem stroke, lung apex tumour, carotid dissection." },
+ causal: {
+  title: "From a cut pathway to a small pupil",
+  steps: [
+   { label: "Three neurons", detail: "Hypothalamus, spinal cord and lung apex, then internal carotid up to the eye.", kind: "cause" },
+   { label: "Dissected carotid", detail: "A hematoma in the wall compresses the sympathetic fibres around it.", kind: "mecanisme" },
+   { label: "Miosis, clearer in the dark", detail: "The dilator no longer works: the pupil dilates poorly and late in the dark.", kind: "signe" },
+   { label: "Ptosis of 1 to 2 mm", detail: "The Müller muscle no longer lifts the lid; the lower lid may rise slightly.", kind: "signe" },
+   { label: "Dissection: stroke risk", detail: "The clot in the wall can travel to the brain in the following days.", kind: "complication" }
+  ],
+  levers: [
+   { at: 1, label: "CT or MR angiography", detail: "Head and neck, immediately if Horner syndrome is acute or painful: dissection, stroke, mass." },
+   { at: 2, label: "Apraclonidine if in doubt", detail: "The hypersensitive Horner pupil dilates: the difference reverses. Never delays imaging." },
+   { at: 4, label: "Antithrombotic", detail: "Dissection: antiplatelet or anticoagulant, chosen with the stroke team." }
+  ]
+ },
+ risk: [
+  "Carotid dissection: neck trauma or manipulation, strain, violent coughing",
+  "Lung apex tumour (Pancoast): smoker, shoulder pain",
+  "Brainstem stroke (Wallenberg syndrome)",
+  "Neck or chest surgery or catheter; in a child, neuroblastoma"
+ ],
+ presentation: [
+  "Slightly drooping lid and smaller pupil on one side, often noticed by others",
+  "Dissection: neck or face pain or headache on the same side, sometimes pulsatile tinnitus",
+  "Stroke signs: weakness, speech disturbance, vertigo",
+  "Less sweating on one side of the face, depending on the level of the lesion"
+ ],
+ exam: {
+  signs: [
+   { sign: "Pupil difference larger in the dark", why: "The small pupil dilates poorly: it is the abnormal one." },
+   { sign: "Dilation lag of the small pupil", why: "With the lights off, the difference is larger at 5 seconds than at 15 seconds: the sick pupil dilates slowly." },
+   { sign: "Ptosis of 1 to 2 mm, same side", why: "Müller muscle; marked ptosis points rather to a third nerve palsy." },
+   { sign: "Light reflex preserved, no RAPD", why: "The pathway that constricts the pupil and the optic nerve are intact." }
+  ],
+  tests: [
+   { test: "CT or MR angiography of the head and neck", when: "Immediately if Horner syndrome is acute, painful or with neurological signs", read: "Carotid dissection, stroke, neck mass." },
+   { test: "Apraclonidine 0.5% or 1% in both eyes", when: "If the diagnosis of Horner syndrome is in doubt", read: "After 30 to 60 min, the small pupil dilates: reversed difference = Horner." },
+   { test: "Imaging of the whole pathway: brain, neck, lung apex", when: "Painless, recent or unexplained Horner syndrome", read: "Lung apex tumour, brainstem or spinal cord lesion." }
+  ]
+ },
+ ddx: [
+  { dx: "Physiological anisocoria", clue: "Difference of 1 mm or less, the same in light and dark, no ptosis." },
+  { dx: "Third nerve palsy", clue: "Large pupil, difference larger in the light, with ptosis and diplopia: see the palsies fiche." },
+  { dx: "Adie tonic pupil", clue: "Large pupil reacting poorly to light, better to near; often a young woman." },
+  { dx: "Drug-induced mydriasis", clue: "Large fixed pupil: drops, scopolamine patch, inhaler; pilocarpine 1% does not constrict it." },
+  { dx: "Drug-induced miosis or synechiae", clue: "Pilocarpine, opioids; iris stuck to the lens after uveitis." }
+ ],
+ redFlags: [
+  "Horner syndrome with neck or face pain or headache: dissection, imaging immediately",
+  "Weakness, speech disturbance or vertigo: stroke, emergency immediately",
+  "Large pupil with ptosis or diplopia: third nerve palsy, possible aneurysm"
+ ],
+ cat: {
+  vignette: "Man, 44: left neck pain for 2 days, left lid drooping, small left pupil.",
+  algo: [
+   { q: "Difference larger in the dark?", yes: "The small pupil is abnormal: probable Horner.", yesGo: 1, no: "", noGo: 2 },
+   { q: "Recent, painful or neurological signs?", yes: { t: "Dissection or stroke: CT angiography immediately.", urgent: true }, no: "Old and painless: imaging of the whole pathway, this week." },
+   { q: "Difference larger in the light?", yes: "", yesGo: 3, no: "Equal difference, no ptosis: physiological anisocoria." },
+   { q: "Ptosis or diplopia?", yes: { t: "Third nerve: CT angiography immediately (aneurysm).", urgent: true }, no: "Adie or drops: dilute pilocarpine, ophthalmology." }
+  ],
+  phases: [
+   { phase: "medical", items: ["Dissection: antiplatelet or anticoagulant, with the stroke team", "Lung apex tumour: work-up and treatment in thoracic oncology"] },
+   { phase: "suivi", items: ["Miosis and ptosis often persist without bother; bothersome ptosis: eyelid surgery (Oculoplastics module)"] }
+  ],
+  local: "In Quebec, head and neck CT angiography is done in the emergency department; a dissection is followed by the stroke team (vascular neurology)."
+ },
+ treatments: [
+  { name: "Treating the dissection", how: "Antiplatelet or anticoagulant for a few months, chosen by the stroke team.", why: "Carotid dissection.", pros: "Reduces the stroke risk.", cons: "Bleeding risk.", cx: "Hemorrhage, especially on an anticoagulant." },
+  { name: "Treating the cause", how: "Lung apex tumour: oncology; brainstem stroke: neurology; neck lesion: surgery.", why: "Horner syndrome from another cause.", pros: "Treats what threatens life.", cons: "The Horner syndrome often persists.", cx: "Depends on the cause." },
+  { name: "Ptosis surgery", how: "Shorten the Müller muscle or the levator aponeurosis, once the cause is stable.", why: "Bothersome ptosis.", pros: "Symmetrical lids.", cons: "Does not change the pupil.", cx: "Asymmetry, under- or overcorrection." }
+ ],
+ pearls: [
+  { q: "Pupil difference larger in the dark: which pupil is abnormal?", a: "The small one. In the dark, both pupils should dilate; the one that stays small has lost its sympathetic supply: Horner syndrome, or physiological anisocoria if the difference is minimal, with no ptosis or dilation lag." },
+  { q: "Why is a painful Horner syndrome an emergency?", a: "An internal carotid dissection compresses the sympathetic fibres around it. The clot can travel to the brain: CT or MR angiography immediately, then antithrombotic treatment." },
+  { q: "Large fixed pupil, no ptosis or diplopia, after a motion-sickness patch: what do you suspect?", a: "Scopolamine mydriasis (the patch touched, then the eye rubbed). Pilocarpine 1% does not constrict it, whereas it constricts the pupil of a third nerve palsy. With no ptosis or diplopia, it is not a third nerve palsy." }
+ ],
+ mnemonic: { title: "Anisocoria: \"Dark, small; light, large\"", text: "**Dark**: the **small** one is sick (Horner). **Light**: the **large** one (third nerve, Adie, drops)." },
+ treatment: {
+  first: [
+   "**You**: compare the pupils in the light and in the dark, lids, eye movements; ask about neck pain, headache, stroke signs. Painful Horner: emergency, immediately.",
+   "**Emergency, neurology, ophthalmology**: CT or MR angiography of the head and neck; apraclonidine if in doubt, without delaying imaging."
+  ],
+  refer: "Refer to the emergency department: immediately if Horner syndrome is acute, painful or with neurological signs, because a dissection threatens a stroke. Old, painless Horner: this week to ophthalmology, for imaging of the whole pathway.",
+  pitfall: [
+   "**An apraclonidine test** that delays imaging of a painful Horner: it can be falsely negative early on.",
+   "**The large pupil** judged abnormal when the difference is larger in the dark: the small one is affected."
+  ],
+  qc: ["Head and neck CT angiography in the emergency department; a dissection is followed by the stroke team."]
+ }
+},
+"n-champ-visuel": {
+ title: "Visual field defects: localising the lesion",
+ oneLiner: "One eye: nerve; both temporal fields: chiasm; same half in both eyes: behind the chiasm. Homonymous and sudden: stroke.",
+ definition: "The visual field defect tells where the lesion is. One eye: the nerve; both temporal fields: the chiasm; the same half in both eyes: the brain.",
+ compare: {
+  title: "Visual fields of both eyes",
+  normal: { caption: "Normal fields" },
+  patho: { caption: "Fields to compare",
+   reveal: [
+    "Each eye has lost its temporal half: on the left for the left eye, on the right for the right eye.",
+    "Both temporal fields: the lesion is at the chiasm, where the nasal fibres cross.",
+    "Pituitary adenoma until proven otherwise: MRI of the sella turcica."
+   ] }
+ },
+ anatomy: { text: "The fibres from the nasal retina of each eye cross at the chiasm; those from the temporal retina stay on the same side. Behind the chiasm, each optic tract, each optic radiation and each occipital cortex therefore carries the opposite half of the field of both eyes. Fibres from the inferior retina run through the temporal lobe (Meyer's loop), those from the superior retina through the parietal lobe." },
+ causal: {
+  title: "From lesion to defect",
+  steps: [
+   { label: "Nasal fibres cross", detail: "At the chiasm, the nasal fibres cross: each hemisphere sees the opposite half of the world.", kind: "cause" },
+   { label: "Optic nerve: one eye", detail: "In front of the chiasm, the lesion affects only one eye: central scotoma or blindness, RAPD.", kind: "lesion" },
+   { label: "Chiasm: both temporal fields", detail: "Pituitary adenoma: bitemporal hemianopia, starting above.", kind: "lesion" },
+   { label: "Behind: same half", detail: "Tract, radiations or cortex: homonymous hemianopia on the side opposite the lesion.", kind: "lesion" },
+   { label: "Occipital: macula spared", detail: "Posterior cerebral artery stroke: identical defects in both eyes, centre often spared.", kind: "signe" }
+  ],
+  levers: [
+   { at: 2, label: "MRI of the sella", detail: "Bitemporal hemianopia: MRI and hormone work-up; sudden headache (apoplexy): emergency." },
+   { at: 3, label: "Stroke work-up", detail: "Sudden homonymous hemianopia: stroke centre emergency, like any stroke." },
+   { at: 4, label: "Driving and rehabilitation", detail: "Complete hemianopia: the SAAQ standard is usually not met; scanning, prisms." }
+  ]
+ },
+ risk: [
+  "Stroke: age, hypertension, atrial fibrillation, diabetes, smoking",
+  "Pituitary adenoma: headaches, hormone problems (galactorrhea, amenorrhea, acromegaly)",
+  "Tumour, trauma or surgery of the temporal lobe (epilepsy): Meyer's loop"
+ ],
+ presentation: [
+  "Bumps into things on one side, knocks over objects on one side",
+  "Reads poorly: loses the beginning or the end of lines",
+  "Often barely aware of the defect, especially if parietal",
+  "Sudden headache with visual loss or diplopia: pituitary apoplexy"
+ ],
+ exam: {
+  signs: [
+   { sign: "Defect in one eye only", why: "Lesion in front of the chiasm: optic nerve (RAPD) or retina (visible on fundus exam)." },
+   { sign: "Both temporal fields missing", why: "Chiasm: pituitary adenoma until proven otherwise." },
+   { sign: "Same half of the field in both eyes, stopping at the vertical meridian", why: "Behind the chiasm, on the opposite side; glaucoma respects the horizontal meridian instead." },
+   { sign: "Superior or inferior quadrant in both eyes", why: "Superior: temporal lobe (Meyer's loop); inferior: parietal lobe." }
+  ],
+  tests: [
+   { test: "Confrontation fields, one eye at a time", when: "For any patient who sees poorly, reads poorly or bumps into things", read: "Quickly picks up a bitemporal or homonymous defect." },
+   { test: "Automated visual field (Humphrey)", when: "To confirm and follow up", read: "Stops at the vertical meridian: neurological; identical defects: a more posterior lesion." },
+   { test: "Brain MRI (CT if acute stroke)", when: "Immediately if sudden; otherwise this week", read: "Stroke, tumour, pituitary adenoma." }
+  ]
+ },
+ ddx: [
+  { dx: "Glaucoma", clue: "Arcuate defect respecting the horizontal meridian; cupped disc." },
+  { dx: "Retinal disease", clue: "One-eye defect matching a fundus lesion (detachment, occlusion)." },
+  { dx: "Hemineglect", clue: "Right parietal lesion: the patient ignores the left even without a field defect." },
+  { dx: "Functional loss", clue: "Tunnel field that does not widen with distance; otherwise normal exam." }
+ ],
+ redFlags: [
+  "Sudden homonymous hemianopia: stroke, emergency immediately",
+  "Sudden headache with visual loss or diplopia: pituitary apoplexy, emergency immediately",
+  "Bitemporal hemianopia: MRI of the sella turcica this week"
+ ],
+ cat: {
+  vignette: "Man, 71, atrial fibrillation: since this morning, bumps into things on the right. Confrontation: right half missing in both eyes.",
+  algo: [
+   { q: "Defect in one eye only?", yes: "Optic nerve or retina: RAPD, fundus; AION and neuritis fiches.", no: "", noGo: 1 },
+   { q: "Both temporal fields?", yes: "", yesGo: 2, no: "", noGo: 3 },
+   { q: "Sudden headache or vision dropping?", yes: { t: "Pituitary apoplexy: emergency immediately.", urgent: true }, no: "Chiasm: MRI of the sella this week." },
+   { q: "Same half of the field in both eyes?", yes: "", yesGo: 4, no: "Another pattern: glaucoma, retina; full visual field." },
+   { q: "Sudden onset?", yes: { t: "Stroke: stroke centre immediately.", urgent: true }, no: "Possible tumour: MRI this week." }
+  ],
+  phases: [
+   { phase: "medical", items: ["Stroke: thrombolysis or thrombectomy depending on timing, then secondary prevention with the stroke team", "Pituitary adenoma: endocrinology (prolactinoma: cabergoline); neurosurgery if the chiasm is compressed"] },
+   { phase: "suivi", items: ["Visual field to follow recovery", "Driving: check the SAAQ standard; visual rehabilitation (scanning, prisms)"] }
+  ],
+  local: "In Quebec, a complete homonymous hemianopia usually does not meet the SAAQ driving standards: the physician tells the patient."
+ },
+ treatments: [
+  { name: "Stroke treatment", how: "Thrombolysis or thrombectomy if the patient arrives early; then antithrombotic, statin and blood pressure control, with the stroke team.", why: "Homonymous hemianopia from a stroke.", pros: "Limits the infarct and prevents recurrence.", cons: "Short time windows.", cx: "Hemorrhage." },
+  { name: "Pituitary adenoma treatment", how: "Prolactinoma: cabergoline; other compressive adenomas: transsphenoidal surgery.", why: "Chiasmal compression.", pros: "The field often recovers after decompression.", cons: "Long-term endocrine follow-up.", cx: "Pituitary insufficiency, CSF leak, diabetes insipidus." },
+  { name: "Visual rehabilitation", how: "Learn to scan towards the blind side; prisms; reading aids.", why: "Persistent hemianopia.", pros: "Helps with getting around and reading.", cons: "Does not restore the lost field.", cx: "Double vision with some prisms." }
+ ],
+ pearls: [
+  { q: "Why does a pituitary adenoma take away both temporal fields?", a: "It pushes the chiasm from below, where the nasal fibres cross. These fibres see the temporal fields: both temporal fields go dark, starting above." },
+  { q: "How do you tell a neurological field defect from glaucoma?", a: "A neurological defect stops sharply at the vertical meridian; a glaucomatous one stops at the horizontal meridian (nasal step, arcuate defect)." },
+  { q: "Right homonymous hemianopia, macula spared, identical defects in both eyes: where is the lesion?", a: "In the left occipital cortex, often from a posterior cerebral artery stroke. The occipital pole, with a dual blood supply, keeps central vision." }
+ ],
+ mnemonic: { title: "Where is the lesion? \"One eye, two temples, two halves\"", text: "**One eye**: nerve. **Two temporal fields**: chiasm. **Two matching halves**: behind the chiasm, opposite side." },
+ treatment: {
+  first: [
+   "**You**: confrontation fields one eye at a time, acuity, RAPD, fundus. Sudden defect: emergency immediately, like a stroke.",
+   "**Neurology and ophthalmology**: MRI; automated visual field; adenoma: endocrinology and neurosurgery."
+  ],
+  refer: "Refer to the emergency department: immediately if the defect is sudden (stroke) or comes with a sudden headache (apoplexy). Old bitemporal or homonymous defect: this week, for the MRI.",
+  pitfall: [
+   "**Hemianopia** blamed on known glaucoma: a defect stopping at the vertical meridian is neurological.",
+   "**Fields tested with both eyes open**: this hides a one-eye defect; test one eye at a time."
+  ],
+  qc: ["Binocular field under 30° on one side of the vertical meridian: essentially incompatible with driving (SAAQ regulation); tell the patient."]
+ }
+}
+});
+
+G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
+ "n-oedeme-papillaire": {
+  essentials: [
+   "**Two swollen discs**: raised intracranial pressure until proven otherwise.",
+   "**Blood pressure** first, then **imaging the same day**, with venography.",
+   "**Lumbar puncture after** imaging, never before: risk of herniation.",
+   "**Acuity stays normal** for a long time: follow the **visual field** and OCT.",
+   "IIH: **weight loss** and **acetazolamide**; rapid visual loss: surgery."
+  ],
+  cloze: [
+   "Vision blacking out for a few seconds on standing: [[transient visual obscurations|visual obscurations|obscurations]].",
+   "[[Sixth|6th|abducens|VI]] nerve palsy in raised intracranial pressure: a false localising sign.",
+   "IIH: opening pressure of at least [[25]] cm of water in adults.",
+   "Pseudo-papilledema from optic disc drusen: confirmed on [[B-scan|ultrasound|B-scan ultrasound]].",
+   "First-line drug for IIH: [[acetazolamide]]."
+  ],
+  triage: [
+   { s: "Woman, 30: headaches for 3 weeks, two swollen discs, acuity 6/6.", u: "urgent", why: "Papilledema: blood pressure, then brain imaging the same day, before any lumbar puncture." },
+   { s: "Man, 25, no symptoms: lumpy discs, sharp vessels, bright drusen on B-scan.", u: "routine", why: "Confirmed pseudo-swelling: regular visual field follow-up." },
+   { s: "Known IIH on acetazolamide: the visual field constricts over 2 weeks.", u: "urgent", why: "Vision is threatened: neuro-ophthalmology the same day; surgery to discuss." }
+  ],
+  cues: ["Two swollen discs, vessels veiled at the margin", "Headache, visual obscurations, pulsatile tinnitus"]
+ },
+ "n-noia": {
+  essentials: [
+   "**Sudden, painless** visual loss, swollen disc: **AION**.",
+   "From **age 50**: **ESR, CRP, platelets** the same day.",
+   "Suspected GCA: **corticosteroids without waiting for the biopsy**; the fellow eye is at risk.",
+   "**Pale, chalk-white** disc: GCA; sectoral swelling: non-arteritic form.",
+   "Non-arteritic form: **no proven treatment**; screen for sleep apnea."
+  ],
+  cloze: [
+   "Jaw pain when chewing after age 50: [[jaw claudication|claudication]], a sign of GCA.",
+   "Small crowded disc with no [[cup]]: the substrate of non-arteritic AION.",
+   "Typical AION defect: an [[altitudinal|inferior altitudinal]] visual field defect.",
+   "GCA: [[temporal]] artery biopsy within 2 weeks of starting corticosteroids.",
+   "GCA with visual loss: IV [[methylprednisolone]] first, then prednisone."
+  ],
+  triage: [
+   { s: "Woman, 79: blurred left eye since this morning, temporal headache, pain when chewing.", u: "urgent", why: "Probable GCA: ESR, CRP, platelets and corticosteroids the same day, without waiting for the biopsy." },
+   { s: "Man, 61, sleep apnea: lower half of the field lost on waking, ESR and CRP normal.", u: "urgent", why: "Probable non-arteritic AION: ophthalmologist the same day to confirm and rule out GCA." },
+   { s: "Non-arteritic AION 4 months ago, vision stable; a question about the other eye.", u: "routine", why: "Regular follow-up; treat apnea, diabetes and blood pressure; come back the same day if the other eye drops." }
+  ],
+  cues: ["Pale swollen disc, chalk-white", "Inferior altitudinal defect, RAPD, on waking"]
+ },
+ "n-paralysies": {
+  essentials: [
+   "Diplopia that **stops with one eye covered**: muscle or nerve.",
+   "**Third nerve, dilated pupil**: aneurysm until proven otherwise; **CT angiography immediately**.",
+   "**Any recent third nerve palsy**: CT or MR angiography **the same day**, even if the pupil is spared.",
+   "**Fourth**: higher eye, **head tilted to the healthy side**.",
+   "**Sixth**: no abduction; **fundus**: raised pressure?"
+  ],
+  cloze: [
+   "Compressed third nerve: the [[pupil]] dilates early, because its fibres lie on the surface of the nerve.",
+   "Typical aneurysm of a painful third nerve palsy: [[posterior communicating]] artery.",
+   "Right fourth nerve palsy: the head tilts to the [[left]].",
+   "The sixth nerve drives the [[lateral]] rectus muscle.",
+   "Microvascular palsy: recovery expected within [[3]] months."
+  ],
+  triage: [
+   { s: "Woman, 49: violent headache, right ptosis, right eye down and out, dilated right pupil.", u: "urgent", why: "Third nerve palsy with pupil involvement: possible aneurysm, CT angiography immediately." },
+   { s: "Diabetic, 68: horizontal diplopia for 2 days, limited left abduction, normal fundus.", u: "rapide", why: "Isolated sixth nerve palsy, probably microvascular: ophthalmology within 24 h, ESR and CRP, MRI depending on the picture." },
+   { s: "Diabetic, 70: left ptosis, left eye down and out, equal pupils, no pain.", u: "urgent", why: "Any recent third nerve palsy, even pupil-sparing: CT or MR angiography the same day." }
+  ],
+  cues: ["Ptosis, eye down and out, dilated pupil", "Hypertropia, head tilted to the opposite side"]
+ },
+ "n-nevrite": {
+  essentials: [
+   "Vision loss in one eye, **pain on eye movement**, **RAPD**.",
+   "**Normal disc** in 2 cases out of 3: retrobulbar neuritis.",
+   "**MRI**: white matter lesions, risk of **MS**.",
+   "**Never oral prednisone alone** at 1 mg/kg (ONTT).",
+   "Both eyes, severe loss, painless: **NMO or anti-MOG**."
+  ],
+  cloze: [
+   "Pupil sign of optic neuritis: [[RAPD|relative afferent pupillary defect]] on the affected side.",
+   "A red object looks paler to the affected eye: [[red desaturation|dyschromatopsia]].",
+   "Vision dropping with heat or exercise: [[Uhthoff]] phenomenon.",
+   "ONTT: IV [[methylprednisolone]] speeds recovery without changing final vision.",
+   "Atypical neuritis: test anti-[[MOG]] and anti-aquaporin-4 antibodies."
+  ],
+  triage: [
+   { s: "Woman, 29: blurred left eye for 2 days, pain on eye movement, left RAPD.", u: "rapide", why: "Typical neuritis: ophthalmology within 24 h and a prompt MRI." },
+   { s: "Man, 35: vision loss in both eyes over a week, almost painless.", u: "urgent", why: "Atypical form (NMO, anti-MOG): work-up immediately, early IV corticosteroids." },
+   { s: "Neuritis 6 months ago, vision back to 6/6; colours slightly dull.", u: "routine", why: "Usual sequel: regular follow-up, neurology for MS." }
+  ],
+  cues: ["Pain on eye movement, RAPD, washed-out red", "Normal disc, central scotoma"]
+ },
+ "n-horner": {
+  essentials: [
+   "Difference larger **in the dark**: the **small** pupil is sick.",
+   "Difference larger **in the light**: the **large** one (third nerve, Adie, drops).",
+   "Horner: **miosis and mild ptosis**.",
+   "**Painful Horner**: carotid dissection, **CT angiography immediately**.",
+   "Apraclonidine: the difference reverses; it **never delays** imaging."
+  ],
+  cloze: [
+   "The ptosis of Horner syndrome comes from paralysis of the [[Müller]] muscle.",
+   "Acute Horner with neck pain: [[carotid dissection|dissection]] until proven otherwise.",
+   "Lung apex tumour causing Horner syndrome: [[Pancoast]] tumour.",
+   "Horner syndrome in a child with no obvious cause: look for a [[neuroblastoma]].",
+   "Large pupil that pilocarpine 1% does not constrict: [[pharmacological|drug-induced]] mydriasis."
+  ],
+  triage: [
+   { s: "Man, 41: right neck pain since yesterday, small right pupil, right lid slightly drooping.", u: "urgent", why: "Painful Horner: possible carotid dissection, CT angiography immediately." },
+   { s: "Woman, 30: pupils unequal by 0.5 mm, same difference in light and dark, no ptosis.", u: "routine", why: "Physiological anisocoria: no urgent test." },
+   { s: "Smoker, 66: small left pupil and mild ptosis found on a photo, painless, for a few months.", u: "rapide", why: "Painless Horner: imaging of the whole pathway this week, including the lung apex." }
+  ],
+  cues: ["Small pupil and mild ptosis, difference larger in the dark", "Neck pain or headache on the same side"]
+ },
+ "n-champ-visuel": {
+  essentials: [
+   "**One eye**: lesion in front of the chiasm (optic nerve).",
+   "**Both temporal fields**: chiasm, pituitary adenoma.",
+   "**Same half in both eyes**: behind the chiasm, opposite side.",
+   "**Superior** quadrant: temporal; **inferior**: parietal.",
+   "**Sudden** homonymous defect: stroke, **emergency immediately**."
+  ],
+  cloze: [
+   "Pituitary adenoma: [[bitemporal]] hemianopia.",
+   "Superior homonymous quadrantanopia: lesion of [[Meyer's|Meyer]] loop, in the temporal lobe.",
+   "Homonymous hemianopia with macular sparing: lesion of the [[occipital]] cortex.",
+   "A neurological defect stops at the [[vertical]] meridian; glaucoma at the horizontal one.",
+   "Sudden headache and visual loss in a patient with an adenoma: pituitary [[apoplexy]]."
+  ],
+  triage: [
+   { s: "Woman, 68: for 2 h, cannot see the left half of space with both eyes.", u: "urgent", why: "Sudden homonymous hemianopia: stroke, emergency immediately." },
+   { s: "Man, 52: repeated fender-benders; confrontation: both temporal fields missing.", u: "rapide", why: "Bitemporal hemianopia: MRI of the sella turcica this week, hormone work-up." },
+   { s: "Patient followed for an occipital hemianopia, stable for 2 years.", u: "routine", why: "Regular follow-up; driving according to the SAAQ standard, visual rehabilitation." }
+  ],
+  cues: ["Both temporal fields lost", "Same half in both eyes, macula spared"]
+ }
+});
+
+G.OPH_EN.photos = G.OPH_EN.photos || {};
+(function (P) {
+ var add = function (key, o) { P[key] = P[key] || {}; Object.keys(o).forEach(function (id) { P[key][id] = Object.assign(P[key][id] || {}, o[id]); }); };
+ add("n-oedeme-papillaire", {
+  "IMG3-028": { caption: "Papilledema with hemorrhages", look: "Follow a vessel from the centre of the disc out to the retina: does it stay sharp at the margin?", reveal: ["Raised disc with blurred margins all around.", "Vessels veiled as they cross the swollen margin; flame hemorrhages around.", "True swelling: blood pressure, then brain imaging immediately; the other eye is almost always involved."] },
+  "OPH-219": { caption: "Severe papilledema in both eyes", look: "Compare the two discs.", reveal: ["Both discs are swollen, margins effaced: involvement of both eyes points to raised intracranial pressure.", "Flame hemorrhages all around: active, severe swelling."] },
+  "OPH-223": { caption: "Optic disc drusen: pseudo-papilledema in both eyes", look: "Follow the arrows, then check whether the vessels stay sharp on the disc.", reveal: ["Bright yellow bodies at the disc margins (arrows): drusen.", "Sharp vessels on the disc, no hemorrhage: no true swelling; B-scan confirms the calcified drusen."] }
+ });
+ add("n-noia", {
+  "OPH-274": { caption: "Arteritic AION: pale swollen disc (giant cell arteritis)", look: "Look at the colour of the disc, then its margins.", reveal: ["Swollen and very pale disc, chalk-white: ischemic swelling of giant cell arteritis.", "Blurred margins; the vessels remain visible on the disc.", "This chalk-white look calls for ESR, CRP, platelets and corticosteroids the same day."] },
+  "OPH-221": { caption: "Non-arteritic AION: swollen disc (left eye)", look: "Examine the margins of the disc, on the right of the image, and the vessels crossing it.", reveal: ["Blurred, swollen-looking disc margins, without chalky pallor.", "The photo is slightly hazy overall: judge swelling at the disc margins, not on overall sharpness.", "Normal macula: the visual loss comes from the nerve, not the retina."] }
+ });
+})(G.OPH_EN.photos);
+
+G.OPH_EN.quiz = G.OPH_EN.quiz || {};
+Object.assign(G.OPH_EN.quiz, {
+ "F-001": {
+  stem: "A 27-year-old woman, BMI 37: headaches for 6 weeks, worse in the morning. Both discs are swollen, vessels veiled at the margin. BP 128/80, normal neurological exam. What is the next step?",
+  options: ["Lumbar puncture in the emergency department to measure the opening pressure", "Brain MRI with venography the same day", "Acetazolamide and review in 4 weeks", "Visual field in the outpatient clinic in 2 weeks"],
+  explain: "Two swollen discs with normal blood pressure: brain imaging the same day, with venography, before any lumbar puncture. A mass or venous sinus thrombosis must be ruled out.",
+  deep: "**What it is:** papilledema, so raised intracranial pressure until proven otherwise. The profile (young woman with obesity) suggests IIH, but it is a diagnosis of exclusion. **Why imaging first:** a lumbar puncture in front of a mass or hydrocephalus can cause herniation; venography looks for cerebral venous sinus thrombosis, which needs anticoagulation. **Next:** lumbar puncture (opening pressure, CSF), visual field, then weight loss and acetazolamide if IIH is confirmed.",
+  why: ["Trap: the lumbar puncture comes after imaging, never before.", "Correct: imaging with venography rules out a mass, hydrocephalus or thrombosis, the same day.", "Treating without imaging misses a tumour or a thrombosis.", "Two weeks is too long: the cause may be serious and vision drops silently."]
+ },
+ "F-002": {
+  stem: "A 22-year-old man is referred for \"swollen discs\" seen by his optometrist. No symptoms. Lumpy discs with small bright yellow bodies, sharp vessels, no hemorrhage. Which test best confirms your hypothesis?",
+  options: ["B-scan or autofluorescence of the disc", "Lumbar puncture with opening pressure", "CT angiography of the circle of Willis, the same day", "ESR and CRP"],
+  explain: "Lumpy disc, sharp vessels, no hemorrhage: optic disc drusen (pseudo-papilledema). Being calcified, they shine on B-scan, even at low gain, and on autofluorescence.",
+  deep: "**What it is:** pseudo-papilledema from optic disc drusen, calcified deposits in the nerve head. **Clues:** lumpy outline, refractile bodies, vessels that stay sharp at the margin, no hemorrhage or hyperemia. **How to confirm:** B-scan (highly echogenic, persist at low gain), autofluorescence or enhanced-depth OCT. **The reverse trap:** if in any doubt, treat it as true swelling and image the same day.",
+  why: ["Correct: calcified drusen are highly echogenic and autofluorescent; this proves pseudo-swelling.", "A lumbar puncture has no place for pseudo-swelling, and never comes before imaging.", "CT angiography looks for an aneurysm (third nerve palsy), unrelated to the disc.", "ESR and CRP are for arteritis after age 50; this patient is 22 with no true swelling."]
+ },
+ "F-003": {
+  stem: "A patient with IIH sees double at distance, especially when looking to the left. Left abduction is limited. What does this sign mean?",
+  options: ["A left brainstem lesion to look for urgently", "A false localising sign of raised pressure", "Associated myasthenia gravis", "A side effect of acetazolamide"],
+  explain: "The sixth nerve (abducens) has a long course and is stretched when pressure rises. Its palsy reflects raised pressure, not the site of a lesion; it resolves when the pressure falls.",
+  deep: "**Mechanism:** the sixth nerve climbs along the clivus and crosses the petrous apex; raised intracranial pressure pulls it downward. **Result:** sixth nerve palsy on one or both sides, horizontal diplopia worse at distance and towards the affected side. **Take-home:** it is a false localising sign. It confirms how severe the pressure is and does not change the imaging, already done the same day.",
+  why: ["Trap: a sixth nerve palsy in raised pressure does not localise a brainstem lesion.", "Correct: the sixth nerve, with its long course, is stretched when pressure rises; a false localising sign.", "Myasthenia fluctuates and often involves the lids; nothing suggests it here.", "Acetazolamide causes tingling and fatigue, not a sixth nerve palsy."]
+ },
+ "F-004": {
+  stem: "A 78-year-old woman: this morning, her right eye only sees hand movements. For 3 weeks, temporal headache and jaw pain when chewing. Pale swollen right disc, right RAPD. The ESR has been ordered. What do you do now?",
+  options: ["Wait for the temporal artery biopsy result before any treatment", "Aspirin and review in a week with the ESR result", "Corticosteroids the same day, without waiting for the biopsy", "Outpatient brain MRI"],
+  explain: "Arteritic AION until proven otherwise: corticosteroids the same day, after the blood tests, without waiting for the biopsy. Otherwise, the fellow eye can be lost within days.",
+  deep: "**What it is:** arteritic AION (giant cell arteritis): age, jaw claudication, headache, pale swollen disc. **What to do:** ESR, CRP and platelets drawn, then IV methylprednisolone 250–1000 mg/day for up to 3 days, then prednisone 40–60 mg/day (EULAR 2018). **The biopsy:** within 2 weeks of starting corticosteroids; it remains interpretable. **Why the hurry:** the affected eye rarely recovers; treatment protects the other one.",
+  why: ["Trap: waiting for the biopsy risks the fellow eye; it remains interpretable after treatment starts.", "Aspirin does not protect against arteritis; a week is too late for the fellow eye.", "Correct: suspected GCA is treated the same day, after the blood tests.", "MRI does not diagnose GCA and delays treatment."]
+ },
+ "F-005": {
+  stem: "A 59-year-old diabetic man who snores heavily. On waking, he lost the lower half of the field of his left eye, painlessly. Left disc swollen superiorly, with a flame hemorrhage; right disc small, with no cup. No symptoms of arteritis, ESR and CRP normal. What is the most likely diagnosis?",
+  options: ["Non-arteritic AION", "Optic neuritis", "Central retinal artery occlusion", "Papilledema from raised intracranial pressure"],
+  explain: "Painless loss on waking, altitudinal defect, sectoral swelling and a small crowded fellow disc, with no sign of arteritis: non-arteritic AION.",
+  deep: "**Clues:** age, diabetes, probable sleep apnea, loss on waking (nocturnal hypotension), superior sectoral swelling explaining the inferior defect, a fellow \"disc at risk\". **What GCA would add:** symptoms, a pale disc, raised ESR and CRP. **What to do:** ophthalmologist the same day, visual field, screen for sleep apnea; no treatment has been shown to restore vision.",
+  why: ["Correct: painless loss on waking, sectoral swelling, disc at risk, no sign of arteritis.", "Neuritis rather affects young adults and hurts on eye movement.", "CRAO whitens the retina with a cherry-red spot; the disc is not swollen.", "Papilledema affects both discs and spares acuity early on."]
+ },
+ "F-006": {
+  stem: "Faced with a swollen disc in a 74-year-old patient, which appearance most raises concern for giant cell arteritis?",
+  options: ["Pink sectoral swelling with a flame hemorrhage", "Lumpy disc with sharp vessels", "Pale, chalk-white swelling", "Enlarged cup with a notched rim"],
+  explain: "Pale, chalk-white swelling reflects the severe ischemia of arteritis: ESR, CRP, platelets and corticosteroids the same day.",
+  deep: "**Why white:** in GCA, inflammation blocks the posterior ciliary arteries; the infarct is massive and the swollen disc turns pale, like chalk. **By contrast:** the non-arteritic form gives rather pink, segmental swelling. **What you do:** from age 50, blood tests the same day; suspected GCA: corticosteroids without waiting for the biopsy.",
+  why: ["Pink segmental swelling: the usual look of the non-arteritic form.", "Lumpy disc with sharp vessels: drusen, a pseudo-swelling.", "Correct: chalk-white pallor signals the severe ischemia of arteritis.", "Enlarged cup with a notch: glaucoma, without swelling."]
+ },
+ "F-007": {
+  stem: "A 47-year-old woman: severe headache for 2 days, then double vision. Right ptosis, right eye down and out, right pupil 7 mm and poorly reactive. What do you do?",
+  options: ["Brain CT angiography immediately", "Blood sugar and review in 3 months: probably microvascular", "Ice test for myasthenia", "Outpatient MRI in a few weeks"],
+  explain: "Third nerve palsy with pupil involvement and headache: posterior communicating artery aneurysm until proven otherwise. CT angiography immediately; a rupture can kill.",
+  deep: "**What it is:** a complete right third nerve palsy with a dilated pupil. **Why an aneurysm:** the pupil fibres run on the surface of the nerve; compression from outside hits them early. **What to do:** CT angiography (or MR angiography) the same day, neurosurgery or coiling. **The trap:** being reassured by vascular risk factors; pupil involvement or headache calls for vascular imaging.",
+  why: ["Correct: pupil involvement and headache mean an aneurysm until proven otherwise.", "Trap: diabetic ischemia often spares the pupil; here it is dilated.", "Myasthenia never affects the pupil.", "A few weeks lets an aneurysm rupture."]
+ },
+ "F-008": {
+  stem: "A 34-year-old man, one week after a bicycle fall: vertical double vision, worse when reading. The right eye is higher; the gap increases on left gaze and with head tilt to the right. Which nerve is affected?",
+  options: ["The right third nerve (oculomotor)", "The left sixth nerve", "The right fourth nerve", "The left fourth nerve"],
+  explain: "Right hypertropia increasing on left gaze and right head tilt: right fourth nerve palsy (superior oblique), often traumatic.",
+  deep: "**The three-step test:** which eye is higher (right), in which gaze the gap increases (left, when the right eye is turned in), to which side the head tilt worsens it (right). **Why:** the superior oblique depresses the eye when it is turned in; it also intorts, hence the effect of the tilt. **The patient** tilts the head to the left, the healthy side, to see single.",
+  why: ["A third nerve palsy gives ptosis and an eye down and out, not an isolated hypertropia.", "A sixth nerve palsy gives horizontal, not vertical, diplopia.", "Correct: the three steps point to the right superior oblique, so the right fourth nerve.", "A left fourth nerve palsy would raise the left eye, worse on right gaze."]
+ },
+ "F-009": {
+  stem: "A 26-year-old woman: headaches for a month, horizontal double vision, worse at distance. Left abduction is limited. Which exam do you do first?",
+  options: ["Ice test", "Fundus exam", "Fasting blood sugar", "Prisms and review in 3 months"],
+  explain: "Sixth nerve palsy with headaches in a young woman: look for papilledema. The sixth nerve palsy is then a false localising sign of raised intracranial pressure; imaging the same day.",
+  deep: "**Why the fundus:** the sixth nerve, with its long course, is stretched when intracranial pressure rises. Bilateral papilledema points to raised pressure (tumour, venous sinus thrombosis, IIH). **Next:** blood pressure, brain imaging with venography the same day, lumbar puncture afterwards. **The trap:** labelling a sixth nerve palsy \"microvascular\" in a young patient without vascular risk factors.",
+  why: ["The ice test is for myasthenic ptosis; it does not look for raised pressure.", "Correct: the fundus exam looks for papilledema, hence raised pressure.", "Blood sugar is not enough: at 26 without diabetes, microvascular disease is unlikely.", "Waiting 3 months lets raised pressure threaten vision."]
+ },
+ "F-010": {
+  stem: "A 24-year-old woman: blurred right eye for 4 days, pain when moving the eye. Acuity 6/30, right RAPD, normal fundus. What do you do?",
+  options: ["Oral prednisone 1 mg/kg for 2 weeks, with no MRI needed", "MRI with gadolinium and ophthalmology within 24 h", "Reassure: the fundus is normal", "Immediate lumbar puncture"],
+  explain: "Typical optic neuritis (young woman, pain on eye movement, RAPD, normal disc): ophthalmology within 24 h and MRI with gadolinium, which estimates the MS risk.",
+  deep: "**What it is:** retrobulbar neuritis, hence the normal fundus. **What to do:** MRI of the brain and orbits with gadolinium; white matter lesions greatly increase the MS risk. **Treatment:** observation, or IV methylprednisolone for 3 days then prednisone if the loss is severe; never oral prednisone alone at 1 mg/kg, which increases recurrences (ONTT).",
+  why: ["Trap: oral prednisone alone at 1 mg/kg increased recurrences in the ONTT.", "Correct: confirm, then MRI to estimate the MS risk.", "The fundus is normal in 2 neuritis cases out of 3: the lesion is behind the eye.", "Lumbar puncture is not the first-line test of typical neuritis."]
+ },
+ "F-011": {
+  stem: "In optic neuritis, which finding makes you test anti-aquaporin-4 and anti-MOG antibodies?",
+  options: ["Pain on eye movement", "Woman aged 30", "Vision starting to recover after 2 to 3 weeks of follow-up", "Both eyes affected, with very severe loss"],
+  explain: "Bilateral involvement and very severe loss are atypical signs: NMO or MOG antibody disease, to be treated fast and differently from MS.",
+  deep: "**Atypical signs:** both eyes, loss down to no light perception, marked disc swelling, no pain, no recovery after 3 weeks, relapse when corticosteroids stop. **Why it matters:** NMO and MOG antibody disease leave more damage; they need early IV corticosteroids, sometimes plasma exchange, and some MS treatments make them worse.",
+  why: ["Pain on eye movement is typical of neuritis.", "Age and sex fit the typical form.", "Recovery starting within 2 to 3 weeks is the usual course.", "Correct: both eyes and very severe loss point to NMO or MOG antibody disease."]
+ },
+ "F-012": {
+  stem: "Why is the disc normal in most cases of optic neuritis?",
+  options: ["The disc vessels are spared by the inflammation", "The RAPD protects the disc", "The lesion is behind the eye (retrobulbar)", "The disc cannot swell"],
+  explain: "In 2 cases out of 3, the inflammation affects the nerve behind the globe (retrobulbar neuritis): the disc, seen on fundus exam, looks normal at first.",
+  deep: "**Retrobulbar:** the nerve is involved in the orbit or the optic canal; the nerve head is not swollen. **Papillitis:** in about 1 case out of 3, the inflammation is anterior enough to swell the disc. **Later:** disc pallor can appear after a few weeks, a sign of fibre loss.",
+  why: ["Neuritis is not a vascular disease; the vessels do not explain the look of the disc.", "The RAPD is a sign; it protects nothing.", "Correct: the lesion lies behind the globe, invisible on fundus exam at first.", "The disc can swell (papillitis, about 1 case out of 3)."]
+ },
+ "F-013": {
+  stem: "A 39-year-old man: left neck and temple pain since a gym workout 2 days ago. Small left pupil, left lid 2 mm lower, difference larger in the dark. What do you do?",
+  options: ["Apraclonidine test, then imaging depending on the result", "CT or MR angiography of the head and neck immediately", "Anti-inflammatory and review in 1 week", "Outpatient chest X-ray"],
+  explain: "Acute, painful Horner syndrome: carotid dissection until proven otherwise. CT or MR angiography of the head and neck immediately; the stroke risk is highest in the first days.",
+  deep: "**What it is:** a left Horner syndrome (miosis, mild ptosis, difference larger in the dark) with neck and temple pain after a strain. **Why dissection:** the hematoma in the carotid wall compresses the sympathetic fibres around it. **What to do:** vascular imaging immediately, then antithrombotic treatment with the stroke team. **The trap:** delaying imaging for an apraclonidine test, which can be falsely negative early on.",
+  why: ["Trap: the test can be falsely negative in the first days and must never delay imaging.", "Correct: painful Horner = dissection until proven otherwise; vascular imaging immediately.", "A week gives a stroke time to happen.", "The lung apex is looked for in a painless Horner; here, the pain points to the carotid."]
+ },
+ "F-014": {
+  stem: "Anisocoria: right pupil 6 mm, left 4 mm in the light; 7 mm and 6.5 mm in the dark. No ptosis. Which pupil is abnormal?",
+  options: ["The left: it is smaller", "Neither: the difference changes with light, which is normal", "Both: the difference exceeds 1 mm", "The right: it constricts poorly to light"],
+  explain: "The difference is larger in the light (2 mm) than in the dark (0.5 mm): the large pupil constricts poorly. Think third nerve palsy, Adie pupil or drops.",
+  deep: "**The rule:** compare the difference in the light and in the dark. Larger in the dark: the small pupil dilates poorly (Horner). Larger in the light: the large pupil constricts poorly (parasympathetic damage: third nerve, Adie, drug). **Here:** 2 mm in the light versus 0.5 mm in the dark. **Next:** ptosis or diplopia means a third nerve palsy (CT angiography immediately); otherwise an Adie pupil or drug-induced mydriasis.",
+  why: ["The small pupil constricts normally to light; it is not the problem.", "A difference that changes with light is exactly what points to the sick pupil.", "Only one pupil is abnormal; a 1 mm threshold is not how you decide.", "Correct: larger difference in the light, so the large pupil constricts poorly."]
+ },
+ "F-015": {
+  stem: "A 49-year-old man has been clipping cars on both sides for a few months. On the visual field, each eye has lost its temporal half. Where is the lesion?",
+  options: ["Right optic nerve", "Optic chiasm", "Both occipital cortices", "Left optic tract"],
+  explain: "Both temporal fields: the nasal fibres, which cross at the chiasm, are affected. Pituitary adenoma until proven otherwise: MRI of the sella turcica.",
+  deep: "**The rule:** fibres from the nasal retina see the temporal field and cross at the chiasm. A chiasmal lesion therefore turns off both temporal fields. **The cause:** most often a pituitary adenoma, which pushes from below (the upper temporal fields go first); also craniopharyngioma, meningioma. **What to do:** MRI of the sella this week, hormone work-up; sudden headache: apoplexy, emergency immediately.",
+  why: ["A lesion of the optic nerve affects only one eye.", "Correct: both temporal fields = chiasm.", "Occipital damage gives a homonymous hemianopia, the same half in both eyes.", "The left tract gives a right homonymous hemianopia."]
+ },
+ "F-016": {
+  stem: "A 74-year-old woman followed for glaucoma: since yesterday, she cannot see to the right. On confrontation, the right half is missing in both eyes, stopping sharply in the middle. What do you do?",
+  options: ["Step up the glaucoma treatment and repeat the field in 1 month", "Stroke centre emergency immediately", "MRI of the sella turcica this week", "Ophthalmology review within 24 h"],
+  explain: "Sudden right homonymous hemianopia: left hemisphere stroke until proven otherwise. Emergency immediately, like any stroke; this is not the glaucoma.",
+  deep: "**Why not glaucoma:** its defect respects the horizontal meridian and progresses slowly; here, the defect stops at the vertical meridian and the same half is missing in both eyes. **Where:** behind the chiasm, on the left (tract, radiations or occipital cortex). **What to do:** stroke centre immediately, imaging, thrombolysis or thrombectomy depending on timing.",
+  why: ["Trap: a defect stopping at the vertical meridian is not glaucomatous.", "Correct: homonymous and sudden = stroke, emergency immediately.", "MRI of the sella is for a bitemporal defect.", "A stroke cannot wait 24 h."]
+ }
+});

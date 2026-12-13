@@ -7,13 +7,16 @@ const sb = { console }; sb.globalThis = sb; vm.createContext(sb);
 const errors = [], warns = [];
 for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), sb, { filename: f }); } catch (e) { errors.push(f + ': JS ERROR ' + e.message); } }
 const HY = (sb.OPH && sb.OPH.hy) || {};
+// fiche prefixes of the clinical modules: MODS in src/core.js (single source of truth), plus module A and the foundations capsules
+const PREFIXES = (() => { try { const m = /^var MODS = (\{[\s\S]*?\n\});/m.exec(fs.readFileSync(require('path').join(__dirname, '..', 'src', 'core.js'), 'utf8')); return Object.values(vm.runInNewContext('(' + m[1] + ')')).map(x => x.pre); } catch (e) { return ['c-', 'g-', 'r-']; } })().concat(['a5-', 'phy-', 'ex-', 'b-bases', 'c-bases']);
+const KEY_RE = new RegExp('^(' + PREFIXES.map(p => p.replace(/[-]/g, '\\-')).join('|') + ')');
 const isStr = s => typeof s === 'string' && s.trim().length > 0;
 const words = s => (s || '').replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
 let n = { keys: 0, ess: 0, cloze: 0, triage: 0, cues: 0 };
 for (const [k, v] of Object.entries(HY)) {
   n.keys++;
   const c = 'hy.' + k;
-  if (!/^(c-|g-|r-|a5-|phy-|ex-|b-bases|c-bases)/.test(k)) errors.push(c + ': unexpected key');
+  if (!KEY_RE.test(k)) errors.push(c + ': unexpected key (prefixes: ' + PREFIXES.join(' ') + ')');
   if (!Array.isArray(v.essentials) || v.essentials.length < 3 || v.essentials.length > 5) errors.push(c + ': essentials 3–5');
   else v.essentials.forEach((s, i) => { if (!isStr(s)) errors.push(`${c}.essentials[${i}] empty`); else if (words(s) > 22) warns.push(`${c}.essentials[${i}] > 22 words`); if (/\[\[/.test(s)) errors.push(`${c}.essentials[${i}] contains [[ ]]`); });
   if (!Array.isArray(v.cloze) || v.cloze.length < 4 || v.cloze.length > 6) errors.push(c + ': cloze 4–6');

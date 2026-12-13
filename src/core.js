@@ -45,15 +45,54 @@ var L = {
   kinds: { cause: 'Cause', mecanisme: 'Mécanisme', lesion: 'Lésion', signe: 'Signe', complication: 'Complication' },
   phases: { observation: 'Observation', medical: 'Médical', laser: 'Laser', chirurgie: 'Chirurgie', suivi: 'Suivi', escalade: 'Escalade' },
   qtypes: { anatomie: 'Anatomie', physiopathologie: 'Physiopathologie', diagnostic: 'Diagnostic', image: 'Interprétation d’image', cat: 'Conduite à tenir' },
-  modules: { A: 'Ophtalmologie générale', B: 'Cornée', C: 'Glaucome', D: 'Rétine' },
+  modules: { A: 'Ophtalmologie générale', B: 'Cornée', C: 'Glaucome', D: 'Rétine', E: 'Urgences et traumatisme', F: 'Neuro-ophtalmologie', G: 'Pédiatrie et strabisme', H: 'Oculoplastie' },
   tag: function (t) { return '<span class="tag ' + t + '">' + (L.tags[t] || t) + '</span>'; }
 };
 
-/* Pedagogical order (never skip steps): foundations first, then simple → complex */
+/* ---------- clinical modules: the ONE source of truth (mode d'emploi : docs/nuit/STATUS-W.md) ----------
+   MODS[m]: pre = fiche id prefix, bonus = topic of the module's bonus QCM, file = data stem (data/fiches-<file>.js, hy-<file>.js, ext-<file>.js,
+   data-en/fiches-<file>.js, src/figures-<file>.js); QCM ids are '<m>-000' in data/quiz-<m>.js. Keys stay quoted: tools/*.py and tools/validate*.js read this block.
+   LIVE_MODULES: the modules listed on home, learning hub, drawer, search, quiz hub and progress. The routes of the others (#module-e, #u-xxx/voir…) always work, for review. */
+var MODS = {
+  'B': { 'pre': 'c-', 'bonus': 'c-bonus', 'file': 'cornee' },
+  'C': { 'pre': 'g-', 'bonus': 'g-bonus', 'file': 'glaucome' },
+  'D': { 'pre': 'r-', 'bonus': 'r-bonus', 'file': 'retine' },
+  'E': { 'pre': 'u-', 'bonus': 'u-bonus', 'file': 'urgences' },
+  'F': { 'pre': 'n-', 'bonus': 'n-bonus', 'file': 'neuro' },
+  'G': { 'pre': 'p-', 'bonus': 'p-bonus', 'file': 'pedia' },
+  'H': { 'pre': 'o-', 'bonus': 'o-bonus', 'file': 'oculo' }
+};
+var CLIN = ['B', 'C', 'D', 'E', 'F', 'G', 'H'];
+var LIVE_MODULES = ['A', 'B', 'C', 'D'];
+/* simulators listed in the Lab and offered in the fiches (ids of OPH.sims, docs/nuit/CONTRAT-SIMS.md), in display order: the first is the Lab's
+   featured simulator. The routes of the others work, for review. */
+var LIVE_SIMS = ['bscan'];
+
+/* Pedagogical order (never skip steps): foundations first, then simple → complex. A fiche is in the catalogue only when its id is here. */
 var ORDER = {
-  B: ['c-secheresse', 'c-surface', 'c-erosion', 'c-bacterienne', 'c-atypiques', 'c-herpes', 'c-peripherie', 'c-pterygion', 'c-depots', 'c-keratocone', 'c-dystrophies', 'c-fuchs', 'c-greffe', 'c-brulure'],
-  C: ['g-gpao', 'g-hto', 'g-gpn', 'g-papille', 'g-fermeture', 'g-crise', 'g-pxf', 'g-pigmentaire', 'g-neovasculaire', 'g-secondaires', 'g-cristallin', 'g-dev', 'g-postop'],
-  D: ['r-dpv', 'r-decollement', 'r-oacr', 'r-ovr', 'r-diabete', 'r-hta', 'r-dmla', 'r-cscr', 'r-hcq', 'r-endophtalmie']
+  'B': ['c-secheresse', 'c-surface', 'c-erosion', 'c-bacterienne', 'c-atypiques', 'c-herpes', 'c-peripherie', 'c-pterygion', 'c-depots', 'c-keratocone', 'c-dystrophies', 'c-fuchs', 'c-greffe', 'c-brulure'],
+  'C': ['g-gpao', 'g-hto', 'g-gpn', 'g-papille', 'g-fermeture', 'g-crise', 'g-pxf', 'g-pigmentaire', 'g-neovasculaire', 'g-secondaires', 'g-cristallin', 'g-dev', 'g-postop'],
+  'D': ['r-dpv', 'r-decollement', 'r-oacr', 'r-ovr', 'r-diabete', 'r-hta', 'r-dmla', 'r-cscr', 'r-hcq', 'r-endophtalmie'],
+  'E': ['u-oeil-rouge', 'u-vision-brutale', 'u-globe-ouvert', 'u-hyphema'],
+  'F': ['n-oedeme-papillaire', 'n-noia', 'n-nevrite', 'n-paralysies'],
+  'G': ['p-leucocorie', 'p-strabisme', 'p-amblyopie', 'p-rop', 'p-conjonctivite-nn', 'p-larmoiement-bebe'],
+  'H': ['o-cellulite', 'o-chalazion', 'o-ptosis', 'o-tumeurs-paupiere']
+};
+var Mods = {
+  live: function (m) { return LIVE_MODULES.indexOf(m) >= 0; },
+  /* clinical modules listed in the UI: live and with at least one fiche in the catalogue */
+  shown: function () { return CLIN.filter(function (m) { return Mods.live(m) && (D.ordered(m).length > 0 || (window.Lazy && Lazy.n(m) > 0)); }); },
+  /* module of a fiche id, by prefix (the hyphen is part of the prefix: 'p-' never matches 'phy-') */
+  ofId: function (id) { id = String(id || ''); for (var i = 0; i < CLIN.length; i++) if (id.indexOf(MODS[CLIN[i]].pre) === 0) return CLIN[i]; return ''; },
+  /* in the catalogue: a fiche of its module listed in ORDER */
+  inCat: function (id) { var m = Mods.ofId(id), f = m && (ORDER[m] || []).indexOf(id) >= 0 ? D.fiche(id) : null; return !!(f && f.module === m); },
+  /* QCM in the catalogue (module A, bonus topic or a catalogued fiche) / also shown to learners (module live) */
+  qIn: function (q) { return !!q && (q.module === 'A' || q.topic === (MODS[q.module] || {}).bonus || Mods.inCat(q.topic)); },
+  qOk: function (q) { return Mods.qIn(q) && (q.module === 'A' || Mods.live(q.module)); },
+  /* fiche shown to learners (review decks, search): module live and fiche in the catalogue */
+  ficheOk: function (f) { return !!f && Mods.live(f.module) && Mods.inCat(f.id); },
+  /* high-yield key shown in games and counts: B–D as before; E–H only when live and catalogued */
+  keyOk: function (k) { var m = Mods.ofId(k); return !m || 'BCD'.indexOf(m) >= 0 || (Mods.live(m) && Mods.inCat(k)); }
 };
 /* Foundations capsule of each module (module D, retina, has none: its first fiche goes back to the module page) */
 var CAPS = { B: 'b-bases', C: 'c-bases' };
@@ -67,7 +106,8 @@ var PREREQ = {
   'c-surface': ['b-bases', 'c-secheresse'], 'c-peripherie': ['c-bacterienne', 'c-herpes'], 'c-depots': ['b-bases', 'a-examen'], 'c-dystrophies': ['c-erosion', 'c-fuchs'],
   'g-papille': ['g-gpao', 'a-imagerie'], 'g-cristallin': ['g-fermeture', 'g-secondaires', 'a-retine'], 'g-dev': ['g-gpao', 'g-fermeture'],
   'r-dpv': ['a-retine'], 'r-decollement': ['a-retine', 'r-dpv'], 'r-oacr': ['a-retine'], 'r-ovr': ['r-oacr', 'a-imagerie'], 'r-diabete': ['a-retine', 'a-imagerie'], 'r-hta': ['r-ovr'], 'r-dmla': ['a-retine', 'a-imagerie'],
-  'r-cscr': ['r-dmla'], 'r-hcq': ['r-dmla', 'a-imagerie'], 'r-endophtalmie': ['a-retine']
+  'r-cscr': ['r-dmla'], 'r-hcq': ['r-dmla', 'a-imagerie'], 'r-endophtalmie': ['a-retine'],
+  'n-champ-visuel': ['a-examen'], 'n-nevrite': ['a-examen', 'n-champ-visuel'], 'n-noia': ['n-nevrite'], 'n-oedeme-papillaire': ['a-examen'], 'n-paralysies': ['a-examen'], 'n-horner': ['a-examen', 'n-paralysies']
 };
 var A_SECTIONS = [
   { id: 'a-anatomie', n: 'A1', title: 'Anatomie interactive', en: 'Ocular anatomy', blurb: 'Coupe de l’œil zoomable, couches de la cornée, angle, papille, annexes.' },
@@ -170,7 +210,11 @@ var Store = {
 
 /* ---------- derived progress ---------- */
 var Prog = {
-  qs: function (m) { return OPH.quiz.filter(function (q) { return !m || q.module === m; }); },
+  qs: function (m) { // a module's own page counts it even before it is live (review); a module still loading counts from the build's list of ids
+    var l = OPH.quiz.filter(function (q) { return m ? q.module === m && Mods.qIn(q) : Mods.qOk(q); });
+    if (window.Lazy) (m ? [m] : CLIN.filter(Mods.live)).forEach(function (k) { l = l.concat(Lazy.qstubs(k)); });
+    return l;
+  },
   stat: function (m) {
     var list = Prog.qs(m), ans = 0, ok = 0, wrong = 0, shaky = 0;
     list.forEach(function (q) { var a = Store.p.answers[q.id]; if (a) { ans++; if (a.last) { ok++; if (a.conf === 'unsure') shaky++; } else wrong++; } });
@@ -196,8 +240,23 @@ var Prog = {
 /* ---------- data access ---------- */
 var D = {
   fiche: function (id) { for (var i = 0; i < OPH.fiches.length; i++) if (OPH.fiches[i].id === id) return OPH.fiches[i]; return null; },
-  ordered: function (m) { var ids = ORDER[m]; var byId = {}; OPH.fiches.forEach(function (f) { byId[f.id] = f; }); var out = ids.map(function (id) { return byId[id]; }).filter(Boolean); OPH.fiches.forEach(function (f) { if (f.module === m && ids.indexOf(f.id) < 0) out.push(f); }); return out; },
+  /* catalogue of a module = the ids of ORDER[m] that have a fiche (a fiche missing from ORDER stays out of lists, its route still works) */
+  ordered: function (m) { var ids = ORDER[m] || []; var byId = {}; OPH.fiches.forEach(function (f) { byId[f.id] = f; }); return ids.map(function (id) { return byId[id]; }).filter(function (f) { return f && f.module === m; }); },
   capsule: function (id) { for (var i = 0; i < OPH.capsules.length; i++) if (OPH.capsules[i].id === id) return OPH.capsules[i]; return null; },
+  /* referral delay of a fiche: treatment.delai when set, else the first delay named in treatment.refer (STYLE-PEDAGO §9, FR or EN)
+     → 'immediat' | '24h' | 'semaine' | 'suivi' | '' (unknown: never guessed) */
+  delai: function (f) {
+    f = typeof f === 'string' ? D.fiche(f) : f; var tr = f && f.treatment; if (!tr) return '';
+    if (/^(immediat|24h|semaine|suivi)$/.test(tr.delai || '')) return tr.delai;
+    var r = Array.isArray(tr.refer) ? tr.refer[0] : tr.refer; if (!r) return '';
+    var s = String(r).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/\s[\u2014\u2013-]\s|;/)[0];
+    var rules = [['immediat', /immediat|jour meme|en urgence|\burgence\b|sans attendre|ce soir|tout de suite|immediately|same[- ]day|emergency|\burgent|right away|tonight/],
+      ['24h', /\b(24|48)\s?h\b|(24|48)\s?heures|lendemain|within (24|48)|next day/], // \s: « 24 h » is often written with a no-break space
+      ['semaine', /cette semaine|dans la semaine|quelques jours|moins d.une semaine|this week|within (a|one) week|within days|few days/],
+      ['suivi', /suivi|quelques semaines|dans les semaines|\bmois\b|routine|non urgent|follow-up|few weeks|within weeks|months|regular/]];
+    for (var i = 0; i < rules.length; i++) if (rules[i][1].test(s)) return rules[i][0];
+    return '';
+  },
   cat: function (id) { if (!D._cat) { D._cat = {}; OPH.catalog.forEach(function (e) { D._cat[e.id] = e; }); } return D._cat[id] || null; },
   caseById: function (id) { for (var i = 0; i < OPH.cases.length; i++) if (OPH.cases[i].id === id) return OPH.cases[i]; return null; },
   title: function (id) {
@@ -205,7 +264,7 @@ var D = {
     var c = D.capsule(id); if (c) return I18N.title(c);
     if (id === 'b-bases') return t('title.bbases'); if (id === 'c-bases') return t('title.cbases');
     for (var i = 0; i < A_SECTIONS.length; i++) if (A_SECTIONS[i].id === id) return A_SECTIONS[i].title;
-    return id;
+    return (window.Lazy && Lazy.title(id)) || id;
   }
 };
 
@@ -456,6 +515,7 @@ var ICO = (function () {
     book: svg('<path d="M10 5.6C8.6 4.5 6.5 4.1 3.5 4.1v10.7c3 0 5.1.4 6.5 1.6 1.4-1.2 3.5-1.6 6.5-1.6V4.1c-3 0-5.1.4-6.5 1.5zM10 5.6v10.8"/>'),
     cas: svg('<rect x="4.5" y="3.8" width="11" height="13.4" rx="1.6"/><path d="M7.8 3.8V2.9h4.4v.9M7.5 8.5h5M7.5 11.3h5M7.5 14.1h3"/>'),
     cards: svg('<rect x="3.2" y="6.2" width="9.8" height="11" rx="1.5"/><path d="M6.8 3.2h8.5a1.5 1.5 0 0 1 1.5 1.5v9.1"/>'),
+    flask: svg('<path d="M7.5 2.8h5M8.5 2.8v5L4 15.4a1.3 1.3 0 0 0 1.1 1.9h9.8a1.3 1.3 0 0 0 1.1-1.9L11.5 7.8v-5M6.2 12.2h7.6"/>'),
     bars: svg('<path d="M4.5 16.5v-5M10 16.5V4.5M15.5 16.5v-8M3 17h14"/>'),
     scan: svg('<path d="M2.8 10s2.7-4.6 7.2-4.6 7.2 4.6 7.2 4.6-2.7 4.6-7.2 4.6S2.8 10 2.8 10z"/><circle cx="10" cy="10" r="2.3"/><path d="M3 3.5v-1h2M15 2.5h2v1M17 16.5v1h-2M5 17.5H3v-1"/>')
   };
@@ -475,14 +535,13 @@ var Shell = {
     var games = ['cartes', 'cartes-vocab', 'mots-troues', 'jeu-images', 'triage', 'associe', 'quiz', 'quiz-run'];
     var h = '<a class="brand" href="#accueil">' + Shell.logo() + '<span><b>' + t('brand.name') + '</b><span>' + t('brand.sub') + '</span></span></a>';
     h += '<nav class="nav" aria-label="' + t('nav.main') + '">';
-    h += '<div class="prims">' + p('accueil', ICO.home, t('nav.home')) + p('apprendre', ICO.book, t('nav.learn')) + p('cas', ICO.cas, t('nav.cases')) + p('reviser', ICO.cards, t('nav.review'), games) + (Views.investigations ? p('investigations', ICO.scan, t('nav.inv'), Shell.invRoutes()) : '') + p('progression', ICO.bars, t('nav.progress')) + '</div>';
+    h += '<div class="prims">' + p('accueil', ICO.home, t('nav.home')) + p('apprendre', ICO.book, t('nav.learn')) + p('cas', ICO.cas, t('nav.cases')) + p('reviser', ICO.cards, t('nav.review'), games) + (Views.investigations ? p('investigations', ICO.scan, t('nav.inv'), Shell.invRoutes().filter(function (r) { return !window.Labo || Labo.routes().indexOf(r) < 0; })) : '') + (window.Labo && Views.labo ? p('labo', ICO.flask, I18N.lang === 'en' ? 'The Lab' : 'Le Labo', Labo.routes()) : '') + p('progression', ICO.bars, t('nav.progress')) + '</div>';
     var inA = A_SECTIONS.some(function (x) { return x.id === cur; }) || cur === 'module-a';
     h += '<details class="grp"' + (inA ? ' open' : '') + '><summary class="grp-h">' + t('nav.module', { m: 'A', name: L.modules.A }) + '</summary>';
     A_SECTIONS.forEach(function (x) { h += a(x.id, x.title, null, x.n); });
     h += '</details>';
-    ['B', 'C', 'D'].forEach(function (m) {
+    Mods.shown().forEach(function (m) {
       var unl = Prog.unlocked(m), cap = CAPS[m], list = D.ordered(m);
-      if (!list.length) return;
       var inM = cur === cap || cur === 'module-' + m.toLowerCase() || list.some(function (f) { return f.id === cur; });
       h += '<details class="grp"' + (inM ? ' open' : '') + '><summary class="grp-h">' + t('nav.module', { m: m, name: L.modules[m] }) + '</summary>' + (unl ? '' : '<div class="xs muted" style="padding:0 8px 4px">' + t('nav.locked', { p: m === 'B' ? 'A' : 'B' }) + '</div>');
       h += a('module-' + m.toLowerCase(), t('nav.overview'), ' ');
@@ -502,7 +561,7 @@ var Shell = {
     var tb = function (id, ic, label, also) { var on = cur === id || (also || []).indexOf(cur) >= 0 || (id === 'apprendre' && (D.fiche(cur) || /^(a-|b-bases|c-bases|module-)/.test(cur))); return '<a href="#' + id + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '><span class="ic" aria-hidden="true">' + ic + '</span><span>' + label + '</span></a>'; };
     return tb('apprendre', ICO.book, t('nav.learn')) + tb('cas', ICO.cas, t('nav.cases')) + (Views.investigations ? tb('investigations', ICO.scan, t('nav.inv.short'), Shell.invRoutes()) : '') + tb('reviser', ICO.cards, t('nav.review'), games) + tb('progression', ICO.bars, t('nav.progress'));
   },
-  invRoutes: function () { return Object.keys(Views).filter(function (k) { return /^(inv-|cas-images(\/|$))/.test(k); }).concat(['image-du-jour', 'cas-vedette']);
+  invRoutes: function () { return Object.keys(Views).filter(function (k) { return /^(inv-|cas-images(\/|$))/.test(k); }).concat(['image-du-jour', 'cas-vedette']).concat(window.Labo ? Labo.routes() : []);
   },
   render: function () {
     U.$('#rail').innerHTML = Shell.navHtml();

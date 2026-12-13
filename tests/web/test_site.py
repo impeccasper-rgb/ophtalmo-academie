@@ -710,7 +710,7 @@ def run_mobile(browser):
         # MCQ hub offers every module that has a fiche list (module D included)
         go(page, 'quiz', 300)
         mods = page.evaluate("() => [...document.querySelectorAll('[data-q=\"adaptive\"]')].map(b => b.getAttribute('data-m'))")
-        want_m = page.evaluate("() => ['A', 'B', 'C', 'D'].filter(m => m === 'A' || D.ordered(m).length)")
+        want_m = page.evaluate("() => window.Mods ? ['A'].concat(Mods.shown()) : ['A', 'B', 'C', 'D'].filter(m => m === 'A' || D.ordered(m).length)")  # published modules (LIVE_MODULES, src/core.js)
         rec('mobile', 'quiz-hub-modules', mods == want_m, 'cards %s, expected %s' % (mods, want_m), combo)
         # Voir: a real tap on the authored zone gives the reward and the sticker covers no text
         go(page, 'g-crise/voir', 500)

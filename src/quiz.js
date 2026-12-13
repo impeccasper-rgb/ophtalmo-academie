@@ -6,6 +6,7 @@ var Quiz = {
     var list = OPH.quiz.filter(function (q) {
       if (opts.modules && opts.modules.indexOf(q.module) < 0) return false;
       if (opts.topic && q.topic !== opts.topic) return false;
+      if (!opts.topic && !(opts.modules ? Mods.qIn(q) : Mods.qOk(q))) return false; // hidden modules (LIVE_MODULES) and unlisted fiches stay out of mixed sessions
       if (opts.types && opts.types.length && opts.types.indexOf(q.type) < 0) return false;
       if (opts.levels && opts.levels.length && opts.levels.indexOf(q.level) < 0) return false;
       if (opts.trap && !q.trap) return false;

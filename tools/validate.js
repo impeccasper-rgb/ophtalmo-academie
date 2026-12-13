@@ -11,6 +11,17 @@ const FICHE_IDS = {
   C: ['g-gpao','g-hto','g-gpn','g-fermeture','g-crise','g-pxf','g-pigmentaire','g-neovasculaire','g-secondaires','g-postop','g-papille','g-cristallin','g-dev'],
   D: ['r-decollement','r-oacr','r-ovr','r-diabete','r-dmla','r-hta','r-dpv','r-endophtalmie'], // module D (rétine): fiches present so far, in the order they were written
 };
+// Clinical modules: ONE source of truth in src/core.js (MODS, CLIN, ORDER), read here without running the app.
+const CORE = (() => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'core.js'), 'utf8');
+  const pick = re => { const m = re.exec(src); try { return m ? vm.runInNewContext('(' + m[1] + ')') : null; } catch (e) { return null; } };
+  return { MODS: pick(/^var MODS = (\{[\s\S]*?\n\});/m) || {}, CLIN: pick(/^var CLIN = (\[[^\]]*\]);/m) || ['B','C','D'], ORDER: pick(/^var ORDER = (\{[\s\S]*?\n\});/m) || {} };
+})();
+const CLIN = CORE.CLIN;
+// D.delai(fiche) of src/core.js, run as is (one source of truth for the referral delay: 'immediat' | '24h' | 'semaine' | 'suivi' | '')
+const DELAI = (() => { try { const m = /\n  delai: (function \(f\) \{[\s\S]*?\n  \}),\n/.exec(fs.readFileSync(path.join(__dirname, '..', 'src', 'core.js'), 'utf8')); return vm.runInNewContext('(' + m[1] + ')', { D: { fiche: () => null } }); } catch (e) { return null; } })();
+const NEWM = CLIN.filter(m => !FICHE_IDS[m]); // E–H: free fiche ids with the module prefix (MODS[m].pre); ORDER[m] = the catalogue
+const ficheOk = (m, id) => NEWM.includes(m) ? (typeof id === 'string' && !!CORE.MODS[m] && id.startsWith(CORE.MODS[m].pre) && id.length > CORE.MODS[m].pre.length) : (FICHE_IDS[m] || []).includes(id);
 const A_TOPICS = ['a-anatomie','a-physiologie','a-examen','a-imagerie','a-retine'];
 const ANAT_IDS = ['cornee','limbe','sclere','conjonctive','chambre-anterieure','angle','trabeculum','schlemm','iris','pupille','corps-ciliaire','proces-ciliaires','chambre-posterieure','zonules','cristallin','vitre','retine','macula','fovea','papille','nerf-optique','choroide','ora-serrata','acr','vcr','arteres-ciliaires-post','arteres-ciliaires-ant','veines-vortiqueuses','nerfs-ciliaires-longs','nerfs-ciliaires-courts','lame-criblee','muscles-droits'];
 const CORNEA_LAYERS = ['film','epithelium','bowman','stroma','dua','descemet','endothelium'];
@@ -42,6 +53,9 @@ const FIG = {
   vanherick: { grade: v => Number.isInteger(v) && v >= 0 && v <= 4 },
   slit: { pattern: v => ['normal','hypopyon','pxf','krukenberg','nvi','tid','aacc','bleb','kp'].includes(v) },
   photo: { id: v => !!CATALOG[v] },
+  oculo: { view: v => typeof v === 'string' && /^[a-z0-9-]+$/.test(v) }, // drawn oculoplastic schematics for « Voir » without a photo (src/figures-oculo.js, Figures.oculo), module H
+  pedia: { view: v => typeof v === 'string' && /^[a-z0-9-]+$/.test(v) }, // drawn pediatric schematics (src/figures-pedia.js, Figures.pedia), module G
+  neuro: { cas: v => ['regard-normal','iii-od','horner-og-lumiere','horner-og-noir','pupilles-normales','lampe-od-normal','dpar-od','pupilles-noir','vf-normal','vf-bitemporal'].includes(v) }, // src/figures-neuro.js (Figures.neuro), module F
 };
 
 let errors = [], warnings = [];
@@ -81,9 +95,11 @@ function checkFiches(list, OPH) {
     const ctx = `fiche ${f && f.id}`;
     if (!f || typeof f !== 'object') { E('fiche', 'not an object'); continue; }
     if (seen.has(f.id)) E(ctx, 'duplicate id'); seen.add(f.id);
-    if (!['B','C','D'].includes(f.module)) E(ctx, 'module must be B, C or D');
-    else if (!FICHE_IDS[f.module].includes(f.id)) E(ctx, 'id not in imposed list for module ' + f.module);
+    if (!CLIN.includes(f.module)) E(ctx, 'module must be one of ' + CLIN.join(', '));
+    else if (!ficheOk(f.module, f.id)) E(ctx, NEWM.includes(f.module) ? `id must start with ${CORE.MODS[f.module].pre} (module ${f.module})` : 'id not in imposed list for module ' + f.module);
     if (!Number.isInteger(f.order) || f.order < 1 || f.order > 20) E(ctx, 'order must be 1..20');
+    if (f.treatment && f.treatment.delai != null && !['immediat', '24h', 'semaine', 'suivi'].includes(f.treatment.delai)) E(ctx, "treatment.delai must be 'immediat', '24h', 'semaine' or 'suivi'");
+    if (NEWM.includes(f.module) && DELAI && f.treatment && !DELAI(f)) W(ctx, "referral delay not recognised: start treatment.refer with « immédiatement / dans les 24 h / cette semaine / suivi régulier » or set treatment.delai");
     for (const k of ['title','en','oneLiner','definition']) if (!isStr(f[k])) E(ctx, `missing ${k}`);
     if (isStr(f.definition)) { const n = (f.definition.match(/[.!?](\s|$)/g) || []).length; if (n !== 2) W(ctx, `definition has ${n} sentences (expected 2)`); }
     if (words(f.oneLiner) > 26) W(ctx, 'oneLiner > 26 words');
@@ -137,8 +153,14 @@ function checkFiches(list, OPH) {
     if (visible < 380) W(ctx, `short fiche: ~${visible} words`);
   }
   if (PARTIAL) return;
-  for (const m of ['B','C','D']) {
+  for (const m of CLIN) {
     const present = list.filter(f => f.module === m).map(f => f.id);
+    if (NEWM.includes(m)) { // E–H: every id of ORDER (the catalogue) needs a fiche; the bonus list is optional
+      for (const id of CORE.ORDER[m] || []) if (!present.includes(id)) E('ORDER ' + m, `${id} is in ORDER (src/core.js) but has no fiche in data/`);
+      const b = OPH.bonus && OPH.bonus[m];
+      if (b) { if (!Array.isArray(b) || b.length < 3 || b.length > 8) E('bonus ' + m, 'needs 3–8 items'); else b.forEach((x, i) => { for (const k of ['title','en','clue','action']) if (!isStr(x[k])) E('bonus ' + m, `item ${i} missing ${k}`); }); }
+      continue;
+    }
     if (present.length) for (const id of FICHE_IDS[m]) if (!present.includes(id)) E('fiches ' + m, 'missing fiche ' + id);
     if (present.length) {
       const b = OPH.bonus && OPH.bonus[m];
@@ -153,11 +175,11 @@ function checkQuiz(list) {
   for (const q of list) {
     const ctx = `quiz ${q && q.id}`;
     if (seen.has(q.id)) E(ctx, 'duplicate id'); seen.add(q.id);
-    if (!/^[ABCD]-\d{3}$/.test(q.id || '')) E(ctx, 'id format must be X-000');
-    if (!['A','B','C','D'].includes(q.module)) E(ctx, 'module'); else if (!q.id.startsWith(q.module + '-')) E(ctx, 'id prefix != module');
+    if (!new RegExp('^[A' + CLIN.join('') + ']-\\d{3}$').test(q.id || '')) E(ctx, 'id format must be X-000');
+    if (!['A', ...CLIN].includes(q.module)) E(ctx, 'module'); else if (!q.id.startsWith(q.module + '-')) E(ctx, 'id prefix != module');
     byMod[q.module] = (byMod[q.module] || 0) + 1;
     if (q.module === 'A' && !A_TOPICS.includes(q.topic)) E(ctx, 'topic must be one of ' + A_TOPICS.join(','));
-    if ((q.module === 'B' || q.module === 'C' || q.module === 'D') && !(FICHE_IDS[q.module].includes(q.topic) || q.topic === ({ B: 'c-bonus', C: 'g-bonus', D: 'r-bonus' })[q.module])) E(ctx, 'topic must be a fiche id of its module (or c-bonus/g-bonus/r-bonus)');
+    if (CLIN.includes(q.module) && !(ficheOk(q.module, q.topic) || q.topic === (CORE.MODS[q.module] || {}).bonus)) E(ctx, `topic must be a fiche id of its module (or ${(CORE.MODS[q.module] || {}).bonus})`);
     if (!QTYPES.includes(q.type)) E(ctx, 'type invalid');
     if (![1,2,3].includes(q.level)) E(ctx, 'level invalid'); else lv[q.level]++;
     if (typeof q.trap !== 'boolean') E(ctx, 'trap must be boolean'); else if (q.trap) traps++;
@@ -185,7 +207,8 @@ function checkQuiz(list) {
 // and in the English overlay (data-en/quiz.js); `explain` stays ≤ 45 words (about 3 lines), the longer text goes to `deep`.
 function checkQuizBias(list) {
   const MAX = 0.35, WORDS = 45, en = {};
-  for (const f of ['quiz.js', 'fiches-retine.js']) { // module D keeps its EN quiz overlay with its fiches
+  for (const f of ['quiz.js'].concat(CLIN.filter(m => !['B','C'].includes(m)).map(m => 'fiches-' + (CORE.MODS[m] || {}).file + '.js'))) { // modules D–H keep their EN quiz overlay with their fiches
+    if (f !== 'quiz.js' && f !== 'fiches-retine.js' && !fs.existsSync(path.join(__dirname, '..', 'data-en', f))) continue; // night modules: file not written yet
     try { const sb = {}; sb.globalThis = sb; vm.createContext(sb); vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'data-en', f), 'utf8'), sb); Object.assign(en, (sb.OPH_EN && sb.OPH_EN.quiz) || {}); }
     catch (e) { W('quiz EN', 'data-en/' + f + ' not readable: English overlay not checked'); }
   }
@@ -208,6 +231,21 @@ function checkQuizBias(list) {
     console.log(`Quiz ${L}: right option is the single longest in ${longest}/${n} (${Math.round(100 * longest / n)} %, max 35 %) · explanations > ${WORDS} words: ${long.length}`);
     if (longest / n > MAX) E('quiz ' + L, `right option is the single longest in ${Math.round(100 * longest / n)} % of the questions (> 35 %): rebalance option lengths`);
     if (long.length) W('quiz ' + L, `explain > ${WORDS} words (keep 3 lines, move the detail to deep): ${long.slice(0, 15).join(', ')}${long.length > 15 ? '…' : ''}`);
+  }
+}
+
+// Modules E–H: a fiche enters the catalogue (ORDER) only when it is complete in English too (BRIEF-NUIT: FR + EN), with its QCM.
+function checkCatalogEN(OPH) {
+  if (PARTIAL) return;
+  for (const m of NEWM) {
+    const ids = CORE.ORDER[m] || []; if (!ids.length) continue;
+    const f = path.join(__dirname, '..', 'data-en', 'fiches-' + ((CORE.MODS[m] || {}).file) + '.js'), sb = {}; sb.globalThis = sb; vm.createContext(sb);
+    try { if (fs.existsSync(f)) vm.runInContext(fs.readFileSync(f, 'utf8'), sb); } catch (e) { E('EN ' + m, 'data-en/' + path.basename(f) + ': ' + e.message); continue; }
+    const EN = sb.OPH_EN || {}, ef = EN.fiches || {}, eq = EN.quiz || {};
+    for (const id of ids) if (!ef[id] || !isStr(ef[id].title)) E('EN ' + m, `${id} is in ORDER but has no English overlay in data-en/${path.basename(f)}`);
+    const qs = (OPH.quiz || []).filter(q => q.module === m && ids.includes(q.topic));
+    for (const id of ids) if (!qs.some(q => q.topic === id)) W('quiz ' + m, `${id} is in ORDER but has no QCM`);
+    const noen = qs.filter(q => !eq[q.id]).map(q => q.id); if (noen.length) E('EN ' + m, `QCM of catalogued fiches without English: ${noen.slice(0, 8).join(', ')}`);
   }
 }
 
@@ -308,10 +346,10 @@ function checkGlossary(g) {
   for (const [k, v] of Object.entries(g)) { if (!isStr(k) || !isStr(v)) E('glossary', 'bad entry ' + k); else if (words(v) > 40) W('glossary', `long definition for ${k}`); if (k.length < 2) E('glossary', 'term too short ' + k); }
 }
 function checkPhotos(P, pairs) {
-  const keys = [...FICHE_IDS.B, ...FICHE_IDS.C, ...FICHE_IDS.D, ...PHOTO_KEYS_EXTRA, 'bonus-D'];
+  const keys = [...FICHE_IDS.B, ...FICHE_IDS.C, ...FICHE_IDS.D, ...PHOTO_KEYS_EXTRA, ...CLIN.map(m => 'bonus-' + m)];
   const used = new Set();
   for (const [k, list] of Object.entries(P)) {
-    if (!keys.includes(k) && !(/^a5-[a-z0-9-]+$/.test(k))) E('photos', 'unknown key ' + k);
+    if (!keys.includes(k) && !(/^a5-[a-z0-9-]+$/.test(k)) && !NEWM.some(m => ficheOk(m, k))) E('photos', 'unknown key ' + k);
     if (!Array.isArray(list) || !list.length) { E('photos.' + k, 'non-empty array'); continue; }
     list.forEach((p, i) => { const c = `photos.${k}[${i}]`; if (!CATALOG[p.id]) E(c, 'unknown id ' + p.id); if (!isStr(p.caption) || !isStr(p.look)) E(c, 'caption/look'); if (!Array.isArray(p.reveal) || !p.reveal.length || !p.reveal.every(isStr)) E(c, 'reveal list'); used.add(p.id); });
   }
@@ -381,6 +419,7 @@ const OPH = sandbox.OPH || {};
 if (OPH.fiches) checkFiches(OPH.fiches, OPH);
 let qs = null; if (OPH.quiz) qs = checkQuiz(OPH.quiz);
 if (OPH.quiz) checkQuizBias(OPH.quiz);
+checkCatalogEN(OPH);
 checkCaseBias(OPH);
 if (OPH.cases) checkCases(OPH.cases);
 if (OPH.A) checkModuleA(OPH.A);

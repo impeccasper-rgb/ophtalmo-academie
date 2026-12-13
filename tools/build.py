@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assemble the single-page app into dist/index.html (+ dist/img/ supporting files)."""
-import glob, json, os, re, shutil, sys
+import ast, glob, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, DATA, DIST = (os.path.join(ROOT, d) for d in ('src', 'data', 'dist'))
@@ -61,6 +61,26 @@ data_order = ['catalog', 'module-a', 'capsules', 'fiches-cornee', 'fiches-cornee
               'ext-a5-a', 'ext-a5-b', 'ext-cornee-a', 'ext-cornee-b', 'ext-glaucome-a', 'ext-glaucome-b', 'ext-photos', 'ext-retine', 'ext-links', 'hy-module-a', 'hy-cornee', 'hy-glaucome', 'hy-retine', 'investigations', 'inv-media', 'cases-images', 'cases-open', 'voir-hotspots']
 src_order = ['core', 'i18n', 'figures-a', 'figures-b', 'sims', 'quiz', 'learn', 'investigations', 'motion', 'tree', 'figures-mech', 'figures-retine', 'privacy', 'views']
 
+# Clinical modules after B–D (E–H…, docs/nuit/BRIEF-NUIT.md): file names derived from MODS / CLIN in src/core.js, the single source of truth.
+# Agents create these files during the night: an absent file is skipped silently. tools/build_web.py reads the same block.
+def core_literal(name):
+    src = open(os.path.join(SRC, 'core.js'), encoding='utf-8').read()
+    m = re.search(r'^var %s = (.*?);$' % name, src, re.M | re.S)
+    return ast.literal_eval(m.group(1))
+MODS, CLIN = core_literal('MODS'), core_literal('CLIN')
+NEW_MODULES = [m for m in CLIN if m not in ('B', 'C', 'D')]
+def module_data(m): return ['fiches-' + MODS[m]['file'], 'quiz-' + m.lower(), 'hy-' + MODS[m]['file'], 'ext-' + MODS[m]['file']]
+def module_src(m): return ['figures-' + MODS[m]['file']]
+# Exam simulators (docs/nuit/CONTRAT-SIMS.md): every src/sim-*.js / .css, sorted, after investigations and before views
+SIMS_JS = sorted(os.path.basename(p)[:-3] for p in glob.glob(os.path.join(SRC, 'sim-*.js')))
+# a file that uses the « yeux » engine (OPH.simYeux) comes after src/sim-yeux.js
+_SIMS_ALL = list(SIMS_JS)  # list.sort() hides the list from its own key function
+SIMS_JS.sort(key=lambda n: (1 if n != 'sim-yeux' and 'sim-yeux' in _SIMS_ALL and re.search(r'\bsimYeux\b', open(os.path.join(SRC, n + '.js'), encoding='utf-8').read()) else 0, n))
+SIMS_CSS = sorted(os.path.basename(p) for p in glob.glob(os.path.join(SRC, 'sim-*.css')))
+src_order = src_order[:src_order.index('investigations') + 1] + SIMS_JS + src_order[src_order.index('investigations') + 1:]
+src_order = src_order[:src_order.index('figures-retine') + 1] + [x for m in NEW_MODULES for x in module_src(m)] + src_order[src_order.index('figures-retine') + 1:]
+src_order = src_order[:src_order.index('views')] + ['labo'] + src_order[src_order.index('views'):]  # Le Labo (single-file build: everything inline, no js/lazy.js)
+
 def js(path):
     s = open(path, encoding='utf-8').read()
     return re.sub(r'</(script)', r'<\\/\1', s, flags=re.I)
@@ -71,7 +91,7 @@ parts.append('<meta name="claude:viewport-fit-sides" content="cover">')
 parts.append('<meta name="description" content="Apprends à voir le signe qui compte : cornée, glaucome et examens, en images, cas et jeux. Gratuit, sans pub.">')
 parts.append('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>')
 parts.append('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">')
-parts.append('<style>\n' + '\n'.join(open(os.path.join(SRC, c), encoding='utf-8').read() for c in ('styles.css', 'investigations.css', 'tree.css', 'web.css') if os.path.exists(os.path.join(SRC, c))) + '\n</style>')
+parts.append('<style>\n' + '\n'.join(open(os.path.join(SRC, c), encoding='utf-8').read() for c in ['styles.css', 'investigations.css'] + SIMS_CSS + ['labo.css', 'tree.css', 'web.css'] if os.path.exists(os.path.join(SRC, c))) + '\n</style>')
 parts.append('''<a class="skip-link" href="#view" data-act="skip">Aller au contenu</a>
 <div class="shell">
 <aside class="rail" id="rail" aria-label="Navigation"></aside>
@@ -89,6 +109,9 @@ for name in data_order:
         parts.append('<script>\n' + js(p) + '\n</script>')
     else:
         missing.append(name)
+for name in [x for m in NEW_MODULES for x in module_data(m)]:  # absent → skipped silently (written during the night)
+    p = os.path.join(DATA, name + '.js')
+    if os.path.exists(p): parts.append('<script>\n' + js(p) + '\n</script>')
 for name in sorted(glob.glob(os.path.join(ROOT, 'data-en', '*.js'))):
     parts.append('<script>\n' + js(name) + '\n</script>')
 for name in src_order:

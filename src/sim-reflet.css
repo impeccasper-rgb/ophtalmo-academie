@@ -1,0 +1,13 @@
+/* ===== Le Labo · reflet rouge (#sim-reflet). La mise en page vient de sim-yeux.css (classes sy-*), chargée par sim-reflet.js.
+   Jetons du reflet : lumière réfléchie par le fond d'œil, identique dans les deux thèmes (objet physique, comme une photo). ===== */
+.sy-reflet {
+  --syr-r1: #ffb27a; --syr-r2: #e0532e; --syr-r3: #9c2417;
+  --syr-b1: #ffe3bf; --syr-b2: #ff8f4f; --syr-b3: #d1461f;
+  --syr-w1: #ffffff; --syr-w2: #f3efdc; --syr-w3: #c9c2a4;
+  --syr-d1: #5b1d14; --syr-d2: #3a110b; --syr-d3: #1c0705;
+}
+.syr-r1 { stop-color: var(--syr-r1); } .syr-r2 { stop-color: var(--syr-r2); } .syr-r3 { stop-color: var(--syr-r3); }
+.syr-b1 { stop-color: var(--syr-b1); } .syr-b2 { stop-color: var(--syr-b2); } .syr-b3 { stop-color: var(--syr-b3); }
+.syr-w1 { stop-color: var(--syr-w1); } .syr-w2 { stop-color: var(--syr-w2); } .syr-w3 { stop-color: var(--syr-w3); }
+.syr-d1 { stop-color: var(--syr-d1); } .syr-d2 { stop-color: var(--syr-d2); } .syr-d3 { stop-color: var(--syr-d3); }
+.sy-reflet .sy-tools .sy-seg { flex: 1 1 140px; }

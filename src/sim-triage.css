@@ -1,0 +1,44 @@
+/* « Une garde aux urgences » (src/sim-triage.js) — sober study surface; fluo only for the right answer and the reward */
+.st-page { max-width: 720px; }
+.st-head { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; }
+.st-dots { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; flex: 1; }
+.st-dots li { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink-3); }
+.st-dots li.cur { border-color: var(--cobalt); background: var(--cobalt-wash); }
+.st-dots li.ok { background: var(--fluo); border-color: var(--edge); }
+.st-dots li.under { background: var(--urgent); border-color: var(--urgent); border-radius: 2px; }
+.st-dots li.over { background: var(--ink-3); border-color: var(--ink-3); transform: rotate(45deg); border-radius: 2px; }
+.st-score { font-weight: 700; color: var(--ink-2); }
+.st-case { display: grid; gap: 10px; }
+.st-media { background: var(--sunk); border-radius: 12px; overflow: hidden; position: relative; }
+.st-media img { display: block; width: 100%; height: auto; max-height: 46vh; object-fit: contain; background: var(--edge); }
+.st-media .credit { padding: 4px 10px 6px; }
+.st-fig svg { display: block; width: 100%; height: auto; max-height: 40vh; }
+.st-fig .schema-badge { position: absolute; right: 8px; bottom: 6px; }
+.st-vig { font-size: 1.05rem; line-height: 1.45; margin: 0; }
+.st-q { margin: 14px 0 6px; }
+.st-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.st-opt { min-height: 56px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left;
+  padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--line, var(--ink-3)); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.st-opt span { font-size: .82rem; color: var(--ink-3); }
+.st-opt:hover:not([disabled]) { border-color: var(--cobalt); }
+.st-opt:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.st-opt.right { background: var(--fluo); color: var(--on-fluo); border-color: var(--edge); }
+.st-opt.right span { color: var(--on-fluo); }
+.st-opt.wrong { border-color: var(--urgent); border-width: 2.5px; }
+.st-opt.dim { opacity: .55; }
+.st-opt[disabled] { cursor: default; }
+.st-verdict { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--sunk); border-left: 4px solid var(--ink-3); position: relative; }
+.st-verdict.ok { border-left-color: var(--fluo); }
+.st-verdict.under { border-left-color: var(--urgent); }
+.st-verdict p { margin: 0 0 6px; }
+.st-verdict .sticker { position: absolute; right: 10px; top: -12px; background: var(--fluo); color: var(--on-fluo); border: 1.5px solid var(--edge); border-radius: 6px; padding: 2px 8px; font-weight: 800; transform: rotate(-4deg); }
+.st-row { gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.st-row .btn { min-height: 44px; }
+.st-end { text-align: center; display: grid; gap: 10px; justify-items: center; }
+.st-end .callout { text-align: left; width: 100%; }
+.st-big { font-size: 2.6rem; font-weight: 800; margin: 4px 0 0; }
+@media (max-width: 380px) { .st-opts { grid-template-columns: 1fr; } }
+.st-geste { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--ink-3); }
+.st-opts1 { grid-template-columns: 1fr; }
+.st-opts1 .st-opt { min-height: 48px; }
+.st-verdict.ok { padding-top: 20px; }

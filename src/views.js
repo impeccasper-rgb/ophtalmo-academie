@@ -117,9 +117,9 @@ Views.accueil = {
     var q = SRS.queue(DAILY, '', 15), nx = Plan.next();
     var nxt = nx ? (function () { var id = nx.ids.filter(function (x) { return !Prog.ficheDone(x); })[0] || (nx.quiz ? 'quiz' : nx.cases ? 'cas' : 'reviser'); return '<a class="next-step" href="#' + id + '"><span class="eyebrow">' + t('home.next') + '</span><b>' + U.esc(nx.t) + '</b><span class="small">' + U.esc(t('home.open', { t: D.title(id) || t('nav.review') })) + '</span></a>'; })() : '<div class="next-step"><span class="eyebrow">' + t('home.plan') + '</span><b>' + t('home.plandone') + '</b></div>';
     var levels = [1, 2, 3].map(function (k) { return '<button type="button" class="level-card' + (d === k ? ' on' : '') + '" data-act="depth" data-v="' + k + '" aria-pressed="' + (d === k) + '"><span class="lvl-n">' + k + '</span><b>' + DEPTHS[k].t + '</b><span class="xs muted">' + DEPTHS[k].en + '</span><span class="small">' + U.esc(DEPTHS[k].d) + '</span></button>'; }).join('');
-    var mods = [['A', 'module-a', L.modules.A, t('home.modA.d')], ['B', 'module-b', L.modules.B, (Dates.custom() ? t('home.mod.d', { n: D.ordered('B').length, d: Dates.fmt(dc) }) : t('home.mod.d0', { n: D.ordered('B').length }))], ['C', 'module-c', L.modules.C, (Dates.custom() ? t('home.mod.d', { n: D.ordered('C').length, d: Dates.fmt(dg) }) : t('home.mod.d0', { n: D.ordered('C').length }))]].concat(D.ordered('D').length ? [['D', 'module-d', L.modules.D, t('home.mod.d0', { n: D.ordered('D').length })]] : []).map(function (x) {
+    var mods = [['A', 'module-a', L.modules.A, t('home.modA.d')]].concat(Mods.shown().map(function (m) { var n = D.ordered(m).length || (window.Lazy ? Lazy.n(m) : 0), dt = m === 'B' ? dc : m === 'C' ? dg : null; return [m, 'module-' + m.toLowerCase(), L.modules[m], Dates.custom() && dt ? t('home.mod.d', { n: n, d: Dates.fmt(dt) }) : t('home.mod.d0', { n: n })]; })).map(function (x) {
       var st = Prog.stat(x[0]), unl = Prog.unlocked(x[0]);
-      return '<a class="mod-card" href="#' + x[1] + '"><span class="mod-img" style="background-image:url(' + Photo.src(COVER[x[0]]) + ')"></span><span class="stack" style="gap:4px;padding:12px 14px 14px"><span class="eyebrow">Module ' + x[0] + (unl ? '' : t('home.tounlock')) + '</span><b class="mod-t">' + x[2] + '</b><span class="small muted">' + x[3] + '</span><span class="pbar"><i style="width:' + (100 * st.mastery).toFixed(0) + '%"></i></span><span class="xs mono">' + t('learn.mastered', { a: st.mastered, b: st.total }) + '</span></span></a>';
+      return '<a class="mod-card" href="#' + x[1] + '"><span class="mod-img" style="' + coverStyle(x[0]) + '"></span><span class="stack" style="gap:4px;padding:12px 14px 14px"><span class="eyebrow">Module ' + x[0] + (unl ? '' : t('home.tounlock')) + '</span><b class="mod-t">' + x[2] + '</b><span class="small muted">' + x[3] + '</span><span class="pbar"><i style="width:' + (100 * st.mastery).toFixed(0) + '%"></i></span><span class="xs mono">' + t('learn.mastered', { a: st.mastered, b: st.total }) + '</span></span></a>';
     }).join('');
     return '<div class="hero2"><div class="hero2-in"><div class="stack hero-text"><div class="eyebrow">' + t('home.eyebrow') + '</div><h1>' + t('home.h1') + '</h1><p class="hero-lead">' + t('home.lead') + '</p>' + cd +
       '<div class="row">' + last + '<a class="btn hero-btn ghost" href="#reviser">' + t('home.today', { n: q.length }) + '</a></div></div><div class="hero-eye">' + eyeSvg() + '</div></div></div>' +
@@ -451,19 +451,17 @@ function moduleView(m) {
       var bonus = (OPH.bonus[m] || []).map(function (b) { return '<div class="card stack"><h3 class="h4">' + U.esc(I18N.title(b)) + '</h3>' + (I18N.lang === 'en' ? '' : '<span class="small muted"><i>' + U.esc(b.en) + '</i></span>') + '<span class="small"><b>' + t('mod.clue') + '</b>' + U.md(b.clue) + '</span><span class="small"><b>' + t('mod.action') + '</b>' + U.md(b.action) + '</span></div>'; }).join('');
       var bph = photosFor('bonus-' + m);
       return '<div class="page">' + crumbs([[t('nav.learn'), 'apprendre'], ['Module ' + m, null]]) +
-        '<div class="phead"><div class="eyebrow">' + U.esc(Dates.custom() ? t('mod.eyebrow', { m: m, d: Dates.fmt(Dates.get(dateK)), r: Dates.rel(Dates.get(dateK)) }) : 'Module ' + m) + '</div><h1>' + L.modules[m] + '</h1><p class="muted" style="max-width:62ch">' + (CAPS[m] ? t('mod.lead2') : t('mod.lead.nocap')) + '</p></div>' +
+        '<div class="phead"><div class="eyebrow">' + U.esc(Dates.custom() && CAPS[m] ? t('mod.eyebrow', { m: m, d: Dates.fmt(Dates.get(dateK)), r: Dates.rel(Dates.get(dateK)) }) : 'Module ' + m) + '</div><h1>' + L.modules[m] + '</h1><p class="muted" style="max-width:62ch">' + (CAPS[m] ? t('mod.lead2') : m === 'D' ? t('mod.lead.nocap') : t('mod.lead.gen')) + '</p></div>' +
         (unl ? '' : lockHtml(m)) +
         (cap ? '<a class="card link" href="#' + cap + '" style="border-color:var(--cobalt)"><span class="eyebrow">' + t('mod.first', { m: m }) + (Prog.ficheDone(cap) ? ' · ' + t('st.read') : '') + '</span><h3>' + U.esc(capD ? capD.title : t('nav.foundations')) + '</h3><span class="small muted">' + t('mod.caps.d') + '</span></a>' : '') +
-        '<div class="grid2 micro-grid">' + (cards || missing(t('mod.fiches'))) + '</div>' +
+        '<div class="grid2 micro-grid">' + (cards || '<div class="empty">' + t('mod.empty') + '</div>') + '</div>' +
         (COMPARE[m] ? '<details class="acc"><summary>' + U.esc(((I18N.lang === 'en' && COMPARE_EN[m]) || COMPARE[m]).title) + '</summary><div class="acc-b">' + compareTable(m) + '</div></details>' : '') +
         (bonus ? '<details class="acc"><summary>' + t('mod.bonus') + '</summary><div class="acc-b stack"><div class="grid3">' + bonus + '</div>' + (bph.length ? Photo.gallery(bph) : '') + '</div></details>' : '') +
         '<div class="row"><button class="btn primary" data-act="quiz-module" data-m="' + m + '">' + t('mod.quiz', { m: m }) + '</button><a class="btn" href="#express-' + m.toLowerCase() + '">' + t('mod.express') + '</a><a class="btn" href="#cas">' + t('mod.cases') + '</a></div></div>';
     }
   };
 }
-Views['module-b'] = moduleView('B');
-Views['module-c'] = moduleView('C');
-Views['module-d'] = moduleView('D');
+CLIN.forEach(function (m) { Views['module-' + m.toLowerCase()] = moduleView(m); }); // module-b … module-h (MODS in src/core.js)
 
 /* ---------- capsules ---------- */
 function capsuleView(id) {
@@ -564,7 +562,9 @@ function ficheView(f, step) {
       };
       if (step === 'voir') {
         var two = '<div class="callout"><span class="eyebrow">' + t('f.twosent') + '</span><span class="def-text">' + T(f.definition, scope) + '</span></div>';
-        body = (ph.length ? '<div class="voir-grid"><div class="stack">' + Photo.carousel(ph, { voir: f.id }) + '</div><div class="stack voir-side">' + two + '</div></div>' : cmpFig() + two) +
+        // voir: { sim, cas } → the compact simulator replaces this media once loaded (src/labo.js); the photo or SVG stays as fallback
+        var vsim = function (html) { return f.voir && f.voir.sim && window.Labo ? '<div class="voir-sim" data-voir-sim="' + U.esc(f.voir.sim) + '">' + html + '</div>' : html; };
+        body = (ph.length ? '<div class="voir-grid"><div class="stack">' + vsim(Photo.carousel(ph, { voir: f.id })) + '</div><div class="stack voir-side">' + two + '</div></div>' : vsim(cmpFig()) + two) +
           levelBlocks([
             { lvl: 1, title: t('f.more'), html: (enSub(f.en)) + (f.oneLiner ? '<p class="oneliner">' + T(f.oneLiner, scope) + '</p>' : '') + (pre ? '<div class="prereq"><span class="small muted">' + t('f.prereq') + '</span>' + pre + '</div>' : '') },
             { lvl: 2, title: t('f.pairs'), html: pairs.length ? pairs.map(pairHtml).join('') : '' },
@@ -578,8 +578,10 @@ function ficheView(f, step) {
         var sub = [];
         var mech = window.Mech ? Mech.html(f.id, { sub: sub }) : '';
         var chainTxt = '<ol class="blist chain-list">' + steps.map(function (s0) { return '<li><b>' + U.md(s0.label) + '</b> : ' + T(s0.detail, scope) + '</li>'; }).join('') + '</ol>';
-        var nEss = (f.compare ? 4 : 5) - (mech ? 1 : 0); // each figure takes the room of one key point (≤ 120 words)
-        body = cmpFig() +
+        // no photo and no simulator: Voir already showed this figure, Comprendre starts with the mechanism (no duplicate, STATUS-G)
+        var cmpHere = ph.length > 0 || !!(f.voir && f.voir.sim);
+        var nEss = (cmpHere && f.compare ? 4 : 5) - (mech ? 1 : 0); // each figure takes the room of one key point (≤ 120 words)
+        body = (cmpHere ? cmpFig() : '') +
           '<div class="stack mech-chain"><h2 class="h3">' + U.esc(t('f.mech', { t: f.causal.title })) + '</h2>' + mech +
           (mech ? '' : '<div class="chain paced" data-chain data-shown="1">' + steps.map(function (s, i) { return '<div class="cstep k-' + s.kind + (i > 0 ? ' pending' : '') + '" data-step="' + i + '"><div class="node">' + (i + 1) + '</div><div class="body"><span class="k">' + (L.kinds[s.kind] || s.kind) + '</span><b>' + U.md(s.label) + '</b><span class="small" data-dz="3">' + T(s.detail, scope) + '</span><div class="cutslot"></div></div></div>'; }).join('') + '</div>' +
           '<div class="row"><button type="button" class="btn primary sm" data-causal="next">' + t('f.next.link', { i: 2, n: steps.length }) + '</button><button type="button" class="btn ghost sm" data-causal="all">' + t('f.all.links') + '</button></div>') +
@@ -604,7 +606,8 @@ function ficheView(f, step) {
         var pcard = function (p, i) { return '<div class="pearl-card" role="button" tabindex="0" data-pearl="' + i + '" aria-expanded="false"><span class="who">' + t('f.asks') + '</span><span class="q">' + U.md(p.q) + '</span><span class="hint">' + t('f.think') + '</span><span class="a" hidden>' + T(p.a, scope) + '</span></div>'; };
         var game = qids.length ? miniQuiz(f.id, qids, t('mini.fiche')) : trainBlock(f.id);
         var links = (OPH.images && OPH.images[f.id]) || [];
-        body = '<div class="stack"><h2 class="h3">' + t('f.pearls') + '</h2><div class="pearls">' + pearls.slice(0, 3).map(pcard).join('') + '</div></div>' + game +
+        var simCta = window.Labo ? Labo.ficheCta(f.id) : ''; // « Ouvrir le simulateur » for each simulator that lists this fiche
+        body = '<div class="stack"><h2 class="h3">' + t('f.pearls') + '</h2><div class="pearls">' + pearls.slice(0, 3).map(pcard).join('') + '</div></div>' + game + (simCta ? '<div class="stack labo-ctas">' + simCta + '</div>' : '') +
           levelBlocks([
             { lvl: 1, title: t('f.more'), html: pearls.length > 3 ? '<div class="pearls">' + pearls.slice(3).map(function (p, i) { return pcard(p, i + 3); }).join('') + '</div>' : '' },
             { lvl: 2, title: t('f.othergame'), html: qids.length ? trainBlock(f.id) : '' }
@@ -626,6 +629,7 @@ function ficheView(f, step) {
       var fs = Store.p.fstep = Store.p.fstep || {}; fs[f.id] = { s: step, t: Date.now() }; Store.saveLocal();
       mountMinis(host); mountTrainers(host);
       var treeClean = null; if (U.$('[data-tree]', host) && window.Tree && typeof Tree.mount === 'function') { try { treeClean = Tree.mount(host); } catch (e) { console.error('Tree.mount', e); } }
+      var simClean = step === 'voir' && window.Labo ? Labo.voirMount(host, f) : null;
       var onClick = function (ev) {
         var tg = ev.target;
         var mr = tg.closest('[data-markread]'); if (mr && !Prog.ficheDone(f.id)) Store.markRead(f.id, true);
@@ -688,7 +692,7 @@ function ficheView(f, step) {
       host.addEventListener('click', onClick); host.addEventListener('keydown', kd); document.addEventListener('keydown', arrows);
       host.addEventListener('touchstart', ts, { passive: true }); host.addEventListener('touchend', te, { passive: true });
       if (U.wordsDev()) console.info('[words] ' + f.id + '/' + step + ': ' + U.wordsVisible(U.$('[data-step-body]', host)) + ' visible words');
-      return function () { if (typeof treeClean === 'function') { try { treeClean(); } catch (e) { } } host.removeEventListener('mech:step', onMech); host.removeEventListener('click', onClick); host.removeEventListener('keydown', kd); document.removeEventListener('keydown', arrows); host.removeEventListener('touchstart', ts); host.removeEventListener('touchend', te); };
+      return function () { if (typeof treeClean === 'function') { try { treeClean(); } catch (e) { } } if (typeof simClean === 'function') { try { simClean(); } catch (e) { } } host.removeEventListener('mech:step', onMech); host.removeEventListener('click', onClick); host.removeEventListener('keydown', kd); document.removeEventListener('keydown', arrows); host.removeEventListener('touchstart', ts); host.removeEventListener('touchend', te); };
     }
   };
 }
@@ -696,15 +700,15 @@ function ficheView(f, step) {
 /* ---------- quiz hub & run ---------- */
 Views.quiz = {
   title: t('qh.title'), render: function () {
-    var mods = ['A', 'B', 'C'].concat(D.ordered('D').length ? ['D'] : []).map(function (m) {
+    var mods = ['A'].concat(Mods.shown()).map(function (m) {
       var s = Prog.stat(m), a = Prog.acuity(s.mastery);
       return '<div class="card stack"><div class="eyebrow">Module ' + m + ' · ' + L.modules[m] + '</div><div class="row" style="justify-content:space-between"><span class="acuity-big" style="font-size:var(--fs-xl)">' + a.m + '</span><span class="small mono">' + t('qh.okn', { a: s.correct, b: s.total, c: s.wrong + s.shaky }) + '</span></div><div class="pbar"><i style="width:' + (100 * s.mastery).toFixed(0) + '%"></i></div>' +
         '<div class="row"><button class="btn primary" data-q="adaptive" data-m="' + m + '">' + t('qh.set10') + '</button><button class="btn" data-q="all" data-m="' + m + '">' + t('qh.all') + '</button><button class="btn" data-q="wrong" data-m="' + m + '"' + (s.wrong + s.shaky ? '' : ' disabled') + '>' + t('rev.wrong') + '</button></div></div>';
     }).join('');
-    var wrong = OPH.quiz.filter(function (q) { var a = Store.p.answers[q.id]; return a && (!a.last || a.conf === 'unsure'); });
+    var wrong = Prog.qs().filter(function (q) { var a = Store.p.answers[q.id]; return a && (!a.last || a.conf === 'unsure'); });
     var byTopic = {}; wrong.forEach(function (q) { (byTopic[q.topic] = byTopic[q.topic] || []).push(q); });
     var review = Object.keys(byTopic).length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + t('qh.topic') + '</th><th>' + t('qh.errors') + '</th><th></th></tr></thead><tbody>' + Object.keys(byTopic).map(function (tp) { return '<tr><td><a href="#' + tp + '">' + U.esc(D.title(tp)) + '</a></td><td class="mono">' + byTopic[tp].length + '</td><td><button class="btn sm" data-q="topic-wrong" data-t="' + tp + '">' + t('qh.review') + '</button></td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty">' + t('qh.noerr') + '</div>';
-    var total = OPH.quiz.length;
+    var total = Prog.qs().length;
     return '<div class="page">' + crumbs([[t('nav.home'), 'accueil'], [t('qh.title'), null]]) + '<div class="phead"><div class="eyebrow">' + t('qh.eyebrow', { n: total }) + '</div><h1>' + t('qh.h1') + '</h1><p class="muted" style="max-width:62ch">' + t('qh.lead') + '</p></div>' +
       '<div class="grid3">' + mods + '</div>' +
       '<div class="card stack"><div class="eyebrow">' + t('qh.special') + '</div><div class="row"><button class="btn" data-q="exam">' + t('qh.exam') + '</button><button class="btn" data-q="trap">' + t('qh.trap') + '</button><button class="btn" data-q="image">' + t('qh.image') + '</button><button class="btn" data-q="allwrong"' + (wrong.length ? '' : ' disabled') + '>' + t('qh.allwrong', { n: wrong.length }) + '</button></div>' +
@@ -847,14 +851,12 @@ function expressView(m) {
       }).join('');
       var dk = m === 'B' ? 'cornee' : 'glaucome';
       return '<div class="page read" style="margin:0 auto;width:100%">' + crumbs([['Module ' + m, 'module-' + m.toLowerCase()], [t('mod.express'), null]]) +
-        '<div class="phead"><div class="eyebrow">' + (Dates.custom() ? t('x.eyebrow', { d: U.esc(Dates.fmt(Dates.get(dk))) }) : t('x.eyebrow0')) + '</div><h1>' + t('x.h1', { m: L.modules[m].toLowerCase() }) + '</h1><p class="muted">' + t('x.lead') + '</p></div>' +
-        (items || missing(t('mod.fiches'))) + '<div class="row"><a class="btn primary" href="#quiz">' + t('x.last') + '</a></div></div>';
+        '<div class="phead"><div class="eyebrow">' + (Dates.custom() && CAPS[m] ? t('x.eyebrow', { d: U.esc(Dates.fmt(Dates.get(dk))) }) : t('x.eyebrow0')) + '</div><h1>' + t('x.h1', { m: L.modules[m].toLowerCase() }) + '</h1><p class="muted">' + t('x.lead') + '</p></div>' +
+        (items || '<div class="empty">' + t('mod.empty') + '</div>') + '<div class="row"><a class="btn primary" href="#quiz">' + t('x.last') + '</a></div></div>';
     }
   };
 }
-Views['express-b'] = expressView('B');
-Views['express-c'] = expressView('C');
-Views['express-d'] = expressView('D');
+CLIN.forEach(function (m) { Views['express-' + m.toLowerCase()] = expressView(m); }); // express-b … express-h
 
 /* ---------- search ---------- */
 Views.recherche = {
@@ -868,9 +870,9 @@ Views.recherche = {
     function run() {
       var q = norm(inp.value.trim()); if (q.length < 2) { out.innerHTML = '<div class="empty">' + t('s.min') + '</div>'; return; }
       var gl = Object.keys(OPH.glossary).filter(function (k) { return norm(k).indexOf(q) >= 0 || norm(OPH.glossary[k]).indexOf(q) >= 0; }).slice(0, 8);
-      var fi = OPH.fiches.map(function (f) { var txt = norm(JSON.stringify(f)); var n = txt.split(q).length - 1; return [f, n + (norm(f.title).indexOf(q) >= 0 ? 50 : 0)]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 8);
+      var fi = OPH.fiches.filter(function (f) { return Mods.live(f.module) && Mods.inCat(f.id); }).map(function (f) { var txt = norm(JSON.stringify(f)); var n = txt.split(q).length - 1; return [f, n + (norm(f.title).indexOf(q) >= 0 ? 50 : 0)]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 8);
       var ca = OPH.capsules.filter(function (c) { return norm(JSON.stringify(c)).indexOf(q) >= 0; });
-      var qs = OPH.quiz.filter(function (x) { return norm(x.stem + ' ' + x.explain).indexOf(q) >= 0; }).slice(0, 6);
+      var qs = Prog.qs().filter(function (x) { return norm(x.stem + ' ' + x.explain).indexOf(q) >= 0; }).slice(0, 6);
       var ph = OPH.catalog.filter(function (e) { return norm(e.title + ' ' + e.caption).indexOf(q) >= 0; }).slice(0, 6);
       var h = '';
       if (gl.length) h += '<div class="card stack"><div class="eyebrow">' + t('s.gloss') + '</div>' + gl.map(function (k) { return '<div><b>' + U.esc(k) + '</b> — ' + U.md(OPH.glossary[k]) + '</div>'; }).join('') + '</div>';
@@ -887,6 +889,7 @@ Views.recherche = {
 
 /* ---------- resolver ---------- */
 Views.resolve = function (name) {
+  if (window.Lazy) { var lz = Lazy.gate(name); if (lz) return lz; } // modules E–H and simulators load on demand (src/labo.js)
   if (Views[name] && typeof Views[name] === 'object' && Views[name].render) return Views[name];
   if (!Views._f) Views._f = {};
   var am = /^(a-anatomie|a-physiologie|a-examen|a-imagerie|a-retine)\/([^/]+)$/.exec(name);

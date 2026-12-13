@@ -1,0 +1,11 @@
+# Plan E · Urgences et traumatisme (agent E, 4 h 35)
+
+1. Cible : 5 fiches complètes FR + EN, dans cet ordre : u-oeil-rouge (5 h 00) → u-globe-ouvert (5 h 20) → u-vision-brutale (5 h 40) → simulateur « Une garde aux urgences » (6 h 00) → u-hematome-retrobulbaire (6 h 15) → u-fracture-orbite (6 h 30). u-hyphema seulement si tout est livré ; u-corps-etranger abandonné d'avance.
+2. Chaque fiche = r-decollement champ pour champ : Voir (photo + point chaud ou choix), Comprendre (`OPH.mech` 4–5 étapes au toucher), Décider (≤ 3 drapeaux, arbre v2, vignette ≤ 25 mots, Traitement {first, refer, pitfall, qc} québécois avec délais), 2–3 QCM `E-0xx` (+ deep), couche HY, EN complet (QCM EN inclus), sources dans FACTS § I.
+3. Renvois sans doublon : c-brulure, c-erosion, c-bacterienne, c-herpes, g-crise, r-oacr, r-decollement, r-endophtalmie ; n-noia et n-nevrite (module F) ; H renvoie à mes fractures. Les arbres de tri mènent à ces fiches au lieu de les répéter.
+4. Figures (src/figures-urgences.js) : 3 kits SVG maison, tokens seulement, fluo = signe décisif : œil de face (rougeurs, pupille, cornée), trajet de la lumière œil → nerf → cortex, orbite en coupe (globe, cônes, os, paupières) pour globe ouvert, hématome et fracture.
+5. Photos : catalogue seulement (IMG3-053, IMG3-060, IMG3-044, OPH-005, OPH-346…), chaque image ouverte avec Read avant tout point chaud ; aucun visage ; TDM libres (trappe, hématome) demandées à I1 dans IMAGES-DEMANDES § E, schéma en attendant.
+6. Simulateur : 8 patients tirés d'une banque de 18, signe clé dessiné (kits ci-dessus) ou photo du catalogue ; urgence (4 niveaux) puis 1er geste ; correction motivée + lien fiche ; vérité sourcée dans docs/sims/TRIAGE-VERITE.md ; patron bscan-sim si pas de contrat.
+7. Clinique sourcée (AAO/EyeWiki, StatPearls, ACEP, SCO, INESSS, CPS) ; points incertains (drépanocytose et IAC, antibioprophylaxie IV du globe ouvert, délais de la trappe) sous « à valider par un clinicien ».
+8. Autocritique après chaque fiche : wordcount (copie locale du script pour E), captures 390 px des 4 écrans, relecture clinique ; une ligne dans STATUS-E.
+9. Risque principal : le temps. Je coupe le détail (« Pour aller plus loin ») avant la qualité ; ORDER.E seulement après `gates.sh --fast` vert.

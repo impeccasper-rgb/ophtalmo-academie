@@ -42,6 +42,7 @@ RIGHTS_FILTER_JS = r"""(function () {
   }
   G.OPH_RESTRICTED = R;
   [O, G.OPH_EN].forEach(function (root) { if (root) walk(root, 0); });
+  G.OPH_RIGHTS_WALK = function () { [G.OPH, G.OPH_EN].forEach(function (root) { if (root) walk(root, 0); }); }; // again after a module loaded on demand (src/labo.js)
   if (O.invMedia) { Object.keys(O.invMedia).forEach(function (k) { var m = O.invMedia[k]; if (m && (R[m.photo] || m.restricted)) delete O.invMedia[k]; }); }
   if (O.imageCasesMedia) { var cm = O.imageCasesMedia; Object.keys(cm).forEach(function (k) { var m = cm[k]; if (m && (R[m.photo] || m.restricted)) delete cm[k]; });
     ['imageCases', 'openCases'].forEach(function (n) { if (O[n]) O[n] = O[n].filter(function (c) { return !c.media || cm[c.media] || (O.invMedia && O.invMedia[c.media]); }); }); }
@@ -74,6 +75,82 @@ if CHAT and not re.match(r'^https://[A-Za-z0-9.-]+(:\d+)?(/[^\s\'"<>]*)?$|^http:
 CHAT_ORIGIN = re.match(r'^(https?://[^/]+)', CHAT).group(1) if CHAT else ''
 SRC_ORDER = ['core', 'i18n', 'figures-a', 'figures-b', 'sims', 'quiz', 'learn', 'investigations', 'bscan-sim', 'motion', 'tree', 'figures-mech', 'figures-retine', 'privacy', 'views', 'web']
 CSS_ORDER = ['styles', 'investigations', 'bscan-sim', 'tree', 'web']
+# Clinical modules after B–D (E–H…): file names derived from MODS / CLIN in src/core.js (single source of truth, same helper as tools/build.py).
+# Agents create these files during the night: an absent file is skipped silently (not reported as missing).
+def core_literal(name):
+    m = re.search(r'^var %s = (.*?);$' % name, open(os.path.join(SRC, 'core.js'), encoding='utf-8').read(), re.M | re.S)
+    return ast.literal_eval(m.group(1))
+MODS, CLIN = core_literal('MODS'), core_literal('CLIN')
+NEW_MODULES = [m for m in CLIN if m not in ('B', 'C', 'D')]
+def module_data(m): return ['fiches-' + MODS[m]['file'], 'quiz-' + m.lower(), 'hy-' + MODS[m]['file'], 'ext-' + MODS[m]['file']]
+def module_src(m): return ['figures-' + MODS[m]['file']]
+# Exam simulators (docs/nuit/CONTRAT-SIMS.md): every src/sim-*.js / .css, sorted, after investigations/bscan-sim and before views
+SIMS_JS = sorted(os.path.basename(p)[:-3] for p in glob.glob(os.path.join(SRC, 'sim-*.js')))
+# without Node (simulators loaded with the page), a file that uses the « yeux » engine (OPH.simYeux) comes after src/sim-yeux.js
+_SIMS_ALL = list(SIMS_JS)  # list.sort() hides the list from its own key function
+SIMS_JS.sort(key=lambda n: (1 if n != 'sim-yeux' and 'sim-yeux' in _SIMS_ALL and re.search(r'\bsimYeux\b', open(os.path.join(SRC, n + '.js'), encoding='utf-8').read()) else 0, n))
+SIMS_CSS = sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(SRC, 'sim-*.css')))
+# On demand (src/labo.js, manifest js/lazy.js): the modules after B–D (data FR + EN overlay + figures) and the simulators are NOT
+# script tags of index.html. They load on their route (the router waits), the live modules also right after the first render.
+SRC_ORDER = SRC_ORDER[:SRC_ORDER.index('bscan-sim')] + ['labo'] + SRC_ORDER[SRC_ORDER.index('bscan-sim') + 1:]  # bscan-sim.js: on demand (#inv-bscan-sim)
+CSS_ORDER = CSS_ORDER[:CSS_ORDER.index('bscan-sim') + 1] + ['labo'] + CSS_ORDER[CSS_ORDER.index('bscan-sim') + 1:]
+SIMS_NODE = r'''
+const fs = require('fs'), vm = require('vm'), path = require('path'), out = [];
+for (const job of JSON.parse(process.argv[1])) { // {file, deps: [files run first, e.g. the « yeux » engine]}
+  const sb = { console: { log() {}, info() {}, warn() {}, error() {} } }; sb.globalThis = sb; vm.createContext(sb); // no window, no document
+  let n0 = 0;
+  for (const f of job.deps.concat([job.file])) {
+    if (f === job.file) n0 = ((sb.OPH || {}).sims || []).length;
+    try { vm.runInContext(fs.readFileSync(f, 'utf8'), sb, { filename: f, timeout: 3000 }); } catch (e) { process.stderr.write(path.basename(f) + ': ' + e.message + '\n'); }
+  }
+  for (const e of ((sb.OPH || {}).sims || []).slice(n0)) {
+    const o = { file: path.basename(job.file, '.js') };
+    for (const k of ['id', 'route', 'module', 'fiches', 'title', 'blurb', 'minutes', 'order', 'ready', 'deps']) if (e && e[k] !== undefined && typeof e[k] !== 'function') o[k] = JSON.parse(JSON.stringify(e[k]));
+    if (o.id) out.push(o);
+  }
+}
+process.stdout.write(JSON.stringify(out));
+'''
+MODS_NODE = r'''
+const fs = require('fs'), vm = require('vm'), out = {}, job = JSON.parse(process.argv[1]);
+for (const m of Object.keys(job)) {
+  const sb = { console: { log() {}, info() {}, warn() {}, error() {} } }; sb.globalThis = sb; vm.createContext(sb);
+  for (const f of job[m]) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), sb, { filename: f, timeout: 5000 }); } catch (e) { process.stderr.write(f + ': ' + e.message + '\n'); } }
+  const O = sb.OPH || {}, EN = (sb.OPH_EN && sb.OPH_EN.fiches) || {};
+  out[m] = { fiches: (O.fiches || []).filter(f => f && f.module === m).map(f => ({ id: f.id, fr: f.title, en: (EN[f.id] && EN[f.id].title) || f.en || f.title })),
+             quiz: (O.quiz || []).filter(q => q && q.module === m).map(q => ({ id: q.id, topic: q.topic })) };
+}
+process.stdout.write(JSON.stringify(out));
+'''
+def module_stats(job):
+    """{m: [files]} → per module: catalogued fiche count, their titles, catalogued QCM ids (home cards and counters before the data loads)."""
+    if not job: return {}
+    import subprocess
+    try: r = subprocess.run(['node', '-e', MODS_NODE, json.dumps(job)], capture_output=True, text=True, timeout=120)
+    except Exception: print('module stats: Node unavailable, home counts of the on-demand modules wait for their data'); return {}
+    if r.returncode: print('module stats: Node error, home counts of the on-demand modules wait for their data: ' + r.stderr[-300:]); return {}
+    if r.stderr.strip(): print('module stats: ' + r.stderr.strip().replace('\n', '; '))
+    raw, order, out = json.loads(r.stdout or '{}'), core_literal('ORDER'), {}
+    for m, d in raw.items():
+        ids = {f['id'] for f in d['fiches']}
+        cat = [i for i in order.get(m, []) if i in ids]
+        out[m] = {'n': len(cat), 't': {f['id']: [f['fr'], f['en']] for f in d['fiches'] if f['id'] in cat},
+                  'q': [q['id'] for q in d['quiz'] if q['topic'] in cat or q['topic'] == MODS[m]['bonus']]}
+    return out
+def sim_deps(n):
+    """Files a simulator file needs loaded first: a file that uses the « yeux » engine (OPH.simYeux) needs src/sim-yeux.js."""
+    if n == 'sim-yeux' or 'sim-yeux' not in SIMS_JS: return []
+    return ['sim-yeux'] if re.search(r'\bsimYeux\b', read(os.path.join(SRC, n + '.js'))) else []
+def sims_index(names):
+    """OPH.sims entries of src/sim-*.js, read by Node without DOM (docs/nuit/CONTRAT-SIMS.md). None if Node is unavailable."""
+    if not names: return []
+    import subprocess
+    job = [{'file': os.path.join(SRC, n + '.js'), 'deps': [os.path.join(SRC, d + '.js') for d in sim_deps(n)]} for n in names]
+    try: r = subprocess.run(['node', '-e', SIMS_NODE, json.dumps(job)], capture_output=True, text=True, timeout=60)
+    except Exception: return None
+    if r.returncode: return None
+    if r.stderr.strip(): print('sims index: ' + r.stderr.strip().replace('\n', '; '))
+    return json.loads(r.stdout or '[]')
 VENDOR = ['three-0.159.0']   # pinned local libraries (no CDN: CSP 'self', offline, iOS); loaded on demand by src/bscan-sim.js
 THEME_LIGHT, THEME_DARK, COBALT, BRAND_BG = '#1f2cff', '#1a23d9', '#1f2cff', '#1F2CFF'
 TITLE = {'fr': 'Ocelle · l’ophtalmologie en images', 'en': 'Ocelle · ophthalmology in images'}
@@ -260,6 +337,29 @@ def splash_links():
     return '\n'.join(out) + ('\n' if out else '')
 
 
+def slim_js(s):
+    """Whitespace-only slimming of a JS file (owner: « ne pas alourdir le site »): drops comment-only lines, block comments that start a
+    line and end one, indentation and blank lines. Line-based, so only safe when no string spans lines: a backtick or a line continuation
+    outside those comments leaves the file untouched. main() also compiles every slimmed file with Node and restores the original on error."""
+    lines, drop, i = s.split('\n'), set(), 0
+    while i < len(lines):
+        t = lines[i].strip()
+        if t.startswith('//'): drop.add(i)
+        elif t.startswith('/*'):
+            j, start = i, lines[i].index('/*') + 2
+            while j < len(lines) and '*/' not in lines[j][start if j == i else 0:]: j += 1
+            if j == len(lines): return s
+            end = lines[j].index('*/', start if j == i else 0) + 2
+            if lines[j][end:].strip() == '': drop.update(range(i, j + 1)); i = j + 1; continue
+        i += 1
+    if any(('`' in l or l.rstrip().endswith('\\')) for k, l in enumerate(lines) if k not in drop): return s
+    return '\n'.join(l.strip() for k, l in enumerate(lines) if k not in drop and l.strip()) + '\n'
+SLIM = os.environ.get('OCELLE_NO_SLIM') != '1'
+SLIM_CHECK = r'''
+const fs = require('fs'), vm = require('vm'), bad = [];
+for (const f of process.argv.slice(1)) { try { new vm.Script(fs.readFileSync(f, 'utf8'), { filename: f }); } catch (e) { bad.push(f); } }
+process.stdout.write(JSON.stringify(bad));
+'''
 def js(s):
     return re.sub(r'</(script)', r'<\\/\1', s, flags=re.I)
 
@@ -279,9 +379,12 @@ def main():
     # ---- JS: data FR → data-en overlays → src (PLATFORM.md order); one file each (keeps 'use strict' per file and isolates load errors) ----
     jsdir = os.path.join(OUT, 'js'); os.makedirs(jsdir, exist_ok=True)
     files, missing = [], []
+    originals = {}
     def emit(name, text):
-        h = hashlib.sha1(text.encode()).hexdigest()[:10]
-        open(os.path.join(jsdir, name), 'w', encoding='utf-8').write(text)
+        h = hashlib.sha1(text.encode()).hexdigest()[:10]  # hash of the source: a slimmed file restored below keeps its URL
+        out = slim_js(text) if SLIM else text
+        if out != text: originals[name] = text
+        open(os.path.join(jsdir, name), 'w', encoding='utf-8').write(out)
         files.append('js/%s?v=%s' % (name, h))
     emit('catalog.js', "var G = (typeof window !== 'undefined') ? window : globalThis;\nG.OPH = G.OPH || {};\nG.OPH.catalog = " +
          json.dumps([{k: v for k, v in e.items() if k != 'src'} for e in slim], ensure_ascii=False) + ";\n")
@@ -290,15 +393,50 @@ def main():
         p = os.path.join(DATA, name + '.js')
         if os.path.exists(p): emit('d-' + name + '.js', read(p))
         else: missing.append('data/' + name)
-    en_files = sorted(glob.glob(os.path.join(DATA_EN, '*.js')))
+    # ---- on demand: modules after B–D (absent files skipped silently) and simulators; listed in js/lazy.js, precached, no script tag ----
+    lazy_urls, lazy_mods, lazy_en, lazy_css, lazy_sims = set(), {}, set(), [], []
+    for m in NEW_MODULES:
+        fr, en = [], []
+        for d, names, pre in ((DATA, module_data(m), 'd-'), (SRC, module_src(m), '')):
+            for n in names:
+                p = os.path.join(d, n + '.js')
+                if os.path.exists(p): emit(pre + n + '.js', read(p)); fr.append(files[-1])
+        pe = os.path.join(DATA_EN, 'fiches-' + MODS[m]['file'] + '.js'); lazy_en.add(os.path.basename(pe))
+        if os.path.exists(pe) and fr: emit('en-' + os.path.basename(pe), read(pe)); en.append(files[-1])
+        if fr: lazy_mods[m] = {'fr': fr, 'en': en}
+        lazy_urls.update(fr + en)
+    stats = module_stats({m: [os.path.join(DATA, n + '.js') for n in module_data(m) if n.startswith(('fiches-', 'quiz-')) and os.path.exists(os.path.join(DATA, n + '.js'))] +
+                             [p for p in [os.path.join(DATA_EN, 'fiches-' + MODS[m]['file'] + '.js')] if os.path.exists(p)] for m in lazy_mods})
+    for m in lazy_mods: lazy_mods[m].update(stats.get(m, {}))
+    sim_meta = sims_index(SIMS_JS)
+    eager_sims = sim_meta is None  # no Node: the simulators load with the page (former behaviour), still correct
+    if eager_sims: print('sims index: Node unavailable, simulators loaded with the page')
+    else:
+        urls = {}
+        for n in SIMS_JS:
+            emit(n + '.js', read(os.path.join(SRC, n + '.js'))); url = files[-1]; lazy_urls.add(url); cu = None
+            pc = os.path.join(SRC, n + '.css')
+            if os.path.exists(pc):
+                ct = read(pc); os.makedirs(os.path.join(OUT, 'css'), exist_ok=True); open(os.path.join(OUT, 'css', n + '.css'), 'w', encoding='utf-8').write(ct)
+                cu = 'css/%s.css?v=%s' % (n, hashlib.sha1(ct.encode()).hexdigest()[:10]); lazy_css.append(cu)
+            urls[n] = {'js': url, 'css': cu}
+        for e in sim_meta:
+            n = e.pop('file', None); deps = [d for d in list(e.pop('deps', None) or []) + sim_deps(n) if d in urls and d != n]
+            e.update(urls[n]); e['deps'] = [urls[d] for d in dict.fromkeys(deps)]; lazy_sims.append(e)
+    # the B-scan simulator (src/bscan-sim.js predates the registry; its entry is in src/labo.js): on its route only
+    p = os.path.join(SRC, 'bscan-sim.js')
+    if os.path.exists(p) and not eager_sims: emit('bscan-sim.js', read(p)); lazy_urls.add(files[-1]); lazy_sims.append({'id': 'bscan', 'route': 'inv-bscan-sim', 'js': files[-1], 'css': None, 'deps': []})
+    en_files = sorted(p for p in glob.glob(os.path.join(DATA_EN, '*.js')) if os.path.basename(p) not in lazy_en)
     n0 = len(files)
     for p in en_files: emit('en-' + os.path.basename(p), read(p))
     en_urls = files[n0:]  # loaded only when the page runs in English (EN_LOADER below); still precached for offline language switches
     emit('rights-filter.js', RIGHTS_FILTER_JS.replace('__IDS__', json.dumps(sorted(restricted))))
-    for name in SRC_ORDER:
+    # the manifest rides at the top of labo.js (one request less on the critical path)
+    lazy_js = '/* on-demand files (src/labo.js), written by tools/build_web.py */\nwindow.OPH_LAZY = ' + json.dumps({'mods': lazy_mods, 'sims': lazy_sims}, ensure_ascii=False) + ';\n'
+    for name in SRC_ORDER[:SRC_ORDER.index('views')] + (['bscan-sim'] + SIMS_JS if eager_sims else []) + SRC_ORDER[SRC_ORDER.index('views'):]:
         p = os.path.join(SRC, name + '.js')
-        if os.path.exists(p): emit(name + '.js', read(p))
-        else: missing.append('src/' + name)
+        if os.path.exists(p): emit(name + '.js', read(p).replace("'use strict';\n", "'use strict';\n" + lazy_js, 1) if name == 'labo' else read(p))
+        elif name not in SIMS_JS and name != 'bscan-sim': missing.append('src/' + name)
     chat_note = ''
     if CHAT:  # « Demande à Ocelle »: search index from Ocelle's content (node), then chat.js last (it needs Views, Router, I18N)
         import subprocess
@@ -311,6 +449,13 @@ def main():
         src = re.sub(r"^var CHAT_ENDPOINT = '[^']*';", lambda m: 'var CHAT_ENDPOINT = %s;' % json.dumps(CHAT), read(os.path.join(SRC, 'chat.js')), count=1, flags=re.M)
         emit('chat.js', 'window.CHAT_BUILD = %s;\n' % json.dumps({'endpoint': CHAT, 'index': idx}) + src)
         chat_note = ' · chat ON → %s (%s)' % (CHAT, r.stdout.strip().replace('\n', '; '))
+    if originals:  # every slimmed file must still compile (Node); otherwise, or without Node, the original text is shipped
+        import subprocess
+        try: r = subprocess.run(['node', '-e', SLIM_CHECK] + [os.path.join(jsdir, n) for n in originals], capture_output=True, text=True, timeout=120); bad = json.loads(r.stdout) if r.returncode == 0 else None
+        except Exception: bad = None
+        restore = list(originals) if bad is None else [os.path.basename(b) for b in bad]
+        for n in restore: open(os.path.join(jsdir, n), 'w', encoding='utf-8').write(originals[n])
+        if restore: print('slim js: %d file(s) kept as is (%s)' % (len(restore), 'Node unavailable' if bad is None else ', '.join(restore)))
     font_css, font_files = self_hosted_fonts()
     vendor_files = []
     for v in VENDOR:
@@ -319,7 +464,7 @@ def main():
             shutil.copytree(vsrc, os.path.join(OUT, 'vendor', v), dirs_exist_ok=True)
             vendor_files += ['vendor/%s/%s' % (v, f) for f in sorted(os.listdir(vsrc)) if f.endswith('.js')]
         else: missing.append('vendor/' + v)
-    css = font_css + '\n'.join('/* src/%s.css */\n' % n + read(os.path.join(SRC, n + '.css')) for n in CSS_ORDER + (['chat'] if CHAT else []) if os.path.exists(os.path.join(SRC, n + '.css')))
+    css = font_css + '\n'.join('/* src/%s.css */\n' % n + read(os.path.join(SRC, n + '.css')) for n in CSS_ORDER + (SIMS_CSS if eager_sims else []) + (['chat'] if CHAT else []) if os.path.exists(os.path.join(SRC, n + '.css')))
     hcss = hashlib.sha1(css.encode()).hexdigest()[:10]
     hjs = hashlib.sha1(''.join(files).encode()).hexdigest()[:10]
     open(os.path.join(OUT, 'app.css'), 'w', encoding='utf-8').write(css)
@@ -381,6 +526,7 @@ def main():
 '''
     tags = []
     for f in files:
+        if f in lazy_urls: continue  # on demand (js/lazy.js)
         if f in en_urls:
             if f == en_urls[0]: tags.append('<script>%s</script>\n' % EN_LOADER.replace('__TAGS__', json.dumps(''.join('<script src="%s"></script>' % u for u in en_urls)).replace('</', '<\\/')))
             continue
@@ -433,7 +579,7 @@ self.addEventListener('fetch', e => {
     else e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) { const cp = r.clone(); caches.open(CORE).then(c => c.put(req, cp)); } return r; })));
   } else if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') e.respondWith(cacheFirst(req, FONT));
 });
-''' % (version, hcss, ic['svg'], ic['icon-192.png'], json.dumps(files + vendor_files + [f for f in font_files if '-latin-wght-normal' in f]))
+''' % (version, hcss, ic['svg'], ic['icon-192.png'], json.dumps(files + lazy_css + vendor_files + [f for f in font_files if '-latin-wght-normal' in f]))
     open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8').write(sw)
 
     # ---- 404: send unknown paths back to the SPA (/repo/cas-b1 → /repo/#cas-b1) ----

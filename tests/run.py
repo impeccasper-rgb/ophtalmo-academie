@@ -11,9 +11,11 @@ os.makedirs(SHOTS, exist_ok=True)
 take_shots = '--shots' in sys.argv
 import socket
 _sk = socket.socket(); _sk.bind(('127.0.0.1', 0)); PORT = _sk.getsockname()[1]; _sk.close()   # free port: several agents run this file at the same time
-srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--directory', DIST], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+# tools/gates.sh builds the web site (site/, the product online); dist/ (single-file artifact, tools/build.py) only with --dist
+USE_DIST = '--dist' in sys.argv
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '--directory', DIST if USE_DIST else os.path.join(ROOT, 'site')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(0.8)
-BASE = 'http://127.0.0.1:%d/preview.html' % PORT
+BASE = 'http://127.0.0.1:%d/%s' % (PORT, 'preview.html' if USE_DIST else 'index.html?lang=fr')
 problems = []
 
 def log(msg): print(msg, flush=True)
@@ -135,7 +137,7 @@ try:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--disable-background-networking', '--disable-component-update', '--no-first-run', '--disable-sync', '--disable-default-apps', '--disable-features=Translate,OptimizationHints,MediaRouter,AutofillServerCommunication'])
         for vw, vh, label in [(1280, 900, 'desktop'), (390, 844, 'mobile')]:
-            ctx = browser.new_context(viewport={'width': vw, 'height': vh})
+            ctx = browser.new_context(viewport={'width': vw, 'height': vh}, locale='fr-CA', service_workers='block')
             ctx.route('**/*', lambda route: route.continue_() if route.request.url.startswith('http://127.0.0.1') or route.request.url.startswith('data:') or route.request.url.startswith('blob:') else route.abort())
             page = ctx.new_page()
             page.set_default_timeout(4000)
@@ -144,13 +146,17 @@ try:
             page.on('console', lambda m: errs.append('console.' + m.type + ': ' + m.text) if m.type == 'error' and 'fonts.g' not in m.text and 'Failed to load resource' not in m.text else None)
             page.goto(BASE, wait_until='domcontentloaded')
             page.wait_for_timeout(500)
+            page.evaluate("() => window.Lazy ? Lazy.loadAll() : null")  # modules E–H load on demand (src/labo.js): list all their fiches
             routes = page.evaluate("""() => {
               const r = ['accueil','module-a','a-anatomie','a-physiologie','a-examen','a-imagerie','a-retine','module-b','b-bases'];
               (window.ORDER ? ORDER.B : []).forEach(x => r.push(x));
               r.push('module-c','c-bases'); (window.ORDER ? ORDER.C : []).forEach(x => r.push(x));
-              if (window.D && D.ordered('D').length) { r.push('module-d','express-d'); D.ordered('D').forEach(f => ['voir','comprendre','decider','entrainer'].forEach(s => r.push(f.id + '/' + s))); }
+              // modules D–H (CLIN in src/core.js): module page, express review, the 4 screens of EVERY fiche of the module (in ORDER or not, live or not)
+              (window.CLIN || ['D']).filter(m => m !== 'B' && m !== 'C').forEach(m => { r.push('module-' + m.toLowerCase(), 'express-' + m.toLowerCase()); OPH.fiches.filter(f => f.module === m).forEach(f => ['voir','comprendre','decider','entrainer'].forEach(s => r.push(f.id + '/' + s))); });
               r.push('express-b','express-c','recherche','quiz','cas'); (OPH.cases||[]).forEach(c => r.push(c.id)); r.push('atlas','sources','nimporte');
+              r.push('investigations','labo'); (window.Labo ? Labo.all() : []).forEach(e => { if (e.route && e.route !== 'inv-bscan-sim' && r.indexOf(e.route) < 0) r.push(e.route); });  // Le Labo and every registered simulator, published or not (B-scan: sim_smoke, WebGL)
               return r; }""")
+            for e in errs: problems.append(f'[{label}] boot or on-demand load: {e}')  # errors before the first route (data files loaded on demand included)
             for r in routes:
                 errs.clear()
                 page.evaluate("h => { location.hash = h }", r)
@@ -210,10 +216,11 @@ try:
                 page.evaluate("h => { location.hash = h }", 'a-physiologie/refraction'); page.wait_for_timeout(350)
                 step('refraction slider', lambda: page.fill('#rf-al', '26'))
                 page.evaluate("h => { location.hash = h }", 'a-examen/pupilles'); page.wait_for_timeout(350)
-                def rapd():
-                    page.select_option('#rapd-les', 'no'); page.click('[data-sim="rapd"] [data-l="OD"]'); page.wait_for_timeout(100); page.click('[data-sim="rapd"] [data-l="OS"]')
-                    m = page.inner_text('[data-sim="rapd"] [data-rmsg]'); log('  rapd: ' + m[:90])
-                    if 'RAPD' not in m: raise Exception('no RAPD message')
+                def rapd():  # module A now mounts the Labo simulator (src/sim-yeux.js, compact, case dpar-og), loaded on demand
+                    page.wait_for_selector('[data-sim="rapd"] [data-a="lamp0"]', timeout=8000)
+                    page.click('[data-sim="rapd"] [data-a="lamp0"]'); page.wait_for_timeout(150); page.click('[data-sim="rapd"] [data-a="lamp1"]'); page.wait_for_timeout(150)
+                    page.click('[data-sim="rapd"] [data-a="reveal"]'); m = page.inner_text('[data-sim="rapd"] [data-signcap]'); log('  rapd: ' + m[:90])
+                    if not any(w in m for w in ('dilatent', 'dilate')): raise Exception('no RAPD sign')
                 step('rapd', rapd)
                 page.evaluate("h => { location.hash = h }", 'a-examen/gonioscopie'); page.wait_for_timeout(350)
                 step('gonio', lambda: (page.fill('#g-grade', '1'), page.check('[data-sim="gonio"] [data-k="indent"]')))

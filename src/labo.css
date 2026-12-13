@@ -1,0 +1,25 @@
+/* ===== Le Labo (src/labo.js): featured simulator on the cobalt field, then a sober list ===== */
+.labo-sec { display: grid; gap: 10px; margin: 4px 0 22px; }
+.labo-feat { display: grid; gap: 8px; padding: 18px 18px 16px; border-radius: 22px; background: var(--chrome); color: var(--chrome-ink); text-decoration: none; min-width: 0; }
+.labo-feat .eyebrow { color: var(--fluo); }
+.labo-feat-t { font-family: var(--font-display, inherit); font-size: var(--fs-xl, 1.5rem); line-height: 1.15; overflow-wrap: anywhere; }
+.labo-feat-d { color: var(--chrome-ink-2); max-width: 52ch; }
+.labo-feat-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px; }
+.labo-feat-row .btn { min-height: 44px; pointer-events: none; }
+.labo-feat-row .xs { color: var(--chrome-ink-2); }
+.labo-feat:hover .btn, .labo-feat:focus-visible .btn { transform: translate(-1px, -1px); }
+.labo-feat:focus-visible { outline: 3px solid var(--fluo); outline-offset: 3px; }
+.labo-list { display: grid; gap: 6px; }
+.labo-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 56px; padding: 8px 12px 8px 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; }
+.labo-row:hover { border-color: var(--cobalt); }
+.labo-row:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.labo-row b { overflow-wrap: anywhere; }
+.labo-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--cobalt-wash); color: var(--cobalt-ink); }
+.labo-min { white-space: nowrap; }
+.labo-all { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }
+.labo-ctas { margin-top: 6px; }
+.labo-cta .eyebrow { color: var(--cobalt-ink); }
+.voir-sim { min-width: 0; }
+.sim-compact { min-width: 0; }
+.lazy-wait { min-height: 40vh; }
+@media (max-width: 420px) { .labo-row { grid-template-columns: 36px minmax(0, 1fr); } .labo-min { grid-column: 2; } .labo-ic { width: 36px; height: 36px; } }

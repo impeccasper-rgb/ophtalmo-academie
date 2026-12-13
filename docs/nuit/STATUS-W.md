@@ -1,0 +1,72 @@
+# CÂBLAGE FAIT (4 h 52)
+
+## Mode d'emploi pour E, F, G, H (5 lignes)
+1. **Catalogue** : une fiche finie (FR + EN + QCM) entre au catalogue quand son id est dans `ORDER['F']` (src/core.js, `ORDER`). Hors `ORDER`, sa route marche pour la relecture (`#n-xxx/voir`) mais elle n'apparaît dans aucune liste ni aucun compteur.
+2. **QCM** : data/quiz-<lettre>.js (`id: 'F-001'`, `module: 'F'`, `topic` = id de fiche ou `n-bonus` / `u-bonus` / `p-bonus` / `o-bonus`) ; l'EN des QCM va dans data-en/fiches-<module>.js (`G.OPH_EN.quiz`), comme pour D.
+3. **Fichiers** : data/fiches-, quiz-, hy-, ext-<module>.js, src/figures-<module>.js et data-en/fiches-<module>.js sont pris automatiquement (un absent est ignoré) et **chargés à la demande** : rien d'autre à câbler, aucune balise à ajouter.
+4. **Tester** : `bash tools/gates.sh` (tests/run.py visite les 4 écrans de toutes vos fiches, dans `ORDER` ou non) ; à la main : `python3 tools/build_web.py --out <scratchpad>/site-X`, puis `#module-f` et `#n-xxx/voir` (le module se charge quand on l'ouvre) ; `node tools/wordcount-fiches.js F --en`.
+5. **Visibilité** : le module apparaît (accueil, hub, tiroir, recherche, QCM, progression) seulement quand le coordinateur ajoute sa lettre à `LIVE_MODULES` (src/core.js). `D.delai(fiche)` renvoie `'immediat' | '24h' | 'semaine' | 'suivi'` (champ `treatment.delai` prioritaire, sinon le début de `treatment.refer`), `''` si inconnu.
+
+## Fait
+- Source unique (src/core.js) : `MODS` (préfixe, sujet bonus, nom de fichier), `CLIN`, `ORDER` (E à H vides), `LIVE_MODULES = ['A','B','C','D']`, `Mods.shown/ofId/inCat/qIn/qOk/keyOk`. `D.ordered` ne liste que les ids d'`ORDER` (aucune fiche B à D perdue, vérifié).
+- Repris partout : i18n (`mod.X`, `modseg.X`, boucle), learn (`HY.mod` par préfixe, `p-` ≠ `phy-` ; `COVER` E à H vides = couverture unie ; `modSeg` ; hub ; lignes de Progression l1 à l8), views (`module-x`, `express-x` pour B à H ; cartes d'accueil ; QCM ; recherche filtrée), quiz (sessions mixtes sans modules cachés), validate.js (modules et sujets lus dans core.js, `ORDER` E à H vérifié contre data/, EN des QCM dans data-en/fiches-<module>.js), validate-hy.js (préfixes de `MODS`), build.py et build_web.py (fichiers dérivés de `MODS`, absents ignorés, `src/sim-*` par glob), tests/run.py (sert site/, toutes les fiches de D à H, `#investigations`, `#labo`, chaque simulateur).
+- tools/wordcount-fiches.js : modules B à H (fiches, ext, hy, EN).
+- tools/gates.sh : espace manquant dans le `grep` de tests/run.py (« 0 problem » était toujours lu comme un échec).
+- Le Labo (src/labo.js, src/labo.css) : en tête de l'onglet Examens et page `#labo` ; contrat dans docs/nuit/CONTRAT-SIMS.md (section W) ; boutons « Ouvrir le simulateur » dans S'entraîner ; mode Voir par simulateur (`voir: { sim, cas }`).
+- Chargement différé : modules E à H (FR, EN, figures) et simulateurs hors du premier chargement (js/lazy.js), le routeur attend, les modules visibles sont préchargés après le premier rendu.
+
+## Poids (site construit, gzip niveau 6 ; TTI : 390 px, 4G 60 ms / 9 Mbit/s, CPU × 4, serveur gzip local HTTP/1.1, cache vide, médiane de 3)
+| Mesure | Avant (git HEAD) | Maintenant (5 h 03) |
+|---|---|---|
+| JS au 1er chargement, FR | 51 scripts, 936,3 Ko | 52 scripts, **927,5 Ko (−0,9 %)** : B-scan, simulateurs et modules E à H à la demande |
+| JS ajouté en anglais | 456,5 Ko | 456,5 Ko (l'EN de E à H arrive avec son module) |
+| Tout js/ (y compris à la demande, précaché par le service worker) | 1 392,8 Ko | 1 596,7 Ko (+14,6 %, sous le plafond de +25 % du critique) |
+| TTI simulé 4G, accueil FR, E à H cachés | 5,84 s | 5,87 s (écart dans le bruit, ± 0,3 s sur cette machine partagée) |
+| TTI simulé 4G, accueil FR, E, F, H publiés (essai local) | 5,84 s | 6,02 s (médiane ; [6,0 ; 5,7 ; 6,8]) : préchargement repoussé à 6 s après `load`, accueil complet sans lui |
+
+Méthode : `python3 weight.py <site>` compte les `<script src>` d'index.html (gzip 6), puis Playwright + CDP (réseau 4G, CPU × 4), TTI = fin de la dernière tâche longue avant 5 s de calme. Scripts dans le scratchpad de W, reproductibles.
+
+## Comment marche le chargement à la demande (pour la relecture)
+- `tools/build_web.py` écrit js/lazy.js (`OPH_LAZY`) : pour chaque module E à H, ses fichiers FR et EN, le nombre de fiches au catalogue, leurs titres et les ids de QCM au catalogue (accueil et compteurs justes avant le chargement) ; pour chaque simulateur, ses champs (lus par Node sans DOM), son JS, son CSS et ses dépendances.
+- `src/labo.js` (`Lazy`) : une route qui en a besoin (module, fiche, simulateur, vues globales : Apprendre, Réviser, QCM, Progression, Recherche, « Ce soir ou lundi ? ») affiche « Chargement… » puis la vraie vue. Les modules publiés sont préchargés 6 s après `load`. EN : la surcouche du module est fusionnée à son arrivée (même règle que `I18N.applyContent`).
+- Build mono-fichier (tools/build.py, dist/) : tout est en ligne, rien n'attend.
+
+## Fait aussi (5 h 03)
+- `bscan-sim.js` à la demande (critique passe 1, point 1) ; promo du B-scan sur `#inv-bscan` gardée (CSS dans app.css).
+- Dépendances de simulateurs : sim-yeux chargé avant tout fichier qui utilise `OPH.simYeux` (sim-reflet, sim-motilite), ou champ `deps` (CONTRAT-SIMS).
+- Mode Voir par simulateur testé avec `OPH.simYeux.mount` (fiche F, cas `horner-od`) : monté à la place de la photo, repli conservé si échec.
+- « Ce soir ou lundi ? » (`#ce-soir`) : fiches publiées triées par `D.delai`, rangées du hub Apprendre (lien sous la bannière Examens), lignes compactes existantes.
+- Image du jour : images à licence ouverte (lc = open) ou schémas maison seulement, jamais une image d'un module chargé à la demande (repli : tout le panier si vide).
+
+## Poussée de 5 h 25
+- `bash tools/gates.sh --fast` : **OK à 5 h 25** (tests/run.py : 0 problème sur 55 fiches, 258 QCM, toutes les routes D à H et les 7 simulateurs ; validate.js OK). Dernier test_site complet (5 h 08) : 118/120, les 2 échecs connus « images hors ligne » (docs/QA-DEMO.md).
+- Rien à retenir de mon côté : E à H cachés (`LIVE_MODULES` inchangé), le Labo en tête d'Examens, B-scan à la demande.
+- **Nouveau, même principe que `LIVE_MODULES`** : `LIVE_SIMS = ['bscan']` (src/core.js). Le Labo et les boutons « Ouvrir le simulateur » ne montrent que ces ids ; les routes des autres (`#sim-pupilles`, `#sim-cover`, `#sim-triage`) marchent pour la relecture et sont testées par tests/run.py. Ajoute `'pupilles'`, `'cover'`, `'reflet'` (feu vert du critique, passe 2), puis `'triage'`, `'motilite'`, `'voies-optiques'` quand tu les juges prêts. L'ordre de la liste est l'ordre du Labo : le premier est le simulateur vedette (ex. `['pupilles', 'cover', 'reflet', 'bscan']`).
+
+## 5 h 12
+- Simulateurs vus par le chargeur : pupilles, cover (sim-yeux, 67,6 Ko : moteur partagé + 2 simulateurs), reflet (18,7 Ko) et motilite (22,1 Ko) chargés **après** sim-yeux (détection automatique), triage (13,2 Ko), voies-optiques (24,7 Ko). Les 7 routes s'ouvrent sans erreur à 360 et 390 px.
+- Suggestion de G appliquée (views.js) : sans photo ni `voir.sim`, Comprendre ne répète plus la figure de comparaison déjà montrée dans Voir (ne touche que des fiches E à H : aucune fiche A à D n'est sans photo).
+- validate.js : une fiche E à H dans `ORDER` sans surcouche EN ou avec des QCM sans EN = ERREUR (la règle « FR + EN » du brief, vérifiée automatiquement).
+- tests/run.py : erreurs console du démarrage et des chargements à la demande désormais signalées (avant, effacées par la première route).
+- Contrôle A à D, base contre maintenant : 203 QCM, 35 fiches, 72 clés HY, 891 cartes de révision des deux côtés (aucun compteur changé).
+
+## Budget total (critique : +25 % = 1,73 Mo gzip au plus) : point à 5 h 14
+- Tout js/ : 1 663 Ko gzip (+19,4 %). Dont modules E à H 208 Ko (≈ 12 Ko par fiche FR + EN + QCM + HY + figures, 17 fiches) et simulateurs 75 Ko (sim-yeux 66 Ko bruts : au-dessus des 60 Ko demandés, mais moteur partagé + 2 simulateurs).
+- Projection : environ 6 fiches de plus avant le plafond de +25 %. Au-delà, il faudra couper (le critique : « mieux vaut 5 fiches excellentes que 8 moyennes »). Rien de cela ne touche le premier chargement (928,9 Ko, −0,8 %).
+
+## 5 h 36 : allègement sans risque du JS livré (tools/build_web.py, `slim_js`)
+- À la construction : lignes de commentaire, blocs de commentaire qui commencent et finissent une ligne, indentation et lignes vides retirés. Aucun renommage, aucune réécriture de code. Sûr parce qu'aucune chaîne du projet ne court sur plusieurs lignes (pas de gabarit `…`, pas de `\` en fin de ligne : sinon le fichier est laissé tel quel), et chaque fichier allégé est compilé par Node ; en cas d'erreur, ou sans Node, l'original part. L'URL (`?v=`) reste le hachage de la source. Désactivable : `OCELLE_NO_SLIM=1`.
+- Mesures (gzip 6) : premier chargement FR **901,0 Ko (−3,8 % contre la base de 936,3)** ; tout js/ 1 675,8 Ko (+20,3 %, contre +23,5 % sans l'allègement) : environ 4 à 6 fiches de marge de plus sous le plafond de +25 %.
+- Vérifié sur la version allégée : 17 routes en FR/EN/1280 sans erreur, 107 routes à 360 px (sombre, clair), 96 écrans EN des modules E à H, mode Voir monté, B-scan, pupilles, garde. `bash tools/gates.sh` complet lancé à 5 h 36 (file d'attente de 6).
+
+## En cours
+- Contrôle de poids et intégration toutes les 20 min (gates, routes, i18n, console, 360 px, cibles 44 px, CRITIQUE-NUIT).
+
+## Titre du héros : proposition finale (critique passe 2, point 9 : à appliquer **avant** de rendre un module E à H visible ; le coordinateur s'en charge)
+- `home.h1` : « L'ophtalmologie, signe par signe » / "Ophthalmology, sign by sign". Ne liste aucun module, reste vrai avec 8 ; le sous-titre « Apprends à voir le signe qui compte » reste.
+- Clé à changer : `'home.h1'` dans src/i18n.js : `['L’ophtalmologie, signe par signe', 'Ophthalmology, sign by sign']`.
+- Même mise en ligne : `DESC` de tools/build_web.py (méta description, manifeste) liste aussi les modules. Proposition : FR « Apprends à voir le signe qui compte : de l’urgence à la rétine, en images, cas, simulateurs et jeux. Gratuit, sans pub. » / EN "Learn to see the sign that matters: from the emergency room to the retina, through images, cases, simulators and games. Free, no ads." 
+
+## À corriger par les autres agents
+- ~~E (5 h 05) : `u-hematome-retrobulbaire`, `cat.phases` hors d'ordre~~ : corrigé à 5 h 06.
+- Rappel (validate.js, nouveau à 5 h 06) : une fiche E à H dans `ORDER` doit avoir sa surcouche EN (titre au moins) dans data-en/fiches-<module>.js et ses QCM en EN, sinon ERREUR ; sans QCM : avertissement.
