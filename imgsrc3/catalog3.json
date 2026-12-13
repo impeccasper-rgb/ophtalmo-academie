@@ -1140,7 +1140,7 @@
   },
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "Wilfredor",
+  "author": "Wilfredo Rodríguez (Wilfredor)",
   "page_url": "https://commons.wikimedia.org/wiki/File:Pterygium_(conjunctiva).jpg",
   "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Pterygium_%28conjunctiva%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "source": "commons",
@@ -1594,5 +1594,1483 @@
   "caption_basis": "file name only (NEI series EDA, expected public domain; Commons page not reachable from the container on 2026-11-22: licence read at build)",
   "source_description": "Fundus, photograph-CMV retinitis Description: Fundus photograph-CMV retinitis Credit: National Eye Institute, National Institutes of Health Ref#: EDA07",
   "credit": "http://www.nei.nih.gov/photo/eyedis/index.asp"
+ },
+ {
+  "id": "IMG3-063",
+  "file": "imgsrc3/web/IMG3-063.jpg",
+  "title": {
+   "fr": "Œdème papillaire sévère, œil droit (hypertension intracrânienne idiopathique)",
+   "en": "Severe papilledema, right eye (idiopathic intracranial hypertension)"
+  },
+  "caption": {
+   "fr": "Rétinographie de l’œil droit : papille très gonflée, aux bords effacés, avec des vaisseaux masqués à la traversée du bord papillaire. Hypertension intracrânienne idiopathique sévère (description source).",
+   "en": "Right eye fundus photograph: markedly swollen disc with blurred margins and vessels obscured where they cross the disc edge. Severe idiopathic intracranial hypertension (source description)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "DocSee04",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Retina_photo_of_a_right_eye,_patient_with_Severe_Idiopathic_Cranial_Hypertension_(aka_Psuedotumor_Cerebri).jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Retina_photo_of_a_right_eye%2C_patient_with_Severe_Idiopathic_Cranial_Hypertension_%28aka_Psuedotumor_Cerebri%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "F",
+  "exam": "fondoeil",
+  "topics": [
+   "n-oedeme-papillaire"
+  ],
+  "w": 1200,
+  "h": 800,
+  "bytes": 60989,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "Commons source description + image viewed (thumbnail) 2026-12-13",
+  "source_description": "Photograph inside a human right eye of a patient suffering from the medical condition known as \"Idiopathic Cranial Hypertension or Pseudo-tumor Cerebri\". Which is a condition where pressure is extremely elevated in the brain (as if there is a tumor, but there is not) causing the Optic Nerve to swell, protrude in to the eye, and slow important blood supply.",
+  "credit": "Own work"
+ },
+ {
+  "id": "IMG3-065",
+  "file": "imgsrc3/web/IMG3-065.jpg",
+  "title": {
+   "fr": "Œdème papillaire sévère bilatéral en imagerie ultra-grand champ (Optos)",
+   "en": "Severe bilateral papilledema on ultra-widefield imaging (Optos)"
+  },
+  "caption": {
+   "fr": "Œdème papillaire sévère en imagerie ultra-grand champ Optos : a, œil droit ; b, œil gauche. Femme de 31 ans, hypertension intracrânienne idiopathique révélée en même temps qu’une anémie ferriprive.",
+   "en": "Severe papilledema on Optos ultra-widefield imaging: a, right eye; b, left eye. 31-year-old woman with idiopathic intracranial hypertension found together with iron deficiency anemia."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Sim, Taribagil, Woollacott et al. — J Med Case Rep 2021",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7852283/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7852283.1/13256_2020_2631_Fig3_HTML.jpg",
+  "source": "pmc",
+  "doi": "10.1186/s13256-020-02631-2",
+  "article": "Idiopathic intracranial hypertension presenting as iron deficiency anemia: a case report",
+  "module": "F",
+  "exam": "fondoeil",
+  "topics": [
+   "n-oedeme-papillaire"
+  ],
+  "w": 1200,
+  "h": 593,
+  "bytes": 91744,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC article page) + figure viewed 2026-12-13",
+  "source_description": "Severe papilledema as demonstrated on Optos ultra-widefield imaging. a Right eye. b Left eye",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-069",
+  "file": "imgsrc3/web/IMG3-069.jpg",
+  "title": {
+   "fr": "NOIA artéritique : papille gonflée « blanc crayeux », papille adelphe normale",
+   "en": "Arteritic AION: chalky-white disc swelling, normal fellow disc"
+  },
+  "caption": {
+   "fr": "A : fond d’œil droit, œdème papillaire pâle « blanc crayeux ». B : papille normale de l’œil gauche. Neuropathie optique ischémique antérieure artéritique révélant une artérite à cellules géantes.",
+   "en": "A: right fundus, pale “chalky-white” optic disc swelling. B: normal left optic disc. Arteritic anterior ischaemic optic neuropathy as the presenting sign of giant cell arteritis."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Yakub, Muda, Yaakub et al. — Cureus 2025;17(2):e79148",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11923488/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11923488.1/cureus-0017-00000079148-i01.jpg",
+  "source": "pmc",
+  "doi": "10.7759/cureus.79148",
+  "article": "Unilateral Arteritic Anterior Ischaemic Optic Neuropathy (AAION) as a Presenting Manifestation of Fatal Giant Cell Arteritis (GCA): A Case Report",
+  "module": "F",
+  "exam": "fondoeil",
+  "topics": [
+   "n-noia"
+  ],
+  "w": 750,
+  "h": 360,
+  "bytes": 21151,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC article page) + figure viewed 2026-12-13",
+  "source_description": "(A) The fundus of the right eye showed a 'chalky white' swelling of the optic disc; (B) normal optic disc of the left eye",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-071",
+  "file": "imgsrc3/web/IMG3-071.jpg",
+  "title": {
+   "fr": "Anévrisme de la communicante postérieure en angio-TDM (flèches rouges)",
+   "en": "Posterior communicating artery aneurysm on CT angiography (red arrows)"
+  },
+  "caption": {
+   "fr": "Angio-TDM, deux vues (1 : vue en projection ; 2 : rendu volumique 3D) : anévrisme de l’artère communicante postérieure, désigné par les flèches rouges.",
+   "en": "CT angiography, two views (1: projection view; 2: 3D volume rendering): posterior communicating artery aneurysm, marked by the red arrows."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "edit Shazia Mirza and Sankalp Gokhale See also source article for additional image creators",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Volume_rendered_CT_angiography_of_posterior_communicating_artery_aneurysm.png",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Volume_rendered_CT_angiography_of_posterior_communicating_artery_aneurysm.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "F",
+  "exam": null,
+  "topics": [
+   "n-paralysies"
+  ],
+  "w": 771,
+  "h": 404,
+  "bytes": 45612,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "Commons source description + image viewed with a 10 % grid 2026-12-13",
+  "source_description": "edit Volume rendered CT angiography of posterior communicating artery aneurysm.png. For context, see Wikipedia:Imaging in stroke .",
+  "credit": "edit Shazia Mirza and Sankalp Gokhale ( 2016-07-25 ). Neuroimaging in Acute Stroke . Attribution 4.0 International (CC BY 4.0)"
+ },
+ {
+  "id": "IMG3-073",
+  "file": "imgsrc3/web/IMG3-073.jpg",
+  "title": {
+   "fr": "Dissection de la carotide interne en IRM : double lumière (Horner douloureux)",
+   "en": "Internal carotid artery dissection on MRI: double lumen (painful Horner)"
+  },
+  "caption": {
+   "fr": "IRM cervicale, coupes axiales T1 : double lumière au segment pétreux de la carotide interne droite (A) et signal hétérogène rehaussé après contraste (B), évoquant une dissection. Patient avec syndrome de Horner droit.",
+   "en": "Neck MRI, axial T1: double lumen at the petrous segment of the right internal carotid artery (A) and heterogeneous enhancing signal after contrast (B), suggesting dissection. Patient with right Horner syndrome."
+  },
+  "license": "CC BY 3.0",
+  "license_url": "http://creativecommons.org/licenses/by/3.0/",
+  "author": "Shankar Kikkeri, Nagarajan, Sakuru et al. — Cureus 2018;10(9):e3382",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6263518/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6263518.1/cureus-0010-00000003382-i02.jpg",
+  "source": "pmc",
+  "doi": "10.7759/cureus.3382",
+  "article": "Horner Syndrome Due to Spontaneous Internal Carotid Artery Dissection",
+  "module": "F",
+  "exam": null,
+  "topics": [
+   "n-horner"
+  ],
+  "w": 800,
+  "h": 355,
+  "bytes": 34825,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC article page) + figure viewed 2026-12-13",
+  "source_description": "T1 axial sections of MRI neck showing a double lumen abnormality at the petrous segment of the right internal carotid artery (A) and heterogenous signal with contrast enhancement (B) suggesting right internal carotid artery dissectionMRI: Magnetic resonance imaging.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-076",
+  "file": "imgsrc3/web/IMG3-076.jpg",
+  "title": {
+   "fr": "Champ visuel de Goldmann : hémianopsie bitemporale",
+   "en": "Goldmann visual field: bitemporal hemianopia"
+  },
+  "caption": {
+   "fr": "Relevé de Goldmann des deux yeux : perte des deux hémichamps temporaux, le défaut typique d’une compression du chiasma.",
+   "en": "Goldmann record of both eyes: loss of both temporal hemifields, the typical defect of chiasmal compression."
+  },
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "RobertB3009",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Visual_field_bitemporal_hemianopia.png",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Visual_field_bitemporal_hemianopia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "F",
+  "exam": "cv",
+  "topics": [
+   "n-champ-visuel"
+  ],
+  "w": 1200,
+  "h": 437,
+  "bytes": 35980,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description + image viewed (thumbnail) 2026-12-13",
+  "source_description": "Goldmann visual field record showing a bitemporal hemianopia",
+  "credit": "Own work"
+ },
+ {
+  "id": "IMG3-077",
+  "file": "imgsrc3/web/IMG3-077.jpg",
+  "title": {
+   "fr": "Champ visuel de Goldmann : hémianopsie homonyme droite",
+   "en": "Goldmann visual field: right homonymous hemianopia"
+  },
+  "caption": {
+   "fr": "Relevé de Goldmann des deux yeux : perte de l’hémichamp droit aux deux yeux, défaut d’une lésion rétrochiasmatique gauche.",
+   "en": "Goldmann record of both eyes: loss of the right hemifield in both eyes, the defect of a left retrochiasmal lesion."
+  },
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "RobertB3009",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Visual_field_homonymous_hemianopia.png",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Visual_field_homonymous_hemianopia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "F",
+  "exam": "cv",
+  "topics": [
+   "n-champ-visuel"
+  ],
+  "w": 1200,
+  "h": 437,
+  "bytes": 35993,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description + image viewed (thumbnail) 2026-12-13",
+  "source_description": "Goldmann visual field record showing a homonymous hemianopia",
+  "credit": "Own work"
+ },
+ {
+  "id": "IMG3-080",
+  "file": "imgsrc3/web/IMG3-080.jpg",
+  "title": {
+   "fr": "Rétinoblastome au fond d’œil : masse blanc crème surélevée",
+   "en": "Retinoblastoma on fundoscopy: elevated creamy-white mass"
+  },
+  "caption": {
+   "fr": "Fond d’œil : rétinoblastome, masse ronde blanc crème et surélevée en rétine supérieure ; la papille et la macula sont visibles plus bas.",
+   "en": "Fundus photograph: retinoblastoma, a round, elevated creamy-white mass in the superior retina; the disc and macula are visible below."
+  },
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5",
+  "author": "Tero Kivelä",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Retinoblastooma.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Retinoblastooma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "G",
+  "exam": "fondoeil",
+  "topics": [
+   "p-leucocorie"
+  ],
+  "w": 658,
+  "h": 614,
+  "bytes": 42130,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "image viewed (thumbnail) 2026-12-13; the Commons description (Czech) says 'macroscopic view' but the image is a fundus photograph",
+  "source_description": "Makroskopický pohled na retinoblastom",
+  "credit": "Meilahti Hospital, Department of Ophthalmology"
+ },
+ {
+  "id": "IMG3-081",
+  "file": "imgsrc3/web/IMG3-081.jpg",
+  "title": {
+   "fr": "Maladie de Coats : exsudats jaunes (diagnostic différentiel de la leucocorie)",
+   "en": "Coats disease: yellow exudation (differential diagnosis of leukocoria)"
+  },
+  "caption": {
+   "fr": "Fond d’œil d’une maladie de Coats : vaste plage d’exsudats jaunes sous-rétiniens, autour de vaisseaux anormaux.",
+   "en": "Fundus photograph of Coats disease: large area of yellow subretinal exudation around abnormal vessels."
+  },
+  "license": "CC BY-SA 3.0 de",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "author": "de:Benutzer:claudioverfuerth",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Morbus_Coats_01.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Morbus_Coats_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "G",
+  "exam": "fondoeil",
+  "topics": [
+   "p-leucocorie"
+  ],
+  "w": 800,
+  "h": 600,
+  "bytes": 30032,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description + image viewed (thumbnail) 2026-12-13",
+  "source_description": "Fundusbild bei Morbus Coats",
+  "credit": "Own work ( Original text: selbst erstellt )"
+ },
+ {
+  "id": "IMG3-083",
+  "file": "imgsrc3/web/IMG3-083.jpg",
+  "title": {
+   "fr": "TDM axiale : hématome rétrobulbaire, sclère postérieure « en tente » (signe du médiator)",
+   "en": "Axial CT: retrobulbar haematoma with posterior scleral tenting (guitar pick sign)"
+  },
+  "caption": {
+   "fr": "TDM des os de la face sans contraste, coupe axiale : hématome rétro-orbitaire (astérisques), sclère postérieure étirée en pointe, dite signe du médiator (flèches jaunes), œdème palpébral (double flèche rouge) et fractures (flèches vertes). Un médiator rouge est dessiné en haut à gauche pour comparaison. L’hématome repousse le contenu de l’orbite en dedans et un peu vers le haut.",
+   "en": "Non-contrast facial CT, axial view: retro-orbital haematoma (asterisks), tenting of the posterior sclera, the guitar pick sign (yellow arrows), eyelid oedema (red two-way arrow) and bony fractures (green arrows). A red guitar pick is drawn at the top left for comparison. The haematoma pushes the orbital contents medially and slightly upward."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "author": "Schwitkis et al. — Clin Pract Cases Emerg Med 2018;2(3)",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6075486/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6075486.1/cpcem-02-268-g001.jpg",
+  "source": "pmc",
+  "doi": "10.5811/cpcem.2018.4.37810",
+  "article": "Orbital Compartment Syndrome Following Mechanical Fall",
+  "module": "E",
+  "exam": "tdm",
+  "topics": [
+   "u-hematome-retrobulbaire"
+  ],
+  "w": 795,
+  "h": 765,
+  "bytes": 68239,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "Computed tomography of facial bones without contrast, axial view, demonstrating retro-orbital hematoma (asterisks); tenting of posterior sclera (also known as “guitar pick” sign) (yellow arrows); eyelid edema (red two-way arrow); bony fractures (green arrows), and superimposed image of a guitar pick (red guitar pick with white text). The hematoma within the orbit is impinging on the orbital contents, pushing it medially and slightly superiorly.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-084",
+  "file": "imgsrc3/web/IMG3-084.jpg",
+  "title": {
+   "fr": "TDM coronale : fracture du plancher de l’orbite gauche, hernie dans le sinus maxillaire",
+   "en": "Coronal CT: left orbital floor fracture with herniation into the maxillary sinus"
+  },
+  "caption": {
+   "fr": "Fracture du plancher de l’orbite gauche (en éclatement) : la graisse orbitaire, le droit inférieur et l’oblique inférieur font hernie dans le sinus maxillaire gauche (flèche). Fracture survenue en se mouchant.",
+   "en": "Left orbital floor blowout fracture: orbital fat, the inferior rectus and the inferior oblique herniate into the left maxillary sinus (arrow). The fracture occurred while blowing the nose."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Mohebbi et al. — Clin Pract Cases Emerg Med 2017;1(1)",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5965452/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5965452.1/cpcem-01-74-g003.jpg",
+  "source": "pmc",
+  "doi": "10.5811/cpcem.2016.11.30820",
+  "article": "Orbital Blowout Fracture From Nose Blowing",
+  "module": "E",
+  "exam": "tdm",
+  "topics": [
+   "u-fracture-orbite"
+  ],
+  "w": 763,
+  "h": 575,
+  "bytes": 40798,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "Computed tomography shows left orbital floor blowout fracture with herniation of the orbital fat, inferior rectus muscle and inferior oblique muscle into the left maxillary sinus (arrow).",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-085",
+  "file": "imgsrc3/web/IMG3-085.jpg",
+  "title": {
+   "fr": "TDM coronale (fenêtre des tissus mous) : fracture en trappe, droit inférieur dans le sinus maxillaire",
+   "en": "Coronal CT (soft-tissue window): trapdoor fracture, inferior rectus in the maxillary sinus"
+  },
+  "caption": {
+   "fr": "Le droit inférieur (flèche courbe) et de la graisse orbitaire (flèche droite) sont passés dans l’antre maxillaire, hors de l’orbite. Sur la fenêtre osseuse, la fracture était presque invisible et la densité avait d’abord été prise pour un kyste de rétention muqueux (images 1 à 3 de l’article).",
+   "en": "The inferior rectus (curved arrow) and orbital fat (straight arrow) lie in the maxillary antrum, outside the orbit. On bone windows the fracture was barely visible and the density was first called a mucosal retention cyst (images 1 to 3 of the article)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Summers et al. — Clin Pract Cases Emerg Med 2017;1(1)",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5965448/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5965448.1/cpcem-01-67-g004.jpg",
+  "source": "pmc",
+  "doi": "10.5811/cpcem.2016.11.32397",
+  "article": "Orbital Trapdoor Fracture: An Open-and-shut Case?",
+  "module": "E",
+  "exam": "tdm",
+  "topics": [
+   "u-fracture-orbite"
+  ],
+  "w": 759,
+  "h": 595,
+  "bytes": 39941,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "Coronal non-enhanced CT in soft tissue window: Inferior rectus muscle (curved arrow) and orbital fat (straight arrow) in the extra-orbital maxillary antrum.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-086",
+  "file": "imgsrc3/web/IMG3-086.jpg",
+  "title": {
+   "fr": "TDM coronale : fracture du plancher de l’orbite gauche",
+   "en": "Coronal CT: left orbital floor fracture"
+  },
+  "caption": {
+   "fr": "Fracture du plancher de l’orbite gauche (description source). Version sans flèche de « FractLeftOrbitFloorMark.png ».",
+   "en": "Left orbital floor fracture (source description). Unmarked version of “FractLeftOrbitFloorMark.png”."
+  },
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "James Heilman, MD",
+  "page_url": "https://commons.wikimedia.org/wiki/File:FractLeftOrbitFloor.png",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/FractLeftOrbitFloor.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "E",
+  "exam": "tdm",
+  "topics": [
+   "u-fracture-orbite"
+  ],
+  "w": 754,
+  "h": 572,
+  "bytes": 27730,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description (read 2026-12-13 via API)",
+  "source_description": "Left orbital floor fracture",
+  "credit": "Own work"
+ },
+ {
+  "id": "IMG3-087",
+  "file": "imgsrc3/web/IMG3-087.jpg",
+  "title": {
+   "fr": "Syndrome compartimental orbitaire sur hématome rétrobulbaire (œil gauche)",
+   "en": "Orbital compartment syndrome from retrobulbar haemorrhage (left eye)"
+  },
+  "caption": {
+   "fr": "Syndrome compartimental orbitaire secondaire à une hémorragie rétrobulbaire aiguë de l’œil gauche après un traumatisme de l’orbite (description source, J Spec Oper Med 2009).",
+   "en": "Orbital compartment syndrome secondary to acute retrobulbar haemorrhage of the left eye after orbital trauma (source description, J Spec Oper Med 2009)."
+  },
+  "license": "Public domain",
+  "license_url": null,
+  "author": "CPT Steven Roy Ballard, MD; COL Robert W. Enzenauer, MD, MPH; Col (Ret) Thomas O’Donnell, MD; James C. Fleming, MD; COL Gregory Risk, MD, MPH, FACEP; Aaron N. Waite, MD",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Retrobulbarbleed.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Retrobulbarbleed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "E",
+  "exam": null,
+  "topics": [
+   "u-hematome-retrobulbaire"
+  ],
+  "w": 595,
+  "h": 552,
+  "bytes": 55996,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "Commons source description (read 2026-12-13 via API); US Government work",
+  "source_description": "OCS secondary to acute retrobulbar hemorrhage of the left eye sustained from orbital trauma.",
+  "credit": "http://www.jsomonline.org/Publications/2009326Ballard.pdf"
+ },
+ {
+  "id": "IMG3-088",
+  "file": "imgsrc3/web/IMG3-088.jpg",
+  "title": {
+   "fr": "Épisclérite : rougeur localisée de l’œil",
+   "en": "Episcleritis: localised redness of the eye"
+  },
+  "caption": {
+   "fr": "Épisclérite chez une femme de 40 ans (description source) : vaisseaux épiscléraux dilatés dans un secteur du blanc de l’œil.",
+   "en": "Episcleritis in a 40-year-old woman (source description): dilated episcleral vessels in one sector of the white of the eye."
+  },
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Imrankabirhossain",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Episcleritis.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Episcleritis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "E",
+  "exam": null,
+  "topics": [
+   "u-oeil-rouge"
+  ],
+  "w": 1200,
+  "h": 900,
+  "bytes": 85592,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description (read 2026-12-13 via API)",
+  "source_description": "Episcleritis of a 40 years old female",
+  "credit": "Own work"
+ },
+ {
+  "id": "IMG3-090",
+  "file": "imgsrc3/web/IMG3-090.jpg",
+  "title": {
+   "fr": "Corps étranger métallique près du limbe, début de rouille",
+   "en": "Metallic foreign body near the limbus, early rust"
+  },
+  "caption": {
+   "fr": "Petit éclat de fer fiché près du bord de la cornée ; un peu de rouille est déjà visible (description source).",
+   "en": "A small piece of iron lodged near the margin of the cornea; some rust can already be seen (source description)."
+  },
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "E van Herk",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Foreign_body_in_eye.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Foreign_body_in_eye.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "E",
+  "exam": null,
+  "topics": [
+   "u-corps-etranger"
+  ],
+  "w": 1200,
+  "h": 1170,
+  "bytes": 242591,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description (read 2026-12-13 via API)",
+  "source_description": "a small piece of iron has lodged near the margin of the cornea. Some rust can already be seen.",
+  "credit": "E van Herk"
+ },
+ {
+  "id": "IMG3-091",
+  "file": "imgsrc3/web/IMG3-091.jpg",
+  "title": {
+   "fr": "Hyphéma total",
+   "en": "Total hyphaema"
+  },
+  "caption": {
+   "fr": "Hyphéma total (description source) : le sang remplit la chambre antérieure.",
+   "en": "Total hyphaema (source description): blood fills the anterior chamber."
+  },
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Imrankabirhossain",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Total_hyphema.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Total_hyphema.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "E",
+  "exam": null,
+  "topics": [
+   "u-hyphema"
+  ],
+  "w": 1200,
+  "h": 1060,
+  "bytes": 70510,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description (read 2026-12-13 via API)",
+  "source_description": "Total hyphema",
+  "credit": "Own work"
+ },
+ {
+  "id": "IMG3-092",
+  "file": "imgsrc3/web/IMG3-092.jpg",
+  "title": {
+   "fr": "Hyphéma important avec niveau et injection ciliaire",
+   "en": "Large hyphaema with a fluid level and ciliary injection"
+  },
+  "caption": {
+   "fr": "Hyphéma important avec injection ciliaire nette ; les détails de l’iris ne sont plus visibles. Cause non traumatique ici : uvéite du zona (Okunuki et al., BMC Ophthalmol 2014, « A case of herpes zoster uveitis with severe hyphema », figure 1).",
+   "en": "Large hyphaema with obvious ciliary injection; iris detail is no longer visible. Non-traumatic cause here: herpes zoster uveitis (Okunuki et al., BMC Ophthalmol 2014, “A case of herpes zoster uveitis with severe hyphema”, figure 1)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Yoko Okunuki, Junichi Sakai, Takeshi Kezuka & Hiroshi Goto",
+  "page_url": "https://commons.wikimedia.org/wiki/File:12886_2014_Article_436_Fig1_HTML.webp",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/12886_2014_Article_436_Fig1_HTML.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "E",
+  "exam": null,
+  "topics": [
+   "u-hyphema"
+  ],
+  "w": 1200,
+  "h": 796,
+  "bytes": 64568,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (article, via Commons description read 2026-12-13)",
+  "source_description": "Prominent hyphema is visible, with apparent ciliary injection. Detail of the iris is not visible.",
+  "credit": "https://bmcophthalmol.biomedcentral.com/articles/10.1186/1471-2415-14-74"
+ },
+ {
+  "id": "IMG3-093",
+  "file": "imgsrc3/web/IMG3-093.jpg",
+  "title": {
+   "fr": "Chalazion de la paupière supérieure",
+   "en": "Chalazion of the upper eyelid"
+  },
+  "caption": {
+   "fr": "Chalazion à un stade avancé, présent depuis environ 4 mois (description source) : nodule arrondi de la paupière supérieure, peu inflammatoire.",
+   "en": "Long-standing chalazion, present for about 4 months (source description): a round, mildly inflamed nodule of the upper eyelid."
+  },
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Uploaded to PL by: Kotek1986 . Tsca.bot",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Gradowka.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Gradowka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "H",
+  "exam": null,
+  "topics": [
+   "o-chalazion"
+  ],
+  "w": 600,
+  "h": 500,
+  "bytes": 31000,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description (Polish, read 2026-12-13 via API)",
+  "source_description": "Gradówka w zaawansowanym stadium (ok. 4 miesiące)",
+  "credit": "Image copied from PL.wikipedia.org."
+ },
+ {
+  "id": "IMG3-094",
+  "file": "imgsrc3/web/IMG3-094.jpg",
+  "title": {
+   "fr": "Chalazion de la paupière supérieure droite, œil fermé",
+   "en": "Chalazion of the right upper eyelid, eye closed"
+  },
+  "caption": {
+   "fr": "Chalazion sur un œil droit (description source) : voussure arrondie de la paupière supérieure.",
+   "en": "Chalazion on a right eye (source description): a round bulge of the upper eyelid."
+  },
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Poupig",
+  "page_url": "https://commons.wikimedia.org/wiki/File:ChalazionR.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/ChalazionR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "H",
+  "exam": null,
+  "topics": [
+   "o-chalazion"
+  ],
+  "w": 1200,
+  "h": 1081,
+  "bytes": 133301,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description (read 2026-12-13 via API)",
+  "source_description": "Chalazion sur un oeil droit.",
+  "credit": "Own work"
+ },
+ {
+  "id": "IMG3-095",
+  "file": "imgsrc3/web/IMG3-095.jpg",
+  "title": {
+   "fr": "Orgelet externe de la paupière inférieure",
+   "en": "External stye of the lower eyelid"
+  },
+  "caption": {
+   "fr": "Orgelet (hordéolum) de la paupière inférieure (description source) : pustule jaunâtre au bord libre, peau rouge autour.",
+   "en": "Stye (hordeolum) of the lower eyelid (source description): a yellowish pustule on the lid margin with surrounding redness."
+  },
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "James Heilman, MD",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Stye22012.JPG",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Stye22012.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "H",
+  "exam": null,
+  "topics": [
+   "o-chalazion"
+  ],
+  "w": 1200,
+  "h": 862,
+  "bytes": 112118,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description (read 2026-12-13 via API)",
+  "source_description": "Stye in the lower eyelid",
+  "credit": "Own work"
+ },
+ {
+  "id": "IMG3-098",
+  "file": "imgsrc3/web/IMG3-098.jpg",
+  "title": {
+   "fr": "IRM axiale : muscles oculomoteurs grossis, sans flèche",
+   "en": "Axial MRI: enlarged extraocular muscles, no arrows"
+  },
+  "caption": {
+   "fr": "Même IRM que l’image précédente, éditée pour une application d’anatomie : congestion rétro-orbitaire et muscles oculomoteurs grossis (description source).",
+   "en": "Same MRI as the previous image, edited for an anatomy app: retro-orbital congestion and enlarged extraocular muscles (source description)."
+  },
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Huy A Tran and Glenn EM Reeves",
+  "page_url": "https://commons.wikimedia.org/wiki/File:MRI_Graves%27_Ophthalmopathy.jpg",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/MRI_Graves%27_Ophthalmopathy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "H",
+  "exam": "irm",
+  "topics": [
+   "o-orbitopathie-thyroidienne"
+  ],
+  "w": 948,
+  "h": 1200,
+  "bytes": 107380,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description (read 2026-12-13 via API)",
+  "source_description": "MRI of the orbits, showing congestion of the retro-orbital space and enlargement of the extraocular muscles, consistent with the diagnosis of Graves' Ophthalmopathy. This is an edited version of the source image made for use in the \"Anatomist\" iOS and Android app and shared here under the terms of the source image's Share Alike Creative Commons license.",
+  "credit": "File:Graves_Ophthalmopathy_MRT_01.jpg"
+ },
+ {
+  "id": "IMG3-099",
+  "file": "imgsrc3/web/IMG3-099.jpg",
+  "title": {
+   "fr": "TDM axiale : dacryocystite",
+   "en": "Axial CT: dacryocystitis"
+  },
+  "caption": {
+   "fr": "Un cas de dacryocystite (description source) : tuméfaction arrondie au canthus interne, en regard du sac lacrymal (flèche rouge).",
+   "en": "A case of dacryocystitis (source description): a round swelling at the medial canthus over the lacrimal sac (red arrow)."
+  },
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "James Heilman, MD",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Dacryocystitis2017.png",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Dacryocystitis2017.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "H",
+  "exam": "tdm",
+  "topics": [
+   "o-larmoiement"
+  ],
+  "w": 791,
+  "h": 795,
+  "bytes": 66270,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description (read 2026-12-13 via API)",
+  "source_description": "A case of dacryocystitis",
+  "credit": "Own work"
+ },
+ {
+  "id": "IMG3-100",
+  "file": "imgsrc3/web/IMG3-100.jpg",
+  "title": {
+   "fr": "Plaie pénétrante du globe : injection conjonctivale et pupille déformée",
+   "en": "Penetrating globe injury: conjunctival injection and a deformed pupil"
+  },
+  "caption": {
+   "fr": "Œil gauche d’un homme de 27 ans blessé par un pistolet à clous : injection conjonctivale et pupille déformée (légende de l’article).",
+   "en": "Left eye of a 27-year-old man injured by a nail gun: conjunctival injection and pupillary deformity (article legend)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Cesarz, Thompson, Barnett — Cureus 2025;17(3):e79894",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957738/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11957738.1/cureus-0017-00000079894-i01.jpg",
+  "source": "pmc",
+  "doi": "10.7759/cureus.79894",
+  "article": "When the Nail Gun Goes Wrong: A Case of Penetrating Globe Injury",
+  "module": "E",
+  "exam": null,
+  "topics": [
+   "u-globe-ouvert"
+  ],
+  "w": 750,
+  "h": 396,
+  "bytes": 47759,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "Conjunctival injection and pupillary deformity",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-101",
+  "file": "imgsrc3/web/IMG3-101.jpg",
+  "title": {
+   "fr": "Signe de Seidel positif : l’humeur aqueuse dilue la fluorescéine",
+   "en": "Positive Seidel sign: aqueous humour washes out the fluorescein"
+  },
+  "caption": {
+   "fr": "Fluorescéine examinée à la lampe de Wood : un écoulement de liquide sort de la plaie, ce qui signe un Seidel positif (légende de l’article).",
+   "en": "Fluorescein stain examined with a Wood’s lamp: fluid flows out of the wound, consistent with a positive Seidel sign (article legend)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Cesarz, Thompson, Barnett — Cureus 2025;17(3):e79894",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957738/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11957738.1/cureus-0017-00000079894-i02.jpg",
+  "source": "pmc",
+  "doi": "10.7759/cureus.79894",
+  "article": "When the Nail Gun Goes Wrong: A Case of Penetrating Globe Injury",
+  "module": "E",
+  "exam": null,
+  "topics": [
+   "u-globe-ouvert"
+  ],
+  "w": 750,
+  "h": 444,
+  "bytes": 35185,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "Fluorescein stain with Wood’s lamp exam showing extrusion of fluid consistent with a positive Seidel sign",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-102",
+  "file": "imgsrc3/web/IMG3-102.jpg",
+  "title": {
+   "fr": "TDM des orbites : globe gauche raccourci, rupture confirmée",
+   "en": "Orbital CT: shortened left globe, confirming rupture"
+  },
+  "caption": {
+   "fr": "TDM des orbites sans contraste : diamètre antéropostérieur normal du globe droit (flèche rouge) et raccourci à gauche (flèche bleue), ce qui confirme la rupture du globe (légende de l’article).",
+   "en": "Non-contrast orbital CT: normal anteroposterior diameter of the right globe (red arrow) and shortening of the left globe (blue arrow), confirming globe rupture (article legend)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Cesarz, Thompson, Barnett — Cureus 2025;17(3):e79894",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957738/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11957738.1/cureus-0017-00000079894-i03.jpg",
+  "source": "pmc",
+  "doi": "10.7759/cureus.79894",
+  "article": "When the Nail Gun Goes Wrong: A Case of Penetrating Globe Injury",
+  "module": "E",
+  "exam": "tdm",
+  "topics": [
+   "u-globe-ouvert"
+  ],
+  "w": 750,
+  "h": 643,
+  "bytes": 45616,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "CT orbit without contrast revealing normal anteroposterior diameter of the right orbit (red arrow) and shortening of the anteroposterior diameter of the left orbit (blue arrow), confirming globe rupture",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-104",
+  "file": "imgsrc3/web/IMG3-104.jpg",
+  "title": {
+   "fr": "Carcinome basocellulaire kystique de la paupière inférieure",
+   "en": "Cystic basal cell carcinoma of the lower eyelid"
+  },
+  "caption": {
+   "fr": "Aspect clinique d’un carcinome basocellulaire kystique (légende de l’article) : nodule translucide, perlé, parcouru de fins vaisseaux, au bord de la paupière inférieure.",
+   "en": "Clinical appearance of a cystic basal cell carcinoma (article legend): a translucent, pearly nodule with fine vessels on the lower eyelid margin."
+  },
+  "license": "CC BY 2.0",
+  "license_url": "http://creativecommons.org/licenses/by/2.0/",
+  "author": "M Totir, C Alexandrescu, R Pirvulescu et al. — Journal of Medicine and Life 2014",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4813613/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4813613.1/JMedLife-07-18-g003.jpg",
+  "source": "pmc",
+  "doi": null,
+  "article": "Clinical, Histopathological and Therapeutical Analysis of Inferior Eyelid Basal Cell Carcinomas",
+  "module": "H",
+  "exam": null,
+  "topics": [
+   "o-tumeurs-paupiere"
+  ],
+  "w": 751,
+  "h": 398,
+  "bytes": 24725,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "Clinical aspect of cystic BCC",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-106",
+  "file": "imgsrc3/web/IMG3-106.jpg",
+  "title": {
+   "fr": "TDM axiale : droits médial et latéral grossis, tendons épargnés, nerf optique comprimé à l’apex",
+   "en": "Axial CT: enlarged medial and lateral recti with tendon sparing, optic nerve compressed at the apex"
+  },
+  "caption": {
+   "fr": "TDM injectée des orbites, coupe axiale : grossissement des droits médial et latéral gauches avec tendons épargnés (flèches jaunes), encombrement de l’apex et compression du nerf optique (flèche rouge). Homme de 67 ans (légende de l’article).",
+   "en": "Axial contrast-enhanced CT of the orbits: tendon-sparing enlargement of the left medial and lateral rectus muscles (yellow arrows) with apical crowding and compression of the optic nerve (red arrow). 67-year-old man (article legend)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Chiew et al. — Cureus 2025;17(10):e95196",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12638460/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12638460.1/cureus-0017-00000095196-i03.jpg",
+  "source": "pmc",
+  "doi": "10.7759/cureus.95196",
+  "article": "When Postoperative Inflammation Isn’t Benign: Thyroid Eye Disease Following Cataract Surgery",
+  "module": "H",
+  "exam": "tdm",
+  "topics": [
+   "o-orbitopathie-thyroidienne"
+  ],
+  "w": 750,
+  "h": 587,
+  "bytes": 40420,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "Axial contrast-enhanced CT (CECT) of the orbits showing tendon-sparing enlargement of the left medial and lateral rectus muscles (yellow arrows) with apical crowding and compression of the optic nerve (red arrow).Image obtained at the Radiology Department, Hospital Shah Alam, Malaysia.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-109",
+  "file": "imgsrc3/web/IMG3-109.jpg",
+  "title": {
+   "fr": "TDM axiale : cellulite orbitaire avec abcès sous-périosté (Chandler 3)",
+   "en": "Axial CT: orbital cellulitis with a subperiosteal abscess (Chandler 3)"
+  },
+  "caption": {
+   "fr": "Coupes axiales : cellulite rétroseptale compliquée d’un abcès sous-périosté, avec exophtalmie de grade I, d’origine sinusienne (Chandler 3). Série pédiatrique (légende de l’article).",
+   "en": "Axial slices: postseptal cellulitis complicated by a subperiosteal abscess, with grade I proptosis, of sinus origin (Chandler 3). Paediatric series (article legend)."
+  },
+  "license": "CC BY 2.0",
+  "license_url": "http://creativecommons.org/licenses/by/2.0/",
+  "author": "Basraoui et al. — Pan Afr Med J 2018;30:94",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6191269/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6191269.1/PAMJ-30-94-g005.jpg",
+  "source": "pmc",
+  "doi": "10.11604/pamj.2018.30.94.14672",
+  "article": "Imaging of orbital cellulitis in children: about 56 cases",
+  "module": "H",
+  "exam": "tdm",
+  "topics": [
+   "o-cellulite"
+  ],
+  "w": 536,
+  "h": 233,
+  "bytes": 20400,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "TDM, coupes axiales montrant une cellulite rétro septale compliquée d’abcès sous-périosté avec exophtalmie grade I, d’origine sinusienne (Chandler 3)",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-110",
+  "file": "imgsrc3/web/IMG3-110.jpg",
+  "title": {
+   "fr": "TDM coronale et axiale : sac lacrymal gauche distendu (dacryocystite aiguë)",
+   "en": "Coronal and axial CT: distended left lacrimal sac (acute dacryocystitis)"
+  },
+  "caption": {
+   "fr": "TDM des orbites injectée : sac lacrymal gauche augmenté de volume et infiltration préseptale, compatibles avec une dacryocystite aiguë et une cellulite préseptale. Femme de 50 ans (légende de l’article).",
+   "en": "Contrast CT of the orbits: enlarged left lacrimal sac and preseptal inflammatory changes, consistent with acute dacryocystitis with preseptal cellulitis. 50-year-old woman (article legend)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Pfeiffer et al. — Case Rep Ophthalmol Med 2016:9630698",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5075612/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5075612.1/CRIOPM2016-9630698.001.jpg",
+  "source": "pmc",
+  "doi": "10.1155/2016/9630698",
+  "article": "Complete Vision Loss following Orbital Cellulitis Secondary to Acute Dacryocystitis",
+  "module": "H",
+  "exam": "tdm",
+  "topics": [
+   "o-larmoiement"
+  ],
+  "w": 742,
+  "h": 326,
+  "bytes": 33501,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "Coronal and axial CT of the orbits with contrast showing an enlarged left lacrimal sac and preseptal inflammatory changes consistent with acute dacryocystitis with preseptal cellulitis.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-111",
+  "file": "imgsrc3/web/IMG3-111.jpg",
+  "title": {
+   "fr": "TDM : abcès orbitaire après dacryocystite, globe postérieur en pointe",
+   "en": "CT: orbital abscess after dacryocystitis, tented posterior globe"
+  },
+  "caption": {
+   "fr": "Même patiente, plus tard : sac lacrymal gauche, grande collection complexe dans l’orbite inféro-médiale et globe postérieur étiré en pointe. Le sac, plus petit qu’à la figure 1, s’est probablement rompu dans l’orbite. La patiente a perdu la vision de cet œil (légende et titre de l’article).",
+   "en": "Same patient, later: left lacrimal sac, large complex fluid collection in the inferomedial orbit and severe tenting of the posterior globe. The sac, smaller than in figure 1, probably ruptured into the orbit. The patient lost vision in that eye (article legend and title)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Pfeiffer et al. — Case Rep Ophthalmol Med 2016:9630698",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5075612/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5075612.1/CRIOPM2016-9630698.003.jpg",
+  "source": "pmc",
+  "doi": "10.1155/2016/9630698",
+  "article": "Complete Vision Loss following Orbital Cellulitis Secondary to Acute Dacryocystitis",
+  "module": "H",
+  "exam": "tdm",
+  "topics": [
+   "o-cellulite",
+   "o-larmoiement"
+  ],
+  "w": 725,
+  "h": 288,
+  "bytes": 30189,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "Coronal and axial CT of the orbits with contrast showing an enlarged left lacrimal sac, a large complex fluid collection in the inferomedial left orbit, and severe tenting of the posterior globe. The lacrimal sac is smaller in size compared to Figure 1 suggestive of posterior rupture into the orbit causing decompression of the sac.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-112",
+  "file": "imgsrc3/web/IMG3-112.jpg",
+  "title": {
+   "fr": "Carcinome sébacé de la paupière (aspect typique)",
+   "en": "Sebaceous carcinoma of the eyelid (typical appearance)"
+  },
+  "caption": {
+   "fr": "Aspect typique d’un carcinome sébacé de la paupière (légende de l’article).",
+   "en": "Typical appearance of a sebaceous carcinoma of the eyelid (article legend)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "author": "Yoshiaki Takagawa, Wakana Tamaki, Shigenobu Suzuki et al. — Journal of Radiation Research 2019",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6805970/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6805970.1/rrz046f01.jpg",
+  "source": "pmc",
+  "doi": "10.1093/jrr/rrz046",
+  "article": "Radiotherapy for localized sebaceous carcinoma of the eyelid: a retrospective analysis of 83 patients",
+  "module": "H",
+  "exam": null,
+  "topics": [
+   "o-tumeurs-paupiere"
+  ],
+  "w": 760,
+  "h": 613,
+  "bytes": 49152,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "Typical finding of sebaceous carcinoma of the eyelid.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-113",
+  "file": "imgsrc3/web/IMG3-113.jpg",
+  "title": {
+   "fr": "Drusen papillaires superficiels : papille surélevée, dépôts ronds à bords nets (pseudo-œdème)",
+   "en": "Superficial optic disc drusen: elevated disc, round smooth-edged deposits (pseudopapilledema)"
+  },
+  "caption": {
+   "fr": "Fond d’œil : drusen superficiels dans la partie inférieure de la papille, dépôts ronds à bords nets (flèches). Papille surélevée sans vaisseaux masqués : faux œdème papillaire.",
+   "en": "Fundus: superficial drusen in the inferior part of the disc, round smooth-edged deposits (arrows). Elevated disc without obscured vessels: pseudopapilledema."
+  },
+  "license": "CC BY 2.5",
+  "license_url": "http://creativecommons.org/licenses/by/2.5/",
+  "author": "Tuğcu, Özdemir — Turk J Ophthalmol 2016",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5200836/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5200836.1/TJO-46-232-g1.jpg",
+  "source": "pmc",
+  "doi": "10.4274/tjo.66564",
+  "article": "Imaging Methods in the Diagnosis of Optic Disc Drusen",
+  "module": "F",
+  "exam": "fondoeil",
+  "topics": [
+   "n-oedeme-papillaire"
+  ],
+  "w": 450,
+  "h": 400,
+  "bytes": 21827,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC article page) + figure viewed 2026-12-13",
+  "source_description": "Superficial drusen located in the inferior optic disc appear as smooth-edged, round deposits (arrows)",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-115",
+  "file": "imgsrc3/web/IMG3-115.jpg",
+  "title": {
+   "fr": "NOIA non artéritique : papille gonflée avec hémorragies en flammèche",
+   "en": "Nonarteritic AION: swollen disc with flame haemorrhages"
+  },
+  "caption": {
+   "fr": "Rétinographies de l’œil droit (a) et de l’œil gauche (b) : œdème papillaire avec hémorragies péripapillaires dans les fibres nerveuses (a, b) et nodules cotonneux péripapillaires (b). NOIA non artéritique bilatérale simultanée.",
+   "en": "Fundus photographs of the right (a) and left (b) eyes: optic disc oedema with peripapillary nerve fibre layer haemorrhages (a, b) and peripapillary cotton wool spots (b). Bilateral simultaneous nonarteritic AION."
+  },
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "author": "Tarantini, Faraoni, Menchini et al. — Case Rep Med 2012",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3313560/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3313560.1/CRIM2012-747658.001.jpg",
+  "source": "pmc",
+  "doi": "10.1155/2012/747658",
+  "article": "Bilateral Simultaneous Nonarteritic Anterior Ischemic Optic Neuropathy after Ingestion of Sildenafil for Erectile Dysfunction",
+  "module": "F",
+  "exam": "fondoeil",
+  "topics": [
+   "n-noia"
+  ],
+  "w": 600,
+  "h": 1020,
+  "bytes": 68503,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC article page) + figure viewed 2026-12-13",
+  "source_description": "Color fundus photo of OD (a) and OS (b) with optic disc edema and peripapillary nerve fiber layer hemorrhages (a, b) and peripapillary cotton wool spots (b).",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-118",
+  "file": "imgsrc3/web/IMG3-118.jpg",
+  "title": {
+   "fr": "Névrite optique en IRM : rehaussement du nerf optique gauche (T1 gadolinium, saturation de graisse)",
+   "en": "Optic neuritis on MRI: enhancement of the left optic nerve (fat-suppressed T1 with gadolinium)"
+  },
+  "caption": {
+   "fr": "IRM coronale T1 après gadolinium avec saturation de la graisse : rehaussement du nerf optique gauche (flèche), aspect typique de névrite optique.",
+   "en": "Coronal fat-suppressed contrast-enhanced T1 MRI: enhancement of the left optic nerve (arrow), typical of optic neuritis."
+  },
+  "license": "CC BY 2.5",
+  "license_url": "http://creativecommons.org/licenses/by/2.5/",
+  "author": "Dooley, Foroozan — J Ophthalmic Vis Res 2010",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3379920/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3379920.1/jovr-5-3-216-776-1-pbf1.jpg",
+  "source": "pmc",
+  "doi": null,
+  "article": "Optic Neuritis",
+  "module": "F",
+  "exam": null,
+  "topics": [
+   "n-nevrite"
+  ],
+  "w": 797,
+  "h": 798,
+  "bytes": 81621,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC article page) + figure viewed 2026-12-13",
+  "source_description": "Coronal T1 contrast-enhanced fat suppressed magnetic resonance imaging showing enhancement of the left optic nerve (arrow) which is typical of optic neuritis.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-120",
+  "file": "imgsrc3/web/IMG3-120.jpg",
+  "title": {
+   "fr": "Après une névrite optique : papille droite pâle, papille gauche normale",
+   "en": "After optic neuritis: pale right disc, normal left disc"
+  },
+  "caption": {
+   "fr": "Homme de 45 ans aux antécédents de névrite optique droite : la papille droite (A) est pâle comparée à la papille gauche normale (B).",
+   "en": "45-year-old man with previous right optic neuritis: the right optic disc (A) is pale compared with the normal left disc (B)."
+  },
+  "license": "CC BY 2.5",
+  "license_url": "http://creativecommons.org/licenses/by/2.5/",
+  "author": "Dooley, Foroozan — J Ophthalmic Vis Res 2010",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3379920/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3379920.1/jovr-5-3-216-776-1-pbf4.jpg",
+  "source": "pmc",
+  "doi": null,
+  "article": "Optic Neuritis",
+  "module": "F",
+  "exam": "fondoeil",
+  "topics": [
+   "n-nevrite"
+  ],
+  "w": 735,
+  "h": 342,
+  "bytes": 27380,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC article page) + figure viewed 2026-12-13",
+  "source_description": "A 45 year-old man with prior optic neuritis in the right eye. The right optic disc (A) is pale compared to the normal left optic disc (B).",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-121",
+  "file": "imgsrc3/web/IMG3-121.jpg",
+  "title": {
+   "fr": "ROP : rétine normale du prématuré et maladie « plus » (vaisseaux dilatés et tortueux)",
+   "en": "ROP: normal premature retina and plus disease (dilated, tortuous vessels)"
+  },
+  "caption": {
+   "fr": "Fond d’œil : (A) rétine saine ; (B) rétinopathie du prématuré avec artères tortueuses et veines dilatées, la maladie « plus ».",
+   "en": "Fundus images: (A) healthy retina; (B) retinopathy of prematurity with tortuous arteries and dilated veins, i.e. plus disease."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Dai, Webster, Bhatt et al. — Int J Mol Sci 2021;22(9):4809",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8124946/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8124946.1/ijms-22-04809-g001.jpg",
+  "source": "pmc",
+  "doi": "10.3390/ijms22094809",
+  "article": "Concurrent Physiological and Pathological Angiogenesis in Retinopathy of Prematurity and Emerging Therapies",
+  "module": "G",
+  "exam": "fondoeil",
+  "topics": [
+   "p-rop"
+  ],
+  "w": 706,
+  "h": 317,
+  "bytes": 31073,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC article page) + figure viewed 2026-12-13",
+  "source_description": "Fundus image of retinopathy of prematurity (ROP): (A) Healthy retina and (B) ROP retina with tortuous arteries and dilated veins as plus disease.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-129",
+  "file": "imgsrc3/web/IMG3-129.jpg",
+  "title": {
+   "fr": "Hémorragie sous-conjonctivale spontanée (œil gauche)",
+   "en": "Spontaneous subconjunctival haemorrhage (left eye)"
+  },
+  "caption": {
+   "fr": "Hémorragie sous-conjonctivale spontanée de l’œil gauche (description source) : nappe rouge vif, bien limitée, sous la conjonctive ; cornée claire.",
+   "en": "Spontaneous subconjunctival haemorrhage of the left eye (source description): a sharply bordered bright red patch under the conjunctiva; clear cornea."
+  },
+  "license": "Public domain",
+  "license_url": null,
+  "author": "myself",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Subconjunctival_hemorrhage08.JPG",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Subconjunctival_hemorrhage08.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "E",
+  "exam": null,
+  "topics": [
+   "u-oeil-rouge"
+  ],
+  "w": 1200,
+  "h": 900,
+  "bytes": 63818,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "Commons source description (read 2026-12-13 via API)",
+  "source_description": "Spontaneous subconjunctival hemorrhage left eye.",
+  "credit": "picture taken at work"
+ },
+ {
+  "id": "IMG3-130",
+  "file": "imgsrc3/web/IMG3-130.jpg",
+  "title": {
+   "fr": "Petit corps étranger sur la cornée, près du limbe",
+   "en": "Small foreign body on the cornea, near the limbus"
+  },
+  "caption": {
+   "fr": "Corps étranger collé sur la cornée, près de l’iris (description source) : point sombre de moins d’un millimètre, œil blanc et calme.",
+   "en": "Foreign body stuck on the cornea, near the iris (source description): a dark speck under a millimetre across, in a white, quiet eye."
+  },
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Soldier of Wasteland",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Foreign_body_on_cornea.png",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Foreign_body_on_cornea.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source": "commons",
+  "doi": null,
+  "article": null,
+  "module": "E",
+  "exam": null,
+  "topics": [
+   "u-corps-etranger"
+  ],
+  "w": 929,
+  "h": 502,
+  "bytes": 77937,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": true,
+  "caption_basis": "Commons source description (read 2026-12-13 via API)",
+  "source_description": "Foreign body stuck on cornea, near to iris.",
+  "credit": "Own work"
+ },
+ {
+  "id": "IMG3-132",
+  "file": "imgsrc3/web/IMG3-132.jpg",
+  "title": {
+   "fr": "Rétinoblastome d’un nourrisson de 5 mois : avant et après chimiothérapie intra-artérielle",
+   "en": "Retinoblastoma in a 5-month-old: before and after intra-arterial chemotherapy"
+  },
+  "caption": {
+   "fr": "(a) Fond d’œil droit avant traitement : lésions blanches maculaire et inféronasale. (b) Même œil 13 mois après le début de la chimiothérapie intra-artérielle : tumeurs régressées.",
+   "en": "(a) Right fundus before treatment: white macular and inferonasal lesions. (b) The same eye 13 months after starting intra-arterial chemotherapy: regressed tumours."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "author": "Schefler, Kim — F1000Research 2018",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5911936/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5911936.1/f1000research-7-12907-g0000.jpg",
+  "source": "pmc",
+  "doi": "10.12688/f1000research.11941.1",
+  "article": "Recent advancements in the management of retinoblastoma and uveal melanoma",
+  "module": "G",
+  "exam": "fondoeil",
+  "topics": [
+   "p-leucocorie"
+  ],
+  "w": 792,
+  "h": 1200,
+  "bytes": 101124,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC article page) + figure viewed 2026-12-13",
+  "source_description": "Retinoblastoma of a 5-month-old patient before and after intra-arterial chemotherapy (IAC).( a) Fundus photograph of the right eye before IAC, demonstrating macular and inferonasal lesions. ( b) Fundus photograph of the same eye 13 months after the initial IAC treatment. The patient underwent three IAC cycles and adjuvant therapy, including five sessions of laser ablation and two sessions of cryotherapy.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-135",
+  "file": "imgsrc3/web/IMG3-135.jpg",
+  "title": {
+   "fr": "Injection ciliaire : couronne rouge autour de la cornée",
+   "en": "Ciliary injection: red ring around the cornea"
+  },
+  "caption": {
+   "fr": "Œil droit : injection ciliaire, léger œdème de la cornée et fibrine dans la chambre antérieure (flèche blanche). Glaucome néovasculaire sur syndrome d’ischémie oculaire chez un homme de 72 ans (légende et titre de l’article).",
+   "en": "Right eye: ciliary injection, mild corneal oedema and fibrin in the anterior chamber (white arrow). Neovascular glaucoma from ocular ischaemic syndrome in a 72-year-old man (article legend and title)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Zainuddin et al. — Cureus 2025;17(5):e83336",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12126846/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12126846.1/cureus-0017-00000083336-i01.jpg",
+  "source": "pmc",
+  "doi": "10.7759/cureus.83336",
+  "article": "A Rare Presentation of an Ocular Ischemic Syndrome Complicated by Neovascular Glaucoma in a Patient With Mild Carotid Artery Stenosis: A Case Report",
+  "module": "E",
+  "exam": null,
+  "topics": [
+   "u-oeil-rouge"
+  ],
+  "w": 750,
+  "h": 568,
+  "bytes": 43004,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "Anterior segment photo of the right eye showing ciliary injection, mild cornea edema, and fibrin (white arrow) in the anterior chamber",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-136",
+  "file": "imgsrc3/web/IMG3-136.jpg",
+  "title": {
+   "fr": "NOIA artéritique bilatérale : papilles gonflées « blanc crayeux » (artérite à cellules géantes prouvée par biopsie)",
+   "en": "Bilateral arteritic AION: chalky-white swollen discs (biopsy-proven giant cell arteritis)"
+  },
+  "caption": {
+   "fr": "Rétinographies à l’admission : œdème papillaire sévère des deux yeux, d’aspect pâle « blanc crayeux » ; hémorragies en flammèche et nodules cotonneux à droite. Homme de 77 ans, artérite à cellules géantes prouvée par biopsie.",
+   "en": "Fundus photographs at presentation: severe swelling of both optic discs with a pale “chalky-white” appearance; splinter haemorrhages and cotton wool spots in the right eye. 77-year-old man with biopsy-proven giant cell arteritis."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Tian, Chen, Chen et al. — BMC Ophthalmol 2018;18:282",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6208180/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6208180.1/12886_2018_953_Fig1_HTML.jpg",
+  "source": "pmc",
+  "doi": "10.1186/s12886-018-0953-5",
+  "article": "Giant cell arteritis presenting as bilateral anterior ischemic optic neuropathy: a biopsy-proven case report in Chinese patient",
+  "module": "F",
+  "exam": "fondoeil",
+  "topics": [
+   "n-noia"
+  ],
+  "w": 787,
+  "h": 396,
+  "bytes": 48541,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC article page) + figure viewed 2026-12-13",
+  "source_description": "Fundus photographs at presentation of the patient showing severe bilateral optic disc swollen, with “chalky white” pallid appearance; there are splinter hemorrhage and cotton wool spots on the retina in the right eye. The choroid showing diffused atrophy around the optic disc",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-137",
+  "file": "imgsrc3/web/IMG3-137.jpg",
+  "title": {
+   "fr": "Ptosis : paupière supérieure basse et points de mesure du MRD1",
+   "en": "Ptosis: low upper eyelid and MRD1 measurement points"
+  },
+  "caption": {
+   "fr": "Œil d’un patient d’une série de ptosis unilatéraux : la paupière supérieure descend sur le haut de l’iris. Les repères tracés par les auteurs mesurent la distance entre le centre de la pupille et le bord de la paupière (MRD1) en plusieurs points, côté nasal (N) et temporal (T) (légende de l’article).",
+   "en": "Eye of a patient from a series of unilateral ptosis: the upper eyelid sits low over the upper iris. The marks drawn by the authors measure the distance from the pupil centre to the lid margin (MRD1) at several points, nasal (N) and temporal (T) (article legend)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Serdar Bilici, Tomurcuk Harbigil-Sever, Suat Hayri Ugurbas — Arquivos Brasileiros de Oftalmologia 2024",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11627282/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11627282.1/abo-87-03-e20230028-g01.jpg",
+  "source": "pmc",
+  "doi": "10.5935/0004-2749.2023-0028",
+  "article": "Digital analysis of unilateral ptosis repair: external levator advancement vs. Müller’s muscle conjunctival resection",
+  "module": "H",
+  "exam": null,
+  "topics": [
+   "o-ptosis"
+  ],
+  "w": 450,
+  "h": 436,
+  "bytes": 29120,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text) + article title",
+  "source_description": "Multiple MRD1 measurement points. T: temporal to pupil center, N: nasal to pupil center.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-138",
+  "file": "imgsrc3/web/IMG3-138.jpg",
+  "title": {
+   "fr": "Orbitopathie thyroïdienne active : paupières gonflées et rouges, chémosis",
+   "en": "Active thyroid eye disease: swollen red eyelids, chemosis"
+  },
+  "caption": {
+   "fr": "Œil gauche : paupières gonflées, érythémateuses et non douloureuses (flèche blanche), injection conjonctivale diffuse et chémosis (flèche grise), compatibles avec une orbitopathie thyroïdienne active. Homme de 67 ans (légende de l’article).",
+   "en": "Left eye: swollen, erythematous, non-tender eyelids (white arrow), diffuse conjunctival injection and chemosis (grey arrow), consistent with active thyroid eye disease. 67-year-old man (article legend)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Chiew et al. — Cureus 2025;17(10):e95196",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12638460/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12638460.1/cureus-0017-00000095196-i02.jpg",
+  "source": "pmc",
+  "doi": "10.7759/cureus.95196",
+  "article": "When Postoperative Inflammation Isn’t Benign: Thyroid Eye Disease Following Cataract Surgery",
+  "module": "H",
+  "exam": null,
+  "topics": [
+   "o-orbitopathie-thyroidienne"
+  ],
+  "w": 750,
+  "h": 673,
+  "bytes": 65077,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text)",
+  "source_description": "Clinical photograph showing swollen, erythematous, and non-tender left eyelids (white arrow) with generalized conjunctival injection and chemosis (grey arrow), findings consistent with active thyroid eye disease.Photographs were taken at the Ophthalmology Department, Hospital Shah Alam, Malaysia.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
  }
 ]

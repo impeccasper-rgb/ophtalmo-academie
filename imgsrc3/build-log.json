@@ -1,6 +1,6 @@
 {
- "built": "2026-11-22T06:26:31Z",
- "ok": 47,
+ "built": "2026-12-13T11:29:13Z",
+ "ok": 91,
  "skipped": 0,
  "log": [
   {
@@ -75,8 +75,8 @@
   },
   {
    "id": "IMG3-018",
-   "status": "kept-previous",
-   "msg": "Europe PMC full-text XML unavailable"
+   "status": "ok",
+   "msg": "CC BY 2.0 600x718 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC3931271.1/1471-2415-14-17-1.jpg"
   },
   {
    "id": "IMG3-019",
@@ -180,8 +180,8 @@
   },
   {
    "id": "IMG3-044",
-   "status": "kept-previous",
-   "msg": "Europe PMC full-text XML unavailable"
+   "status": "ok",
+   "msg": "CC BY 3.0 800x298 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC6634274.1/cureus-0011-00000004660-i01.jpg"
   },
   {
    "id": "IMG3-052",
@@ -237,6 +237,226 @@
    "id": "IMG3-062",
    "status": "ok",
    "msg": "Public domain 1200x800 <- https://upload.wikimedia.org/wikipedia/commons/9/90/Fundus_photograph-CMV_retinitis_EDA07.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-063",
+   "status": "ok",
+   "msg": "CC BY 4.0 1200x800 <- https://upload.wikimedia.org/wikipedia/commons/2/24/Retina_photo_of_a_right_eye%2C_patient_with_Severe_Idiopathic_Cranial_Hypertension_%28aka_Psuedotumor_Cerebri%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-065",
+   "status": "ok",
+   "msg": "CC BY 4.0 1200x593 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC7852283.1/13256_2020_2631_Fig3_HTML.jpg"
+  },
+  {
+   "id": "IMG3-069",
+   "status": "ok",
+   "msg": "CC BY 4.0 750x360 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC11923488.1/cureus-0017-00000079148-i01.jpg"
+  },
+  {
+   "id": "IMG3-071",
+   "status": "ok",
+   "msg": "CC BY 4.0 771x404 <- https://upload.wikimedia.org/wikipedia/commons/0/03/Volume_rendered_CT_angiography_of_posterior_communicating_artery_aneurysm.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-073",
+   "status": "ok",
+   "msg": "CC BY 3.0 800x355 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC6263518.1/cureus-0010-00000003382-i02.jpg"
+  },
+  {
+   "id": "IMG3-076",
+   "status": "ok",
+   "msg": "CC BY-SA 4.0 1200x437 <- https://upload.wikimedia.org/wikipedia/commons/3/32/Visual_field_bitemporal_hemianopia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-077",
+   "status": "ok",
+   "msg": "CC BY-SA 4.0 1200x437 <- https://upload.wikimedia.org/wikipedia/commons/3/35/Visual_field_homonymous_hemianopia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-080",
+   "status": "ok",
+   "msg": "CC BY 2.5 658x614 <- https://upload.wikimedia.org/wikipedia/commons/2/24/Retinoblastooma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-081",
+   "status": "ok",
+   "msg": "CC BY-SA 3.0 de 800x600 <- https://upload.wikimedia.org/wikipedia/commons/6/63/Morbus_Coats_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-083",
+   "status": "ok",
+   "msg": "CC BY 4.0 795x765 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC6075486.1/cpcem-02-268-g001.jpg"
+  },
+  {
+   "id": "IMG3-084",
+   "status": "ok",
+   "msg": "CC BY 4.0 763x575 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC5965452.1/cpcem-01-74-g003.jpg"
+  },
+  {
+   "id": "IMG3-085",
+   "status": "ok",
+   "msg": "CC BY 4.0 759x595 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC5965448.1/cpcem-01-67-g004.jpg"
+  },
+  {
+   "id": "IMG3-086",
+   "status": "ok",
+   "msg": "CC BY-SA 4.0 754x572 <- https://upload.wikimedia.org/wikipedia/commons/4/4a/FractLeftOrbitFloor.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-087",
+   "status": "ok",
+   "msg": "Public domain 595x552 <- https://upload.wikimedia.org/wikipedia/commons/1/11/Retrobulbarbleed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-088",
+   "status": "ok",
+   "msg": "CC BY-SA 4.0 1200x900 <- https://upload.wikimedia.org/wikipedia/commons/4/41/Episcleritis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-090",
+   "status": "ok",
+   "msg": "CC BY-SA 3.0 1200x1170 <- https://upload.wikimedia.org/wikipedia/commons/2/21/Foreign_body_in_eye.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-091",
+   "status": "ok",
+   "msg": "CC BY-SA 4.0 1200x1060 <- https://upload.wikimedia.org/wikipedia/commons/9/93/Total_hyphema.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-092",
+   "status": "ok",
+   "msg": "CC BY 4.0 1200x796 <- https://upload.wikimedia.org/wikipedia/commons/f/f3/12886_2014_Article_436_Fig1_HTML.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-093",
+   "status": "ok",
+   "msg": "CC BY-SA 3.0 600x500 <- https://upload.wikimedia.org/wikipedia/commons/9/9e/Gradowka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-094",
+   "status": "ok",
+   "msg": "CC BY-SA 3.0 1200x1081 <- https://upload.wikimedia.org/wikipedia/commons/2/23/ChalazionR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-095",
+   "status": "ok",
+   "msg": "CC BY-SA 3.0 1200x862 <- https://upload.wikimedia.org/wikipedia/commons/1/10/Stye22012.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-098",
+   "status": "ok",
+   "msg": "CC BY-SA 4.0 948x1200 <- https://upload.wikimedia.org/wikipedia/commons/7/77/MRI_Graves%27_Ophthalmopathy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-099",
+   "status": "ok",
+   "msg": "CC BY-SA 4.0 791x795 <- https://upload.wikimedia.org/wikipedia/commons/6/63/Dacryocystitis2017.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-100",
+   "status": "ok",
+   "msg": "CC BY 4.0 750x396 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC11957738.1/cureus-0017-00000079894-i01.jpg"
+  },
+  {
+   "id": "IMG3-101",
+   "status": "ok",
+   "msg": "CC BY 4.0 750x444 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC11957738.1/cureus-0017-00000079894-i02.jpg"
+  },
+  {
+   "id": "IMG3-102",
+   "status": "ok",
+   "msg": "CC BY 4.0 750x643 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC11957738.1/cureus-0017-00000079894-i03.jpg"
+  },
+  {
+   "id": "IMG3-104",
+   "status": "ok",
+   "msg": "CC BY 2.0 751x398 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC4813613.1/JMedLife-07-18-g003.jpg"
+  },
+  {
+   "id": "IMG3-106",
+   "status": "ok",
+   "msg": "CC BY 4.0 750x587 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC12638460.1/cureus-0017-00000095196-i03.jpg"
+  },
+  {
+   "id": "IMG3-109",
+   "status": "ok",
+   "msg": "CC BY 2.0 536x233 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC6191269.1/PAMJ-30-94-g005.jpg"
+  },
+  {
+   "id": "IMG3-110",
+   "status": "ok",
+   "msg": "CC BY 4.0 742x326 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC5075612.1/CRIOPM2016-9630698.001.jpg"
+  },
+  {
+   "id": "IMG3-111",
+   "status": "ok",
+   "msg": "CC BY 4.0 725x288 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC5075612.1/CRIOPM2016-9630698.003.jpg"
+  },
+  {
+   "id": "IMG3-112",
+   "status": "ok",
+   "msg": "CC BY 4.0 760x613 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC6805970.1/rrz046f01.jpg"
+  },
+  {
+   "id": "IMG3-113",
+   "status": "ok",
+   "msg": "CC BY 2.5 450x400 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC5200836.1/TJO-46-232-g1.jpg"
+  },
+  {
+   "id": "IMG3-115",
+   "status": "ok",
+   "msg": "CC BY 3.0 600x1020 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC3313560.1/CRIM2012-747658.001.jpg"
+  },
+  {
+   "id": "IMG3-118",
+   "status": "ok",
+   "msg": "CC BY 2.5 797x798 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC3379920.1/jovr-5-3-216-776-1-pbf1.jpg"
+  },
+  {
+   "id": "IMG3-120",
+   "status": "ok",
+   "msg": "CC BY 2.5 735x342 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC3379920.1/jovr-5-3-216-776-1-pbf4.jpg"
+  },
+  {
+   "id": "IMG3-121",
+   "status": "ok",
+   "msg": "CC BY 4.0 706x317 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC8124946.1/ijms-22-04809-g001.jpg"
+  },
+  {
+   "id": "IMG3-129",
+   "status": "ok",
+   "msg": "Public domain 1200x900 <- https://upload.wikimedia.org/wikipedia/commons/8/8a/Subconjunctival_hemorrhage08.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-130",
+   "status": "ok",
+   "msg": "CC BY-SA 4.0 929x502 <- https://upload.wikimedia.org/wikipedia/commons/b/b0/Foreign_body_on_cornea.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+   "id": "IMG3-132",
+   "status": "ok",
+   "msg": "CC BY 4.0 792x1200 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC5911936.1/f1000research-7-12907-g0000.jpg"
+  },
+  {
+   "id": "IMG3-135",
+   "status": "ok",
+   "msg": "CC BY 4.0 750x568 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC12126846.1/cureus-0017-00000083336-i01.jpg"
+  },
+  {
+   "id": "IMG3-136",
+   "status": "ok",
+   "msg": "CC BY 4.0 787x396 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC6208180.1/12886_2018_953_Fig1_HTML.jpg"
+  },
+  {
+   "id": "IMG3-137",
+   "status": "ok",
+   "msg": "CC BY 4.0 450x436 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC11627282.1/abo-87-03-e20230028-g01.jpg"
+  },
+  {
+   "id": "IMG3-138",
+   "status": "ok",
+   "msg": "CC BY 4.0 750x673 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC12638460.1/cureus-0017-00000095196-i02.jpg"
   }
  ]
 }
