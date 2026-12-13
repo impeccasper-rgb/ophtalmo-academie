@@ -1,5 +1,31 @@
 # Images libres · Module G (pédiatrie et strabisme) · agent I2
 
+## VERDICT (fichiers téléchargés, regardés avec Read et une grille de 10 %, 6 h 33)
+- VÉRIFIÉ : IMG3-132 → p-leucocorie → point chaud (27 ; 28 ; 13) + 2e tumeur (66 ; 36 ; 6). Panneau (a) : grosse masse blanche près de la papille et une plus petite ; panneau (b) : régression calcifiée. Fond d’œil seulement, aucun visage. 792 × 1200, 98 Ko.
+- VÉRIFIÉ : IMG3-080 → p-leucocorie (variante ou 2e photo) → point chaud (39 ; 19 ; 12). Masse blanc crème au bord supérieur, papille et macula en dessous. Aucun visage, aucun texte. 658 × 614, 41 Ko.
+- VÉRIFIÉ : IMG3-121 → p-rop → point chaud (73 ; 52 ; 9). Panneau B : vaisseaux du pôle postérieur dilatés et tortueux autour de la papille ; panneau A plus sombre ; étiquettes « Healthy retina » / « ROP retina » de la source. 706 × 317, 30 Ko.
+- VÉRIFIÉ (hors Voir) : IMG3-081 Coats, grande plage d’exsudats jaunes au centre (2e ou 3e photo de p-leucocorie ; si point chaud : (42 ; 45 ; 13) avec `central` et 3 choices).
+Toutes les zones passent les règles de tools/validate.js au calcul (aire ≤ 8 %, toucher au centre raté). Licences confirmées par le build : 132, 121 = CC BY 4.0 ; 080 = CC BY 2.5.
+
+## Branchement rapide (prochaine session, 10 min)
+Le run media.yml 49100678195 a publié les images à 6 h 29 (0 refus) ; les Voir G ci-dessous sont **vérifiés** sur les fichiers (voir le verdict en tête). Aucune n’est une photo externe d’enfant.
+1. Vérifier que `imgsrc3/web/<id>.jpg` existe et que `imgsrc3/build-log.json` ne marque pas l’id `skip` ; regarder le fichier avec Read.
+2. Ajouter la photo en **1re position** de la clé (fichier des photos du module G, FR, et sa surcouche EN) ; si la fiche garde le simulateur comme Voir, mettre la photo en 2e position, sans point chaud. `license` = valeur de `catalog3.json`.
+3. `node --check`, puis `bash tools/gates.sh --fast`.
+
+| Fiche | Voir recommandé | Licence | État | Ligne pour data/voir-hotspots.js |
+|---|---|---|---|---|
+| p-leucocorie | IMG3-132 ; puis 080 (rétinoblastome seul), 081 (Coats, paire piège) | CC BY 4.0 · Schefler et Kim, F1000Research 2018 (PMC5911936, Fig. 1) | **vérifié** | `"p-leucocorie": {"photo":"IMG3-132","x":27,"y":28,"r":13,"label":{"fr":"Masse rétinienne blanche","en":"White retinal mass"},"alt":[{"x":66,"y":36,"r":6,"label":{"fr":"Masse rétinienne blanche","en":"White retinal mass"},"hit":true}]},` |
+| p-leucocorie (variante) | IMG3-080 : une seule masse, au bord supérieur du cliché | CC BY 2.5 · Tero Kivelä, Helsinki (Commons) | **vérifié** | `"p-leucocorie": {"photo":"IMG3-080","x":39,"y":19,"r":12,"label":{"fr":"Masse rétinienne blanche","en":"White retinal mass"}},` |
+| p-rop | IMG3-121 (seule image retenue) | CC BY 4.0 · Dai et al., Int J Mol Sci 2021 (PMC8124946, Fig. 1) | **vérifié** | `"p-rop": {"photo":"IMG3-121","x":73,"y":52,"r":9,"label":{"fr":"Vaisseaux dilatés et tortueux","en":"Dilated, tortuous vessels"}},` |
+| p-conjonctivite-nn, p-strabisme, p-amblyopie, p-larmoiement-bebe | aucune photo (laboratoire exclu, aucun œil d’enfant) : schémas et simulateurs | — | — | — |
+
+Ces lignes passent les règles de tools/validate.js au calcul (aire ≤ 8 % ; toucher au centre raté). IMG3-081 (Coats) a son signe au centre : si on lui donne un point chaud, `"central":true` et 3 `choices`.
+
+### Textes prêts (1re photo de chaque clé)
+- **IMG3-132** · caption « Rétinoblastome au fond d’œil : masses blanches (en haut) ; régression calcifiée après traitement (en bas) » / “Retinoblastoma on fundoscopy: white masses (top); calcified regression after treatment (bottom)” · look « Panneau du haut : cherche ce qui cache la rétine orangée. » / “Top panel: find what hides the orange retina.” · reveal : « Grosse masse blanche arrondie près de la papille, et une seconde plus petite : rétinoblastome multifocal. » / “Large round white mass near the disc, and a second smaller one: multifocal retinoblastoma.” ; « Ces masses blanches renvoient la lumière : c’est l’origine du reflet blanc (leucocorie). » / “These white masses reflect light: this is where the white reflex (leukocoria) comes from.” ; « En bas, après chimiothérapie : tumeurs régressées et calcifiées. » / “Bottom, after chemotherapy: regressed, calcified tumours.”
+- **IMG3-121** · caption « Rétinopathie du prématuré : rétine normale (A) et maladie « plus » (B) » / “Retinopathy of prematurity: normal retina (A) and plus disease (B)” · look « Compare les vaisseaux autour de la papille en A et en B. » / “Compare the vessels around the disc in A and B.” · reveal : « En B, veines dilatées et artères tortueuses au pôle postérieur : maladie « plus ». » / “In B, dilated veins and tortuous arteries at the posterior pole: plus disease.” ; « En A, vaisseaux fins et réguliers. » / “In A, thin, regular vessels.” ; « La maladie « plus » signe une ROP active et sévère : elle pèse lourd dans la décision de traiter. » / “Plus disease marks active, severe ROP: it weighs heavily in the decision to treat.”
+
 Règle (critique, passe 1) : **3 images au plus par écran Voir, des signes cliniques seulement** ; aucune image de laboratoire ; imagerie de bilan hors des fiches.
 Règle absolue : aucun visage ni œil externe d’enfant. Seulement fond d’œil et RetCam. Strabisme, amblyopie, reflet rouge, conjonctivite du nouveau-né, larmoiement : simulateurs et schémas (rien à chercher).
 États : **proposé** → **pré-vérifié** (source regardée en grand avec une grille de 10 % ; même image que le fichier publié, % identiques) → **vérifié** (fichier téléchargé regardé avec Read) ou **rejeté** (id dans `excluded`). Points chauds au format de data/voir-hotspots.js. Licence lue à la source le 13 déc. 2026 ; le workflow la relit au build.

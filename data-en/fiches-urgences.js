@@ -743,6 +743,14 @@ G.OPH_EN.photos = G.OPH_EN.photos || {};
   "OPH-366": { caption: "Metallic corneal foreign body at the slit lamp", look: "Follow the slit beam across the cornea.", reveal: ["A small dark dot in the superficial cornea: a metallic foreign body.", "Around an iron fragment, a rust ring forms and must also be removed.", "High-speed projectile: look for an intraocular foreign body (CT)."] },
   "OPH-280": { caption: "Commotio retinae after a BB-gun injury (fundus montage)", look: "Compare the colour of the retina on the left of the montage with the macula.", reveal: ["A whitish area of peripheral retina: commotio retinae (Berlin oedema).", "No visible tear here, but a full dilated exam is mandatory.", "Often recovers on its own within a few weeks."] }
  });
+ add("u-fracture-orbite", {
+  "IMG3-084": { caption: "Coronal CT: left orbital floor fracture", look: "Compare the roof of the two maxillary sinuses, below the orbits.", reveal: ["Fat, inferior rectus and inferior oblique herniate into the left maxillary sinus (arrow).", "The floor, the thinnest bone of the orbit, has given way.", "The fracture happened while blowing the nose: after a floor fracture, no nose blowing."] },
+  "IMG3-085": { caption: "Trapdoor fracture: inferior rectus in the sinus", look: "Follow the two arrows below the right orbit (left of the image).", reveal: ["Inferior rectus (curved arrow) and fat (straight arrow) have passed into the maxillary sinus.", "The fracture is almost invisible: a trapdoor is easily missed on CT.", "Entrapped muscle: a clinical diagnosis, urgent surgery."] }
+ });
+ add("u-globe-ouvert", {
+  "IMG3-100": { caption: "Nail-gun penetrating injury: irregular pupil", look: "Compare the outline of the pupil with a circle.", reveal: ["Irregular, deformed pupil: the iris is drawn toward the wound.", "Redness of the nasal conjunctiva.", "A foreign body may have entered: orbital CT, never MRI."] },
+  "IMG3-101": { caption: "Positive Seidel under blue light after a penetrating injury", look: "Look where the fluorescein fades, then where it flows.", reveal: ["A darker zone on the cornea: leaking aqueous dilutes the fluorescein.", "Green streams running down: fluid flows out of the wound, a positive Seidel.", "Full-thickness wound: open globe; rigid shield, nil by mouth, ophthalmologist immediately."] }
+ });
 })(G.OPH_EN.photos);
 
 G.OPH_EN.quiz = G.OPH_EN.quiz || {};

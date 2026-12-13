@@ -1,6 +1,8 @@
 # STATUS S · Le Labo (simulateurs « yeux »)
 
-**6 h 11**
+> **Réponse au coordinateur (6 h 22) : OUI, la motilité (`motilite`, `#sim-motilite`) est au niveau des 3 autres et validée par mes contrôles avant 6 h 30.** Preuves : les 11 cas (normal ; VI, IV, III, thyroïde, plancher, D et G) joués en FR à 390 px et en EN à 360 px : bonne note sur la réponse juste, boucle au feutre et flèche sur l'œil atteint, étiquettes de geste (9 positions, paupière soulevée pour le III, tête inclinée des deux côtés pour le IV), bouton Comparer dans l'écran (749 px à 390, 737 px à 360), clavier, cibles ≥ 44 px, 0 erreur console ; `gates.sh --fast` vert à 6 h 10 ; lignes « Suite » alignées sur n-paralysies, o-orbitopathie-thyroidienne et u-fracture-orbite. Seule réserve : le critique ne l'a pas encore jouée lui-même, et ses valeurs chiffrées sont « à valider » (VERITE-YEUX § M), comme celles des 3 autres. Si vous exigez le jeu du critique, laissez-la hors liste.
+
+**6 h 29 · gel**
 - Fait : moteur SVG + `#sim-pupilles` (lampe alternée : normal, DPAR D/G gradé en unités log, bilatéral symétrique, cataracte ; anisocorie : Horner, III, Adie, pharmacologique, physiologique) + `#sim-cover` (écran-découvert, alterné, Hirschberg ; ortho, ET/XT D/G, hyper D/G, éso/exophorie, pseudo-ésotropie). Conclusion écrite en 1 à 3 touches puis comparée à la note attendue ; signe au feutre fluo ; tracé pupillaire des propres gestes ; « Tes gestes » (passages, 2 à 3 s par œil, salle sombre, cache tenu, test alterné). Cas par graine : `#sim-pupilles?c=d7f3`. 0 erreur console, pas de défilement horizontal à 360 px.
 - Ancienne lampe alternée (src/sims.js, module A `a-examen/pupilles`) remplacée par le montage compact `dpar-og` ; étape `rapd` de tests/run.py mise à jour.
 - Critique passe 1 appliquée : récits crédibles (aucun enfant qui « lit »), `#sim-cover` compacté (bouton Comparer à 636 px sur 844 à 390 px ; pupilles 559, anisocorie 706), moteur exposé (`OPH.simYeux.engine`) pour des fichiers séparés.
@@ -21,6 +23,6 @@
 - Passe 3 (coordinateur) : délai du reflet absent reconfirmé à l'écran ; un seul `gates.sh --fast` lancé, en file d'attente.
 - Passe 4 : aucune correction pour S ; point 8 (72 h) constaté fait ; `n-paralysies/voir` (mon cas `iii-od`) cité comme meilleur écran Voir. Demandes « Pour S » de F et G toutes couvertes (champs `fiches`, cas déclarés).
 - **Dernier `gates.sh --fast` : OK à 6 h 10** (0 problem ; étape `rapd` validée). Passe 5 : les 4 simulateurs publiés (`LIVE_SIMS`), aucune correction pour S.
-- En cours : disponible pour les critiques jusqu'au gel de 6 h 30.
+- Passe 6 : Labo 9/10, lampe alternée en vedette, aucune correction pour S. Gel respecté : plus aucune modification de mes fichiers après 6 h 29, sauf correction demandée.
 - Ids de cas (référence : CONTRAT-SIMS.md) : pupilles `normal`, `dpar-od`, `dpar-og`, `bilateral`, `cataracte-od`, `cataracte-og`, `horner-od`, `horner-og`, `iii-od`, `iii-og`, `adie-od`, `adie-og`, `pharmaco-od`, `pharmaco-og`, `physio` ; cover `orthophorie`, `esotropie-od`, `esotropie-og`, `exotropie-od`, `exotropie-og`, `hypertropie-od`, `hypertropie-og`, `esophorie`, `exophorie`, `pseudo-esotropie`.
 - Bloqué : rien. Le navigateur intégré est partagé avec d'autres agents (mon onglet est en arrière-plan) : 1 transcription complète, le reste par descriptions et sources écrites.

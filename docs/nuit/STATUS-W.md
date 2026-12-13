@@ -1,9 +1,40 @@
+# COMPTE RENDU FINAL DE W (6 h 40)
+
+## Production vérifiée (https://ocelle.net, poussée a4949a8, 6 h 29-6 h 31)
+Contexte neuf (cache vide), service worker bloqué, 390 et 1280 px, FR et EN : **0 erreur console, 0 requête en échec, 0 débordement**.
+- Titre « L’ophtalmologie, signe par signe » / "Ophthalmology, sign by sign" : tient dans sa boîte, ne touche pas la photo, aux 4 combinaisons.
+- Accueil à 8 modules : A, B 14, C 13, D 8, E 6, F 3, G 6, H 5 fiches ; 2 146 px à 390 (FR).
+- Labo : 4 simulateurs listés (lampe alternée en vedette, écran, reflet rouge, B-scan) ; `#sim-pupilles`, `#sim-cover`, `#sim-reflet` dessinés et sans erreur.
+- `#ce-soir` : 2 590 px à 390, 2 332 à 1280 ; « Immédiatement si… » ouvert (30), 3 groupes repliés.
+- Première fiche de chaque nouveau module, écran Voir : u-oeil-rouge, n-oedeme-papillaire, p-leucocorie, o-cellulite : rendues, sans erreur.
+
+## Poids du premier chargement, avant et après la nuit
+| | Avant (git HEAD de la veille) | Après (arbre final) |
+|---|---|---|
+| JS du premier chargement, FR, gzip 6 (construction locale) | 51 scripts, 936,3 Ko | 51 scripts, **912,0 Ko (−2,6 %)** à 6 h 38 ; 901,6 Ko (−3,7 %) avant l'entrée au catalogue des 44 images de la nuit (catalog.js 25,7 → 35,5 Ko) |
+| Même mesure, telle que servie par GitHub Pages | 938 Ko (docs/QA-DEMO.md) | **912 Ko** (curl sur la production, 6 h 31) |
+| JS ajouté pour un visiteur anglophone | 456,5 Ko | 448,9 Ko |
+| Tout js/ (y compris à la demande) | 1 392,8 Ko | 1 695,3 Ko à 6 h 38 (+21,7 % ; plafond +25 % = 1 741 Ko) : modules E à H 262,9 Ko, simulateurs 72,8 Ko, chargés seulement sur leur route (ou 6 s après `load` pour les modules visibles) |
+| app.css gzip | 27,9 Ko | 29,1 Ko |
+Comment : E à H, l'EN de E à H, le B-scan et tous les simulateurs hors du premier chargement (js/labo.js porte le manifeste) ; allègement des espaces et commentaires à la construction, vérifié par Node (`slim_js`, désactivable par `OCELLE_NO_SLIM=1`).
+TTI 4G simulé : aucun écart net mesurable sur cette machine à 2 cœurs (lots alternés base/nuit : de −0,1 à +0,46 s selon la charge ; base seule de 5,3 à 6,4 s).
+
+## Ce qui reste à faire
+1. `src/sim-yeux.js` fait 67 Ko bruts (budget 60 Ko) : moteur commun + 2 simulateurs ; à scinder si un 3e s'y ajoute.
+2. Couvertures des modules G et H : aucune image libre contrôlée ; pas de bande pour l'instant (choisir une image recadrée, sans visage).
+3. Budget total : 46 Ko de marge avant +25 % (1 741 Ko), soit environ 4 fiches complètes (≈ 12 Ko gzip chacune : FR, EN, QCM, HY, figures) ; au-delà, prévoir une vraie minification au build ou retirer du contenu.
+4. « Demande à Ocelle » (éteint) : tools/build_chat_index.js ne lit que les données de A à D ; à étendre aux modules E à H avant de l'allumer.
+5. Correctif d'arbre non encore poussé : la casse des lignes de `#ce-soir` (critique passe 6) est faite (src/labo.js, vérifiée : 0 ligne en minuscule, FR et EN) ; `gates.sh --fast` OK à 6 h 38 sur l'arbre qui la contient.
+6. File d'attente des gates (2 cœurs, 5 instances) : 15 à 25 min d'attente ; les tests restent sous verrou à dessein (en parallèle, ils deviendraient instables sur cette machine).
+7. tests/web/test_site.py : 2 échecs connus « images hors ligne » (seules les images vues sont en cache).
+8. catalog.js (premier chargement) a pris 9,8 Ko gzip avec les 44 images de la nuit, qui ne servent qu'aux fiches E à H : les charger avec leur module (catalogue scindé au build) rendrait ces octets au premier chargement.
+
 # PRÊT À POUSSER (6 h 16) : correctifs de la critique passe 5
 1. **Titre du héros** : une seule règle fait foi (src/web.css, « hero title ») ; les tailles de styles.css 631 et 898, web.css 194, 283 et 305 sont retirées. Sous 760 px, le titre prend toute la largeur au-dessus de la photo (la photo passe à côté du sous-titre). Mesuré à 360, 390, 430, 768, 1024 et 1280 px, FR et EN : 2 lignes « L’ophtalmologie, / signe par signe », texte = boîte (0 débordement), ne touche plus la photo, aucune césure affichée (la césure douce reste un simple filet).
 2. **« Reprendre »** : seulement une fiche (chargée ou non), une capsule, une section du module A ou une page de module, avec son titre lisible. Après `#ce-soir`, `#labo`, un simulateur ou les QCM : « Commencer : l’œil en coupe » ; après `#u-hyphema/decider` : « Reprendre : Hyphéma traumatique » vers le bon écran.
 3. **`#ce-soir`** : 2 477 px à 390 px (7 368 avant). Une ligne par fiche sans vignette (titre + code, condition sur une ligne), « Immédiatement si… » ouvert, les 3 autres groupes repliés (même accordéon que « Pour aller plus loin »).
 4. **Groupes** : « Immédiatement si… », « Dans les 24 h si… », « Cette semaine si… », « Suivi régulier » (EN : "Immediately if…", etc.).
-Vérifié sur une construction locale de 6 h 15 : validate.js OK ; accueil, module-e à -h, Apprendre, Progression, QCM, recherche, Labo, Ce soir ou lundi, Réviser à 390 et 1280 px (FR) et 390 px (EN) : 0 erreur console, 0 débordement. Mon `gates.sh --fast` est dans la file (4 instances, machine à 2 cœurs) : je note son résultat ici dès qu'il tombe.
+Vérifié sur une construction locale de 6 h 15 : validate.js OK ; accueil, module-e à -h, Apprendre, Progression, QCM, recherche, Labo, Ce soir ou lundi, Réviser à 390 et 1280 px (FR) et 390 px (EN) : 0 erreur console, 0 débordement. **`bash tools/gates.sh --fast` : OK à 6 h 27** sur l'arbre qui contient ces 4 correctifs (construction de 6 h 21 : tests/run.py 0 problème sur 59 fiches et 269 QCM ; validate.js OK).
 
 # (précédent) PRÊT À POUSSER (6 h 10)
 Pousse l'état de 6 h 10 plutôt que celui de 6 h 05 : sans la correction du titre (ci-dessous), « L’ophtalmologie, » est coupé net à 360-390 px. Depuis la vérification de 6 h 04 : `LIVE_SIMS` (une ligne) et le titre (césure douce + une règle CSS), tous deux vérifiés à la main ; mon `gates.sh --fast` est dans la file.

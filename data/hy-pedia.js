@@ -110,10 +110,10 @@ Object.assign(G.OPH.hy, {
   },
   "p-larmoiement-bebe": {
     essentials: [
-      "Bébé qui larmoie, **œil blanc**, cils collés : canal lacrymonasal bouché.",
+      "Larmoiement, **œil blanc**, cils collés : canal lacrymonasal bouché.",
       "La plupart guérissent **seules avant 1 an** : massage et nettoyage.",
       "Persiste **vers 12 mois** : sondage.",
-      "**Photophobie, grosse cornée** : glaucome congénital, **urgence**."
+      "**Photophobie, grosse cornée** : glaucome congénital, **référer dans les 24 h**."
     ],
     cloze: [
       "La membrane qui ferme le bas du canal lacrymonasal s’appelle la valve de [[Hasner]].",

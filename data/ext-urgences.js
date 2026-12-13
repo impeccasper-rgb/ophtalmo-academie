@@ -66,5 +66,39 @@ G.OPH.photos = G.OPH.photos || {};
     { id: "OPH-280", license: "CC BY-NC-ND 3.0", caption: "Commotion rétinienne après un tir de plomb (montage du fond d’œil)",
       look: "Compare la couleur de la rétine à gauche du montage avec celle de la macula.",
       reveal: ["Zone blanchâtre de la rétine périphérique : commotion rétinienne (œdème de Berlin).", "Aucune déchirure visible ici, mais l’examen dilaté complet est obligatoire.", "Récupération souvent spontanée en quelques semaines."] }
+  ],
+
+  "u-globe-ouvert": [
+    { id: "IMG3-101", license: "CC BY 4.0", caption: "Seidel positif à la lumière bleue après une plaie pénétrante",
+      look: "Regarde où la fluorescéine pâlit, puis vers où elle coule.",
+      reveal: [
+        "Zone plus sombre sur la cornée : l’humeur aqueuse qui fuit dilue la fluorescéine.",
+        "Coulées vertes vers le bas : le liquide s’écoule de la plaie, Seidel positif.",
+        "Plaie de pleine épaisseur : globe ouvert ; coque rigide, à jeun, ophtalmologiste immédiatement."
+      ] },
+    { id: "IMG3-100", license: "CC BY 4.0", caption: "Plaie pénétrante par un clou : pupille irrégulière",
+      look: "Compare le contour de la pupille à un cercle.",
+      reveal: [
+        "Pupille irrégulière, déformée : l’iris est attiré vers la plaie.",
+        "Rougeur de la conjonctive du côté nasal.",
+        "Un corps étranger a pu entrer : TDM des orbites, jamais d’IRM."
+      ] }
+  ],
+
+  "u-fracture-orbite": [
+    { id: "IMG3-084", license: "CC BY 4.0", caption: "TDM coronale : fracture du plancher de l’orbite gauche",
+      look: "Compare le toit des deux sinus maxillaires, sous les orbites.",
+      reveal: [
+        "Graisse, droit inférieur et oblique inférieur font hernie dans le sinus maxillaire gauche (flèche).",
+        "Le plancher, os le plus mince de l’orbite, a cédé vers le bas.",
+        "Fracture survenue en se mouchant : après une fracture du plancher, ne pas se moucher."
+      ] },
+    { id: "IMG3-085", license: "CC BY 4.0", caption: "Fracture en trappe : droit inférieur passé dans le sinus",
+      look: "Suis les deux flèches sous l’orbite droite (à gauche de l’image).",
+      reveal: [
+        "Droit inférieur (flèche courbe) et graisse (flèche droite) passés dans le sinus maxillaire.",
+        "La fracture est presque invisible : une trappe se manque facilement à la TDM.",
+        "Muscle incarcéré : diagnostic clinique, chirurgie urgente."
+      ] }
   ]
 });

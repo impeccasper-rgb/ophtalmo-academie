@@ -724,6 +724,15 @@ G.OPH_EN.photos = G.OPH_EN.photos || {};
  add("o-chalazion", {
   "OPH-018": { caption: "Meibomian gland dysfunction: thick secretion expressed from an opening at the lid margin", look: "Look at the edge of the lower lid, between the lashes and the eye.", reveal: ["White secretion, thick like paste, expressed from a meibomian opening on pressure: the oil no longer flows.", "This is the ground for a chalazion: when the opening blocks, the secretion leaks into the tarsus and forms a granuloma.", "Preventing recurrences: heat, massage, lid hygiene, treating rosacea."] }
  });
+ add("o-tumeurs-paupiere", {
+  "IMG3-104": { caption: "Basal cell carcinoma of the lower lid margin", look: "Look at the edge of the lower lid, below the iris.", reveal: ["A pink, translucent, pearly nodule crossed by fine vessels (telangiectasias) on the lower lid margin: basal cell carcinoma.", "It distorts the lid margin; also look for lash loss and ulceration.", "Biopsy, then excision with controlled margins."] }
+ });
+ add("o-ptosis", {
+  "IMG3-137": { caption: "Acquired ptosis of one eye: lid low over the upper iris (authors’ MRD1 marks)", look: "Look where the upper lid margin falls relative to the pupil.", reveal: ["The upper lid margin covers the top of the iris and comes close to the centre of the pupil: a markedly reduced MRD1.", "The marks drawn by the authors measure this distance (MRD1) at several points.", "Also check the pupil, eye movements and fatigability: rule out CN III, Horner or myasthenia."] }
+ });
+ add("o-orbitopathie-thyroidienne", {
+  "IMG3-106": { caption: "Axial CT: enlarged rectus muscles, spared tendons, crowded apex (left orbit)", look: "Compare the muscles of both orbits, then look at the apex of the left orbit (right of the image).", reveal: ["Thickened left medial and lateral recti (yellow arrows) with thin, spared tendons: thyroid eye disease.", "At the apex, the enlarged muscles crowd the orbit and compress the optic nerve (red arrow): compressive neuropathy.", "Emergency: high-dose IV steroids, decompression if vision does not recover."] }
+ });
  add("o-cellulite", {
   "IMG3-057": { caption: "Axial contrast CT: orbital abscess lateral to the right globe", look: "Compare the tissues around both globes, then look lateral to the right globe (on the left of the image).", reveal: ["Rim-enhancing collection lateral to the right globe (arrowheads): an orbital abscess.", "Thickened soft tissue in front of and lateral to the right globe: the eyelid is involved too.", "Orbital abscess: admission, IV antibiotics, ENT and ophthalmology opinion for drainage."] }
  });

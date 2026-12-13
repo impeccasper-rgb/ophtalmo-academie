@@ -66,7 +66,7 @@ var CLIN = ['B', 'C', 'D', 'E', 'F', 'G', 'H'];
 var LIVE_MODULES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 /* simulators listed in the Lab and offered in the fiches (ids of OPH.sims, docs/nuit/CONTRAT-SIMS.md), in display order: the first is the Lab's
    featured simulator. The routes of the others work, for review. */
-var LIVE_SIMS = ['pupilles', 'cover', 'reflet', 'bscan'];
+var LIVE_SIMS = ['pupilles', 'cover', 'reflet', 'motilite', 'voies-optiques', 'triage', 'bscan'];
 
 /* Pedagogical order (never skip steps): foundations first, then simple → complex. A fiche is in the catalogue only when its id is here,
    and every id here has a fiche (tools/validate.js). Planned for D, not written yet: r-cscr (after r-dmla), r-hcq (after r-cscr). */
@@ -75,7 +75,7 @@ var ORDER = {
   'C': ['g-gpao', 'g-hto', 'g-gpn', 'g-papille', 'g-fermeture', 'g-crise', 'g-pxf', 'g-pigmentaire', 'g-neovasculaire', 'g-secondaires', 'g-cristallin', 'g-dev', 'g-postop'],
   'D': ['r-dpv', 'r-decollement', 'r-oacr', 'r-ovr', 'r-diabete', 'r-hta', 'r-dmla', 'r-endophtalmie'],
   'E': ['u-oeil-rouge', 'u-vision-brutale', 'u-globe-ouvert', 'u-hyphema', 'u-hematome-retrobulbaire', 'u-fracture-orbite'],
-  'F': ['n-oedeme-papillaire', 'n-noia', 'n-nevrite'],
+  'F': ['n-oedeme-papillaire', 'n-noia', 'n-nevrite', 'n-paralysies', 'n-horner', 'n-champ-visuel'],
   'G': ['p-leucocorie', 'p-strabisme', 'p-amblyopie', 'p-rop', 'p-conjonctivite-nn', 'p-larmoiement-bebe'],
   'H': ['o-cellulite', 'o-chalazion', 'o-ptosis', 'o-tumeurs-paupiere', 'o-orbitopathie-thyroidienne']
 };

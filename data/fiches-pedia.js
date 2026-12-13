@@ -628,7 +628,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       reveal: [
         "La membrane au bas du canal (valve de Hasner) est restée fermée : les larmes stagnent et débordent.",
         "Sécrétions collantes le matin, mais œil blanc et cornée claire.",
-        "Larmoiement avec photophobie ou grosse cornée : glaucome congénital, urgence."
+        "Larmoiement avec photophobie ou grosse cornée : glaucome congénital, ophtalmologiste de garde dans les 24 h."
       ] }
   },
   anatomy: {
@@ -663,7 +663,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     signs: [
       { sign: "Lac de larmes, cils collés, œil blanc", why: "Tableau typique de l’obstruction du canal." },
       { sign: "Reflux de mucus à la pression du sac", why: "Confirme l’obstruction en aval du sac." },
-      { sign: "Photophobie, grosse cornée ou cornée trouble", why: "Glaucome congénital : urgence, ce n’est pas une obstruction lacrymale." },
+      { sign: "Photophobie, grosse cornée ou cornée trouble", why: "Glaucome congénital, pas une obstruction lacrymale : ophtalmologiste de garde dans les 24 h." },
       { sign: "Tuméfaction rouge et chaude sous le coin interne", why: "Dacryocystite : antibiotiques IV, urgence." }
     ],
     tests: [
@@ -673,7 +673,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ]
   },
   ddx: [
-    { dx: "Glaucome congénital", clue: "Larmoiement, photophobie, blépharospasme, grosse cornée trouble : urgence (voir glaucome congénital)." },
+    { dx: "Glaucome congénital", clue: "Larmoiement, photophobie, blépharospasme, grosse cornée trouble : ophtalmologiste dans les 24 h (voir glaucome congénital)." },
     { dx: "Conjonctivite du nouveau-né", clue: "Pus abondant, œil rouge, dans le premier mois : prélèvements et traitement." },
     { dx: "Dacryocystocèle", clue: "Dès la naissance, masse bleutée sous le coin interne : référer rapidement (infection, gêne respiratoire)." },
     { dx: "Corps étranger, abrasion, trichiasis", clue: "Larmoiement aigu d’un œil, œil rouge : examen à la fluorescéine." }
@@ -705,11 +705,11 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { name: "Intubation en silicone ou dilatation par ballonnet", how: "Tube laissé quelques semaines dans les voies lacrymales, ou ballonnet gonflé dans le canal.", why: "Échec du sondage.", pros: "Rattrape la plupart des échecs.", cons: "Anesthésie générale ; retrait du tube.", cx: "Déplacement du tube, irritation." }
   ],
   pearls: [
-    { q: "Bébé de 2 mois qui larmoie et fuit la lumière, cornées un peu troubles. Obstruction lacrymale ?", a: "Non. Photophobie et cornée trouble ou grosse évoquent un glaucome congénital : urgence chirurgicale. L’obstruction lacrymale laisse l’œil blanc, la cornée claire et l’enfant à l’aise à la lumière." },
+    { q: "Bébé de 2 mois qui larmoie et fuit la lumière, cornées un peu troubles. Obstruction lacrymale ?", a: "Non. Photophobie et cornée trouble ou grosse évoquent un glaucome congénital : appel direct à l’ophtalmologiste de garde, dans les 24 h ; le traitement est chirurgical. L’obstruction lacrymale laisse l’œil blanc, la cornée claire et l’enfant à l’aise à la lumière." },
     { q: "Larmoiement depuis la naissance, bébé de 4 mois, œil blanc : tu réfères pour un sondage ?", a: "Pas encore. La plupart des canaux s’ouvrent seuls avant 1 an : massage, nettoyage, et sondage vers 12 mois si le larmoiement persiste." },
     { q: "Pourquoi ne pas attendre 2 ou 3 ans avant de sonder ?", a: "Le sondage réussit dans environ 9 cas sur 10 entre 12 et 15 mois, moins bien ensuite : passé 15 mois, l’échec et le recours à des gestes plus lourds augmentent." }
   ],
-  mnemonic: { title: "Œil blanc ou cornée trouble ?", text: "**Œil blanc**, cornée claire : canal bouché, patience. **Photophobie, grosse cornée** : glaucome congénital, urgence." },
+  mnemonic: { title: "Œil blanc ou cornée trouble ?", text: "**Œil blanc**, cornée claire : canal bouché, patience. **Photophobie, grosse cornée** : glaucome congénital, 24 h." },
   sources: [
     "Sathiamoorthi S et al., Spontaneous resolution and timing of intervention in congenital nasolacrimal duct obstruction, JAMA Ophthalmol 2018;136:1281-6",
     "EyeWiki : Congenital Nasolacrimal Duct Obstruction ; Primary Congenital Glaucoma",
@@ -718,7 +718,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   treatment: {
     first: [
       "**Toi** : regarde les cornées (claires, de taille normale ?) et la lumière (photophobie ?) ; montre le massage du sac aux parents.",
-      "**Ophtalmologiste** : sondage vers 12 mois si le larmoiement persiste ; urgence si glaucome congénital ou dacryocystite."
+      "**Ophtalmologiste** : sondage vers 12 mois si le larmoiement persiste ; dans les 24 h si glaucome congénital, immédiatement si dacryocystite."
     ],
     delai: "suivi",
     refer: "Référer en ophtalmologie : suivi régulier ; massage et patience, sondage si le larmoiement persiste vers 12 mois ; dans les 24 h, par appel direct à l’ophtalmologiste de garde, si photophobie, grosse cornée ou cornée trouble ; immédiatement si dacryocystite.",

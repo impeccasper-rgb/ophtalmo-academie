@@ -42,3 +42,4 @@
 .st-opts1 { grid-template-columns: 1fr; }
 .st-opts1 .st-opt { min-height: 48px; }
 .st-verdict.ok { padding-top: 20px; }
+.st-media [data-act="figzoom"], .st-media .btn { min-height: 44px; min-width: 44px; }

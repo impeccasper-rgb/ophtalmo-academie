@@ -1,6 +1,6 @@
-# STATUS-I1 (images E + H) — 06:04
-- Fait : 28 entrées E/H actives dans imgsrc3/sources.json (IMG3-083 à 112 sauf 089, 096, 097, 103, 105, 107, 108 ; + 129, 130, 135, 137, 138). Licences avec version (relues dans le XML JATS de PMC pour les « CC BY » sans version : 104 et 109 = CC BY 2.0 ; 110, 111, 137 = CC BY 4.0). 7 entrées retirées (règle 3 par Voir, imagerie secondaire, histologie) et inscrites dans `excluded`.
-- Voir proposés : u-globe-ouvert IMG3-101 (Seidel positif, signe net) ou IMG3-100 (pupille irrégulière, signe discret : pas de vraie « goutte ») ; u-hematome-retrobulbaire IMG3-083 ; u-fracture-orbite IMG3-084 ; u-oeil-rouge IMG3-135 ; o-chalazion IMG3-093 ; o-tumeurs-paupiere IMG3-104 ; o-orbitopathie-thyroidienne IMG3-106 (TDM) ou IMG3-138 (signe clinique) ; o-ptosis IMG3-137 ; o-larmoiement IMG3-110.
-- Pré-mesures de points chauds sur les sources dans IMAGES-E.md / IMAGES-H.md (colonne Point chaud), à confirmer sur les fichiers téléchargés.
-- En attente : run media.yml 49100678195 (parti à 5 h 53 avec le correctif E-utilities du coordinateur), étape de téléchargement en cours à 6 h 04. Les runs de 4 h 55 et 5 h 12 ont été annulés (trop lents). Navigateur intégré déconnecté depuis 5 h 53 : plus de recherche possible, seulement la vérification des fichiers. Ensuite : Read de IMG3-100, 087 en premier, puis tous les autres ; poids total publié ici.
-- Besoin des autres : rien.
+# STATUS-I1 (images E + H) — 06:32
+- Fait : 28 images E/H construites par le run media.yml 49100678195 (6 h 29) : 28 « ok », 0 refusée, licences relues au build et identiques aux miennes. Poids du lot : 1,67 Mo, 61 Ko en moyenne. Seule IMG3-090 dépasse 200 Ko (236 Ko).
+- Vérifiées avec Read (cadrage, absence de visage, signe, point chaud) : 101, 100, 083, 084, 085, 087, 135, 129 (E) ; 093, 095, 104, 106, 112, 137, 138, 110 (H). Verdicts et lignes prêtes pour data/voir-hotspots.js en tête de docs/nuit/IMAGES-E.md et IMAGES-H.md.
+- Rejetées ou retirées : 089, 096, 097, 103, 105, 107, 108 (inscrites dans `excluded` avec la raison). IMG3-100 : pupille irrégulière, pas « en goutte », d'où Voir = IMG3-101 (Seidel).
+- Pas encore regardées avec Read (téléchargées, licence relue) : 086, 088, 090, 091, 092, 094, 098, 099, 102, 109, 111, 130.
+- Trous : aucun visage d'enfant ni photo de dacryocystite sans nez possible ; o-larmoiement repose sur la TDM.

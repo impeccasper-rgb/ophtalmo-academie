@@ -2,6 +2,132 @@
 
 Le critique n'édite que ce fichier. Passes les plus récentes en haut.
 
+## Passe 8 — 06:45 (bonus après le gel)
+
+### Verdicts
+| Élément | Verdict | Motif |
+|---|---|---|
+| `n-horner` → ORDER.F | **OUI** | Clinique conforme à la source ; 4 écrans à 390 px sans erreur ni débordement ; Voir par simulateur (`horner-og` : petite pupille et ptosis léger à gauche, cohérent avec la vignette) ; `wordcount F` : 0 dépassement ; EN complet. |
+| `n-champ-visuel` → ORDER.F | **OUI** | Idem ; Voir = Voies optiques compact (cas chiasma : deux hémichamps temporaux noirs) ; règle de la SAAQ exacte. |
+| `triage` → LIVE_SIMS | **OUI** | Citation corrigée : le retour cite la clause de `refer` dont le délai est celui attendu (vérifié sur Fuchs : « Cette semaine » / « Cette semaine si œdème qui gêne la vision »). Le bouton « Agrandir » de 68 × 28 px est celui du composant de figure partagé par toutes les fiches, pas un défaut du simulateur. |
+
+`validate.js` OK et `node --check` propre sur data/, data-en/ et src/ au moment de ce relevé.
+
+### Affirmations vérifiées à la source
+| Affirmation | Fiche | Verdict | Source |
+|---|---|---|---|
+| Horner aigu et douloureux = urgence neurologique, dissection carotidienne, angio-TDM ou angio-IRM du cou | n-horner | Exact (« should be considered a neurologic emergency ») | https://eyewiki.aao.org/Horner_Syndrome |
+| Anisocorie plus marquée au noir, retard de dilatation | n-horner | Exact | même source |
+| Apraclonidine 0,5 % : inversion de l'anisocorie ; faux négatif au début | n-horner | Exact (sensibilisation en 5 à 8 jours) | même source |
+| Horner isolé sans cause : imagerie du cou et du thorax (apex) | n-horner | Exact | même source |
+| Champ de moins de 30° de chaque côté du méridien vertical : essentiellement incompatible avec la conduite (classes 5, 6 et 8) | n-champ-visuel | Exact | https://www.legisquebec.gouv.qc.ca/en/document/cr/C-24.2, r. 40.1 |
+
+Non relus à la source, jugés conformes à l'enseignement courant : atteinte bitemporale d'abord supérieure par compression du chiasma, épargne maculaire dans l'AVC de la cérébrale postérieure, test à la pilocarpine 1 % pour la mydriase pharmacologique.
+
+### Corrections (MINEURES, aucune ne bloque)
+1. **[F]** `n-champ-visuel`, bloc Québec : écrire « de chaque côté du méridien vertical » (texte du règlement) plutôt que « d'un côté ».
+2. **[F]** `n-horner` : l'apraclonidine est à éviter chez le nourrisson ; une demi-phrase en « Pour aller plus loin » suffit, ou rien si la fiche ne vise que l'adulte.
+3. **[W]** Bouton « Agrandir » des figures comparées : 68 × 28 px sur tout le site, sous la cible de 44 px. Défaut antérieur à la nuit, à corriger à la prochaine session.
+
+### Ce qui est excellent
+`n-champ-visuel/voir` : la fiche s'ouvre sur deux champs et le schéma des voies, et l'apprenant doit toucher le chiasma avant de lire quoi que ce soit.
+
+## Passe 7 — 06:36 (dernier contrôle)
+
+### POUSSÉE FINALE : OK, avec 3 réserves précises
+1. **LIVE_SIMS** : ajouter `motilite` et `voies-optiques`. `triage` seulement si la correction 1 est faite ; sinon le laisser hors liste (la route directe reste).
+2. **IMG3-093** (orgelet, `o-chalazion`) : seule image douteuse. Un seul œil, personne non reconnaissable, mais sujet d'allure jeune et âge inconnu. Si la page source ne dit pas « adulte », la retirer et garder OPH-018.
+3. **Lancer les contrôles sur un arbre figé** : à 6 h 32, `validate.js` signalait `data/ext-neuro.js: missing ) after argument list` (fichier en cours d'écriture par F) ; à 6 h 33, tout passait (`node --check` sur data/, data-en/, src/ : 0 erreur). Refaire `node --check` et gates après la dernière écriture des agents, juste avant de pousser.
+
+### Production (a4949a8, sans cache, relevé à 6 h 32)
+Titre du héros **bon en ligne** : largeur du texte = largeur de la boîte à 360, 390, 430, 768 et 1280 px en FR, à 390 et 1280 px en EN ; 2 lignes avec césure douce. `#ce-soir` : 2 582 px.
+
+### Simulateurs non listés (joués à 390 px, sombre et clair ; 0 erreur console, 0 débordement, cibles ≥ 44 px sauf mention)
+| Simulateur | LIVE_SIMS | Motif |
+|---|---|---|
+| `#sim-motilite` | **OUI** | Un écran (844 px). 6 cas joués : VI gauche et droit (abduction limitée, ésotropie qui augmente du côté atteint), IV gauche (œil plus haut, pire en bas et vers le nez et tête inclinée du même côté), incarcération du plancher (l'œil ne monte pas ; « immédiatement, surtout chez l'enfant »), normal ×2. Tout est juste. Même retour d'examinateur que la lampe alternée (« Tes gestes : les 9 positions, tête inclinée des deux côtés »). 24,1 Ko. |
+| `#sim-voies-optiques` | **OUI** | Mode 2 en premier (« S'entraîner »), mode 1 en second (« Explorer »). 5 cas joués : nerf optique, chiasma, radiations pariétales (quadranopsie inférieure controlatérale) : justes. La correction montre « Champs donnés » contre « Ton choix donnerait » : excellent. Réserve mineure : 994 px, le bouton « Vérifier » est sous la ligne de flottaison. 27,5 Ko. |
+| `#sim-triage` | **OUI après la correction 1, sinon NON** | 8 patients joués, 8 délais attendus conformes aux fiches ; « Trop tôt : sans danger, mais cela encombre la garde » et « Et ton premier geste ? » sont très bons. Mais un retour se contredit (correction 1). 18,7 Ko. |
+
+### Photos de la nuit branchées en Voir (13 regardées une à une)
+| Image | Verdict | Remarque |
+|---|---|---|
+| IMG3-101 (fluorescéine) | OK | Gros plan, aucun visage. |
+| IMG3-083 (TDM) | OK, mais pas en première position | Flèches, astérisques et étiquette « Guitar Pick » incrustés : le signe est déjà montré, et le texte est en anglais. Aucune donnée d'identité. |
+| IMG3-084 (TDM coronale) | OK | Une flèche incrustée. |
+| IMG3-135 (segment antérieur) | OK | Un œil, une flèche. |
+| IMG3-063, 136 (fonds d'œil) | OK | |
+| IMG3-071 (angiographie) | OK | Chiffres 1 et 2 incrustés. |
+| IMG3-132 (rétinoblastome, fond d'œil) | OK | Rétine seulement, aucun visage d'enfant. |
+| IMG3-121 (ROP) | OK | Titres « Healthy retina / ROP retina » incrustés en anglais. |
+| IMG3-093 (orgelet) | **Douteuse** | Un œil et un sourcil, non reconnaissable ; âge inconnu, allure jeune. Voir réserve 2. |
+| IMG3-104 (lésion de paupière) | OK | Bande blanche vide sur le quart droit de l'image : recadrage à refaire plus tard. |
+| IMG3-106 (TDM) | OK | Aucune donnée d'identité (seul un « P » d'orientation). |
+| IMG3-137 (ptosis) | OK | Un œil, adulte, grille de mesure incrustée. |
+
+Aucun visage reconnaissable, aucun nom, date ou numéro de dossier incrusté.
+
+### Corrections
+1. **MAJEUR [E]** `#sim-triage`, retour du cas kératocône : « Délai attendu : Cette semaine. » suivi de la citation « Kératocône · Dans les 24 h si baisse brutale avec cornée blanche ». Le retour cite la première clause de `refer`, qui ne correspond pas au délai attendu (table TRUTH). Correctif d'une ligne dans `src/sim-triage.js` : n'afficher la citation que si `D.delai` de la clause citée égale le délai attendu, sinon afficher seulement le titre de la fiche et « Ouvrir la fiche ». Concerne toutes les fiches B dont `refer` est un tableau.
+2. **MINEUR [E]** `#sim-triage` en thème clair : bouton « Agrandir » de 70 × 28 px (sous 44 px).
+3. **MINEUR [F]** `#sim-voies-optiques` : ramener sous 844 px (schéma moins haut) ou coller « Vérifier » au-dessus de la barre d'onglets.
+4. **MINEUR [E] [I1]** IMG3-083 : ne pas l'utiliser comme première image Voir (signe déjà fléché) ; IMG3-104 : recadrer la bande blanche.
+
+### Bilan des 8 passes
+Corrections cliniques demandées et faites : ceftriaxone du nouveau-né (plafond retiré), III récent (angiographie pour tous), cohérence des délais (OACR, névrite, cellulite, ROP). Aucune erreur clinique ouverte. Reste pour la prochaine session : glaucome congénital à deux délais (`g-dev` contre `p-larmoiement-bebe`), deux délais chiffrés à sourcer en E (« 2 heures », « 24 à 48 h »), schémas de repli de H à remplacer par les photos contrôlées.
+
+### Ce qui est excellent
+`#sim-voies-optiques` en mode 2 : deux champs, on touche la lésion, et la correction pose côte à côte les champs donnés et ceux que le choix aurait produits. L'erreur devient l'explication.
+
+## Passe 6 — 06:28
+
+### Liste finale avant la poussée de 6 h 50
+**Aucune correction indispensable de contenu. Aucune fiche à retirer d'ORDER.** Une seule condition : que l'instantané du titre soit bien en ligne (voir « Production »). Les mineurs ci-dessous peuvent attendre la prochaine session.
+
+### Arbre local (reconstruit, `validate.js` OK, `wordcount E` : 0 dépassement)
+- **Titre du héros : corrigé.** Mesuré à 360, 390, 430, 768 et 1280 px, FR et EN : largeur du texte = largeur de la boîte partout (0 débordement), 2 lignes, la photo passe sous le titre en étroit (titre jusqu'à 182 px, photo à partir de 194 px à 390).
+- **« Reprendre »** : affiche un titre de fiche (« Reprendre : Conjonctivite du nouveau-né »), plus d'identifiant de route.
+- **`#ce-soir`** : 2 638 px (7 368 avant), une ligne par fiche, « Immédiatement si… » ouvert, trois groupes repliés.
+- **`o-orbitopathie-thyroidienne`** : téprotumumab et sélénium absents des 4 écrans par défaut. Seule occurrence visible : « Sélénium oral pendant 6 mois » comme mauvaise réponse d'un QCM. Conforme.
+- 4 hubs, Labo, Examens, `#sim-pupilles`, 6 écrans de fiches : 0 erreur, 0 débordement, 0 image cassée.
+
+### Production (https://ocelle.net, sans cache, service worker bloqué, relevé à 6 h 24 puis 6 h 27)
+- En ligne : 8 modules, 4 hubs, Labo avec la lampe alternée en vedette, `#ce-soir`, fiches E à H : 0 erreur console, 0 requête échouée, 0 image cassée.
+- **Pas encore en ligne à 6 h 27 : le correctif du titre** (texte de 225 px dans 124, 154 et 194 px à 360, 390 et 430 px ; « L'ophtalmol » toujours tronqué, FR et EN) et `#ce-soir` compact (7 368 px). À revérifier dès que l'instantané de 6 h 28 est déployé ; je le referai en passe 7.
+
+### Nouvelles fiches entrées dans ORDER.E avant le gel : lues en entier et vérifiées
+| Affirmation | Fiche | Verdict | Source |
+|---|---|---|---|
+| Canthotomie sans attendre l'imagerie ; contre-indiquée si globe ouvert possible ; pince 20 s à 2 min ; branche inférieure d'abord, supérieure si la pression persiste | u-hematome-retrobulbaire | Exact sur tous les points | https://www.merckmanuals.com/en-ca/professional/eye-disorders/how-to-do-eye-procedures/how-to-do-lateral-canthotomy |
+| Adulte sans incarcération : attendre au moins 14 jours ; prednisone 0,75 à 1 mg/kg 5 à 7 jours ; ne pas se moucher 4 à 6 semaines ; incarcération sévère = urgent | u-fracture-orbite | Exact (« prudent to wait at least 14 days ») | https://eyewiki.aao.org/Orbital_Floor_Fracture |
+| Trappe de l'enfant : libération « dans les 24 à 48 h » | u-fracture-orbite | Non confirmé par la page lue (elle dit « urgent » sans chiffre) ; affirmation classique, à sourcer dans FACTS § I | à compléter |
+| « Intervenir dans les 2 heures » | u-hematome-retrobulbaire | Non confirmé par la page lue (aucun chiffre) ; à sourcer ou écrire « le plus tôt possible » | à compléter |
+
+### Notes finales de contenu
+| Périmètre | Note |
+|---|---|
+| Site, accueil à 8 modules (local) | 8,5 / 10 |
+| E (6 fiches) | 8,5 / 10 |
+| F (4 fiches) | 9 / 10 |
+| G (6 fiches) | 9 / 10 |
+| H (5 fiches) | 8,5 / 10 |
+| Labo (3 simulateurs + B-scan) | 9 / 10 |
+| « Ce soir ou lundi ? » | 8,5 / 10 |
+
+### Corrections restantes (toutes MINEURES, aucune ne bloque 6 h 50)
+1. **[E]** `u-hematome-retrobulbaire` (« dans les 2 heures ») et `u-fracture-orbite` (« 24 à 48 h ») : deux délais chiffrés non retrouvés dans les sources lues. Les sourcer dans FACTS § I ou les remplacer par « sans délai ».
+2. **[coordinateur, C et G]** Glaucome congénital : `g-dev` (data/ext-glaucome-b.js, ligne 150) dit « dans les 24 h », `p-larmoiement-bebe` dit « immédiatement ». Toujours deux délais.
+3. **[H, I1]** `o-chalazion/voir` ouvre sur OPH-018 (EyeRounds, filigrane). Voir de o-ptosis, o-tumeurs-paupiere et o-orbitopathie-thyroidienne : schémas de repli corrects mais petits (170 px). À remplacer quand les photos seront contrôlées.
+4. **[W]** `#ce-soir` : les lignes des modules B commencent par une majuscule (« Le jour même »), celles de C à H par une minuscule (« immédiatement ») ; unifier.
+5. **[E]** `u-globe-ouvert/voir` : poser IMG3-100 après contrôle.
+
+### Suivi de la passe 5
+Faites (local) : 1 (titre), 2 (« Reprendre »), 4 et 5 (index compact, « Immédiatement si… »), 6 (feuille de `u-vision-brutale` : 8 mots), 7 (thyroïde). Ouverte : 3 (glaucome congénital).
+Photos de la nuit : imgsrc3/web contient 47 fichiers, le dernier est IMG3-062 ; aucune image IMG3-063 à 137 n'est arrivée, donc aucun contrôle de visage possible. Aucune n'est utilisée dans une fiche visible : rien à retenir de ce côté.
+
+### Ce qui est excellent
+La nuit a tenu la consigne du propriétaire : 21 fiches nouvelles sans un seul dépassement de budget de mots, aucun nouveau type d'écran hors Labo, et le premier chargement n'a pas grossi (950 Ko gzip contre 936 au départ).
+
 ## Passe 5 — 06:10
 
 Base : arbre local reconstruit (LIVE_MODULES = A à H, LIVE_SIMS = 4), `validate.js` OK. Parcourus à 390 px : accueil (FR, EN), 4 hubs, `#ce-soir` (FR, EN), `#labo`, `#recherche` (5 requêtes), `#apprendre`, 10 écrans de fiches tirés dans E, F, G, H. 0 erreur console, 0 débordement de page, 0 image cassée.

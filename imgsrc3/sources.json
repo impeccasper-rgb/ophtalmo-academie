@@ -2418,8 +2418,8 @@
     "en": "Optic neuritis on MRI: enhancement of the left optic nerve (fat-suppressed T1 with gadolinium)"
    },
    "caption": {
-    "fr": "IRM coronale T1 après gadolinium avec saturation de la graisse : rehaussement du nerf optique gauche (flèche), aspect typique de névrite optique.",
-    "en": "Coronal fat-suppressed contrast-enhanced T1 MRI: enhancement of the left optic nerve (arrow), typical of optic neuritis."
+    "fr": "IRM coronale T1 après gadolinium avec saturation de la graisse : rehaussement du nerf optique gauche ; aspect typique de névrite optique.",
+    "en": "Coronal fat-suppressed contrast-enhanced T1 MRI: enhancement of the left optic nerve; typical of optic neuritis."
    },
    "license": "CC BY 2.5",
    "license_url": "https://creativecommons.org/licenses/by/2.5/",
@@ -2431,7 +2431,7 @@
     "n-nevrite"
    ],
    "area": "general",
-   "caption_basis": "figure legend (PMC article page) + figure viewed 2026-12-13"
+   "caption_basis": "figure legend (PMC article page) + downloaded file viewed 2026-12-13 (the source arrow is not legible at 797 px)"
   },
   {
    "id": "IMG3-120",

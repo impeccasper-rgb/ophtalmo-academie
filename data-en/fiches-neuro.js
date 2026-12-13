@@ -467,7 +467,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   ],
   tests: [
    { test: "CT or MR angiography of the head and neck", when: "Immediately if Horner syndrome is acute, painful or with neurological signs", read: "Carotid dissection, stroke, neck mass." },
-   { test: "Apraclonidine 0.5% or 1% in both eyes", when: "If the diagnosis of Horner syndrome is in doubt", read: "After 30 to 60 min, the small pupil dilates: reversed difference = Horner." },
+   { test: "Apraclonidine 0.5% or 1% in both eyes", when: "If the diagnosis of Horner syndrome is in doubt; avoid in infants", read: "After 30 to 60 min, the small pupil dilates: reversed difference = Horner." },
    { test: "Imaging of the whole pathway: brain, neck, lung apex", when: "Painless, recent or unexplained Horner syndrome", read: "Lung apex tumour, brainstem or spinal cord lesion." }
   ]
  },
@@ -622,7 +622,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**Hemianopia** blamed on known glaucoma: a defect stopping at the vertical meridian is neurological.",
    "**Fields tested with both eyes open**: this hides a one-eye defect; test one eye at a time."
   ],
-  qc: ["Binocular field under 30° on one side of the vertical meridian: essentially incompatible with driving (SAAQ regulation); tell the patient."]
+  qc: ["Binocular field under 30 continuous degrees on each side of the vertical meridian: essentially incompatible with driving (SAAQ regulation); tell the patient."]
  }
 }
 });
@@ -766,13 +766,16 @@ G.OPH_EN.photos = G.OPH_EN.photos || {};
 (function (P) {
  var add = function (key, o) { P[key] = P[key] || {}; Object.keys(o).forEach(function (id) { P[key][id] = Object.assign(P[key][id] || {}, o[id]); }); };
  add("n-oedeme-papillaire", {
-  "IMG3-028": { caption: "Papilledema with hemorrhages", look: "Follow a vessel from the centre of the disc out to the retina: does it stay sharp at the margin?", reveal: ["Raised disc with blurred margins all around.", "Vessels veiled as they cross the swollen margin; flame hemorrhages around.", "True swelling: blood pressure, then brain imaging immediately; the other eye is almost always involved."] },
-  "OPH-219": { caption: "Severe papilledema in both eyes", look: "Compare the two discs.", reveal: ["Both discs are swollen, margins effaced: involvement of both eyes points to raised intracranial pressure.", "Flame hemorrhages all around: active, severe swelling."] },
+  "IMG3-063": { caption: "Severe papilledema, right eye (idiopathic intracranial hypertension)", look: "Find the disc, then follow a vessel leaving it: does it stay sharp at the margin?", reveal: ["Markedly swollen, whitish disc with effaced margins, on the right of the image.", "Vessels hidden as they cross the swollen margin; flame hemorrhages all around.", "Macula intact, on the left: acuity stays normal for a long time. Blood pressure, then brain imaging immediately."] },
+  "IMG3-065": { caption: "Severe papilledema in both eyes (wide-field imaging)", look: "Compare the two discs.", reveal: ["Both discs are swollen, margins effaced, surrounded by hemorrhages: both eyes are involved.", "Bilateral: raised intracranial pressure until proven otherwise.", "Unnatural colours: wide-field scanning laser imaging."] },
   "OPH-223": { caption: "Optic disc drusen: pseudo-papilledema in both eyes", look: "Follow the arrows, then check whether the vessels stay sharp on the disc.", reveal: ["Bright yellow bodies at the disc margins (arrows): drusen.", "Sharp vessels on the disc, no hemorrhage: no true swelling; B-scan confirms the calcified drusen."] }
  });
  add("n-noia", {
-  "OPH-274": { caption: "Arteritic AION: pale swollen disc (giant cell arteritis)", look: "Look at the colour of the disc, then its margins.", reveal: ["Swollen and very pale disc, chalk-white: ischemic swelling of giant cell arteritis.", "Blurred margins; the vessels remain visible on the disc.", "This chalk-white look calls for ESR, CRP, platelets and corticosteroids the same day."] },
+  "IMG3-136": { caption: "Arteritic AION in both eyes (biopsy-proven giant cell arteritis)", look: "Look at the colour of both discs, then their margins.", reveal: ["Two swollen, pale, \"chalk-white\" discs: severe ischemia from arteritis.", "Flame hemorrhages at the disc margins.", "Both eyes affected: this is what corticosteroids given the same day aim to prevent."] },
   "OPH-221": { caption: "Non-arteritic AION: swollen disc (left eye)", look: "Examine the margins of the disc, on the right of the image, and the vessels crossing it.", reveal: ["Blurred, swollen-looking disc margins, without chalky pallor.", "The photo is slightly hazy overall: judge swelling at the disc margins, not on overall sharpness.", "Normal macula: the visual loss comes from the nerve, not the retina."] }
+ });
+ add("n-paralysies", {
+  "IMG3-071": { caption: "CT angiography: posterior communicating artery aneurysm", look: "Follow the red arrows.", reveal: ["A small round sac at the arrow tips: posterior communicating artery aneurysm.", "It presses on the third nerve running beside it: dilated pupil, ptosis, eye down and out.", "Any recent third nerve palsy: CT angiography the same day, immediately if the pupil is involved or there is headache."] }
  });
 })(G.OPH_EN.photos);
 

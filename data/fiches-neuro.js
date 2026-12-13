@@ -534,7 +534,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ],
     tests: [
       { test: "Angio-TDM ou angio-IRM tête et cou", when: "Immédiatement si Horner aigu, douloureux ou avec signes neurologiques", read: "Dissection carotidienne, AVC, masse du cou." },
-      { test: "Apraclonidine 0,5 % ou 1 % dans les deux yeux", when: "Si le diagnostic de Horner est douteux", read: "Après 30 à 60 min, la petite pupille se dilate : écart inversé = Horner." },
+      { test: "Apraclonidine 0,5 % ou 1 % dans les deux yeux", when: "Si le diagnostic de Horner est douteux ; à éviter chez le nourrisson", read: "Après 30 à 60 min, la petite pupille se dilate : écart inversé = Horner." },
       { test: "Imagerie de toute la voie : cerveau, cou, apex du poumon", when: "Horner indolore, récent ou inexpliqué", read: "Tumeur de l’apex, lésion du tronc cérébral ou de la moelle." }
     ]
   },
@@ -709,7 +709,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Hémianopsie** mise sur le compte d’un glaucome connu : un déficit arrêté au méridien vertical est neurologique.",
       "**Champ testé les deux yeux ouverts** : il cache le déficit d’un seul œil ; tester œil par œil."
     ],
-    qc: ["Champ binoculaire de moins de 30° d’un côté du méridien vertical : essentiellement incompatible avec la conduite (règlement de la SAAQ) ; le dire au patient."]
+    qc: ["Champ binoculaire de moins de 30° continus de chaque côté du méridien vertical : essentiellement incompatible avec la conduite (règlement de la SAAQ) ; le dire au patient."]
   }
 }
 ]);

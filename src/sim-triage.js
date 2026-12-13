@@ -123,14 +123,17 @@
     return h;
   }
   function verdict(c, a) {
-    var f = c.f, tr = f.treatment || {}, refer = Array.isArray(tr.refer) ? tr.refer[0] : tr.refer, title = W.I18N && I18N.title ? I18N.title(f) : f.title;
+    var f = c.f, tr = f.treatment || {}, title = W.I18N && I18N.title ? I18N.title(f) : f.title;
+    // quote only the clause of treatment.refer whose own delay is the expected one (refer often opens with the worst case)
+    var parts = Array.isArray(tr.refer) ? tr.refer : String(tr.refer || '').split(/\s*;\s*/), refer = '';
+    for (var pi = 0; pi < parts.length && !refer; pi++) { var cl = String(parts[pi] || ''); if (cl && W.D && D.delai && D.delai({ treatment: { refer: cl } }) === c.delai) refer = cl.charAt(0).toUpperCase() + cl.slice(1); }
     var gap = LEVELS.indexOf(a.pick) - LEVELS.indexOf(c.delai);
     var msg = a.ok ? S('Bon délai.', 'Right delay.') : gap > 0 ? S('Trop tard : ce patient attendrait alors que son œil est menacé.', 'Too late: this patient would wait while the eye is at risk.') : S('Trop tôt : sans danger, mais cela encombre la garde.', 'Too early: safe, but it clogs the on-call list.');
     var last = st.i >= st.list.length - 1;
     return '<div class="st-verdict ' + (a.ok ? 'ok' : gap > 0 ? 'under' : 'over') + '" role="status" aria-live="polite">' +
       (a.ok ? '<span class="sticker">' + esc(S('Bien vu !', 'Nice catch!')) + '</span>' : '') +
       '<p><b>' + esc(msg) + '</b> ' + esc(S('Délai attendu :', 'Expected:')) + ' <b>' + esc(lab(c.delai)) + '</b>.</p>' +
-      '<p class="small"><span class="muted">' + esc(title) + ' · </span>' + md(refer || '') + '</p>' +
+      '<p class="small"><span class="muted">' + esc(title) + (refer ? ' · </span>' + md(refer) : '</span>') + '</p>' +
       gesteHtml(c, a) +
       '<div class="row st-row"><a class="btn ghost sm" href="#' + esc(c.id) + '/decider">' + esc(S('Ouvrir la fiche', 'Open the topic')) + '</a>' +
       '<button type="button" class="btn primary sm" data-st="next">' + esc(last ? S('Fin de la garde', 'End of the shift') : S('Patient suivant', 'Next patient')) + ' →</button></div></div>';

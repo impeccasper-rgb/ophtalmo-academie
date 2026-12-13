@@ -1,56 +1,69 @@
-# Ocelle — rapport de réveil (2026-11-21, fin du cycle 11)
+# Ocelle — rapport de réveil (nuit du 13 décembre 2026)
 
-## 1. Le meilleur cas à essayer
-https://impeccasper-rgb.github.io/ophtalmo-academie/?lang=fr#cas-vedette (EN : `?lang=en#cas-vedette`)
-Baisse de vision brutale et indolore : un vrai fond d'œil, une question sur 4 signes, puis le signe décisif annoté (tache rouge cerise de l'OACR). Puis, pour voir la nouvelle pédagogie : `#g-crise/voir` → `/comprendre` → `/decider` → `/entrainer`.
+Le rapport précédent (21 novembre) reste dans l'historique git.
 
-## 2. Site déployé
-- https://impeccasper-rgb.github.io/ophtalmo-academie/ : FR/EN, PWA hors ligne (images déjà vues), polices locales, filtre de droits.
-- 27 fiches (cornée 14, glaucome 13) en 4 écrans séparés :
-  - **Voir** : touche le signe, avec une récompense qui se mérite.
-  - **Comprendre** : un mécanisme dessiné qu'on fait avancer au toucher.
-  - **Décider** : un arbre décisionnel avec sa vignette, et un bloc Traitement adapté au Québec.
-  - **S'entraîner**.
-- Module A : 42 micro-fiches. Investigations : 6 examens, 46 items. 105 cas sur images, 190 QCM, 402 termes de glossaire.
-- Contrôles : `tests/run.py` 0 problème ; `test_site.py --quick` 85 contrôles, 2 échecs connus et assumés (hors ligne, les images non encore vues ne sont pas en cache — choix de taille, 25 Mo) ; `validate.js` OK (zones ≤ 8 %, biais de longueur des choix ≤ 40 %).
-- Critique sévère indépendant : 4 → 6 → 7 → **8/10** (docs/CRITIQUE-SEVERE.md).
+## 1. À essayer en premier (3 minutes)
+- **https://ocelle.net** : nouveau titre « L’ophtalmologie, signe par signe », 8 modules.
+- **Le Labo** (onglet Examens, ou `#labo`) : 7 simulateurs. Commence par `#sim-pupilles` : balance la lampe d’un œil à l’autre, écris ta conclusion (« DPAR » + « OG »), compare. Chaque cas a un lien partageable.
+- **Ce soir ou lundi ?** (`#ce-soir`) : toutes les fiches triées par délai de référence (immédiatement, dans les 24 h, cette semaine, suivi régulier).
+- Une fiche par nouveau module : `#u-globe-ouvert/voir`, `#n-paralysies/decider`, `#p-strabisme/voir` (le simulateur remplace la photo), `#o-cellulite/decider`.
 
-## 3. iOS réellement testée
-Capacitor 8, compilée et auto-testée sur simulateur iPhone par GitHub Actions (macOS) à chaque poussée. Toutes les compilations récentes sont vertes, et la preuve (captures, vidéo, journal d'autotest) est sur la branche `ios-evidence`. TestFlight : désactivé, faute de compte Apple Developer.
+## 2. Ce qui est en ligne
+| Module | Fiches (4 écrans, FR + EN) | QCM |
+|---|---|---|
+| E · Urgences et traumatisme | œil rouge (trier en 5 questions), baisse de vision brutale, globe ouvert, hyphéma, hématome rétrobulbaire, fracture de l’orbite | 18 |
+| F · Neuro-ophtalmologie | œdème papillaire, NOIA, névrite optique, paralysies III/IV/VI, Horner et anisocorie, lésions des voies optiques | 17 |
+| G · Pédiatrie et strabisme | leucocorie, strabisme, amblyopie, ROP, conjonctivite du nouveau-né, larmoiement du bébé | 14 |
+| H · Oculoplastie | cellulite préseptale ou orbitaire, chalazion et orgelet, ptosis, tumeurs de paupière, orbitopathie thyroïdienne | 17 |
 
-## 4. Vidéos
-18 MP4 dans `videos/`, retournés le 2026-11-22 sur l'interface actuelle (Playwright), en 9:16 et 16:9, FR et EN, avec une affiche pour chacun : cas vedette, A-scan, image du jour + Voir « touche le signe », et une variante réseaux sociaux (schéma de dendrite, mécanisme dessiné pas à pas, arbre décisionnel). Les fichiers `ocelle-social-*` n'utilisent que des schémas SVG originaux, vérifié image par image pendant l'enregistrement (voir `videos/README.md`, tableau des droits).
+**23 nouvelles fiches et 64 QCM**, plus 2 QCM prêts pour o-larmoiement, fiche encore hors catalogue ; au même format que les modules existants (Voir, Comprendre, Décider, S’entraîner), avec des mécanismes dessinés et un traitement adapté au Québec.
 
-## 5. Analyse concurrentielle
-`market/ANALYSE.md` et `market/SOURCES.md` (sources datées du 2026-11-21).
-- Aucune ressource interactive à base d'images en français.
-- Le concurrent le plus proche est OcuLearning : en anglais, avec des pubs depuis octobre 2026 et une version française annoncée.
-- Le vrai problème du secteur est la rétention : seulement 14,4 % des participants reviennent.
-- Positionnement : lire le signe sur l'image, en 30 secondes, chaque jour.
+**Le Labo**, la vitrine de ce qui distingue Ocelle : on fait l’examen au lieu de le réciter.
+- Lampe alternée et anisocorie : DPAR gradé ; Horner, III, Adie, pharmacologique.
+- Test de l’écran et Hirschberg : tropie ou phorie, pseudo-strabisme.
+- Reflet rouge (Bruckner) : leucocorie.
+- Motilité en 9 positions : III, IV, VI, thyroïde, incarcération, Bielschowsky.
+- Voies optiques : on donne 2 champs visuels, l’apprenant trouve la lésion.
+- Une garde aux urgences : patients tirés des fiches, l’apprenant décide du délai.
+- Échographie B, déjà en ligne.
 
-## 6. Plan de lancement
-`launch/PLAN.md` : 6 semaines, 0 à 500 $ CAD, avec un seul lien (le cas vedette).
-- Canaux, par ordre de priorité :
-  1. Résidents enseignants (mode séance).
-  2. Associations étudiantes.
-  3. Groupes d'intérêt en ophtalmologie.
-  4. Instagram et TikTok.
-  5. Communautés EDN.
-  6. Puis le Canada anglophone et Reddit.
-- Les contenus et les brouillons de messages sont dans `launch/CONTENU.md`, la page d'accueil de campagne dans `launch/LANDING.md`, les risques dans `launch/RISQUES.md`.
-- Rien n'a été envoyé.
+**Innovations de la nuit** :
+- Le simulateur devient l’écran Voir des fiches où aucune photo n’est possible (strabisme, Horner, DPAR, leucocorie), ce qui règle aussi l’interdit des visages.
+- L’apprenant compose sa conclusion au lieu de la choisir dans une liste.
+- L’index des délais de référence, pensé pour la première ligne.
+- Une vérité de terrain pour les simulateurs, tirée de vidéos d’examen et de sources écrites (`docs/sims/`).
 
-## 7. Ce qui exige ton intervention
-1. **Compte Apple Developer** (99 $ US/an). Il faut ton nom légal, l'identifiant de l'app, une clé API App Store Connect et des secrets GitHub. Ensuite, j'active TestFlight.
-2. **Courriel à EyeRounds**. Le brouillon est dans `docs/RIGHTS.md` (non envoyé). Il demande deux choses : l'autorisation d'utiliser les images sur les réseaux sociaux et une confirmation de l'usage non commercial.
-3. **Relecture par un clinicien**. Il faut relire les posologies et les doutes listés dans `docs/FACTS.md` (« à valider par un clinicien »), notamment :
-   - le délai de 24 h pour le glaucome congénital ;
-   - le zona vu après 72 h ;
-   - les centres ouverts 24/7 pour la crise d'angle.
-4. **Marque « Ocelle »**. Il faut vérifier la disponibilité (OPIC, USPTO) et choisir un nom de domaine.
-5. **Loi 25 — courriel du responsable**. La page `#confidentialite` (FR/EN, liée au pied de page, au menu « Plus » et à Progression → Affichage) est en ligne. Il reste à fournir le **courriel du responsable de la protection des renseignements personnels** : remplacer « [courriel à confirmer] » dans `PRIVACY_OFFICER` (en haut de `src/privacy.js`), puis changer `PRIVACY_DATE`. Mesure d’audience : GoatCounter est prêt mais **désactivé** ; pour l’activer, crée toi-même le compte GoatCounter puis renseigne `GOATCOUNTER_CODE` (voir `docs/PLATFORM.md`, « Mesure d’audience »).
-6. **Historique git**. Les 44 images sans licence CC ont été retirées, mais elles restent dans l'historique. La purge exige une poussée forcée : c'est ta décision.
-7. **Comptes sociaux** à créer, et approbation de chaque message avant tout envoi.
+**Images** : 44 nouvelles images libres (CC0, domaine public, CC BY, CC BY-SA). Chaque licence est vérifiée à la source puis revérifiée au téléchargement ; chaque image est regardée une à une, sans aucun visage reconnaissable ni enfant. Une douzaine sont déjà dans les fiches, le reste est prêt (`docs/nuit/IMAGES-*.md`).
 
-## Limites connues
-16 micro-fiches sur 42 dépassent encore 1,5 écran. La cause est le carrousel photo, et il faudra en revoir la mise en page.
+## 3. Qualité
+- **Critique sévère (Fable)** : 8 passes, plus une passe bonus, toutes les 15 minutes environ, de 4 h 33 à 6 h 47 (`docs/nuit/CRITIQUE-NUIT.md`). Notes finales :
+  - site 8,5 ;
+  - E 8,5, F 9, G 9, H 8,5 ;
+  - Labo 9 ;
+  - index 8,5.
+- **2 erreurs cliniques trouvées et corrigées avant publication** : un plafond de ceftriaxone qui sous-dosait le nouveau-né (G), et un III partiel à pupille épargnée qui échappait à l’angiographie (F). Aucune erreur clinique ouverte.
+- **Tests** : `tests/run.py` à 0 problème sur toutes les fiches et routes. `test_site.py` : 120 contrôles, avec seulement les 2 échecs hors ligne connus. Cibles tactiles de 44 px et aucun débordement à 360 px.
+- **Poids** : le premier chargement passe de 936 à 912 Ko gzip, soit −2,6 % malgré 4 modules de plus. Les nouveaux modules et tous les simulateurs se chargent à la demande.
+
+## 4. À valider par toi ou un clinicien
+- `docs/FACTS.md`, sections **I à L**, rubriques « À valider par un clinicien ». En tête :
+  - antibiotiques de la cellulite chez l’adulte ;
+  - plafond de ceftriaxone selon la source canadienne ;
+  - seuil de 3 ou 4 mois pour le strabisme du nourrisson ;
+  - délais « dans les 2 h » (hématome) et « 24 à 48 h » (trappe) ;
+  - sélénium et téprotumumab (accès au Québec) ;
+  - névrite typique « dans les 24 h ».
+- `docs/sims/VERITE-YEUX.md` : latences pupillaires et vitesses de refixation estimées, et le ratio de Hirschberg (15 Δ/mm enseigné, 19 à 22 Δ/mm mesuré).
+
+## 5. Ce qui reste (prochaine session)
+- Brancher les photos vérifiées mais pas encore utilisées, et afficher les photos sous le simulateur quand l’écran Voir en monte un (aujourd’hui, le simulateur cache le carrousel).
+- Couvertures d’accueil pour G et H.
+- Ajouter un `treatment.delai` « cas typique » à 6 fiches anciennes : le délai est aujourd’hui lu sur la première clause, souvent le pire cas.
+- Fiche o-larmoiement (écrite, hors catalogue). Fiches de rétine r-cscr et r-hcq (jamais écrites).
+- Bouton « Agrandir » des figures comparées à 28 px de haut, à porter à 44 px.
+- Index de « Demande à Ocelle » (éteint) à étendre aux modules E à H avant de l’allumer.
+
+## 6. Petites actions pour toi
+1. Sur GitHub, supprime la branche `acces-test-nuit`, créée pour tester l’accès et que je n’ai pas pu effacer (aucune différence avec main).
+2. Le courriel de permission à EyeRounds reste en attente : quelques fiches nouvelles utilisent encore des images EyeRounds déjà au catalogue.
+3. Ton portable s’est mis en veille vers 5 h 53 (navigateur intégré déconnecté). Sans conséquence : l’analyse des vidéos était finie.

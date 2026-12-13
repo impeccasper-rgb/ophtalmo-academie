@@ -774,7 +774,7 @@ Object.assign(G.OPH_EN.fiches, {
   patho: { caption: "Duct closed at the bottom", reveal: [
    "The membrane at the bottom of the duct (valve of Hasner) stayed closed: tears pool and overflow.",
    "Sticky discharge in the morning, but a white eye and a clear cornea.",
-   "Tearing with photophobia or a large cornea: congenital glaucoma, emergency."
+   "Tearing with photophobia or a large cornea: congenital glaucoma, on-call ophthalmologist within 24 h."
   ] }
  },
  anatomy: { text: "Tears enter through the puncta, follow the canaliculi to the lacrimal sac, then drain down the nasolacrimal duct under the inferior turbinate of the nose. At birth, a thin membrane (valve of Hasner) sometimes closes the bottom of the duct: this is congenital obstruction, common, which most often opens by itself in the first months." },
@@ -807,7 +807,7 @@ Object.assign(G.OPH_EN.fiches, {
   signs: [
    { sign: "Pool of tears, stuck lashes, white eye", why: "Typical picture of duct obstruction." },
    { sign: "Mucus reflux on pressing the sac", why: "Confirms an obstruction below the sac." },
-   { sign: "Photophobia, large or cloudy cornea", why: "Congenital glaucoma: emergency, this is not a lacrimal obstruction." },
+   { sign: "Photophobia, large or cloudy cornea", why: "Congenital glaucoma, not a lacrimal obstruction: on-call ophthalmologist within 24 h." },
    { sign: "Red, warm swelling below the inner corner", why: "Dacryocystitis: IV antibiotics, emergency." }
   ],
   tests: [
@@ -817,7 +817,7 @@ Object.assign(G.OPH_EN.fiches, {
   ]
  },
  ddx: [
-  { dx: "Congenital glaucoma", clue: "Tearing, photophobia, blepharospasm, large cloudy cornea: emergency (see congenital glaucoma)." },
+  { dx: "Congenital glaucoma", clue: "Tearing, photophobia, blepharospasm, large cloudy cornea: ophthalmologist within 24 h (see congenital glaucoma)." },
   { dx: "Neonatal conjunctivitis", clue: "Copious pus, red eye, in the first month: samples and treatment." },
   { dx: "Dacryocystocele", clue: "From birth, a bluish mass below the inner corner: refer promptly (infection, breathing difficulty)." },
   { dx: "Foreign body, abrasion, trichiasis", clue: "Acute tearing of one eye, red eye: fluorescein exam." }
@@ -849,15 +849,15 @@ Object.assign(G.OPH_EN.fiches, {
   { name: "Silicone intubation or balloon dilation", how: "A tube left in the tear drainage for a few weeks, or a balloon inflated in the duct.", why: "Failed probing.", pros: "Rescues most failures.", cons: "General anaesthesia; tube removal.", cx: "Tube displacement, irritation." }
  ],
  pearls: [
-  { q: "A 2-month-old who tears and avoids light, corneas slightly cloudy. Lacrimal obstruction?", a: "No. Photophobia and a cloudy or large cornea suggest congenital glaucoma: a surgical emergency. Lacrimal obstruction leaves a white eye, a clear cornea and a baby comfortable in the light." },
+  { q: "A 2-month-old who tears and avoids light, corneas slightly cloudy. Lacrimal obstruction?", a: "No. Photophobia and a cloudy or large cornea suggest congenital glaucoma: call the on-call ophthalmologist directly, within 24 h; treatment is surgical. Lacrimal obstruction leaves a white eye, a clear cornea and a baby comfortable in the light." },
   { q: "Tearing since birth, a 4-month-old, white eye: do you refer for probing?", a: "Not yet. Most ducts open by themselves before age 1: massage, cleaning, and probing around 12 months if tearing persists." },
   { q: "Why not wait 2 or 3 years before probing?", a: "Probing succeeds in about 9 cases in 10 between 12 and 15 months, less well afterwards: past 15 months, failures and heavier procedures increase." }
  ],
- mnemonic: { title: "White eye or cloudy cornea?", text: "**White eye**, clear cornea: blocked duct, patience. **Photophobia, large cornea**: congenital glaucoma, emergency." },
+ mnemonic: { title: "White eye or cloudy cornea?", text: "**White eye**, clear cornea: blocked duct, patience. **Photophobia, large cornea**: congenital glaucoma, 24 h." },
  treatment: {
   first: [
    "**You**: look at the corneas (clear, normal size?) and the light (photophobia?); show the parents the sac massage.",
-   "**Ophthalmologist**: probing around 12 months if tearing persists; emergency for congenital glaucoma or dacryocystitis."
+   "**Ophthalmologist**: probing around 12 months if tearing persists; within 24 h for congenital glaucoma, immediately for dacryocystitis."
   ],
   refer: "Refer to ophthalmology: regular follow-up; massage and patience, probing if tearing persists around 12 months; within 24 h, by direct call to the on-call ophthalmologist, for photophobia or a large or cloudy cornea; immediately for dacryocystitis.",
   pitfall: [
@@ -871,10 +871,10 @@ Object.assign(G.OPH_EN.fiches, {
 Object.assign(G.OPH_EN.hy, {
  "p-larmoiement-bebe": {
   essentials: [
-   "Tearing baby, **white eye**, stuck lashes: blocked nasolacrimal duct.",
+   "Tearing, **white eye**, stuck lashes: blocked nasolacrimal duct.",
    "Most clear **by themselves before age 1**: massage and cleaning.",
    "Still present **around 12 months**: probing.",
-   "**Photophobia, large cornea**: congenital glaucoma, **emergency**."
+   "**Photophobia, large cornea**: congenital glaucoma, **refer within 24 h**."
   ],
   cloze: [
    "The membrane closing the bottom of the nasolacrimal duct is the valve of [[Hasner]].",
@@ -918,3 +918,15 @@ G.OPH_EN.bonus = Object.assign(G.OPH_EN.bonus || {}, {
   { title: "Abusive head trauma", en: "Abusive head trauma", clue: "Drowsy or irritable infant: numerous retinal haemorrhages in several layers.", action: "Emergency: dilated exam, imaging; mandatory report to youth protection (DPJ)." }
  ]
 });
+
+/* ===== Photos (EN) ===== */
+G.OPH_EN.photos = G.OPH_EN.photos || {};
+(function (P) {
+ var add = function (key, o) { P[key] = P[key] || {}; Object.keys(o).forEach(function (id) { P[key][id] = Object.assign(P[key][id] || {}, o[id]); }); };
+ add("p-rop", {
+  "IMG3-121": { caption: "Preterm fundus: (A) healthy retina; (B) retinopathy of prematurity with plus disease", look: "Compare the vessels around the disc in the two panels.", reveal: ["Panel B: around the disc, dilated veins and tortuous arteries: plus disease.", "Plus disease signals active ROP: with stage 2 or 3 in zone II, it is type 1 ROP, to be treated within 48 to 72 h.", "Panel A: thin, straight vessels of a healthy retina."] }
+ });
+ add("p-leucocorie", {
+  "IMG3-132": { caption: "Retinoblastoma in a 5-month-old: (a) before treatment; (b) the same eye after intra-arterial chemotherapy", look: "On panel a, look for what would send back a white reflex.", reveal: ["Panel a: a large, elevated white mass near the disc, and a second white focus lower down: retinoblastoma.", "This white mass sends the light back and whitens the pupil: leukocoria.", "Panel b: the same eye 13 months after starting intra-arterial chemotherapy; the tumours have regressed."] }
+ });
+})(G.OPH_EN.photos);

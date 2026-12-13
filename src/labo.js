@@ -223,7 +223,11 @@ var Labo = (function () {
   var S = function (fr, en) { return window.I18N && I18N.lang === 'en' ? en : fr; };
   // the delay comes from the first clause of « Quand référer », often conditional: the condition is shown under each title (critique passe 5)
   var GROUPS = [['immediat', S('Immédiatement si…', 'Immediately if…')], ['24h', S('Dans les 24 h si…', 'Within 24 hours if…')], ['semaine', S('Cette semaine si…', 'This week if…')], ['suivi', S('Suivi régulier', 'Routine follow-up')]];
-  function firstClause(f) { var r = f.treatment && f.treatment.refer; r = Array.isArray(r) ? r[0] : r; return String(r || '').split(/\s[—–]\s/)[0].replace(/^(Référer|Refer)[^:]*:\s*/i, ''); }
+  function firstClause(f) { // the condition of « Quand référer », capitalised like every other row (critique passe 6)
+    var r = f.treatment && f.treatment.refer; r = Array.isArray(r) ? r[0] : r;
+    var c = String(r || '').split(/\s[—–]\s/)[0].replace(/^(Référer|Refer)[^:]*:\s*/i, '').trim();
+    return c.charAt(0).toUpperCase() + c.slice(1);
+  }
   Views['ce-soir'] = {
     get title() { return S('Ce soir ou lundi ?', 'Tonight or Monday?'); },
     render: function () {
