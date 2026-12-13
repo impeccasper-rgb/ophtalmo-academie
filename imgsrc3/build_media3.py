@@ -150,15 +150,20 @@ IMG_EXT = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".tif", ".tiff")
 
 
 def pmc_xml(pmcid):
+    """Full-text JATS XML of a PMC article. NCBI E-utilities first (fast, same JATS as Europe PMC),
+    then Europe PMC once. Short timeouts: a slow endpoint must never stall the whole job (13 Dec 2026)."""
     if pmcid in _xml_cache:
         return _xml_cache[pmcid]
     out = os.path.join(TMP, pmcid + ".xml")
-    url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
-    if not curl(url, out):
-        time.sleep(8)  # EBI sometimes refuses bursts: one late retry (was 20 s; 13 Dec: keeps the job well under its timeout)
-        _FAILED.discard((url, ""))
-        if not curl(url, out):
-            raise RuntimeError("Europe PMC full-text XML unavailable")
+    ok = curl("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi", out,
+              params={"db": "pmc", "id": re.sub(r"(?i)^pmc", "", pmcid), "retmode": "xml"}, timeout=40)
+    if ok:
+        head = open(out, "rb").read()
+        ok = b"<fig" in head and (b"<permissions" in head or b"license" in head)
+    if not ok:
+        url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
+        if not curl(url, out, timeout=40):
+            raise RuntimeError("full-text XML unavailable (NCBI efetch and Europe PMC)")
     raw = open(out, "rb").read()
     raw = re.sub(rb"<!DOCTYPE[^>]*>", b"", raw, count=1)
     root = ET.fromstring(raw)
