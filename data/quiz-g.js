@@ -254,8 +254,8 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Kératite bactérienne sur abrasion"
     ],
     answer: 1,
-    explain: "Larmoiement, photophobie et cornées grandes et troubles : glaucome congénital. La pression étire l’œil du bébé et œdématie la cornée. Ophtalmologiste immédiatement : le traitement est chirurgical.",
-    deep: "**Le piège :** conclure à un canal bouché parce que l’enfant larmoie. **Ce qui distingue :** l’obstruction lacrymale laisse l’œil blanc, la cornée claire et de taille normale, sans photophobie. Ici, la triade larmoiement, photophobie et blépharospasme, avec des cornées grandes et troubles, signe un glaucome congénital. **Quoi faire :** ophtalmologiste immédiatement (voir la fiche du glaucome congénital).",
+    explain: "Larmoiement, photophobie et cornées grandes et troubles : glaucome congénital. La pression étire l’œil du bébé et œdématie la cornée. Dans les 24 h, par appel direct à l’ophtalmologiste de garde : le traitement est chirurgical.",
+    deep: "**Le piège :** conclure à un canal bouché parce que l’enfant larmoie. **Ce qui distingue :** l’obstruction lacrymale laisse l’œil blanc, la cornée claire et de taille normale, sans photophobie. Ici, la triade larmoiement, photophobie et blépharospasme, avec des cornées grandes et troubles, signe un glaucome congénital. **Quoi faire :** dans les 24 h, par appel direct à l’ophtalmologiste de garde (voir la fiche du glaucome congénital).",
     why: [
       "Piège : un canal bouché ne donne ni photophobie ni cornée trouble ou grosse.",
       "Exact : triade du glaucome congénital avec grosses cornées troubles.",

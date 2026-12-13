@@ -1,5 +1,7 @@
 # STATUS F · Neuro-ophtalmologie
 
+**6 h 10 · décision appliquée** : ma passe de gates (relancée 5 h 52) n'a toujours pas le verrou ; n-paralysies (corrigée à 5 h 44, arbre final à 5 h 53) ne peut pas être revalidée avant 6 h 15 → **retirée d'`ORDER.F`**, comme demandé. `ORDER.F` = n-oedeme-papillaire, n-noia, n-nevrite. n-paralysies, n-horner et n-champ-visuel restent complètes (FR + EN + QCM), hors catalogue, routes actives pour relecture ; à ajouter seulement après une passe de gates verte et l'accord du coordinateur.
+
 **5 h 52**
 - **Critique passe 3, correction 1 (MAJEUR) faite** : n-paralysies, tout III récent → angio-TDM ou angio-IRM le jour même, immédiatement si pupille atteinte ou céphalée. Arbre réécrit (« Ptosis ou œil en bas et en dehors ? » → « Pupille atteinte ou céphalée ? » oui : immédiatement / non : le jour même), drapeau, `refer`, tests, levier, perle, piège, HY (essentiel + triage d'un III à pupille épargnée), QCM F-007 corrigé, F-017 ajouté ; FR et EN ; FACTS § J sourcé (Tamhankar 2013 vérifié). validate 0 erreur, délais FR/EN 0 problème, wordcount dans les plafonds (comp 118/117, déc 165/175).
 - Correction 2 : `n-paralysies` → `voir: {sim:'pupilles', cas:'iii-od'}`, schéma gardé en repli. Correction 3 : n-nevrite reste « dans les 24 h » (E s'aligne).

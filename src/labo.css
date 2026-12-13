@@ -23,3 +23,8 @@
 .sim-compact { min-width: 0; }
 .lazy-wait { min-height: 40vh; }
 @media (max-width: 420px) { .labo-row { grid-template-columns: 36px minmax(0, 1fr); } .labo-min { grid-column: 2; } .labo-ic { width: 36px; height: 36px; } }
+/* « Ce soir ou lundi ? »: compact rows without thumbnail */
+.lrow.ce-row { grid-template-columns: minmax(0, 1fr) 10px; min-height: 48px; padding: 6px 12px; }
+.ce-cond { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; } /* one line of condition: the full « Quand référer » is in the fiche */
+.lrow.ce-row b { overflow-wrap: anywhere; }
+.ce-acc { margin-top: 12px; }

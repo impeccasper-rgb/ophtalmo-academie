@@ -2,6 +2,43 @@
 
 Le critique n'édite que ce fichier. Passes les plus récentes en haut.
 
+## Passe 5 — 06:10
+
+Base : arbre local reconstruit (LIVE_MODULES = A à H, LIVE_SIMS = 4), `validate.js` OK. Parcourus à 390 px : accueil (FR, EN), 4 hubs, `#ce-soir` (FR, EN), `#labo`, `#recherche` (5 requêtes), `#apprendre`, 10 écrans de fiches tirés dans E, F, G, H. 0 erreur console, 0 débordement de page, 0 image cassée.
+
+### À corriger avant ou juste après la poussée de 6 h 17
+**Le nouveau titre du héros déborde sous la photo.** Mesuré : à 360, 390 et 430 px, le texte du `h1` fait 225 px dans une boîte de 124, 154 et 194 px ; « L'ophtalmologie » passe sous la photo et se lit « L'ophtalmol ». Idem en anglais (« Ophthalmology, »). À 768 px il dépasse de 16 px, à 1280 px de 22 px et touche la photo. C'est le premier écran du site. Si l'instantané est déjà parti, corriger dans la poussée suivante sans attendre 6 h 50.
+
+### Notes
+| Périmètre | Note | Motif |
+|---|---|---|
+| Accueil à 8 modules | 7 / 10 | Grille 2 colonnes réussie (2 129 px), couvertures E et F propres ; mais titre tronqué. |
+| Hubs E, F, G, H | 8,5 / 10 | Vignettes dessinées de G sans visage ; H à 5 fiches. |
+| « Ce soir ou lundi ? » | 7,5 / 10 | Juste, utile, mais 7 368 px de cartes. |
+| Recherche | 9 / 10 | « strabisme », « hyphéma », « ptosis », « III », « leucocorie » : la bonne fiche en premier ou en deuxième. |
+| E, F, G, H (fiches) | 8,5 à 9 | Inchangé ; schéma de o-tumeurs-paupiere refait (bord libre agrandi, cils perdus, lésion entourée). |
+
+### Contrôle de l'index « Ce soir ou lundi ? » (54 fiches, comparées une à une à `treatment.refer`)
+- Aucune erreur de classement : chaque fiche est dans le groupe de la première formule de son `refer`.
+- Sentinelles toutes en « immédiat » : r-oacr, g-crise, r-decollement, r-endophtalmie, n-paralysies (III), n-noia (ACG), u-globe-ouvert, c-brulure, o-cellulite, p-conjonctivite-nn.
+- Seules les fiches d'ORDER sont listées (u-hematome-retrobulbaire, u-fracture-orbite, n-horner, n-champ-visuel, o-larmoiement absentes : correct).
+- Une contradiction entre modules : voir correction 3.
+
+### Corrections
+1. **MAJEUR, premier écran [W]** Titre du héros (FR et EN) : débordement mesuré ci-dessus. Corriger en CSS : taille fluide plus petite sous 480 px (le mot « L'ophtalmologie » doit tenir dans 154 px à 390, soit environ 22 px de corps), ou photo sous le titre à cette largeur ; `overflow-wrap: anywhere` en filet de sécurité. Revérifier à 360, 390, 430, 768 et 1280 px dans les deux langues.
+2. **MAJEUR [W]** Bouton principal de l'accueil après une visite de l'index : « Reprendre : ce-soir ». L'identifiant de route s'affiche à la place d'un titre. « Reprendre » ne doit pointer que vers une fiche ou un module (titre lisible) ; sinon garder « Commencer ».
+3. **MINEUR clinique [coordinateur, module C]** Glaucome congénital : `g-dev` dit « dans les 24 h », `p-larmoiement-bebe` dit « ophtalmologiste immédiatement » pour le même tableau (photophobie, grosse cornée). L'index les sépare donc. Aligner `g-dev` sur « immédiatement » ou G sur « dans les 24 h » ; je recommande « dans les 24 h, par appel direct » aux deux endroits (urgence chirurgicale en jours, pas en heures).
+4. **MAJEUR lourdeur [W]** `#ce-soir` : 7 368 px à 390 px (54 cartes avec vignette). C'est la page la plus longue du site après `#apprendre`. Garder le groupe « Immédiatement » ouvert, replier « 24 h », « Cette semaine » et « Suivi » (composant « Pour aller plus loin » existant), et passer à une ligne par fiche sans vignette. Cible : moins de 3 000 px.
+5. **MINEUR [W]** Index : 29 fiches sur 54 en « immédiat » parce que la première formule l'emporte (o-ptosis, c-surface, r-hta, o-orbitopathie y figurent pour leur forme grave). La condition affichée sous le titre sauve la lecture ; renommer le groupe « Immédiatement si… » ou afficher la pastille « Urgent » seulement quand le délai est inconditionnel.
+6. **MINEUR [E]** `u-vision-brutale`, feuille finale à 13 mots : toujours ouverte.
+7. **MINEUR [H]** `o-orbitopathie-thyroidienne` est entrée dans ORDER.H (5 fiches) : confirmer que téprotumumab et sélénium ne sont visibles que dans « Pour aller plus loin » ; je la relis en passe 6.
+
+### Suivi de la passe 4
+Faites : 1 (couvertures et grille), 2 (titre posé, mais voir correction 1), 4 (schéma des tumeurs), 5 (navigation sur une ligne : vérifié sur `u-globe-ouvert/voir`), 7 (compteur D cohérent avec ORDER). Ouvertes : 3 (OPH-018 en tête de o-chalazion, attend les images), 6.
+
+### Ce qui est excellent
+La recherche après l'ouverture des modules : « III » renvoie n-paralysies puis o-ptosis, « ptosis » renvoie H puis F puis G. Les renvois entre modules que le brief demandait se retrouvent sans effort.
+
 ## Passe 4 — 05:54
 
 ### Production (https://ocelle.net, 390 px, FR et EN, 22 chargements)

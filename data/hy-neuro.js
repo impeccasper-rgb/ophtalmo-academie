@@ -111,7 +111,7 @@ Object.assign(G.OPH.hy, {
       { s: "Femme de 30 ans : pupilles inégales de 0,5 mm, même écart à la lumière et au noir, sans ptosis.", u: "routine", why: "Anisocorie physiologique : aucun examen urgent." },
       { s: "Fumeur de 66 ans : petite pupille gauche et ptosis léger découverts sur une photo, sans douleur, depuis quelques mois.", u: "rapide", why: "Horner indolore : imagerie de toute la voie cette semaine, dont l’apex du poumon." }
     ],
-    cues: ["Petite pupille et ptosis léger, écart plus grand au noir", "Douleur du cou ou céphalée du même côté"]
+    cues: ["Petite pupille, ptosis léger, écart plus grand au noir", "Douleur du cou ou céphalée du même côté"]
   },
   "n-champ-visuel": {
     essentials: [

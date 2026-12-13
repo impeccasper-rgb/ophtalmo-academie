@@ -736,7 +736,7 @@ G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
    { s: "Woman, 30: pupils unequal by 0.5 mm, same difference in light and dark, no ptosis.", u: "routine", why: "Physiological anisocoria: no urgent test." },
    { s: "Smoker, 66: small left pupil and mild ptosis found on a photo, painless, for a few months.", u: "rapide", why: "Painless Horner: imaging of the whole pathway this week, including the lung apex." }
   ],
-  cues: ["Small pupil and mild ptosis, difference larger in the dark", "Neck pain or headache on the same side"]
+  cues: ["Small pupil, mild ptosis, larger difference in the dark", "Neck pain or headache on the same side"]
  },
  "n-champ-visuel": {
   essentials: [

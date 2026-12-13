@@ -1,6 +1,6 @@
 # STATUS S · Le Labo (simulateurs « yeux »)
 
-**6 h 05**
+**6 h 11**
 - Fait : moteur SVG + `#sim-pupilles` (lampe alternée : normal, DPAR D/G gradé en unités log, bilatéral symétrique, cataracte ; anisocorie : Horner, III, Adie, pharmacologique, physiologique) + `#sim-cover` (écran-découvert, alterné, Hirschberg ; ortho, ET/XT D/G, hyper D/G, éso/exophorie, pseudo-ésotropie). Conclusion écrite en 1 à 3 touches puis comparée à la note attendue ; signe au feutre fluo ; tracé pupillaire des propres gestes ; « Tes gestes » (passages, 2 à 3 s par œil, salle sombre, cache tenu, test alterné). Cas par graine : `#sim-pupilles?c=d7f3`. 0 erreur console, pas de défilement horizontal à 360 px.
 - Ancienne lampe alternée (src/sims.js, module A `a-examen/pupilles`) remplacée par le montage compact `dpar-og` ; étape `rapd` de tests/run.py mise à jour.
 - Critique passe 1 appliquée : récits crédibles (aucun enfant qui « lit »), `#sim-cover` compacté (bouton Comparer à 636 px sur 844 à 390 px ; pupilles 559, anisocorie 706), moteur exposé (`OPH.simYeux.engine`) pour des fichiers séparés.
@@ -20,7 +20,7 @@
 - Robustesse : un second montage sur le même élément nettoie d'abord le précédent (garde `el.__syStop`) ; en anisocorie, la révélation n'affiche plus le tracé (la phrase chiffrée suffit, écran Voir plus court) ; compteur « 9 positions » corrigé.
 - Passe 3 (coordinateur) : délai du reflet absent reconfirmé à l'écran ; un seul `gates.sh --fast` lancé, en file d'attente.
 - Passe 4 : aucune correction pour S ; point 8 (72 h) constaté fait ; `n-paralysies/voir` (mon cas `iii-od`) cité comme meilleur écran Voir. Demandes « Pour S » de F et G toutes couvertes (champs `fiches`, cas déclarés).
-- Dernier `gates.sh --fast` (un seul) en file d'attente du verrou depuis 5 h 53 ; le passage de 5 h 30 était vert et les changements depuis sont vérifiés par `node --check` et mes parcours Playwright (0 erreur).
+- **Dernier `gates.sh --fast` : OK à 6 h 10** (0 problem ; étape `rapd` validée). Passe 5 : les 4 simulateurs publiés (`LIVE_SIMS`), aucune correction pour S.
 - En cours : disponible pour les critiques jusqu'au gel de 6 h 30.
 - Ids de cas (référence : CONTRAT-SIMS.md) : pupilles `normal`, `dpar-od`, `dpar-og`, `bilateral`, `cataracte-od`, `cataracte-og`, `horner-od`, `horner-og`, `iii-od`, `iii-og`, `adie-od`, `adie-og`, `pharmaco-od`, `pharmaco-og`, `physio` ; cover `orthophorie`, `esotropie-od`, `esotropie-og`, `exotropie-od`, `exotropie-og`, `hypertropie-od`, `hypertropie-og`, `esophorie`, `exophorie`, `pseudo-esotropie`.
 - Bloqué : rien. Le navigateur intégré est partagé avec d'autres agents (mon onglet est en arrière-plan) : 1 transcription complète, le reste par descriptions et sources écrites.

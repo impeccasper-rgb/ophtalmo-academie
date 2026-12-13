@@ -679,14 +679,14 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { dx: "Corps étranger, abrasion, trichiasis", clue: "Larmoiement aigu d’un œil, œil rouge : examen à la fluorescéine." }
   ],
   redFlags: [
-    "Larmoiement avec photophobie, grosse cornée ou cornée trouble : glaucome congénital, urgence",
+    "Larmoiement avec photophobie, grosse cornée ou cornée trouble : glaucome congénital, ophtalmologiste de garde dans les 24 h",
     "Tuméfaction rouge et douloureuse du coin interne, fièvre : dacryocystite, urgence",
     "Masse bleutée du coin interne dès la naissance : dacryocystocèle, référer sans tarder"
   ],
   cat: {
     vignette: "Bébé de 3 mois : larmoiement de l’œil gauche depuis la naissance, cils collés le matin. Œil blanc.",
     algo: [
-      { q: "Photophobie, grosse cornée ou cornée trouble ?", yes: { t: "Glaucome congénital : ophtalmologiste immédiatement.", urgent: true }, no: "", noGo: 1 },
+      { q: "Photophobie, grosse cornée ou cornée trouble ?", yes: { t: "Glaucome congénital : appel direct à l’ophtalmologiste de garde, dans les 24 h.", urgent: true }, no: "", noGo: 1 },
       { q: "Tuméfaction rouge du sac, fièvre ?", yes: { t: "Dacryocystite : antibiotiques IV, ophtalmologiste immédiatement.", urgent: true }, no: "", noGo: 2 },
       { q: "Œil blanc, sécrétions collantes, reflux au massage ?", yes: "", yesGo: 3, no: "Autre cause : examen dans les 24 h." },
       { q: "Encore présent vers 12 mois ?", yes: "Référer cette semaine : sondage du canal.", no: "Suivi régulier : massage, nettoyage, patience." }
@@ -721,7 +721,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Ophtalmologiste** : sondage vers 12 mois si le larmoiement persiste ; urgence si glaucome congénital ou dacryocystite."
     ],
     delai: "suivi",
-    refer: "Référer en ophtalmologie : suivi régulier ; massage et patience, sondage si le larmoiement persiste vers 12 mois ; immédiatement si photophobie, grosse cornée ou cornée trouble, ou dacryocystite.",
+    refer: "Référer en ophtalmologie : suivi régulier ; massage et patience, sondage si le larmoiement persiste vers 12 mois ; dans les 24 h, par appel direct à l’ophtalmologiste de garde, si photophobie, grosse cornée ou cornée trouble ; immédiatement si dacryocystite.",
     pitfall: [
       "**Glaucome congénital** pris pour un canal bouché : regarde toujours la taille et la clarté des cornées.",
       "**Gouttes antibiotiques en continu** pour un canal bouché : inutiles sans pus, elles ne débouchent rien."
@@ -735,7 +735,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
 G.OPH.bonus = G.OPH.bonus || {};
 G.OPH.bonus.G = [
   { title: "Cataracte congénitale", en: "Congenital cataract", clue: "Reflet rouge absent ou taché dès la naissance ; cristallin blanc ou gris.", action: "Ophtalmologiste sans délai : une cataracte dense s’opère dans les premières semaines de vie." },
-  { title: "Glaucome congénital", en: "Congenital glaucoma", clue: "Larmoiement, photophobie, blépharospasme ; cornée grande et trouble.", action: "Ophtalmologiste immédiatement : traitement chirurgical (voir le glaucome congénital)." },
+  { title: "Glaucome congénital", en: "Congenital glaucoma", clue: "Larmoiement, photophobie, blépharospasme ; cornée grande et trouble.", action: "Dans les 24 h, par appel direct à l’ophtalmologiste de garde : traitement chirurgical (voir le glaucome congénital)." },
   { title: "Nystagmus du nourrisson", en: "Infantile nystagmus", clue: "Yeux qui oscillent, apparus dans les premiers mois ; l’enfant fixe mal.", action: "Référer en ophtalmologie : chercher une cause de mauvaise vision (cataracte, rétine, nerf optique)." },
   { title: "Hémangiome infantile de la paupière", en: "Periocular infantile haemangioma", clue: "Masse rouge ou bleutée qui grossit les premiers mois et ferme l’œil ou déforme la cornée.", action: "Référer rapidement : risque d’amblyopie ; propranolol oral selon l’équipe." },
   { title: "Traumatisme crânien non accidentel", en: "Abusive head trauma", clue: "Nourrisson somnolent ou irritable : hémorragies rétiniennes nombreuses, dans plusieurs couches.", action: "Urgence : examen dilaté, imagerie ; signalement obligatoire à la DPJ." }

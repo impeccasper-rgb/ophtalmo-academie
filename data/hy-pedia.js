@@ -123,7 +123,7 @@ Object.assign(G.OPH.hy, {
       "Le massage du sac lacrymal se fait en appuyant puis en glissant vers le [[bas]]."
     ],
     triage: [
-      { s: "Bébé de 2 mois : larmoiement des deux yeux, fuit la lumière, cornées grandes et un peu troubles.", u: "urgent", why: "Glaucome congénital : ophtalmologiste immédiatement, traitement chirurgical." },
+      { s: "Bébé de 2 mois : larmoiement des deux yeux, fuit la lumière, cornées grandes et un peu troubles.", u: "urgent", why: "Glaucome congénital : dans les 24 h, par appel direct à l’ophtalmologiste de garde ; traitement chirurgical." },
       { s: "Bébé de 5 semaines : tuméfaction rouge, chaude et dure sous le coin interne gauche, fièvre.", u: "urgent", why: "Dacryocystite du nourrisson : antibiotiques IV et ophtalmologie le jour même." },
       { s: "Bébé de 4 mois : larmoiement de l’œil droit depuis la naissance, cils collés le matin, œil blanc.", u: "routine", why: "Obstruction du canal : massage, nettoyage ; sondage vers 12 mois si elle persiste." }
     ],

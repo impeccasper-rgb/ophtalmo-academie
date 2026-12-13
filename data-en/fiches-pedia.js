@@ -823,14 +823,14 @@ Object.assign(G.OPH_EN.fiches, {
   { dx: "Foreign body, abrasion, trichiasis", clue: "Acute tearing of one eye, red eye: fluorescein exam." }
  ],
  redFlags: [
-  "Tearing with photophobia, a large or cloudy cornea: congenital glaucoma, emergency",
+  "Tearing with photophobia, a large or cloudy cornea: congenital glaucoma, on-call ophthalmologist within 24 h",
   "Red, painful swelling at the inner corner, fever: dacryocystitis, emergency",
   "Bluish mass at the inner corner from birth: dacryocystocele, refer without delay"
  ],
  cat: {
   vignette: "A 3-month-old: tearing of the left eye since birth, lashes stuck in the morning. White eye.",
   algo: [
-   { q: "Photophobia, large or cloudy cornea?", yes: { t: "Congenital glaucoma: ophthalmologist immediately.", urgent: true }, no: "", noGo: 1 },
+   { q: "Photophobia, large or cloudy cornea?", yes: { t: "Congenital glaucoma: call the on-call ophthalmologist directly, within 24 h.", urgent: true }, no: "", noGo: 1 },
    { q: "Red swelling of the sac, fever?", yes: { t: "Dacryocystitis: IV antibiotics, ophthalmologist immediately.", urgent: true }, no: "", noGo: 2 },
    { q: "White eye, sticky discharge, reflux on massage?", yes: "", yesGo: 3, no: "Another cause: exam within 24 h." },
    { q: "Still present around 12 months?", yes: "Refer this week: probing of the duct.", no: "Regular follow-up: massage, cleaning, patience." }
@@ -859,7 +859,7 @@ Object.assign(G.OPH_EN.fiches, {
    "**You**: look at the corneas (clear, normal size?) and the light (photophobia?); show the parents the sac massage.",
    "**Ophthalmologist**: probing around 12 months if tearing persists; emergency for congenital glaucoma or dacryocystitis."
   ],
-  refer: "Refer to ophthalmology: regular follow-up; massage and patience, probing if tearing persists around 12 months; immediately for photophobia, a large or cloudy cornea, or dacryocystitis.",
+  refer: "Refer to ophthalmology: regular follow-up; massage and patience, probing if tearing persists around 12 months; within 24 h, by direct call to the on-call ophthalmologist, for photophobia or a large or cloudy cornea; immediately for dacryocystitis.",
   pitfall: [
    "**Congenital glaucoma** mistaken for a blocked duct: always check the size and clarity of the corneas.",
    "**Continuous antibiotic drops** for a blocked duct: useless without pus, they open nothing."
@@ -884,7 +884,7 @@ Object.assign(G.OPH_EN.hy, {
    "Sac massage presses, then slides [[downward|down]]."
   ],
   triage: [
-   { s: "A 2-month-old: tearing of both eyes, avoids light, large and slightly cloudy corneas.", u: "urgent", why: "Congenital glaucoma: ophthalmologist immediately, surgical treatment." },
+   { s: "A 2-month-old: tearing of both eyes, avoids light, large and slightly cloudy corneas.", u: "urgent", why: "Congenital glaucoma: within 24 h, by direct call to the on-call ophthalmologist; surgical treatment." },
    { s: "A 5-week-old: red, warm, firm swelling below the left inner corner, fever.", u: "urgent", why: "Infant dacryocystitis: IV antibiotics and ophthalmology the same day." },
    { s: "A 4-month-old: tearing of the right eye since birth, lashes stuck in the morning, white eye.", u: "routine", why: "Duct obstruction: massage, cleaning; probing around 12 months if it persists." }
   ],
@@ -895,8 +895,8 @@ Object.assign(G.OPH_EN.quiz, {
  "G-013": {
   stem: "A 2-month-old: the eyes have been tearing for a few weeks. He shuts his eyes in the light and his corneas look large and slightly cloudy. Which diagnosis do you fear?",
   options: ["Congenital nasolacrimal duct obstruction", "Congenital glaucoma", "Neonatal chlamydial conjunctivitis", "Bacterial keratitis after an abrasion"],
-  explain: "Tearing, photophobia and large, cloudy corneas: congenital glaucoma. The pressure stretches the baby’s eye and makes the cornea oedematous. Ophthalmologist immediately: treatment is surgical.",
-  deep: "**The trap:** calling it a blocked duct because the baby tears. **What sets it apart:** lacrimal obstruction leaves a white eye and a clear cornea of normal size, without photophobia. Here, the triad of tearing, photophobia and blepharospasm, with large cloudy corneas, means congenital glaucoma. **What to do:** ophthalmologist immediately (see the congenital glaucoma fiche).",
+  explain: "Tearing, photophobia and large, cloudy corneas: congenital glaucoma. The pressure stretches the baby’s eye and makes the cornea oedematous. Within 24 h, by direct call to the on-call ophthalmologist: treatment is surgical.",
+  deep: "**The trap:** calling it a blocked duct because the baby tears. **What sets it apart:** lacrimal obstruction leaves a white eye and a clear cornea of normal size, without photophobia. Here, the triad of tearing, photophobia and blepharospasm, with large cloudy corneas, means congenital glaucoma. **What to do:** within 24 h, by direct call to the on-call ophthalmologist (see the congenital glaucoma fiche).",
   why: ["Trap: a blocked duct causes neither photophobia nor a cloudy or large cornea.", "Correct: the congenital glaucoma triad with large cloudy corneas.", "Chlamydia gives a mucopurulent discharge, not a large cornea.", "Keratitis gives a red, painful eye on one side, not two large corneas."]
  },
  "G-014": {
@@ -912,7 +912,7 @@ Object.assign(G.OPH_EN.quiz, {
 G.OPH_EN.bonus = Object.assign(G.OPH_EN.bonus || {}, {
  G: [
   { title: "Congenital cataract", en: "Congenital cataract", clue: "Absent or spotted red reflex from birth; white or grey lens.", action: "Ophthalmologist without delay: a dense cataract is operated in the first weeks of life." },
-  { title: "Congenital glaucoma", en: "Congenital glaucoma", clue: "Tearing, photophobia, blepharospasm; large, cloudy cornea.", action: "Ophthalmologist immediately: surgical treatment (see congenital glaucoma)." },
+  { title: "Congenital glaucoma", en: "Congenital glaucoma", clue: "Tearing, photophobia, blepharospasm; large, cloudy cornea.", action: "Within 24 h, by direct call to the on-call ophthalmologist: surgical treatment (see congenital glaucoma)." },
   { title: "Infantile nystagmus", en: "Infantile nystagmus", clue: "Oscillating eyes appearing in the first months; the baby fixes poorly.", action: "Refer to ophthalmology: look for a cause of poor vision (cataract, retina, optic nerve)." },
   { title: "Periocular infantile haemangioma", en: "Periocular infantile haemangioma", clue: "A red or bluish mass that grows in the first months and closes the eye or distorts the cornea.", action: "Refer promptly: risk of amblyopia; oral propranolol as the team decides." },
   { title: "Abusive head trauma", en: "Abusive head trauma", clue: "Drowsy or irritable infant: numerous retinal haemorrhages in several layers.", action: "Emergency: dilated exam, imaging; mandatory report to youth protection (DPJ)." }

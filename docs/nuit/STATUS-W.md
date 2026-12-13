@@ -1,6 +1,15 @@
-# PRÊT À POUSSER (6 h 05)
+# PRÊT À POUSSER (6 h 16) : correctifs de la critique passe 5
+1. **Titre du héros** : une seule règle fait foi (src/web.css, « hero title ») ; les tailles de styles.css 631 et 898, web.css 194, 283 et 305 sont retirées. Sous 760 px, le titre prend toute la largeur au-dessus de la photo (la photo passe à côté du sous-titre). Mesuré à 360, 390, 430, 768, 1024 et 1280 px, FR et EN : 2 lignes « L’ophtalmologie, / signe par signe », texte = boîte (0 débordement), ne touche plus la photo, aucune césure affichée (la césure douce reste un simple filet).
+2. **« Reprendre »** : seulement une fiche (chargée ou non), une capsule, une section du module A ou une page de module, avec son titre lisible. Après `#ce-soir`, `#labo`, un simulateur ou les QCM : « Commencer : l’œil en coupe » ; après `#u-hyphema/decider` : « Reprendre : Hyphéma traumatique » vers le bon écran.
+3. **`#ce-soir`** : 2 477 px à 390 px (7 368 avant). Une ligne par fiche sans vignette (titre + code, condition sur une ligne), « Immédiatement si… » ouvert, les 3 autres groupes repliés (même accordéon que « Pour aller plus loin »).
+4. **Groupes** : « Immédiatement si… », « Dans les 24 h si… », « Cette semaine si… », « Suivi régulier » (EN : "Immediately if…", etc.).
+Vérifié sur une construction locale de 6 h 15 : validate.js OK ; accueil, module-e à -h, Apprendre, Progression, QCM, recherche, Labo, Ce soir ou lundi, Réviser à 390 et 1280 px (FR) et 390 px (EN) : 0 erreur console, 0 débordement. Mon `gates.sh --fast` est dans la file (4 instances, machine à 2 cœurs) : je note son résultat ici dès qu'il tombe.
+
+# (précédent) PRÊT À POUSSER (6 h 10)
+Pousse l'état de 6 h 10 plutôt que celui de 6 h 05 : sans la correction du titre (ci-dessous), « L’ophtalmologie, » est coupé net à 360-390 px. Depuis la vérification de 6 h 04 : `LIVE_SIMS` (une ligne) et le titre (césure douce + une règle CSS), tous deux vérifiés à la main ; mon `gates.sh --fast` est dans la file.
 Arbre avec E à H visibles (`LIVE_MODULES` = A à H) : `bash tools/gates.sh --fast` **OK à 6 h 04** (construction de 5 h 59 qui contient l'état publié : tests/run.py 0 problème sur 59 fiches, 269 QCM, toutes les routes ; validate.js OK, revérifié à 6 h 05). Détail des 5 points ci-dessous.
 **6 h 07 : `LIVE_SIMS = ['pupilles', 'cover', 'reflet', 'bscan']`** (src/core.js, une ligne). Ton message de commit de 5 h 25 annonce « le Labo avec 3 simulateurs », mais la production n'en listait qu'un (le B-scan) : les 3 n'étaient joignables que par leur route. Feu vert du critique (passe 2) ; lampe alternée en vedette. Garde, motilité et voies optiques restent hors liste. Pour revenir en arrière : remettre `['bscan']`.
+**6 h 10 : titre du héros à 360-390 px** : « L’ophtalmologie, » ne tenait pas dans la colonne à côté de la carte photo (mot coupé net, 225 px pour 124 px). Césure douce dans `home.h1` (FR et EN) et taille `clamp(1.5rem, 7,4vw, 2.1rem)` sous 600 px : « L’ophtal- / mologie, / signe / par signe », plus de débordement (vérifié à 360 et 390, FR et EN).
 
 # CÂBLAGE FAIT (4 h 52)
 

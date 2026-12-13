@@ -191,7 +191,6 @@ html.no-motion .voir-miss { animation: none; }
   .hero2 .hero-eye { order: 0; width: 96px; max-width: 96px; margin: 0; grid-column: 2; grid-row: 1; }
   .hero2 .hero-text { grid-column: 1 / -1; grid-row: 1; padding-right: 104px; }
   .hero2 .hero-art .ph-credit, .hero2 .hero-eye .credit, .hero2 .hero-eye figcaption { font-size: .55rem; }
-  .hero2 h1 { font-size: 2.1rem; }
   .hero2 .hero-lead { font-size: .92rem; margin: 0; }
   .mod-card { grid-template-rows: 84px auto; }
   .mod-grid, .today-grid { gap: 10px; }
@@ -280,7 +279,6 @@ html.no-motion .voir-miss { animation: none; }
   .hero2 .hero-photo { padding: 6px 6px 6px; border-radius: 14px; transform: rotate(-2.5deg); box-shadow: 0 8px 0 -3px #0a0f40; }
   .hero2 .hero-photo .mo-sticker { font-size: .78rem; padding: 4px 10px 5px; bottom: -14px; left: -10px; }
   .hero2 .hero-cred { right: 10px; bottom: 10px; }
-  .hero2 h1 { font-size: 2rem; line-height: 1; }
   .hero2 .eyebrow { font-size: .66rem; letter-spacing: .08em; }
   .hero2 .hero-lead { font-size: .9rem; line-height: 1.4; }
 }
@@ -302,7 +300,7 @@ html.no-motion .voir-miss { animation: none; }
   .mode-tile .small.muted { display: none; } /* phone: picture + name + count */
   .mode-tile b { font-size: .92rem; }
 }
-.hero2 .eyebrow, .hero2 h1 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+.hero2 .eyebrow { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
 .voir-media .inv-hot.dec > i { inset: -40%; } /* fallback ring (no Motion): around the sign, not on it */
 /* cycle 11: one stepper in Comprendre — the chain item mapped onto each drawn step */
 .mech-sub { margin: 4px 0 0; color: var(--ink-2); line-height: 1.4; }
@@ -353,4 +351,18 @@ body { padding-top: env(safe-area-inset-top, 0px); }
   .mod-card.nocover { grid-template-rows: auto; }
   .stack.mod-body { padding: 10px 10px 12px; }
   .mod-card .mod-t { font-size: var(--fs-md); line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+}
+/* ===== hero title: the ONE rule for its size, line height and breaking (critique passe 5) =====
+   « L’ophtalmologie, » is the longest word: it must fit its column at every width, without hyphenation (the soft hyphen in i18n is only a net).
+   Phones and tablets (≤ 760 px): the title takes the full width, above the photo card, which sits beside the lead. */
+.hero2 h1 { font-size: clamp(2.3rem, 4.4vw, 3.7rem); line-height: .98; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
+@media (max-width: 760px) {
+  .hero2 h1 { font-size: clamp(1.85rem, 8.2vw, 2.6rem); line-height: 1.02; }
+  .hero2-in { grid-template-areas: "eyebrow eyebrow" "title title" "lead photo" "cd photo" "row row"; grid-template-rows: auto auto auto 1fr auto; }
+  .hero2 .hero-text > .eyebrow { grid-area: eyebrow; }
+  .hero2 .hero-text > h1 { grid-area: title; }
+  .hero2 .hero-text > .hero-lead { grid-area: lead; }
+  .hero2 .hero-text > .hero-cd { grid-area: cd; }
+  .hero2 .hero-text > .row { grid-area: row; }
+  .hero2 .hero-eye { grid-area: photo; }
 }

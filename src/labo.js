@@ -221,7 +221,8 @@ var Labo = (function () {
 (function () {
   if (typeof Views === 'undefined') return;
   var S = function (fr, en) { return window.I18N && I18N.lang === 'en' ? en : fr; };
-  var GROUPS = [['immediat', S('Immédiatement, le jour même', 'Immediately, same day')], ['24h', S('Dans les 24 h', 'Within 24 hours')], ['semaine', S('Cette semaine', 'This week')], ['suivi', S('Suivi régulier', 'Routine follow-up')]];
+  // the delay comes from the first clause of « Quand référer », often conditional: the condition is shown under each title (critique passe 5)
+  var GROUPS = [['immediat', S('Immédiatement si…', 'Immediately if…')], ['24h', S('Dans les 24 h si…', 'Within 24 hours if…')], ['semaine', S('Cette semaine si…', 'This week if…')], ['suivi', S('Suivi régulier', 'Routine follow-up')]];
   function firstClause(f) { var r = f.treatment && f.treatment.refer; r = Array.isArray(r) ? r[0] : r; return String(r || '').split(/\s[—–]\s/)[0].replace(/^(Référer|Refer)[^:]*:\s*/i, ''); }
   Views['ce-soir'] = {
     get title() { return S('Ce soir ou lundi ?', 'Tonight or Monday?'); },
@@ -229,13 +230,15 @@ var Labo = (function () {
       var by = {}, pos = {}; CLIN.forEach(function (m) { D.ordered(m).forEach(function (f, i) { pos[f.id] = [m, i + 1]; }); });
       OPH.fiches.filter(Mods.ficheOk).sort(function (a, b) { return (pos[a.id][0] + ('0' + pos[a.id][1]).slice(-2)) < (pos[b.id][0] + ('0' + pos[b.id][1]).slice(-2)) ? -1 : 1; })
         .forEach(function (f) { var d = D.delai(f); if (d) (by[d] = by[d] || []).push(f); });
-      var code = function (f) { return f.module + pos[f.id][1] + ' · ' + (L.modules[f.module] || ''); };
-      // the learning hub's compact rows (thumbnail, code, title, first clause of « Quand référer », progress dot): scannable at 360 px
-      var card = function (f) { var dot = Prog.ficheDone(f.id) ? 'done' : (Prog.ficheSeen(f.id) ? 'seen' : ''); return '<a class="lrow" href="#' + f.id + '/decider"><span class="lthumb">' + (typeof thumbFor === 'function' ? thumbFor(f.id) : '') + '</span><span class="stack" style="gap:2px;min-width:0"><span class="xs mono muted">' + U.esc(code(f)) + '</span><b>' + U.esc(I18N.title(f)) + '</b><span class="xs muted">' + U.md(firstClause(f)) + '</span></span>' + Prog.dot(dot) + '</a>'; };
+      var code = function (f) { return f.module + pos[f.id][1]; };
+      // one compact row per fiche, no thumbnail (index, not a gallery): title + code, the condition of « Quand référer », progress dot
+      var card = function (f) { var dot = Prog.ficheDone(f.id) ? 'done' : (Prog.ficheSeen(f.id) ? 'seen' : ''); return '<a class="lrow ce-row" href="#' + f.id + '/decider"><span class="stack" style="gap:1px;min-width:0"><b>' + U.esc(I18N.title(f)) + ' <span class="xs mono muted">' + U.esc(code(f)) + '</span></b><span class="xs muted ce-cond">' + U.md(firstClause(f)) + '</span></span>' + Prog.dot(dot) + '</a>'; };
+      var list = function (g) { return '<div class="stack" style="gap:4px">' + by[g[0]].map(card).join('') + '</div>'; };
       return '<div class="page">' + crumbs([[t('nav.learn'), 'apprendre'], [S('Ce soir ou lundi ?', 'Tonight or Monday?'), null]]) +
         '<div class="phead"><div class="eyebrow">' + U.esc(S('Quand référer en ophtalmologie', 'When to refer to ophthalmology')) + '</div><h1>' + U.esc(S('Ce soir ou lundi ?', 'Tonight or Monday?')) + '</h1>' +
         '<p class="muted" style="max-width:62ch">' + U.esc(S('Le délai de référence de chaque fiche, tiré de son bloc Traitement. Touche une fiche pour décider.', 'The referral delay of each topic, from its Treatment block. Tap a topic to decide.')) + '</p></div>' +
-        GROUPS.filter(function (g) { return by[g[0]]; }).map(function (g) { return '<h2 class="h3">' + U.esc(g[1]) + ' <span class="xs mono muted">' + by[g[0]].length + '</span></h2><div class="stack" style="gap:6px;margin-bottom:18px">' + by[g[0]].map(card).join('') + '</div>'; }).join('') + '</div>';
+        // the most urgent group open, the 3 others folded (same accordion as « Pour aller plus loin »)
+        GROUPS.filter(function (g) { return by[g[0]]; }).map(function (g, i) { return i === 0 ? '<h2 class="h3">' + U.esc(g[1]) + ' <span class="xs mono muted">' + by[g[0]].length + '</span></h2>' + list(g) : '<details class="acc ce-acc"><summary>' + U.esc(g[1]) + ' · ' + by[g[0]].length + '</summary><div class="acc-b">' + list(g) + '</div></details>'; }).join('') + '</div>';
     }
   };
 })();

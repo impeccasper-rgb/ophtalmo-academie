@@ -1,6 +1,6 @@
 # STATUS G · Pédiatrie et strabisme
 
-**6 h 05**
+**6 h 12**
 - Fait : `gates.sh --fast` **vert à 5 h 15** (6 fiches G présentes, hors ORDER). Critique passe 2 appliquée : **ceftriaxone sans plafond** (« 25 à 50 mg/kg IV ou IM, dose unique » + prudence hyperbilirubinémie, céfotaxime si calcium IV ; 4 endroits FR + EN, FACTS § K mis à jour) ; ROP « selon ce qui survient le plus tard » partout ; « dans les 2 heures » retiré (« à la naissance ») ; arbre de p-amblyopie fusionné (question « Strabisme associé ? » supprimée) ; chiffres PEDIG relus sur PubMed (Cotter 2006, Repka 2003 et 2004, Holmes 2003, Scheiman 2005, avec DOI) et sondage lacrymal (Sathiamoorthi 2018) dans FACTS § K.
 - Aussi : `treatment.delai` explicite sur les 6 fiches (24h, semaine, semaine, 24h, immediat, suivi) ; délais harmonisés entre `refer`, arbre et drapeaux (« immédiatement » partout pour l'urgent).
 - **ORDER.G fait (5 h 21)** : p-leucocorie, p-strabisme, p-amblyopie, p-rop, p-conjonctivite-nn, p-larmoiement-bebe (gates vert à 5 h 15 avec ces 6 fiches ; validate.js 0 erreur après les corrections ; `#module-g` liste G1 à G6, vérifié en capture). Nouveau `gates.sh --fast` en file pour reconfirmer. G reste invisible tant que le coordinateur ne l'ajoute pas à `LIVE_MODULES`.
@@ -8,6 +8,7 @@
 - Voir par simulateur : p-strabisme = `cover` / `esotropie-od` ; **p-leucocorie = `reflet` / `leucocorie-od`** ; **p-amblyopie = `reflet` / `asymetrique-od`** (5 h 23, montage vérifié en capture : éteindre la salle et reculer à 1 m pour voir le signe) ; repli = bloc `compare` dessiné.
 - Critique passe 3, correction 7 : **déjà faite depuis 5 h 17** dans data/ (relu à 5 h 41) : `p-rop` `refer` dit « (31 semaines d’âge postmenstruel ou 4 semaines de vie, selon ce qui survient le plus tard) » (FR, EN, HY, QCM G-009) ; « dans les 2 heures » n’existe plus nulle part (prophylaxie : « à la naissance »). Le critique a peut-être lu un site construit avant 5 h 17.
 - **`gates.sh --fast` vert à 5 h 46** (une seule exécution, lancée à 5 h 18 et restée en file) sur l’état final : ORDER.G (6 fiches), corrections des passes 2 et 3, Voir par simulateur. Rien de plus à lancer de mon côté avant le gel.
+- Critique passe 5 (glaucome congénital) : `p-larmoiement-bebe` aligné sur `g-dev` : « dans les 24 h, par appel direct à l’ophtalmologiste de garde » (arbre, `refer`, drapeau, HY triage, QCM G-013, liste « À reconnaître aussi », FR et EN) ; la dacryocystite reste « immédiatement ». validate.js et wordcount G : 0 erreur, 0 dépassement. Une seule exécution de `gates.sh --fast` lancée à 6 h 11 (en file).
 - Bloqué : rien.
 - Pour W : suggestion du doublon `compare` déjà appliquée par W dans views.js (merci).
 
