@@ -1604,34 +1604,6 @@
    "caption_basis": "Commons source description + image viewed (thumbnail) 2026-12-13"
   },
   {
-   "id": "IMG3-078",
-   "source": "commons",
-   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Acromegaly_pituitary_macroadenoma.JPEG",
-   "resolve": {
-    "commons_file": "Acromegaly pituitary macroadenoma.JPEG"
-   },
-   "page_url": "https://commons.wikimedia.org/wiki/File:Acromegaly_pituitary_macroadenoma.JPEG",
-   "title": {
-    "fr": "Macroadénome hypophysaire à extension suprasellaire (IRM coronale)",
-    "en": "Pituitary macroadenoma with suprasellar extension (coronal MRI)"
-   },
-   "caption": {
-    "fr": "IRM coronale : macroadénome hypophysaire à extension suprasellaire qui comprime le chiasma optique (patient acromégale).",
-    "en": "Coronal MRI: pituitary macroadenoma with suprasellar extension compressing the optic chiasm (patient with acromegaly)."
-   },
-   "license": "CC BY 2.0",
-   "license_url": "https://creativecommons.org/licenses/by/2.0/",
-   "licence_check": "Commons API extmetadata read 2026-12-13 (CC BY 2.0); re-read at build",
-   "author": "Philippe Chanson, Sylvie Salenave (Orphanet J Rare Dis 2008;3:17), via Wikimedia Commons",
-   "module": "F",
-   "exam": null,
-   "topics": [
-    "n-champ-visuel"
-   ],
-   "area": "general",
-   "caption_basis": "Commons source description + image viewed (thumbnail) 2026-12-13"
-  },
-  {
    "id": "IMG3-080",
    "source": "commons",
    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Retinoblastooma.jpg",
@@ -1929,17 +1901,17 @@
    },
    "page_url": "https://commons.wikimedia.org/wiki/File:12886_2014_Article_436_Fig1_HTML.webp",
    "title": {
-    "fr": "Hyphéma important avec injection ciliaire",
-    "en": "Large hyphaema with ciliary injection"
+    "fr": "Hyphéma important avec niveau et injection ciliaire",
+    "en": "Large hyphaema with a fluid level and ciliary injection"
    },
    "caption": {
-    "fr": "Hyphéma important avec injection ciliaire nette ; les détails de l’iris ne sont plus visibles (Okunuki et al., BMC Ophthalmol 2014, figure 1).",
-    "en": "Prominent hyphaema with obvious ciliary injection; iris detail is no longer visible (Okunuki et al., BMC Ophthalmol 2014, figure 1)."
+    "fr": "Hyphéma important avec injection ciliaire nette ; les détails de l’iris ne sont plus visibles. Cause non traumatique ici : uvéite du zona (Okunuki et al., BMC Ophthalmol 2014, « A case of herpes zoster uveitis with severe hyphema », figure 1).",
+    "en": "Large hyphaema with obvious ciliary injection; iris detail is no longer visible. Non-traumatic cause here: herpes zoster uveitis (Okunuki et al., BMC Ophthalmol 2014, “A case of herpes zoster uveitis with severe hyphema”, figure 1)."
    },
    "license": "CC BY 4.0",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "licence_check": "verified-2026-12-13 (I1, licence lue dans le navigateur : API Commons extmetadata ; relue au build)",
-   "author": "Yoko Okunuki, Junichi Sakai, Takeshi Kezuka, Hiroshi Goto (BMC Ophthalmol 2014;14:74)",
+   "author": "Yoko Okunuki, Junichi Sakai, Takeshi Kezuka, Hiroshi Goto (BMC Ophthalmol 2014;14:74, PMC4046036)",
    "module": "E",
    "exam": null,
    "topics": [
@@ -2814,6 +2786,7 @@
   "IMG3-128": "laboratory (Chlamydia culture). removed by I2 on 2026-12-13 05:03 (critique pass 1): not kept for the fiches; rule = at most 3 images per Voir screen, clinical signs only, no lab or work-up imaging",
   "IMG3-133": "work-up imaging (CT); small panels. removed by I2 on 2026-12-13 05:03 (critique pass 1): not kept for the fiches; rule = at most 3 images per Voir screen, clinical signs only, no lab or work-up imaging",
   "IMG3-134": "work-up imaging (atypical optic neuritis MRI). removed by I2 on 2026-12-13 05:03 (critique pass 1): not kept for the fiches; rule = at most 3 images per Voir screen, clinical signs only, no lab or work-up imaging",
-  "IMG3-131": "6-panel RetCam plate; IMG3-132 and IMG3-080 kept for the same sign. removed by I2 on 2026-12-13 05:05 (critique pass 1): at most 3 images per Voir screen, clinical signs only"
+  "IMG3-131": "6-panel RetCam plate; IMG3-132 and IMG3-080 kept for the same sign. removed by I2 on 2026-12-13 05:05 (critique pass 1): at most 3 images per Voir screen, clinical signs only",
+  "IMG3-078": "rejected by I2 on 2026-12-13 05:08 after viewing the full image: the MRI overlay shows the hospital name, a date of birth and the exam date (patient identifiers); also work-up imaging, outside the 'clinical signs only' rule"
  }
 }

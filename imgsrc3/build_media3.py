@@ -155,7 +155,7 @@ def pmc_xml(pmcid):
     out = os.path.join(TMP, pmcid + ".xml")
     url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
     if not curl(url, out):
-        time.sleep(20)  # EBI sometimes refuses bursts: one late retry
+        time.sleep(8)  # EBI sometimes refuses bursts: one late retry (was 20 s; 13 Dec: keeps the job well under its timeout)
         _FAILED.discard((url, ""))
         if not curl(url, out):
             raise RuntimeError("Europe PMC full-text XML unavailable")
@@ -414,7 +414,7 @@ def resolve_pmc(s):
 def fetch_pmc_figure(info):
     """Try every route; return (path, source string) or raise with all reasons."""
     reasons = []
-    for fn in (from_oa_tgz, from_s3, from_epmc_zip, from_epmc_bin):
+    for fn in (from_s3, from_oa_tgz, from_epmc_zip, from_epmc_bin):  # S3 first: every PMC figure so far came from S3; the tgz route costs 40-75 s
         try:
             p, where = fn(info["pmcid"], info["href"])
         except Exception as e:  # corrupt archive etc.
