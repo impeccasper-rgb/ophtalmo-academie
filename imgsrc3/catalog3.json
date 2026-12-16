@@ -2743,8 +2743,8 @@
    "en": "Optic neuritis on MRI: enhancement of the left optic nerve (fat-suppressed T1 with gadolinium)"
   },
   "caption": {
-   "fr": "IRM coronale T1 après gadolinium avec saturation de la graisse : rehaussement du nerf optique gauche (flèche), aspect typique de névrite optique.",
-   "en": "Coronal fat-suppressed contrast-enhanced T1 MRI: enhancement of the left optic nerve (arrow), typical of optic neuritis."
+   "fr": "IRM coronale T1 après gadolinium avec saturation de la graisse : rehaussement du nerf optique gauche ; aspect typique de névrite optique.",
+   "en": "Coronal fat-suppressed contrast-enhanced T1 MRI: enhancement of the left optic nerve; typical of optic neuritis."
   },
   "license": "CC BY 2.5",
   "license_url": "http://creativecommons.org/licenses/by/2.5/",
@@ -2764,7 +2764,7 @@
   "bytes": 81621,
   "modified": "resized/re-encoded only (max 1200 px, no crop)",
   "share_alike": false,
-  "caption_basis": "figure legend (PMC article page) + figure viewed 2026-12-13",
+  "caption_basis": "figure legend (PMC article page) + downloaded file viewed 2026-12-13 (the source arrow is not legible at 797 px)",
   "source_description": "Coronal T1 contrast-enhanced fat suppressed magnetic resonance imaging showing enhancement of the left optic nerve (arrow) which is typical of optic neuritis.",
   "credit": "",
   "licence_evidence": "licence URL in article XML"
@@ -3070,6 +3070,214 @@
   "share_alike": false,
   "caption_basis": "figure legend (PMC full text)",
   "source_description": "Clinical photograph showing swollen, erythematous, and non-tender left eyelids (white arrow) with generalized conjunctival injection and chemosis (grey arrow), findings consistent with active thyroid eye disease.Photographs were taken at the Ophthalmology Department, Hospital Shah Alam, Malaysia.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-200",
+  "file": "imgsrc3/web/IMG3-200.jpg",
+  "title": {
+   "fr": "Cicatrice inférieure de la cornée après kératite d’exposition",
+   "en": "Inferior corneal scar after exposure keratopathy"
+  },
+  "caption": {
+   "fr": "Œil droit : cicatrice blanche d’environ 9 × 4 mm dans le tiers inférieur de la cornée, séquelle d’une kératite d’exposition sur lagophtalmie ; femme de 21 ans (légende de l’article).",
+   "en": "Right eye: white scar of about 9 × 4 mm in the lower third of the cornea, the sequel of exposure keratopathy from lagophthalmos; 21-year-old woman (article legend)."
+  },
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "author": "Khalid Alhoutan, Khalid Alarfaj — Cureus 2021",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604430/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8604430.1/cureus-0013-00000018945-i02.jpg",
+  "source": "pmc",
+  "doi": "10.7759/cureus.18945",
+  "article": "Exposure Keratopathy: An Idiopathic Lagophthalmos Case Report",
+  "module": "H",
+  "exam": null,
+  "topics": [
+   "o-paralysie-faciale"
+  ],
+  "w": 750,
+  "h": 563,
+  "bytes": 51749,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text, read 2026-12-16 via WebFetch)",
+  "source_description": "Right eye with an inferior corneal white scar measuring approximately 9 x 4 mm.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML",
+  "licence_note": "expected verify-at-build, source says CC BY 3.0"
+ },
+ {
+  "id": "IMG3-204",
+  "file": "imgsrc3/web/IMG3-204.jpg",
+  "title": {
+   "fr": "Trichiasis trachomateux : cils qui touchent le globe",
+   "en": "Trachomatous trichiasis: lashes touching the globe"
+  },
+  "caption": {
+   "fr": "Stade cicatriciel du trachome : (A) la cicatrice tire le bord libre vers l’œil et les cils touchent le globe (trichiasis) ; (B) opacité de la cornée causée par le frottement des cils (légende de l’article).",
+   "en": "Cicatricial trachoma: (A) scarring pulls the lid margin in and the lashes touch the globe (trichiasis); (B) corneal opacity caused by the rubbing lashes (article legend)."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "author": "Heathcote R Wright, Jill E Keeffe, Hugh R Taylor — PLoS Medicine 2006",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1388047/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC1388047.1/pmed.0030041.g004.jpg",
+  "source": "pmc",
+  "doi": "10.1371/journal.pmed.0030041",
+  "article": "Trachoma and the Need for a Coordinated Community-Wide Response: A Case-Based Study",
+  "module": "H",
+  "exam": null,
+  "topics": [
+   "o-malpositions"
+  ],
+  "w": 644,
+  "h": 915,
+  "bytes": 109489,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text, read 2026-12-16 via WebFetch)",
+  "source_description": "Cicatricial Disease(A) TT scarring and contraction has pulled the lid margin in, and eyelashes now touch the globe. (B) CO results from the constant abrasion of lashes on the cornea.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML",
+  "licence_note": "expected verify-at-build, source says CC BY 4.0"
+ },
+ {
+  "id": "IMG3-301",
+  "file": "imgsrc3/web/IMG3-301.jpg",
+  "title": {
+   "fr": "Hypoplasie du nerf optique : petites papilles comparées à une papille témoin",
+   "en": "Optic nerve hypoplasia: small discs compared with a control disc"
+  },
+  "caption": {
+   "fr": "Panneaux A à D : rétinographies de papilles petites (hypoplasie du nerf optique) ; E : papille témoin ; F à J : OCT de la fovéa des mêmes yeux et du témoin (légende de l’article, paraphrasée). Fond d’œil et OCT seulement, aucun visage.",
+   "en": "Panels A to D: fundus photographs of small optic discs (optic nerve hypoplasia); E: control disc; F to J: foveal OCT of the same eyes and the control (article legend, paraphrased). Fundus and OCT only, no face."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0/",
+  "author": "Satoshi Katagiri, Sachiko Nishina, Tadashi Yokoi et al. — Scientific Reports 2017",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5311945/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5311945.1/srep42480-f1.jpg",
+  "source": "pmc",
+  "doi": "10.1038/srep42480",
+  "article": "Scientific Reports 2017;7:42480 (optic nerve hypoplasia: fundus and foveal OCT)",
+  "module": "G",
+  "exam": "fondoeil",
+  "topics": [
+   "bonus-G",
+   "p-strabisme"
+  ],
+  "w": 700,
+  "h": 1115,
+  "bytes": 136026,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text, read via WebFetch on 2026-12-16, paraphrased); image not yet viewed: check for overlays, identifiers and readability after download; crop to panels A and E (small disc vs control) is not allowed, keep the full figure",
+  "source_description": "Representative fundus photographs of posterior pole and optical coherence tomography (OCT) images of the fovea in eyes with optic nerve hypoplasia (ONH) and control eyes.(A–D) Fundus photographs in eyes with ONH. Fundus photographs show that the optic disc sizes are small in all four eyes with under 0.30 of the ratio of horizontal disc diameter to the disc-macula distance. A yellowish peripapillary halo also exists in all four eye. (E) fundus photograph of a control right eye. (F–I) OCT images in eyes with ONH. Each image corresponds to fovea in (A–D) respectively. (F) A left eye with a subnormal fovea. The foveal depression is normal but seems to be shallow due to thinning of the ganglion cell complex. Outer segment lengthening is seen (yellow arrow). (G) A right eye with foveal hypoplasia. The foveal depression is incomplete and no outer segment lengthening is apparent. (H) A left eye with foveal hypoplasia. No foveal depression or outer segment lengthening is seen. Outer nuclear layer widening is seen. (I) A left eye with an atypical foveal abnormality. A foveal depression exists but is wide compared with other types (yellow arrow heads). (J) OCT image of a control right eye. T = temporal, N = nasal.",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-302",
+  "file": "imgsrc3/web/IMG3-302.jpg",
+  "title": {
+   "fr": "Albinisme : fond d’œil dépigmenté, reflet fovéolaire absent",
+   "en": "Albinism: hypopigmented fundus, absent foveal reflex"
+  },
+  "caption": {
+   "fr": "Rétinographies de l’œil droit (a) et gauche (b) d’une enfant de 8 ans atteinte d’albinisme : reflet fovéolaire très diminué aux deux yeux (hypoplasie fovéolaire), cause classique de nystagmus du nourrisson (légende de l’article). Fond d’œil seulement.",
+   "en": "Fundus photographs of the right (a) and left (b) eye of an 8-year-old girl with albinism: markedly reduced foveal reflex in both eyes (foveal hypoplasia), a classic cause of infantile nystagmus (article legend). Fundus only."
+  },
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "author": "Kavalaraki A, Paraskevopoulos K, Kavalaraki M, et al. — Cureus 2023;15(9):e44558",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10544804/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10544804.1/cureus-0015-00000044558-i01.jpg",
+  "source": "pmc",
+  "doi": "10.7759/cureus.44558",
+  "article": "Foveal Hypoplasia in a Child With Tyrosinase-Positive Albinism",
+  "module": "G",
+  "exam": "fondoeil",
+  "topics": [
+   "bonus-G"
+  ],
+  "w": 750,
+  "h": 371,
+  "bytes": 31511,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text, read via WebFetch on 2026-12-16, paraphrased); image not yet viewed: check for overlays, identifiers and readability after download",
+  "source_description": "Fundus photography of the OD (a) and OS (b)Reduction of the circumfoveal light reflex is notable in both eyes. There is no disturbance of macular pigmentation and the choroidal vessels are not visible.OD: Oculus dexter, OS: Oculus sinister",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML",
+  "licence_note": "expected CC BY 4.0, source says CC BY 3.0"
+ },
+ {
+  "id": "IMG3-303",
+  "file": "imgsrc3/web/IMG3-303.jpg",
+  "title": {
+   "fr": "Toxocarose oculaire : granulome et membrane près de la papille",
+   "en": "Ocular toxocariasis: granuloma and membrane near the disc"
+  },
+  "caption": {
+   "fr": "Rétinographies grand champ d’un homme de 34 ans avant et après chirurgie : opacités du vitré, granulome et membrane près de la papille, lésion annulaire temporale supérieure (légende de l’article). Diagnostic différentiel de la leucocorie ; patient adulte.",
+   "en": "Wide-field fundus photographs of a 34-year-old man before and after surgery: vitreous opacity, a granuloma and membrane near the disc, an annular superotemporal lesion (article legend). Differential diagnosis of leukocoria; adult patient."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Lin S, Han X, Dai R, et al. — BMC Ophthalmol 2022 (volume and article number filled at build)",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9773548/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9773548.1/12886_2022_2687_Fig1_HTML.jpg",
+  "source": "pmc",
+  "doi": "10.1186/s12886-022-02687-2",
+  "article": "Recurrent vitreous opacity caused by intraocular Toxocara larva: a case report and literature review",
+  "module": "G",
+  "exam": "fondoeil",
+  "topics": [
+   "p-leucocorie"
+  ],
+  "w": 708,
+  "h": 426,
+  "bytes": 28417,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text, read via WebFetch on 2026-12-16, paraphrased); image not yet viewed: check for overlays, identifiers and readability after download; four time-point panels: use only if the granuloma is legible at the displayed size",
+  "source_description": "The fundus photography taken before and after operations. A Before the first operation, ultra-wide-field fundus photography shows vitreous inflammatory opacity, retinal granuloma and proliferative membrane in the nasal side of optic disc, and epiretinal annular yellowish lesion in the superior temporal retina. B One week after the first operation, the photography shows a small ring like membrane in the superior temporal retina. C Three weeks after the first operation, the image shows relapse of vitreous opacity and enlarged membrane in the superior temporal retina three weeks after the first operation. D One month after the second operation, vitreous opacity disappeared, and the retina was stable",
+  "credit": "",
+  "licence_evidence": "licence URL in article XML"
+ },
+ {
+  "id": "IMG3-304",
+  "file": "imgsrc3/web/IMG3-304.jpg",
+  "title": {
+   "fr": "Traumatisme crânien non accidentel : hémorragies rétiniennes jusqu’en périphérie",
+   "en": "Abusive head trauma: retinal haemorrhages out to the periphery"
+  },
+  "caption": {
+   "fr": "Rétinographie grand champ de l’œil gauche d’un nourrisson de 2 mois : pôle postérieur (A), puis moyenne et extrême périphérie avec hémorragies (B) (légende de l’article). Fond d’œil seulement, aucun visage ni corps d’enfant.",
+   "en": "Wide-field fundus photograph of the left eye of a 2-month-old: posterior pole (A), then mid and far periphery with haemorrhages (B) (article legend). Fundus only, no face or body of a child."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Azuma N, Yoshida T, Yokoi T, et al. — Sci Rep 2024 (volume and article number filled at build)",
+  "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10912762/",
+  "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10912762.1/41598_2024_54664_Fig1_HTML.jpg",
+  "source": "pmc",
+  "doi": "10.1038/s41598-024-54664-y",
+  "article": "Retinal hemorrhages and damages from tractional forces associated with infantile abusive head trauma evaluated by wide-field fundus photography",
+  "module": "G",
+  "exam": "fondoeil",
+  "topics": [
+   "bonus-G"
+  ],
+  "w": 660,
+  "h": 272,
+  "bytes": 24030,
+  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "share_alike": false,
+  "caption_basis": "figure legend (PMC full text, read via WebFetch on 2026-12-16, paraphrased); image not yet viewed: check for overlays, identifiers and readability after download; sensitive topic: confirm that no identifier, date or name is burned into the image",
+  "source_description": "Fundus areas in fundus photographs taken by a wide-field fundus camera. Case 16 (Table S1) is that of the left eye of a 2-month-old infant. Fundus photographs were taken by a wide-field fundus camera. (A) The area shows largely the posterior pole (PP) (blue dotted line). (B) The midperiphery (MP) and far periphery (FP) of mostly one fundus quadrant. The blue dotted line indicates the border of the PP and MP; the orange dotted line, the border of the MP and FP; the arrow, an ampulla of the vortex vein; blue arrowheads, retinal hemorrhage spots on/near the branches of the vein; yellow arrowheads, retinal hemorrhagic spots on/near the branches of the artery.",
   "credit": "",
   "licence_evidence": "licence URL in article XML"
  }

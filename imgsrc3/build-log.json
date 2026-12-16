@@ -1,6 +1,6 @@
 {
- "built": "2026-12-13T11:29:13Z",
- "ok": 91,
+ "built": "2026-12-16T23:37:24Z",
+ "ok": 97,
  "skipped": 0,
  "log": [
   {
@@ -457,6 +457,36 @@
    "id": "IMG3-138",
    "status": "ok",
    "msg": "CC BY 4.0 750x673 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC12638460.1/cureus-0017-00000095196-i02.jpg"
+  },
+  {
+   "id": "IMG3-200",
+   "status": "ok",
+   "msg": "CC BY 3.0 750x563 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC8604430.1/cureus-0013-00000018945-i02.jpg"
+  },
+  {
+   "id": "IMG3-204",
+   "status": "ok",
+   "msg": "CC BY 4.0 644x915 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC1388047.1/pmed.0030041.g004.jpg"
+  },
+  {
+   "id": "IMG3-301",
+   "status": "ok",
+   "msg": "CC BY 4.0 700x1115 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC5311945.1/srep42480-f1.jpg"
+  },
+  {
+   "id": "IMG3-302",
+   "status": "ok",
+   "msg": "CC BY 3.0 750x371 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC10544804.1/cureus-0015-00000044558-i01.jpg"
+  },
+  {
+   "id": "IMG3-303",
+   "status": "ok",
+   "msg": "CC BY 4.0 708x426 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC9773548.1/12886_2022_2687_Fig1_HTML.jpg"
+  },
+  {
+   "id": "IMG3-304",
+   "status": "ok",
+   "msg": "CC BY 4.0 660x272 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC10912762.1/41598_2024_54664_Fig1_HTML.jpg"
   }
  ]
 }
