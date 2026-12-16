@@ -74,10 +74,10 @@ var ORDER = {
   'B': ['c-secheresse', 'c-surface', 'c-erosion', 'c-bacterienne', 'c-atypiques', 'c-herpes', 'c-peripherie', 'c-pterygion', 'c-depots', 'c-keratocone', 'c-dystrophies', 'c-fuchs', 'c-greffe', 'c-brulure'],
   'C': ['g-gpao', 'g-hto', 'g-gpn', 'g-papille', 'g-fermeture', 'g-crise', 'g-pxf', 'g-pigmentaire', 'g-neovasculaire', 'g-secondaires', 'g-cristallin', 'g-dev', 'g-postop'],
   'D': ['r-dpv', 'r-decollement', 'r-oacr', 'r-ovr', 'r-diabete', 'r-hta', 'r-dmla', 'r-endophtalmie'],
-  'E': ['u-oeil-rouge', 'u-vision-brutale', 'u-globe-ouvert', 'u-hyphema', 'u-hematome-retrobulbaire', 'u-fracture-orbite'],
-  'F': ['n-oedeme-papillaire', 'n-noia', 'n-nevrite', 'n-paralysies', 'n-horner', 'n-champ-visuel'],
-  'G': ['p-leucocorie', 'p-strabisme', 'p-amblyopie', 'p-rop', 'p-conjonctivite-nn', 'p-larmoiement-bebe'],
-  'H': ['o-cellulite', 'o-chalazion', 'o-ptosis', 'o-tumeurs-paupiere', 'o-orbitopathie-thyroidienne']
+  'E': ['u-oeil-rouge', 'u-vision-brutale', 'u-globe-ouvert', 'u-hyphema', 'u-hematome-retrobulbaire', 'u-fracture-orbite', 'u-corps-etranger'],
+  'F': ['n-oedeme-papillaire', 'n-noia', 'n-nevrite', 'n-paralysies', 'n-horner', 'n-champ-visuel', 'n-amaurose'],
+  'G': ['p-leucocorie', 'p-strabisme', 'p-amblyopie', 'p-rop', 'p-conjonctivite-nn', 'p-larmoiement-bebe', 'p-cataracte-congenitale'],
+  'H': ['o-cellulite', 'o-chalazion', 'o-ptosis', 'o-tumeurs-paupiere', 'o-orbitopathie-thyroidienne', 'o-larmoiement', 'o-malpositions', 'o-paralysie-faciale']
 };
 var Mods = {
   live: function (m) { return LIVE_MODULES.indexOf(m) >= 0; },

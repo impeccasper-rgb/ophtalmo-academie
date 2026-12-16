@@ -45,6 +45,7 @@ var Mech = (function () {
   function cross(x, y, s) { s = s || 6; return flP('M' + (x - s) + ',' + (y - s) + ' L' + (x + s) + ',' + (y + s) + ' M' + (x + s) + ',' + (y - s) + ' L' + (x - s) + ',' + (y + s), 3); }
   function mir(inner) { return '<g transform="translate(360,0) scale(-1,1)">' + inner + '</g>'; }
   function svg(inner, label) { return '<svg viewBox="0 0 360 200" role="img" aria-label="' + esc(label) + '" focusable="false">' + inner + '</svg>'; }
+  if (typeof FS !== 'undefined') { P = FS.P; O = FS.O; E = FS.E; R = FS.R; Ln = FS.Ln; T = FS.T; Tb = FS.Tb; head = FS.head; Ar = FS.Ar; arL = FS.arL; flP = FS.flP; flO = FS.flO; svg = FS.svg; } // figure style « Pictogramme » (src/fig-style.js)
   function gauge(lvl, hl, x, y) { // IOP bar gauge (0..1), top-left by default
     x = x == null ? 10 : x; y = y == null ? 10 : y; var h = 60, f = Math.max(4, lvl * h);
     return '<g class="mech-gauge">' + R(x, y, 14, h, SURF, I3, 1.2, 3) + R(x + 2, y + h - f + 2, 10, f - 4 < 2 ? 2 : f - 4, hl ? FL : C, hl ? EDGE : null, 1.2, 2) +
@@ -734,7 +735,7 @@ var Mech = (function () {
     var n = m.steps.length, sub = (opts && opts.sub) || [];
     return '<figure class="fig mech" data-mech="' + esc(id) + '" data-i="0" style="margin:0">' +
       '<div class="mech-stage" role="button" tabindex="0" data-mech-next aria-label="' + esc(fx0('Mécanisme dessiné, étape {i} sur {n}. Touche pour avancer.').replace('{i}', 1).replace('{n}', n)) + '">' +
-      m.steps.map(function (s, i) { return '<div class="mech-s" data-s="' + i + '"' + (i ? ' hidden' : '') + '>' + s.svg + '</div>'; }).join('') + '</div>' +
+      m.steps.map(function (s, i) { return '<div class="mech-s' + (i ? '' : ' mech-in') + '" data-s="' + i + '"' + (i ? ' hidden' : '') + '>' + s.svg + '</div>'; }).join('') + '</div>' +
       '<figcaption class="mech-cap"><p class="mech-lab" aria-live="polite"><span class="mech-n">1/' + n + '</span> <span data-mech-lab>' + esc(fx0(m.steps[0].label)) + '</span></p>' +
       (sub.length ? m.steps.map(function (_, i) { return sub[i] ? '<p class="mech-sub small" data-sub="' + i + '"' + (i ? ' hidden' : '') + '>' + sub[i] + '</p>' : ''; }).join('') : '') +
       '<div class="mech-row"><ol class="mech-dots" aria-hidden="true">' + m.steps.map(function (_, i) { return '<li' + (i ? '' : ' class="on"') + '></li>'; }).join('') + '</ol>' +

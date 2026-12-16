@@ -128,5 +128,26 @@ Object.assign(G.OPH.hy, {
       { s: "Bébé de 4 mois : larmoiement de l’œil droit depuis la naissance, cils collés le matin, œil blanc.", u: "routine", why: "Obstruction du canal : massage, nettoyage ; sondage vers 12 mois si elle persiste." }
     ],
     cues: ["Œil blanc, cils collés, larmes qui débordent", "Reflux de mucus quand on appuie sur le sac"]
+  },
+  "p-cataracte-congenitale": {
+    essentials: [
+      "Reflet rouge **absent ou terne** chez le nourrisson : ophtalmologiste **dans les 24 h**.",
+      "Dense d’un œil : chirurgie vers **4 à 6 semaines** ; des deux yeux, vers 6 à 8.",
+      "Deux yeux sans histoire familiale : bilan **TORCH** et **galactosémie**.",
+      "Après la chirurgie : **lentille**, **cache** et **PIO à vie**."
+    ],
+    cloze: [
+      "Le test de [[Bruckner|Brückner]] compare les deux reflets rouges à environ 1 m.",
+      "Une cataracte dense d’un œil s’opère vers [[4 à 6|4-6]] semaines de vie.",
+      "Sans implant, l’œil opéré est [[aphaque]] : lentille cornéenne ou lunettes.",
+      "Environ 1 enfant opéré sur 5 développe un [[glaucome]].",
+      "Cataracte des deux yeux non opérée tôt : apparition d’un [[nystagmus]]."
+    ],
+    triage: [
+      { s: "Bébé de 3 semaines : reflet rouge absent à droite au dépistage, normal à gauche.", u: "urgent", why: "Cataracte dense possible : appel direct en ophtalmologie, examen au plus tard dans les 72 h." },
+      { s: "Bébé de 4 mois : nystagmus apparu, ne fixe pas, pupilles grises aux deux yeux.", u: "urgent", why: "Privation des deux yeux déjà installée : ophtalmologiste sans délai." },
+      { s: "Enfant de 6 ans opéré d’une cataracte à 2 mois, porte sa lentille, vision stable.", u: "routine", why: "Suivi régulier : PIO, amblyopie, réfraction, à vie." }
+    ],
+    cues: ["Reflet rouge absent à la naissance", "Pupille grise, nystagmus chez un nourrisson"]
   }
 });

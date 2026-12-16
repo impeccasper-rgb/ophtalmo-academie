@@ -325,6 +325,16 @@ select, input[type="date"], input[type="number"], input[type="text"] { font: inh
 .fig .fig-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line-2); background: var(--paper); }
 .fig.dark-bg { background: #0a1022; }
 .schema-badge { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--ink-3); }
+/* figure style « Pictogramme » (src/fig-style.js): solid shapes, one accent, numbered legend */
+:root { --fg-rust: #a5521f; --fg-lash: #3a3346; --fg-skin: #e7a983; --fg-muscle: #d9655c; --fg-pink: #f08a86; --fg-fat: #f0c95a; --fg-cornea: #9cbcf5; --fg-iris: #3f55f0; --fg-inflam: #ff6a4d; --fg-bg: var(--surface); --fg-solid: #e9e3d2; --fg-mid: #d3d8ef; --fg-wash: #e4e7fb; --fg-mute: #9aa1c9; --fg-line: #1b2160; --fg-dark: #10153a; --fg-acc: #9fd000; --fg-num: #10153a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fg-rust: #c9703a; --fg-lash: #d9d1bf; --fg-skin: #f0b58f; --fg-muscle: #e8746a; --fg-pink: #ff9a94; --fg-fat: #f4d27a; --fg-cornea: #a9c8ff; --fg-iris: #4d63ff; --fg-inflam: #ff7a59; --fg-solid: #f3ecdc; --fg-mid: #2b3270; --fg-wash: #222a68; --fg-mute: #6f78b4; --fg-line: #f3ecdc; --fg-dark: #0b1033; --fg-acc: var(--fluo); --fg-num: #0b1033; } }
+:root[data-theme="dark"] { --fg-rust: #c9703a; --fg-lash: #d9d1bf; --fg-skin: #f0b58f; --fg-muscle: #e8746a; --fg-pink: #ff9a94; --fg-fat: #f4d27a; --fg-cornea: #a9c8ff; --fg-iris: #4d63ff; --fg-inflam: #ff7a59; --fg-solid: #f3ecdc; --fg-mid: #2b3270; --fg-wash: #222a68; --fg-mute: #6f78b4; --fg-line: #f3ecdc; --fg-dark: #0b1033; --fg-acc: var(--fluo); --fg-num: #0b1033; }
+.fs-tok { font-family: var(--font-display); font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; fill: var(--fg-line); paint-order: stroke; stroke: var(--fg-bg); stroke-width: 3px; stroke-linejoin: round; }
+.fs-q { font-family: var(--font-display); font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; fill: var(--fg-line); }
+.fs-note { font-family: var(--font-display); font-size: 10px; font-weight: 700; fill: var(--fg-line); }
+.fs-bdg text, .fs-leg-n { font-family: var(--font-display); font-size: 10px; font-weight: 800; fill: var(--fg-num); }
+.fs-leg-n { font-size: 8.5px; }
+.fs-leg-t { font-family: var(--font-display); font-size: 9px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; fill: var(--fg-line); }
 .lbl { font-family: var(--font-body); fill: var(--t-label); font-size: 13px; }
 .lbl-sm { font-family: var(--font-body); fill: var(--t-label); font-size: 11px; }
 .lbl-b { font-weight: 700; }
@@ -658,6 +668,15 @@ body { font-size: 1rem; }
 .mod-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 .mod-card { display: grid; grid-template-rows: 150px auto; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); text-decoration: none; color: var(--ink); }
 .mod-card:hover { border-color: var(--cobalt); }
+.mod-card .mod-img { transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .9s; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { html:not(.no-motion) .mod-card:hover .mod-img { transform: scale(1.07); filter: saturate(1.12); } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.no-motion) .mod-grid > .mod-card { animation: fs-up .5s ease-out backwards; }
+  html:not(.no-motion) .mod-grid > .mod-card:nth-child(2) { animation-delay: .05s; } html:not(.no-motion) .mod-grid > .mod-card:nth-child(3) { animation-delay: .1s; }
+  html:not(.no-motion) .mod-grid > .mod-card:nth-child(4) { animation-delay: .15s; } html:not(.no-motion) .mod-grid > .mod-card:nth-child(5) { animation-delay: .2s; }
+  html:not(.no-motion) .mod-grid > .mod-card:nth-child(6) { animation-delay: .25s; } html:not(.no-motion) .mod-grid > .mod-card:nth-child(7) { animation-delay: .3s; }
+  html:not(.no-motion) .mod-grid > .mod-card:nth-child(8) { animation-delay: .35s; }
+}
 .mod-img { background-size: cover; background-position: center; background-color: #000; }
 .mod-t { font-family: var(--font-display); font-size: var(--fs-lg); }
 
@@ -981,6 +1000,7 @@ a { text-underline-offset: .18em; }
 .mech-stage { cursor: pointer; padding: 6px 6px 0; -webkit-tap-highlight-color: transparent; border-radius: var(--radius) var(--radius) 0 0; }
 .mech-stage:focus-visible { outline: 3px solid var(--cobalt); outline-offset: -3px; }
 .mech-stage svg { display: block; width: 100%; max-width: 520px; max-height: 230px; margin: 0 auto; height: auto; }
+.mech-stage svg.fs { max-width: 560px; max-height: 340px; }
 .mech-cap { padding: 6px 12px 10px; border-top: 1px solid var(--line-2); display: grid; gap: 6px; }
 .mech-lab { margin: 0; font-size: var(--fs-sm); line-height: 1.35; color: var(--ink); font-weight: 600; min-height: 2.7em; }
 .mech-n { font-family: var(--font-mono, monospace); font-size: var(--fs-xs); color: var(--cobalt-ink); font-weight: 700; margin-right: 2px; }
@@ -992,4 +1012,17 @@ a { text-underline-offset: .18em; }
 .mech-dots li.on { background: var(--cobalt); border-color: var(--cobalt); border-radius: 2px; transform: rotate(45deg); }
 @media (prefers-reduced-motion: no-preference) { html:not(.no-motion) .mech-s.mech-in { animation: mech-in .32s ease-out; } }
 @keyframes mech-in { from { opacity: .25; } to { opacity: 1; } }
+/* motion for the « Pictogramme » figures: on each step the decisive element draws in or grows, then the numbers pop and the legend follows */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.no-motion) .mech-in svg.fs path.fs-acc { stroke-dasharray: 1; animation: fs-draw .7s cubic-bezier(.3,.7,.2,1) .12s both; }
+  html:not(.no-motion) .mech-in svg.fs circle.fs-acc, html:not(.no-motion) .mech-in svg.fs ellipse.fs-acc { transform-box: fill-box; transform-origin: center; animation: fs-grow .5s cubic-bezier(.2,.9,.25,1.25) .1s both; }
+  html:not(.no-motion) .mech-in svg.fs .fs-accf { transform-box: fill-box; transform-origin: center; animation: fs-grow .55s cubic-bezier(.2,.9,.25,1.25) .08s both; }
+  html:not(.no-motion) .mech-in svg.fs .fs-bdg { transform-box: fill-box; transform-origin: center; animation: fs-pop .38s cubic-bezier(.2,.9,.3,1.4) both; animation-delay: calc(.45s + var(--i, 0) * .09s); }
+  html:not(.no-motion) .mech-in svg.fs .fs-leg { animation: fs-up .4s ease-out both; animation-delay: calc(.55s + var(--i, 0) * .07s); }
+  html:not(.no-motion) .fig-body svg.fs .fs-accf { transform-box: fill-box; transform-origin: center; animation: fs-grow .6s cubic-bezier(.2,.9,.25,1.25) .15s both; }
+}
+@keyframes fs-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fs-grow { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
+@keyframes fs-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+@keyframes fs-up { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 .mech-fo { font: 600 10.5px/1.2 var(--font-body); color: var(--ink); } .mech-pre { margin-bottom: 10px; }

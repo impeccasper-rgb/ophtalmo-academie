@@ -59,7 +59,7 @@ with open(os.path.join(DATA, 'catalog.js'), 'w', encoding='utf-8') as f:
 
 data_order = ['catalog', 'module-a', 'capsules', 'fiches-cornee', 'fiches-cornee-2', 'fiches-glaucome', 'fiches-retine', 'quiz-a', 'quiz-b', 'quiz-c', 'quiz-c2', 'quiz-d', 'quiz-photos', 'cases', 'photos', 'images',
               'ext-a5-a', 'ext-a5-b', 'ext-cornee-a', 'ext-cornee-b', 'ext-glaucome-a', 'ext-glaucome-b', 'ext-photos', 'ext-retine', 'ext-links', 'hy-module-a', 'hy-cornee', 'hy-glaucome', 'hy-retine', 'investigations', 'inv-media', 'cases-images', 'cases-open', 'voir-hotspots']
-src_order = ['core', 'i18n', 'figures-a', 'figures-b', 'sims', 'quiz', 'learn', 'investigations', 'motion', 'tree', 'figures-mech', 'figures-retine', 'privacy', 'views']
+src_order = ['core', 'i18n', 'fig-style', 'figures-a', 'figures-b', 'sims', 'quiz', 'learn', 'investigations', 'motion', 'tree', 'figures-mech', 'figures-retine', 'privacy', 'views']
 
 # Clinical modules after B–D (E–H…, docs/nuit/BRIEF-NUIT.md): file names derived from MODS / CLIN in src/core.js, the single source of truth.
 # Agents create these files during the night: an absent file is skipped silently. tools/build_web.py reads the same block.

@@ -13,7 +13,7 @@
   function P(v) { return v == null ? '' : typeof v === 'string' ? v : (v[lang()] || v.fr); }
   function T2(fr, en) { return { fr: fr, en: en }; }
   function E(s) { return U.esc(s); }
-  var META = { id: 'reflet', route: 'sim-reflet', module: 'G', fiches: ['p-leucocorie', 'p-amblyopie'], minutes: 3, order: 22,
+  var META = { id: 'reflet', route: 'sim-reflet', module: 'G', fiches: ['p-leucocorie', 'p-amblyopie', 'p-cataracte-congenitale'], minutes: 3, order: 22,
     title: T2('Reflet rouge (Bruckner)', 'Red reflex (Bruckner)'), blurb: T2('Éteins, recule à 1 m, compare les deux reflets : normal, asymétrique, absent ou blanc ?', 'Dim the room, step back to 1 m, compare both reflexes: normal, unequal, absent or white?') };
   var IDS = ['normal', 'leucocorie-od', 'leucocorie-og', 'asymetrique-od', 'asymetrique-og', 'absent-od', 'absent-og'];
   var WTS = { normal: 2.2, 'leucocorie-od': 1, 'leucocorie-og': 1, 'asymetrique-od': 1, 'asymetrique-og': 1, 'absent-od': 1, 'absent-og': 1 };

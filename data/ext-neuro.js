@@ -22,11 +22,12 @@ G.OPH.photos = G.OPH.photos || {};
         "Bilatéral : pression intracrânienne élevée jusqu’à preuve du contraire.",
         "Couleurs non naturelles : imagerie grand champ à balayage laser."
       ] },
-    { id: "OPH-223", license: "CC BY-NC-ND 3.0", caption: "Drusen papillaires : pseudo-œdème des deux yeux",
-      look: "Suis les flèches, puis vérifie si les vaisseaux restent nets sur la papille.",
+    { id: "IMG3-113", license: "CC BY 2.5", caption: "Drusen papillaires superficiels : faux œdème papillaire",
+      look: "Regarde le bas de la papille (flèches), puis les vaisseaux qui en sortent.",
       reveal: [
-        "Corps jaunes brillants au bord des papilles (flèches) : drusen.",
-        "Vaisseaux nets sur la papille, aucune hémorragie : pas de vrai œdème ; l’échographie B confirme les drusen calcifiés."
+        "Dépôts ronds, jaunâtres, à bords nets dans la partie inférieure de la papille : drusen.",
+        "Les vaisseaux restent nets sur la papille et il n’y a pas d’hémorragie : pas de vrai œdème.",
+        "L’échographie B ou l’autofluorescence confirme les drusen ; sans eux, deux papilles gonflées font chercher une HTIC le jour même."
       ] }
   ],
 
@@ -38,12 +39,12 @@ G.OPH.photos = G.OPH.photos || {};
         "Hémorragies en flammèches au bord des papilles.",
         "Les deux yeux atteints : c’est ce que les corticostéroïdes donnés le jour même visent à éviter."
       ] },
-    { id: "OPH-221", license: "CC BY-NC-ND 3.0", caption: "NOIA non artéritique : papille gonflée (œil gauche)",
-      look: "Examine les bords de la papille, à droite de l’image, et les vaisseaux qui la croisent.",
+    { id: "IMG3-115", license: "CC BY 3.0", caption: "NOIA non artéritique des deux yeux : papilles gonflées, hémorragies en flammèche",
+      look: "Regarde la couleur des papilles, puis ce qui les entoure.",
       reveal: [
-        "Bords de la papille flous, d’aspect gonflé, sans pâleur crayeuse.",
-        "Cliché un peu voilé dans l’ensemble : juge l’œdème sur les bords de la papille, pas sur la netteté globale.",
-        "Macula normale : la perte de vision vient du nerf, pas de la rétine."
+        "Papilles gonflées, plutôt hyperhémiées que pâles, avec des hémorragies en flammèche au bord : NOIA non artéritique.",
+        "Panneau b : petits nodules cotonneux autour de la papille.",
+        "Comparer à la papille pâle et crayeuse de l’artérite : dès 50 ans, VS et CRP le jour même dans les deux cas."
       ] }
   ],
 
@@ -56,5 +57,15 @@ G.OPH.photos = G.OPH.photos || {};
         "Tout III récent : angio-TDM le jour même, immédiatement si pupille atteinte ou céphalée."
       ] }
   ]
+,
 
+  "n-nevrite": [
+    { id: "IMG3-120", license: "CC BY 2.5", caption: "Après une névrite optique droite : papille droite pâle (A), papille gauche normale (B)",
+      look: "Compare la couleur des deux papilles.",
+      reveal: [
+        "Papille droite (A) pâle, surtout du côté temporal : perte de fibres après la névrite.",
+        "Papille gauche (B) rose orangé, normale.",
+        "Au stade aigu, la papille est souvent normale : c’est le DPAR et le rouge délavé qui font le diagnostic."
+      ] }
+  ]
 });

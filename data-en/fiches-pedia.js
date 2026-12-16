@@ -66,7 +66,7 @@ Object.assign(G.OPH_EN.fiches, {
   ]
  },
  ddx: [
-  { dx: "Congenital cataract", clue: "Opaque lens, absent or spotted reflex; surgery in the first weeks to prevent amblyopia." },
+  { dx: "Congenital cataract", clue: "Opaque lens, absent or spotted reflex; a dense cataract is operated at about 4 to 8 weeks (Congenital cataract topic)." },
   { dx: "Coats disease", clue: "A boy, one eye: dilated retinal vessels and yellow exudates, no calcification." },
   { dx: "Advanced retinopathy of prematurity", clue: "Former very preterm infant: retina pulled or detached behind the lens." },
   { dx: "Ocular toxocariasis", clue: "Older child, contact with puppies: white granuloma, traction, inflammation." },
@@ -115,7 +115,7 @@ Object.assign(G.OPH_EN.fiches, {
    "**Flash photo** dismissed because your exam is normal: the tumour only whitens the pupil at certain angles.",
    "**Strabismus** referred without checking the red reflex: it is the second way retinoblastoma presents."
   ],
-  qc: ["Optometrist covered by the RAMQ under 18: a dilated exam is possible the same day.", "Treatment in a tertiary paediatric centre with ocular oncology."]
+  qc: ["Leukocoria: phone ophthalmology directly, no detour through a letter or another appointment.", "Treatment in a tertiary paediatric centre with ocular oncology."]
  }
 }
 });
@@ -350,7 +350,7 @@ Object.assign(G.OPH_EN.fiches, {
    { label: "Less gain with age", detail: "The later the treatment, the less it recovers; an amblyopic adult loses a lot if the good eye is injured.", kind: "complication" }
   ],
   levers: [
-   { at: 0, label: "Remove the deprivation", detail: "Dense congenital cataract or complete ptosis: surgery in the first weeks of life." },
+   { at: 0, label: "Remove the deprivation", detail: "Dense congenital cataract: surgery at about 4 to 6 weeks (one eye) or 6 to 8 weeks (both eyes); complete ptosis: early surgery." },
    { at: 1, label: "Glasses first", detail: "Worn full-time, they bring 2 or more lines to about 3 children in 4 with anisometropic amblyopia." },
    { at: 2, label: "Patching or atropine", detail: "On the good eye: patch 2 h a day for moderate amblyopia, or atropine 1%; the amblyopic eye has to work." }
   ]
@@ -400,7 +400,7 @@ Object.assign(G.OPH_EN.fiches, {
   ],
   phases: [
    { phase: "medical", items: ["Full-time glasses, then reassessment after a few months", "Patch on the good eye 2 h a day (6 h if severe) or atropine 1% in the good eye"] },
-   { phase: "chirurgie", items: ["Dense congenital cataract or complete ptosis: surgery in the first weeks; strabismus: surgery as the ophthalmologist decides"] },
+   { phase: "chirurgie", items: ["Dense congenital cataract: at about 4 to 6 weeks (one eye) or 6 to 8 weeks (both eyes); complete ptosis: early surgery; strabismus: as the ophthalmologist decides"] },
    { phase: "suivi", items: ["Visits every 6 to 12 weeks during treatment; taper gradually, as recurrence is common", "Deep amblyopia: polycarbonate protective glasses for the good eye"] }
   ],
   local: "In Quebec, an optometrist’s exam is covered by the RAMQ under 18, and the RAMQ reimburses up to $300 of glasses per 24-month period. Atropine 1% drops require a prescription."
@@ -413,7 +413,7 @@ Object.assign(G.OPH_EN.fiches, {
  pearls: [
   { q: "A 4-year-old girl: 6/18 on the left, left eye normal on exam. Why start with glasses?", a: "If anisometropia is the cause, a sharp image often restarts vision: about 3 children in 4 gain at least 2 lines with glasses alone. Patching comes next if vision plateaus." },
   { q: "Up to what age can amblyopia be treated?", a: "The gain is greatest before age 7. Between 7 and 12, adding patching or atropine to glasses still improves about half of children (versus 1 in 4 with glasses alone); in adolescence, mainly if the amblyopia was never treated." },
-  { q: "Why is a dense congenital cataract an emergency, but not anisometropia?", a: "No sharp image reaches the retina: deprivation amblyopia is the deepest and fastest. A dense cataract is operated in the first weeks of life; anisometropia is corrected with glasses, without urgency." }
+  { q: "Why is a dense congenital cataract an emergency, but not anisometropia?", a: "No sharp image reaches the retina: deprivation amblyopia is the deepest and fastest. A dense cataract is operated at about 4 to 6 weeks (one eye) or 6 to 8 weeks (both eyes); anisometropia is corrected with glasses, without urgency." }
  ],
  mnemonic: { title: "Three causes: “deviated, blurred, blocked”", text: "**Deviated** (strabismus), **blurred** (anisometropia), **blocked** (deprivation, the most urgent)." },
  treatment: {
@@ -908,10 +908,239 @@ Object.assign(G.OPH_EN.quiz, {
  }
 });
 
+/* ===== G7 · Congenital cataract (16 Dec 2026) ===== */
+Object.assign(G.OPH_EN.fiches, {
+"p-cataracte-congenitale": {
+ title: "Congenital cataract",
+ oneLiner: "Absent or dull red reflex in an infant: cataract until proven otherwise; a dense cataract is operated at about 4 to 8 weeks.",
+ definition: "The lens is opaque from birth and deprives the retina of a sharp image. When dense, the cataract causes the deepest amblyopia: it is operated in the first weeks.",
+ compare: {
+  title: "The red reflex, at 1 m in dim light",
+  normal: { caption: "Two equal red reflexes" },
+  patho: { caption: "Abnormal reflex on the right", reveal: ["Right pupil without a red reflex: something blocks the light between the cornea and the retina.", "In an infant, a dense cataract makes the pupil dull, grey or white.", "Absent, dull or white reflex: ophthalmologist within 24 h, by direct phone call."] }
+ },
+ anatomy: { text: "The lens, a clear lens behind the iris, focuses the image on the retina. During the first two months, the visual cortex needs a sharp image to wire itself: this is the most sensitive period. A dense central opacity that hides the fundus deprives the retina of any sharp image." },
+ causal: {
+  title: "From an opaque lens to amblyopia",
+  steps: [
+   { label: "Opaque lens", detail: "Inherited, infection during pregnancy (rubella, toxoplasmosis), galactosaemia, a genetic syndrome, or no cause found.", kind: "cause" },
+   { label: "Image blocked", detail: "A dense central opacity stops any sharp image from reaching the retina.", kind: "mecanisme" },
+   { label: "Absent or dull red reflex", detail: "On the Brückner test: absent, spotted, grey or white reflex; unequal if only one eye is affected.", kind: "signe" },
+   { label: "Deprivation amblyopia", detail: "The visual cortex does not wire itself for this eye: the deepest and fastest amblyopia.", kind: "lesion" },
+   { label: "Nystagmus, strabismus", detail: "Dense bilateral cataract not operated early: nystagmus; one eye: strabismus. Vision stays low.", kind: "complication" }
+  ],
+  levers: [
+   { at: 2, label: "Red reflex at every visit", detail: "From birth, then at every well-baby visit: an absent, dull or unequal reflex is referred." },
+   { at: 1, label: "Surgery within weeks", detail: "Dense cataract in one eye at about 4 to 6 weeks; in both eyes at about 6 to 8 weeks, one eye at a time." },
+   { at: 3, label: "Correct, then rehabilitate", detail: "Aphakic contact lens or glasses, then patching of the good eye if only one eye was operated." }
+  ]
+ },
+ risk: [
+  "Parent with childhood cataract",
+  "Infection during pregnancy (rubella, toxoplasmosis, cytomegalovirus, herpes, syphilis)",
+  "Trisomy 21 and other genetic syndromes",
+  "Galactosaemia and other metabolic diseases",
+  "Prematurity"
+ ],
+ presentation: [
+  "Absent, dull or white red reflex on newborn screening",
+  "A grey or white pupil noticed by the parents",
+  "A baby who does not fix on or follow a face by 6 to 8 weeks",
+  "Nystagmus or strabismus that appears"
+ ],
+ exam: {
+  signs: [
+   { sign: "Absent, dull or unequal red reflex (Brückner)", why: "The warning sign: it is referred without waiting for a second visit." },
+   { sign: "Opacity visible in the pupil", why: "White, grey or star-shaped; sometimes visible only against the reflex." },
+   { sign: "No fixing and following", why: "Dense bilateral cataract: the baby does not fix by 6 to 8 weeks." },
+   { sign: "Nystagmus", why: "It means bilateral deprivation is already established: treat without delay." },
+   { sign: "Smaller eye, or a large cloudy cornea", why: "Persistent fetal vasculature (smaller eye); congenital glaucoma (large cloudy cornea)." }
+  ],
+  tests: [
+   { test: "Red reflex (Brückner test)", when: "At birth and at every well-baby visit", read: "Direct ophthalmoscope at about 1 m, dark room: two equal red reflexes = normal." },
+   { test: "Dilated exam by the ophthalmologist", when: "Within 72 h at the latest for an abnormal reflex", read: "Density, size and site of the opacity; fundus, or B-scan ultrasound if it cannot be seen." },
+   { test: "Work-up if both eyes are affected", when: "No family history", read: "TORCH and syphilis serology, urine reducing substances (galactosaemia), calcium, phosphate, glucose; genetics if dysmorphic features." }
+  ]
+ },
+ ddx: [
+  { dx: "Retinoblastoma", clue: "White reflex, white mass on fundoscopy: Leukocoria topic." },
+  { dx: "Persistent fetal vasculature", clue: "One eye, smaller, a white membrane behind the lens from birth." },
+  { dx: "Congenital glaucoma", clue: "Tearing, photophobia, large cloudy cornea: see congenital glaucoma." },
+  { dx: "Advanced retinopathy of prematurity", clue: "Former very preterm baby: retina detached behind the lens." }
+ ],
+ redFlags: [
+  "Absent, dull or white red reflex: ophthalmologist within 24 h, by direct phone call",
+  "Nystagmus in an infant who fixes poorly: bilateral deprivation, same delay",
+  "Bilateral cataract with no family history: infectious and metabolic work-up"
+ ],
+ cat: {
+  vignette: "A 3-week-old: on screening, the right red reflex is absent and the left is normal. Uneventful pregnancy and birth.",
+  algo: [
+   { q: "Absent, dull, white or unequal reflex?", yes: { t: "Ophthalmologist within 24 h, by direct phone call.", urgent: true }, yesGo: 1, no: "Normal: repeat the reflex at every visit." },
+   { q: "Dense opacity, fundus not visible?", yes: "", yesGo: 2, no: "Partial opacity: glasses, patching, close follow-up." },
+   { q: "Only one eye affected?", yes: { t: "Surgery at about 4 to 6 weeks, then contact lens and patching.", urgent: true }, no: "", noGo: 3 },
+   { q: "Family history of cataract?", yes: { t: "Surgery at about 6 to 8 weeks, one eye at a time.", urgent: true }, no: { t: "TORCH and metabolic work-up; surgery at about 6 to 8 weeks.", urgent: true } }
+  ],
+  phases: [
+   { phase: "observation", items: ["Small or peripheral opacity with a visible reflex around it: close follow-up of vision; glasses and patching as needed"] },
+   { phase: "chirurgie", items: ["Dense cataract in one eye: at about 4 to 6 weeks; in both eyes: at about 6 to 8 weeks, a week apart", "Intraocular lens mostly after age 1; before 6 months, more complications (IATS trial)"] },
+   { phase: "suivi", items: ["Aphakic contact lens or glasses from surgery; patching of the good eye if only one eye was operated", "Lifelong IOP checks: about 1 in 5 operated children develops glaucoma", "Amblyopia, strabismus, opacity of the visual axis: follow-up into adulthood"] }
+  ],
+  local: "In Quebec, the red reflex is part of the newborn exam and of well-baby visits. Surgery is done in a tertiary paediatric centre; the RAMQ reimburses glasses under 18, up to $300 per 24-month period."
+ },
+ treatments: [
+  { name: "Cataract surgery", how: "Removal of the lens, with opening of the posterior capsule and anterior vitrectomy, under general anaesthesia.", why: "Dense or central cataract that blocks the image.", pros: "Removes the deprivation during the critical period.", cons: "General anaesthesia; sometimes several operations.", cx: "Glaucoma (about 1 child in 5), opacity of the axis, retinal detachment later." },
+  { name: "Optical correction of aphakia", how: "Aphakic contact lens, or glasses if both eyes are operated; intraocular lens mostly after age 1.", why: "The operated eye without an implant no longer has a lens to focus.", pros: "Sharp image within days; power adjustable with growth.", cons: "A lens to insert every day, frequent losses.", cx: "Contact lens keratitis." },
+  { name: "Amblyopia treatment", how: "Patching of the good eye several hours a day after surgery on one eye.", why: "Deprivation amblyopia that persists after surgery.", pros: "Essential for visual gain.", cons: "Hard adherence, for years.", cx: "Transient drop in the good eye, monitored." }
+ ],
+ pearls: [
+  { q: "Why is a dense cataract urgent in an infant?", a: "During the first two months, the visual cortex must receive a sharp image to wire itself. Operated at about 4 to 6 weeks (one eye) or 6 to 8 weeks (both eyes), vision can develop; later, amblyopia and nystagmus set in." },
+  { q: "Should a 2-month-old baby receive an intraocular lens?", a: "Usually not. In the IATS trial, a lens implanted in the first months did not give better vision than a contact lens, and caused more complications and reoperations. Implants are mostly placed after age 1." },
+  { q: "After surgery, is the child cured?", a: "No. Aphakia must be corrected, amblyopia treated with patching and the IOP checked for life: about 1 operated child in 5 develops glaucoma." }
+ ],
+ treatment: {
+  first: [
+   "**You**: red reflex of both eyes at 1 m, in dim light, at every visit; fixing and following. Abnormal reflex: phone ophthalmology the same day.",
+   "**Ophthalmologist**: dilated exam within 72 h at the latest; surgery in the first weeks, optical correction, patching, IOP follow-up."
+  ],
+  refer: "Refer to ophthalmology: within 24 h, by direct phone call, for an exam within 72 h at the latest; a dense cataract is operated at about 4 to 6 weeks (one eye) or 6 to 8 weeks (both eyes).",
+  pitfall: [
+   "**A “slightly dull” reflex** rechecked at the next visit: lost weeks cannot be made up.",
+   "**Surgery without rehabilitation**: without a contact lens and patching, the operated eye stays amblyopic."
+  ],
+  qc: ["Surgery in a tertiary paediatric centre.", "Glasses reimbursed by the RAMQ under 18, up to $300 per 24 months."]
+ }
+}
+});
+Object.assign(G.OPH_EN.hy, {
+ "p-cataracte-congenitale": {
+  essentials: [
+    "**Absent or dull** red reflex in an infant: ophthalmologist **within 24 h**.",
+    "Dense in one eye: surgery at about **4 to 6 weeks**; both eyes, at about 6 to 8.",
+    "Both eyes with no family history: **TORCH** and **galactosaemia** work-up.",
+    "After surgery: **contact lens**, **patching** and **lifelong IOP** checks."
+  ],
+  cloze: [
+   "The [[Brückner|Bruckner]] test compares the two red reflexes at about 1 m.",
+   "A dense cataract in one eye is operated at about [[4 to 6|4-6]] weeks of life.",
+   "Without an implant, the operated eye is [[aphakic]]: contact lens or glasses.",
+   "About 1 operated child in 5 develops [[glaucoma]].",
+   "Bilateral cataract not operated early: [[nystagmus]] appears."
+  ],
+  triage: [
+   { s: "A 3-week-old: absent red reflex on the right on screening, normal on the left.", u: "urgent", why: "Possible dense cataract: phone ophthalmology directly, exam within 72 h at the latest." },
+   { s: "A 4-month-old: new nystagmus, does not fix, grey pupils in both eyes.", u: "urgent", why: "Bilateral deprivation already established: ophthalmologist without delay." },
+   { s: "A 6-year-old operated on for cataract at 2 months, wears the contact lens, stable vision.", u: "routine", why: "Regular follow-up: IOP, amblyopia, refraction, for life." }
+  ],
+  cues: ["Red reflex absent at birth", "Grey pupil, nystagmus in an infant"]
+ }
+});
+
+/* ===== Quiz G-015 to G-028 (16 Dec 2026) ===== */
+Object.assign(G.OPH_EN.quiz, {
+ "G-015": {
+  stem: "A 3-week-old: on screening, the red reflex is absent on the right and normal on the left. Uneventful pregnancy and birth. What do you do?",
+  options: ["Phone ophthalmology directly, exam within 72 h", "Repeat the reflex test at the 2-month vaccination visit", "Screening cranial ultrasound", "Antibiotic drops and review in 1 week"],
+  explain: "An absent reflex in an infant: a dense cataract or a tumour must be ruled out. Phone ophthalmology within 24 h for an exam within 72 h at the latest; a dense cataract in one eye is operated at about 4 to 6 weeks.",
+  deep: "**What it is:** probably a unilateral congenital cataract; retinoblastoma must also be excluded. **Why fast:** during the first two months the visual cortex wires itself; every lost week worsens deprivation amblyopia. **Next:** surgery, contact lens, patching.",
+  why: ["Correct: direct call, exam within 72 h.", "Waiting 2 months misses the best surgical window.", "The problem is in the eye: the ophthalmologist examines it.", "There is no infection: the absent reflex comes from an opacity."]
+ },
+ "G-016": {
+  stem: "A 5-week-old: dense cataract in both eyes confirmed by the ophthalmologist. No family history, normal general exam. Which work-up is indicated?",
+  options: ["None: a bilateral cataract is always inherited", "Karyotype only", "TORCH and syphilis serology, urine reducing substances", "Brain MRI before surgery"],
+  explain: "Bilateral cataract with no family history: look for congenital infection (TORCH, syphilis) and galactosaemia (urine reducing substances), with calcium, phosphate and glucose; genetics if dysmorphic features.",
+  deep: "**Why:** some causes are treatable or change general care (galactosaemia: galactose-free diet). **One eye only:** a general work-up is rarely useful. **Meanwhile:** surgery does not wait, at about 6 to 8 weeks.",
+  why: ["Many bilateral cataracts have an infectious, metabolic or syndromic cause.", "A karyotype looks for neither infection nor metabolic disease.", "Correct: infectious and metabolic work-up.", "MRI is not a routine test for an isolated cataract."]
+ },
+ "G-017": {
+  stem: "The parents of a 2-month-old operated on for a right cataract ask why no implant was placed, as it was for their grandmother. Which answer is right?",
+  options: ["Intraocular lenses are banned in children in Canada", "Before 6 months, more complications and no better vision", "An implant would prevent later amblyopia treatment by patching", "A growing child’s eye can never receive an implant"],
+  explain: "In the IATS trial, an implant placed in the first months did not give better vision than a contact lens, with more complications and reoperations. Implants are mostly placed after age 1.",
+  deep: "**Why:** the infant eye is small, reacts strongly with inflammation and grows fast; the useful power changes a lot. **What is done:** an aphakic contact lens, or glasses if both eyes are operated, then patching of the good eye. **For life:** monitor the IOP; about 1 child in 5 develops glaucoma.",
+  why: ["It is not banned: implants are often placed after age 1.", "Correct: this is the result of the IATS trial.", "Patching is also done with an implant.", "Older children often receive an implant."]
+ },
+ "G-018": {
+  stem: "A 5-year-old boy: right anisometropic amblyopia, 6/24 at first, 6/15 after 16 weeks of well-worn glasses, then no further gain. What is the next step?",
+  options: ["Stop the glasses, they no longer help", "Laser refractive surgery", "Wait 6 more months with glasses alone", "Patch the left eye 2 h a day, or atropine"],
+  explain: "Once vision has plateaued with glasses, the good eye is penalised: patching 2 h a day for moderate amblyopia, or atropine 1% in the good eye, which works as well.",
+  deep: "**The order:** glasses first, until vision plateaus, then patching or atropine. **Why 2 h:** for moderate amblyopia, 2 h a day works as well as 6 h (PEDIG). **Follow-up:** every 6 to 12 weeks; taper gradually, since recurrence is common.",
+  why: ["Glasses are still needed: without them the image blurs again.", "Refractive surgery has no place here.", "Vision has plateaued: waiting wastes the sensitive period.", "Correct: penalise the good eye, keep the glasses."]
+ },
+ "G-019": {
+  stem: "A 4-year-old girl: 6/18 in the left eye on screening. Straight eyes, nearly equal refraction. On dilated fundoscopy, the left disc is pale. What is the most accurate diagnosis?",
+  options: ["Optic nerve disease to investigate, not amblyopia", "Anisometropic amblyopia, to treat with patching and glasses", "Strabismic amblyopia", "Deprivation amblyopia"],
+  explain: "Amblyopia is a diagnosis of exclusion: the eye must be healthy. A pale disc means optic nerve disease: examination by the ophthalmologist and imaging as they advise.",
+  deep: "**The trap:** calling any one-eye vision loss in a child amblyopia. **Here:** equal refraction, straight eyes, a pale disc: nothing explains amblyopia. **Timing:** ophthalmologist promptly; MRI as they advise (compression, optic nerve glioma).",
+  why: ["Correct: an abnormal eye rules out amblyopia.", "Refraction is nearly equal: no anisometropia.", "The eyes are straight: no strabismus.", "Nothing blocks the image: no deprivation."]
+ },
+ "G-020": {
+  stem: "Born at 27 weeks, now at 35 weeks postmenstrual age: the ophthalmologist compares two preterm fundus images. What does panel B show?",
+  options: ["A normal retina, vascularised out to the ora serrata", "Retinal haemorrhages from birth", "Plus disease: dilated, tortuous vessels", "Total retinal detachment (stage 5)"],
+  explain: "Dilated veins and tortuous arteries at the posterior pole: plus disease, a sign of active, severe ROP. With stage 2 or 3 in zone II, it is type 1 ROP: treatment within 48 to 72 h.",
+  deep: "**What it is:** plus disease in the ICROP3 classification. **Why it matters:** it turns ROP into type 1 (ETROP), treated by laser or anti-VEGF within 48 to 72 h. **Panel A:** thin, regular vessels.",
+  why: ["Panel B shows abnormal vessels, not a normal retina.", "Birth haemorrhages are red blots, not tortuous vessels.", "Correct: plus disease.", "No detached retina is visible."]
+ },
+ "G-021": {
+  stem: "Born at 26 weeks, under ROP screening (zone II, stage 2, no plus disease), he is transferred tomorrow to his regional hospital. What must you do before the transfer?",
+  options: ["Nothing: the regional hospital will resume screening if needed", "Hand follow-up to a trained ophthalmologist, written appointment", "Stop screening: there is no plus disease", "Laser treatment before leaving, as a precaution"],
+  explain: "Transfer is when exams get lost. Responsibility for screening is formally handed to an ophthalmologist trained in ROP, with the date of the next exam in writing.",
+  deep: "**The trap:** assuming screening will follow by itself. **Why:** type 1 ROP must be treated within 48 to 72 h; a missed exam can cost vision. **Here:** zone II, stage 2, no plus: no treatment, but close follow-up (CPS 2026).",
+  why: ["Leaving screening to chance is the main cause of avoidable blindness from ROP.", "Correct: a named responsible clinician and a written appointment.", "Screening continues until full vascularisation or 50 weeks postmenstrual age.", "Stage 2 ROP in zone II without plus is not treated: it is followed."]
+ },
+ "G-022": {
+  stem: "A 3-week-old on oral erythromycin for chlamydial conjunctivitis: projectile vomiting after every feed for 2 days. What do you fear?",
+  options: ["Hypertrophic pyloric stenosis", "An allergy to erythromycin", "Chlamydial meningitis", "Ordinary infant gastro-oesophageal reflux"],
+  explain: "A macrolide, especially erythromycin, given before 6 weeks of age raises the risk of pyloric stenosis: projectile vomiting. Paediatric assessment and ultrasound the same day.",
+  deep: "**What it is:** hypertrophic pyloric stenosis, a known complication of macrolides in young infants. **Why it matters:** dehydration and alkalosis are possible. **Remember:** the risk exists with macrolides before 6 weeks; warn the parents when prescribing.",
+  why: ["Correct: a complication of macrolides before 6 weeks.", "An allergy causes a rash rather than projectile vomiting.", "Chlamydia causes pneumonia, not meningitis.", "Worsening projectile vomiting is not ordinary reflux."]
+ },
+ "G-023": {
+  stem: "A 1-day-old: slight clear discharge and mildly red eyes, 12 h after erythromycin ointment. Feeding well, no fever. What is the most likely diagnosis?",
+  options: ["Gonococcal conjunctivitis", "Chlamydial conjunctivitis", "Neonatal herpetic keratitis", "Chemical conjunctivitis"],
+  explain: "Within the first 24 hours after the ointment, mild irritation is chemical conjunctivitis: it clears in 24 to 48 h. Gonococcus appears rather between day 2 and day 5, with copious pus.",
+  deep: "**The rule of days:** day 1, chemical; days 2–5, gonococcus; days 5–14, chlamydia; herpes around days 6–14, with vesicles. **What reassures:** a light, clear discharge in a well baby. **Review if:** the pus becomes copious or the cornea clouds.",
+  why: ["Gonococcus causes copious pus, rather between day 2 and day 5.", "Chlamydia appears rather between day 5 and day 14.", "Herpes causes vesicles and appears later.", "Correct: irritation from the ointment, clears in 24 to 48 h."]
+ },
+ "G-024": {
+  stem: "A 5-week-old: a red, warm, firm swelling below the inner corner of the left eye, fever of 38.6 °C, feeding less. What do you do?",
+  options: ["Sac massage and warm compresses at home", "Admission, IV antibiotics, ophthalmologist immediately", "Antibiotic drops and review in 1 week", "Nasolacrimal duct probing in the outpatient clinic next week"],
+  explain: "Acute dacryocystitis in an infant: infection of the lacrimal sac can reach the orbit or spread. Admission, IV antibiotics and ophthalmologist immediately; probing comes after the acute phase.",
+  deep: "**What it is:** an infection of the lacrimal sac on a blocked duct. **Why IV:** in an infant, the infection can reach the orbit or spread. **The trap:** massage and drops, useful or enough for simple obstruction, do not treat an infected sac.",
+  why: ["Massage treats simple obstruction, not an infected sac with fever.", "Correct: infant dacryocystitis, IV treatment.", "Drops alone do not treat an infected sac.", "Probing comes after the acute phase, not instead of treatment."]
+ },
+ "G-025": {
+  stem: "Hirschberg test in a 2-year-old, light held at 33 cm: you see the reflexes below. What do you conclude?",
+  options: ["Right exotropia", "Normal reflexes: pseudostrabismus", "Right esotropia", "Right hypertropia"],
+  explain: "The right corneal reflex falls outside the centre of the pupil: the eye is turned in, right esotropia. Confirm with the cover test; constant strabismus is referred this week.",
+  deep: "**The rule:** the reflex moves opposite to the deviation. **Eye turned in:** reflex displaced out; **eye turned out:** reflex displaced in; **eye up:** reflex displaced down. **Always:** check the red reflex, since strabismus can reveal retinoblastoma or a cataract.",
+  why: ["Exotropia would move the reflex toward the nose.", "The reflexes are not centred and symmetric.", "Correct: reflex displaced outward, eye turned in.", "Hypertropia would move the reflex down."]
+ },
+ "G-026": {
+  stem: "A 3-year-old boy, +4.00 hyperopic in both eyes: for 2 months his eyes “turn in”, especially when he looks at pictures up close. Equal red reflexes, no neurological sign. What is the first treatment?",
+  options: ["Glasses with the full cycloplegic correction", "Surgery on the medial rectus muscles", "Patch the deviating eye", "Botulinum toxin in both medial rectus muscles"],
+  explain: "Accommodative esotropia: the effort to see clearly despite hyperopia makes the eyes converge. Glasses with the full correction, measured under cycloplegia, often straighten the eyes.",
+  deep: "**What it is:** accommodative esotropia, around age 2 to 3 in a hyperopic child. **Why glasses:** they remove the accommodative effort, and so the convergence. **Next:** treat any associated amblyopia; surgery only if a deviation persists despite glasses.",
+  why: ["Correct: correcting the hyperopia often straightens the eyes.", "Surgery comes only if the deviation persists with glasses.", "The good eye is patched, not the deviating one, and only for amblyopia.", "Toxin is not the treatment for accommodative esotropia."]
+ },
+ "G-027": {
+  stem: "A 6-year-old boy: leukocoria of the right eye noticed on photos. Here is the fundus. Which diagnosis does this image mainly suggest?",
+  options: ["Calcified retinoblastoma", "Coats disease", "Ocular toxocariasis", "Retinopathy of prematurity"],
+  explain: "A large area of yellow exudates around abnormal vessels, in a boy, in one eye: Coats disease. It also causes leukocoria and is referred with the same urgency as retinoblastoma.",
+  deep: "**What sets them apart:** retinoblastoma is a creamy-white mass, often calcified; Coats disease is yellow and exudative, with dilated vessels. **Why the same urgency:** only the ophthalmologist can decide, sometimes with ultrasound and MRI. **Typical patient:** more often a boy, one eye.",
+  why: ["Retinoblastoma is a creamy-white mass, not a sheet of yellow exudates.", "Correct: yellow exudates and abnormal vessels.", "Toxocariasis gives a white granuloma with traction.", "ROP affects former very preterm babies, in the periphery."]
+ },
+ "G-028": {
+  stem: "A 4-month-old brought in for drowsiness and vomiting; the history is vague. On dilated fundoscopy: numerous retinal haemorrhages, in several layers, out to the periphery. What must you do besides urgent care?",
+  options: ["Review in 2 weeks to check they clear", "Attribute the haemorrhages to the delivery", "Report the situation to the DYP, as the law requires", "Wait for imaging to confirm before acting"],
+  explain: "Numerous, multilayered retinal haemorrhages out to the periphery in a drowsy infant: think of abusive head trauma. Any professional with reasonable grounds to believe a child is in danger must report it to the Director of Youth Protection (DYP).",
+  deep: "**What points to it:** number, several layers, extension to the periphery; birth haemorrhages clear within weeks. **The duty:** Quebec Youth Protection Act, s. 39: report without delay, even without certainty. **Meanwhile:** brain imaging, paediatric work-up, fundus photos.",
+  why: ["Waiting for them to clear loses evidence and leaves the child exposed.", "At 4 months, birth haemorrhages have long cleared.", "Correct: mandatory report, without waiting for certainty.", "The law requires a report without delay, on reasonable grounds."]
+ }
+});
+
 /* ===== Module G · “Also recognise” ===== */
 G.OPH_EN.bonus = Object.assign(G.OPH_EN.bonus || {}, {
  G: [
-  { title: "Congenital cataract", en: "Congenital cataract", clue: "Absent or spotted red reflex from birth; white or grey lens.", action: "Ophthalmologist without delay: a dense cataract is operated in the first weeks of life." },
   { title: "Congenital glaucoma", en: "Congenital glaucoma", clue: "Tearing, photophobia, blepharospasm; large, cloudy cornea.", action: "Within 24 h, by direct call to the on-call ophthalmologist: surgical treatment (see congenital glaucoma)." },
   { title: "Infantile nystagmus", en: "Infantile nystagmus", clue: "Oscillating eyes appearing in the first months; the baby fixes poorly.", action: "Refer to ophthalmology: look for a cause of poor vision (cataract, retina, optic nerve)." },
   { title: "Periocular infantile haemangioma", en: "Periocular infantile haemangioma", clue: "A red or bluish mass that grows in the first months and closes the eye or distorts the cornea.", action: "Refer promptly: risk of amblyopia; oral propranolol as the team decides." },
@@ -927,6 +1156,8 @@ G.OPH_EN.photos = G.OPH_EN.photos || {};
   "IMG3-121": { caption: "Preterm fundus: (A) healthy retina; (B) retinopathy of prematurity with plus disease", look: "Compare the vessels around the disc in the two panels.", reveal: ["Panel B: around the disc, dilated veins and tortuous arteries: plus disease.", "Plus disease signals active ROP: with stage 2 or 3 in zone II, it is type 1 ROP, to be treated within 48 to 72 h.", "Panel A: thin, straight vessels of a healthy retina."] }
  });
  add("p-leucocorie", {
-  "IMG3-132": { caption: "Retinoblastoma in a 5-month-old: (a) before treatment; (b) the same eye after intra-arterial chemotherapy", look: "On panel a, look for what would send back a white reflex.", reveal: ["Panel a: a large, elevated white mass near the disc, and a second white focus lower down: retinoblastoma.", "This white mass sends the light back and whitens the pupil: leukocoria.", "Panel b: the same eye 13 months after starting intra-arterial chemotherapy; the tumours have regressed."] }
+  "IMG3-132": { caption: "Retinoblastoma in a 5-month-old: (a) before treatment; (b) the same eye after intra-arterial chemotherapy", look: "On panel a, look for what would send back a white reflex.", reveal: ["Panel a: a large, elevated white mass near the disc, and a second white focus lower down: retinoblastoma.", "This white mass sends the light back and whitens the pupil: leukocoria.", "Panel b: the same eye 13 months after starting intra-arterial chemotherapy; the tumours have regressed."] },
+  "IMG3-080": { caption: "Retinoblastoma: elevated creamy-white mass in the superior retina", look: "Look at the top of the image, then at the disc and macula lower down.", reveal: ["A round, elevated, creamy-white mass at the top: retinoblastoma.", "Lower down, the disc and macula: the tumour is off-centre, so central vision may seem good.", "Such a mass sends back a white reflex at certain angles: leukocoria."] },
+  "IMG3-081": { caption: "Coats disease: yellow exudates under the retina (differential diagnosis)", look: "Compare the colour of this lesion with the chalky white of a retinoblastoma.", reveal: ["A large yellow area of exudates around abnormal vessels: Coats disease.", "Yellow and exudative, with no calcified white mass: the opposite of retinoblastoma.", "Usually a boy and one eye; it also causes leukocoria and is referred with the same urgency."] }
  });
 })(G.OPH_EN.photos);

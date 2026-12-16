@@ -13,6 +13,20 @@ G.OPH.photos = G.OPH.photos || {};
         "Panneau a : grosse masse blanche surélevée près de la papille, et un second foyer blanc plus bas : rétinoblastome.",
         "C’est cette masse blanche qui renvoie la lumière et blanchit la pupille : la leucocorie.",
         "Panneau b : le même œil 13 mois après le début de la chimiothérapie intra-artérielle ; les tumeurs ont régressé."
+      ] },
+    { id: "IMG3-080", license: "CC BY 2.5", caption: "Rétinoblastome : masse blanc crème surélevée en rétine supérieure",
+      look: "Regarde le haut du cliché, puis la papille et la macula plus bas.",
+      reveal: [
+        "Masse ronde blanc crème et surélevée en haut : rétinoblastome.",
+        "Plus bas, papille et macula : la tumeur est en dehors du centre, la vision centrale peut sembler bonne.",
+        "Une telle masse renvoie un reflet blanc sous certains angles : leucocorie."
+      ] },
+    { id: "IMG3-081", license: "CC BY-SA 3.0 de", caption: "Maladie de Coats : exsudats jaunes sous la rétine (diagnostic différentiel)",
+      look: "Compare la couleur de cette lésion au blanc crayeux d’un rétinoblastome.",
+      reveal: [
+        "Vaste plage jaune d’exsudats autour de vaisseaux anormaux : maladie de Coats.",
+        "Jaune et exsudatif, sans masse blanche calcifiée : le contraire du rétinoblastome.",
+        "Garçon, un seul œil le plus souvent ; il donne aussi une leucocorie et se réfère dans les mêmes délais."
       ] }
   ],
 

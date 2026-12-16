@@ -73,7 +73,7 @@ CHAT = chat_endpoint()
 if CHAT and not re.match(r'^https://[A-Za-z0-9.-]+(:\d+)?(/[^\s\'"<>]*)?$|^http://(127\.0\.0\.1|localhost)(:\d+)?(/[^\s\'"<>]*)?$', CHAT):
     raise SystemExit('CHAT_ENDPOINT must be an https:// URL (or http://127.0.0.1 / localhost for local tests): %r' % CHAT)
 CHAT_ORIGIN = re.match(r'^(https?://[^/]+)', CHAT).group(1) if CHAT else ''
-SRC_ORDER = ['core', 'i18n', 'figures-a', 'figures-b', 'sims', 'quiz', 'learn', 'investigations', 'bscan-sim', 'motion', 'tree', 'figures-mech', 'figures-retine', 'privacy', 'views', 'web']
+SRC_ORDER = ['core', 'i18n', 'fig-style', 'figures-a', 'figures-b', 'sims', 'quiz', 'learn', 'investigations', 'bscan-sim', 'motion', 'tree', 'figures-mech', 'figures-retine', 'privacy', 'views', 'web']
 CSS_ORDER = ['styles', 'investigations', 'bscan-sim', 'tree', 'web']
 # Clinical modules after B–D (E–H…): file names derived from MODS / CLIN in src/core.js (single source of truth, same helper as tools/build.py).
 # Agents create these files during the night: an absent file is skipped silently (not reported as missing).

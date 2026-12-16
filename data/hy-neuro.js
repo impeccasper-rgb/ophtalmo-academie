@@ -134,5 +134,26 @@ Object.assign(G.OPH.hy, {
       { s: "Patient suivi pour une hémianopsie occipitale stable depuis 2 ans.", u: "routine", why: "Suivi régulier ; conduite selon la norme de la SAAQ, réadaptation visuelle." }
     ],
     cues: ["Les deux tempes perdues", "Même moitié des deux yeux, macula épargnée"]
+  },
+  "n-amaurose": {
+    essentials: [
+      "Un œil qui s’éteint quelques minutes : **AIT de la rétine**.",
+      "Moins de **48 h** : urgence d’un centre d’AVC **immédiatement**.",
+      "Bilan : **angio-TDM tête et cou**, ECG, bilan sanguin.",
+      "Dès **50 ans** : VS, CRP ; l’**artérite** donne aussi des pertes transitoires."
+    ],
+    cloze: [
+      "Une amaurose fugace est un [[AIT|accident ischémique transitoire]] de la rétine.",
+      "Embole jaune et brillant à une bifurcation artérielle : plaque de [[Hollenhorst]].",
+      "Une sténose carotidienne symptomatique de 50 à [[99]] % se réfère en chirurgie vasculaire.",
+      "Moins de [[48]] h après l’épisode : urgence d’un centre d’AVC.",
+      "Des pertes de quelques secondes en se levant évoquent un œdème [[papillaire]]."
+    ],
+    triage: [
+      { s: "Homme de 68 ans : hier soir, rideau noir sur l’œil droit 5 minutes, vision normale depuis.", u: "urgent", why: "AIT de la rétine de moins de 48 h : urgence d’un centre d’AVC immédiatement." },
+      { s: "Femme de 74 ans : voile sur un œil quelques minutes ce matin, céphalée temporale, douleur en mâchant.", u: "urgent", why: "ACG possible : VS, CRP, plaquettes et corticostéroïdes le jour même, en plus du bilan d’AVC." },
+      { s: "Femme de 25 ans : zigzags scintillants des deux côtés pendant 20 minutes, puis céphalée, comme d’habitude.", u: "routine", why: "Aura migraineuse typique, connue : suivi régulier par le médecin de famille." }
+    ],
+    cues: ["Rideau noir sur un œil, quelques minutes", "Embole jaune brillant à une bifurcation"]
   }
 });

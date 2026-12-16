@@ -624,6 +624,105 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   ],
   qc: ["Binocular field under 30 continuous degrees on each side of the vertical meridian: essentially incompatible with driving (SAAQ regulation); tell the patient."]
  }
+},
+"n-amaurose": {
+ title: "Amaurosis fugax: transient monocular vision loss",
+ oneLiner: "One eye goes dark for a few minutes, then recovers: a retinal TIA. Within 48 h: emergency; from age 50: ESR, CRP.",
+ definition: "Vision in one eye goes dark for a few minutes, like a curtain, then comes back. A small embolus has blocked a retinal artery: it is a TIA, with the same stroke risk.",
+ anatomy: { text: "The retina is supplied by the central retinal artery, a branch of the ophthalmic artery, itself the first branch of the internal carotid. An embolus from a carotid plaque or the heart can lodge there for a few minutes and then break up: vision returns. The eye and the brain share the same carotid: a retinal TIA sometimes heralds a stroke." },
+ causal: {
+  title: "From a carotid plaque to an eye that goes dark",
+  steps: [
+   { label: "Upstream plaque or clot", detail: "Internal carotid atheroma, atrial fibrillation, a heart valve; more rarely dissection or arteritis.", kind: "cause" },
+   { label: "Embolus in a retinal artery", detail: "A fragment of cholesterol, platelets or fibrin lodges in the central artery or a branch.", kind: "mecanisme" },
+   { label: "A black curtain for minutes", detail: "Vision in one eye veiled or black, often like a curtain, painless; a few minutes, rarely more than an hour.", kind: "signe" },
+   { label: "Hollenhorst plaque", detail: "Sometimes a shiny yellow embolus remains visible at an arterial bifurcation on fundoscopy.", kind: "signe" },
+   { label: "Stroke in the following days", detail: "The risk is highest in the first days: a brain stroke, or a permanent central retinal artery occlusion.", kind: "complication" }
+  ],
+  levers: [
+   { at: 4, label: "Emergency if within 48 h", detail: "Like a TIA: emergency at a stroke centre, brain and vessel imaging (CT angiography of head and neck), ECG, blood tests." },
+   { at: 0, label: "Secondary prevention", detail: "Antiplatelet, statin, BP; anticoagulant for atrial fibrillation; carotid surgery for a symptomatic 50 to 99% stenosis." },
+   { at: 2, label: "From age 50: ESR, CRP", detail: "Giant cell arteritis also causes transient loss: corticosteroids without delay if it is suspected." }
+  ]
+ },
+ risk: [
+  "Age 50 or over, hypertension, diabetes, smoking, dyslipidaemia",
+  "Known carotid stenosis, carotid bruit",
+  "Atrial fibrillation, heart valve disease, recent myocardial infarction",
+  "Headache, jaw claudication, shoulder pain (GCA)",
+  "Neck pain after strain or trauma (dissection)"
+ ],
+ presentation: [
+  "One eye goes dark, like a curtain or a veil, for a few minutes, without pain",
+  "Vision back to normal on arrival: the exam is often normal",
+  "Sometimes weakness, numbness or a speech disturbance: an associated brain TIA",
+  "Losses of a few seconds on standing up: think rather of papilledema"
+ ],
+ exam: {
+  signs: [
+   { sign: "One eye only, checked with the other covered", why: "Both eyes, same half of the field: brain (occipital), not the retina." },
+   { sign: "Hollenhorst plaque on fundoscopy", why: "A shiny yellow embolus at a bifurcation: probable carotid source; its absence rules nothing out." },
+   { sign: "White retina, cherry-red spot", why: "The loss was not transient: CRAO, same stroke pathway." },
+   { sign: "Carotid bruit, irregular pulse, BP", why: "Carotid stenosis, atrial fibrillation, hypertension." },
+   { sign: "Hard, tender temporal artery", why: "Over 50: rule out GCA the same day." }
+  ],
+  tests: [
+   { test: "CT angiography of head and neck (otherwise MR angiography or carotid ultrasound)", when: "The same day; in the emergency department if within 48 h", read: "A 50 to 99% stenosis of the carotid on the same side: prompt vascular surgery." },
+   { test: "ECG, then rhythm monitoring", when: "The same day", read: "Atrial fibrillation: anticoagulation." },
+   { test: "ESR, CRP, complete blood count (platelets)", when: "From age 50, the same day", read: "Raised: probable GCA, corticosteroids without waiting for the biopsy." },
+   { test: "Diffusion-weighted brain MRI", when: "As the stroke team decides", read: "A silent brain infarct in some patients: higher risk." }
+  ]
+ },
+ ddx: [
+  { dx: "Obscurations of papilledema", clue: "A few seconds, often in both eyes, on standing up; swollen discs." },
+  { dx: "Migraine aura", clue: "Shimmering zigzags spreading over 20 to 30 minutes, on the same side of the field of both eyes, then a headache." },
+  { dx: "Occipital TIA", clue: "Same half of the field in both eyes: brain, same emergency." },
+  { dx: "Tear film blur", clue: "Blur that clears on blinking, no black curtain." },
+  { dx: "Central retinal artery occlusion that lasts", clue: "Vision does not come back: CRAO topic, same stroke pathway." }
+ ],
+ redFlags: [
+  "Transient loss in one eye within the last 48 hours: emergency immediately, like a TIA",
+  "Associated weakness, numbness or speech disturbance: stroke code",
+  "Age 50 or over with headache or jaw claudication: ESR, CRP, corticosteroids without delay"
+ ],
+ cat: {
+  vignette: "A 67-year-old smoker: last night, a black curtain over the left eye for 5 minutes, then normal vision. Normal exam this morning.",
+  algo: [
+   { q: "One eye only, the other covered?", yes: "", yesGo: 1, no: { t: "Both eyes, same half: occipital TIA, stroke emergency.", urgent: true } },
+   { q: "A few seconds on standing, swollen discs?", yes: { t: "Papilledema: brain imaging the same day.", urgent: true }, no: "", noGo: 2 },
+   { q: "Episode within the last 48 hours?", yes: { t: "Stroke centre emergency immediately.", urgent: true }, yesGo: 3, no: { t: "Stroke prevention clinic as soon as possible.", urgent: true }, noGo: 3 },
+   { q: "Age 50 or over with signs of arteritis?", yes: { t: "ESR, CRP, platelets; corticosteroids without delay.", urgent: true }, no: "Full stroke work-up; dilated fundus exam by the ophthalmologist." }
+  ],
+  phases: [
+   { phase: "medical", items: ["Within 48 h: emergency at a stroke centre (CT angiography of head and neck, ECG, blood tests); later: stroke prevention clinic as soon as possible", "Antiplatelet, statin, BP, diabetes, smoking cessation; anticoagulant for atrial fibrillation", "Suspected GCA: high-dose corticosteroids without delay (AION topic)"] },
+   { phase: "chirurgie", items: ["Symptomatic 50 to 99% carotid stenosis: endarterectomy or stenting, without delay, as vascular surgery decides"] },
+   { phase: "suivi", items: ["Ophthalmologist: dilated fundus exam (embolus, ischaemia); any new episode: emergency"] }
+  ],
+  local: "In Quebec, amaurosis fugax within 48 h goes to the emergency department of a designated stroke centre; beyond that, the secondary stroke prevention clinic sees the patient as a priority. The ophthalmologist examines the fundus without delaying this work-up."
+ },
+ treatments: [
+  { name: "Stroke pathway work-up and prevention", how: "CT angiography of head and neck, ECG and monitoring, blood tests; antiplatelet, statin, BP, diabetes, smoking.", why: "Any amaurosis fugax that looks embolic.", pros: "Lowers the stroke risk over the following days and weeks.", cons: "Hospital work-up if within 48 h.", cx: "Bleeding on antithrombotics." },
+  { name: "Anticoagulation", how: "An oral anticoagulant chosen with the stroke team.", why: "Atrial fibrillation or another cardiac source.", pros: "Prevents emboli from the heart.", cons: "Monitoring, interactions.", cx: "Haemorrhage." },
+  { name: "Carotid revascularisation", how: "Carotid endarterectomy or stenting.", why: "Symptomatic 50 to 99% stenosis on the same side.", pros: "Lowers the stroke risk, especially when done early.", cons: "Surgical risk; useless if the stenosis is mild.", cx: "Peri-procedural stroke, injury to neck nerves." },
+  { name: "Corticosteroids (GCA)", how: "IV methylprednisolone 250 to 1000 mg/day for up to 3 days to be considered, then prednisone 40 to 60 mg/day, without waiting for the biopsy.", why: "Transient loss with signs of arteritis after 50.", pros: "Protects both eyes.", cons: "Side effects of long treatment.", cx: "Diabetes, osteoporosis, infections." }
+ ],
+ pearls: [
+  { q: "Vision is back and the exam is normal: can you reassure and review in clinic?", a: "No. Amaurosis fugax is a retinal TIA: more than half of the strokes that follow a TIA occur within 48 to 72 h. Within 48 h: emergency at a stroke centre immediately." },
+  { q: "How do you tell amaurosis fugax from a migraine aura?", a: "Amaurosis affects one eye only, like a curtain or a black veil, without shimmering, over a few minutes. An aura makes bright zigzags spreading over 20 to 30 minutes, on the same side of the field of both eyes." },
+  { q: "What do you look for on fundoscopy?", a: "A Hollenhorst plaque: a shiny yellow embolus at an arterial bifurcation, often cholesterol from the carotid. Its absence rules nothing out: the stroke work-up is still needed." }
+ ],
+ treatment: {
+  first: [
+   "**You**: one eye or both, duration, neurological symptoms; acuity, fields, fundus, BP, pulse, carotid bruit; from age 50, ESR, CRP, platelets.",
+   "**Emergency and stroke team**: CT angiography of head and neck, ECG, secondary prevention; the ophthalmologist does the dilated fundus exam."
+  ],
+  refer: "Refer to the emergency department: immediately if the episode was within 48 h, like a TIA; older, stroke prevention clinic as soon as possible; corticosteroids without delay if GCA is possible.",
+  pitfall: [
+   "**Reassuring** because vision is back: the stroke risk is highest in the first days.",
+   "**Sending to an outpatient eye clinic** instead of the stroke pathway: the carotid and cardiac work-up is delayed."
+  ],
+  qc: ["Within 48 h: emergency department of a designated stroke centre.", "Older: secondary stroke prevention clinic, as a priority."]
+ }
 }
 });
 
@@ -759,6 +858,27 @@ G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
    { s: "Patient followed for an occipital hemianopia, stable for 2 years.", u: "routine", why: "Regular follow-up; driving according to the SAAQ standard, visual rehabilitation." }
   ],
   cues: ["Both temporal fields lost", "Same half in both eyes, macula spared"]
+ },
+ "n-amaurose": {
+  essentials: [
+   "One eye going dark for a few minutes: a **retinal TIA**.",
+   "Within **48 h**: stroke centre emergency **immediately**.",
+   "Work-up: **CT angiography of head and neck**, ECG, blood tests.",
+   "From age **50**: ESR, CRP; **arteritis** also causes transient loss."
+  ],
+  cloze: [
+   "Amaurosis fugax is a [[TIA|transient ischaemic attack|transient ischemic attack]] of the retina.",
+   "A shiny yellow embolus at an arterial bifurcation: [[Hollenhorst]] plaque.",
+   "A symptomatic carotid stenosis of 50 to [[99]]% is referred to vascular surgery.",
+   "Within [[48]] h of the episode: emergency at a stroke centre.",
+   "Loss lasting a few seconds on standing suggests [[papilledema|papilloedema|optic disc swelling]]."
+  ],
+  triage: [
+   { s: "A 68-year-old man: last night, a black curtain over the right eye for 5 minutes, normal vision since.", u: "urgent", why: "Retinal TIA within 48 h: emergency at a stroke centre immediately." },
+   { s: "A 74-year-old woman: a veil over one eye for a few minutes this morning, temporal headache, pain when chewing.", u: "urgent", why: "Possible GCA: ESR, CRP, platelets and corticosteroids the same day, on top of the stroke work-up." },
+   { s: "A 25-year-old woman: shimmering zigzags on both sides for 20 minutes, then a headache, as usual.", u: "routine", why: "Known typical migraine aura: regular follow-up by the family physician." }
+  ],
+  cues: ["Black curtain over one eye, a few minutes", "Shiny yellow embolus at a bifurcation"]
  }
 });
 
@@ -768,11 +888,14 @@ G.OPH_EN.photos = G.OPH_EN.photos || {};
  add("n-oedeme-papillaire", {
   "IMG3-063": { caption: "Severe papilledema, right eye (idiopathic intracranial hypertension)", look: "Find the disc, then follow a vessel leaving it: does it stay sharp at the margin?", reveal: ["Markedly swollen, whitish disc with effaced margins, on the right of the image.", "Vessels hidden as they cross the swollen margin; flame hemorrhages all around.", "Macula intact, on the left: acuity stays normal for a long time. Blood pressure, then brain imaging immediately."] },
   "IMG3-065": { caption: "Severe papilledema in both eyes (wide-field imaging)", look: "Compare the two discs.", reveal: ["Both discs are swollen, margins effaced, surrounded by hemorrhages: both eyes are involved.", "Bilateral: raised intracranial pressure until proven otherwise.", "Unnatural colours: wide-field scanning laser imaging."] },
-  "OPH-223": { caption: "Optic disc drusen: pseudo-papilledema in both eyes", look: "Follow the arrows, then check whether the vessels stay sharp on the disc.", reveal: ["Bright yellow bodies at the disc margins (arrows): drusen.", "Sharp vessels on the disc, no hemorrhage: no true swelling; B-scan confirms the calcified drusen."] }
+  "IMG3-113": { caption: "Superficial optic disc drusen: pseudo-papilledema", look: "Look at the lower part of the disc (arrows), then at the vessels leaving it.", reveal: ["Round, yellowish deposits with sharp edges in the lower part of the disc: drusen.", "The vessels stay sharp on the disc and there is no haemorrhage: no true swelling.", "B-scan ultrasound or autofluorescence confirms drusen; without them, two swollen discs call for a search for raised ICP the same day."] }
  });
  add("n-noia", {
   "IMG3-136": { caption: "Arteritic AION in both eyes (biopsy-proven giant cell arteritis)", look: "Look at the colour of both discs, then their margins.", reveal: ["Two swollen, pale, \"chalk-white\" discs: severe ischemia from arteritis.", "Flame hemorrhages at the disc margins.", "Both eyes affected: this is what corticosteroids given the same day aim to prevent."] },
-  "OPH-221": { caption: "Non-arteritic AION: swollen disc (left eye)", look: "Examine the margins of the disc, on the right of the image, and the vessels crossing it.", reveal: ["Blurred, swollen-looking disc margins, without chalky pallor.", "The photo is slightly hazy overall: judge swelling at the disc margins, not on overall sharpness.", "Normal macula: the visual loss comes from the nerve, not the retina."] }
+  "IMG3-115": { caption: "Non-arteritic AION in both eyes: swollen discs, flame haemorrhages", look: "Look at the colour of the discs, then at what surrounds them.", reveal: ["Swollen discs, hyperaemic rather than pale, with flame haemorrhages at the margin: non-arteritic AION.", "Panel b: small cotton wool spots around the disc.", "Compare with the pale, chalky disc of arteritis: from age 50, ESR and CRP the same day in both cases."] }
+ });
+ add("n-nevrite", {
+  "IMG3-120": { caption: "After right optic neuritis: pale right disc (A), normal left disc (B)", look: "Compare the colour of the two discs.", reveal: ["Right disc (A) pale, especially temporally: fibre loss after the neuritis.", "Left disc (B) orange-pink, normal.", "In the acute stage the disc is often normal: the RAPD and red desaturation make the diagnosis."] }
  });
  add("n-paralysies", {
   "IMG3-071": { caption: "CT angiography: posterior communicating artery aneurysm", look: "Follow the red arrows.", reveal: ["A small round sac at the arrow tips: posterior communicating artery aneurysm.", "It presses on the third nerve running beside it: dilated pupil, ptosis, eye down and out.", "Any recent third nerve palsy: CT angiography the same day, immediately if the pupil is involved or there is headache."] }
@@ -899,5 +1022,82 @@ Object.assign(G.OPH_EN.quiz, {
   explain: "A spared pupil makes ischemia more likely but does not rule out an aneurysm: any recent third nerve palsy needs vascular imaging the same day.",
   deep: "**What it is:** a pupil-sparing left third nerve palsy in a vascular patient, the classic picture of microvascular ischemia. **Why image anyway:** an aneurysm can spare the pupil early, especially in a partial palsy, and a prospective series found another cause in about 1 in 6 patients presumed microvascular (Tamhankar, 2013). **What to do:** CT or MR angiography the same day; if normal, control the risk factors and expect recovery within 3 months.",
   why: ["Trap: waiting 3 months without imaging risks missing an aneurysm.", "Risk factors get treated, but this does not replace vascular imaging.", "Correct: any recent third nerve palsy, even pupil-sparing, needs vascular imaging the same day.", "Myasthenia can mimic a third nerve palsy, but an aneurysm is ruled out first."]
+ },
+ "F-018": {
+  stem: "A 66-year-old smoker: last night, a black curtain covered the right eye for 5 minutes, then everything came back. This morning the exam is normal. What do you do?",
+  options: ["Reassure: the exam is normal", "Outpatient ophthalmologist this week", "Stroke centre emergency immediately", "Aspirin and review if there is another episode"],
+  explain: "Transient loss in one eye less than 48 h ago: a retinal TIA. Emergency at a stroke centre immediately: CT angiography of head and neck, ECG, blood tests, secondary prevention.",
+  deep: "**What it is:** amaurosis fugax, most often a carotid or cardiac embolus. **Why immediately:** more than half of the strokes that follow a TIA occur within 48 to 72 h. **Add:** from age 50, ESR, CRP and platelets for arteritis.",
+  why: ["A normal exam is the rule after a TIA: it is not reassuring.", "An outpatient clinic delays the carotid and cardiac work-up.", "Correct: within 48 h, stroke pathway immediately.", "Aspirin without a work-up looks for neither stenosis nor atrial fibrillation."]
+ },
+ "F-019": {
+  stem: "On fundoscopy of a 70-year-old man seen for transient vision loss in the left eye, you see a small, shiny yellow fleck at an arterial bifurcation. What does it suggest?",
+  options: ["A cholesterol embolus, often from the carotid", "A harmless optic disc druse", "An old retinal haemorrhage that is clearing", "A hard exudate of diabetic retinopathy"],
+  explain: "A shiny yellow fleck at a bifurcation: a Hollenhorst plaque, a cholesterol embolus most often from a carotid plaque. It confirms an embolic origin: full stroke work-up.",
+  deep: "**What it is:** a Hollenhorst plaque. **Why it matters:** it points to carotid or aortic atherosclerosis and a stroke risk. **But:** its absence rules nothing out; every retinal TIA follows the stroke pathway.",
+  why: ["Correct: Hollenhorst plaque, a cholesterol embolus.", "Drusen sit on the disc, not in an artery.", "A haemorrhage is red and does not shine at a bifurcation.", "Hard exudates lie in the retina, in clusters, not in an artery."]
+ },
+ "F-020": {
+  stem: "A 77-year-old woman: three episodes of a black veil over the left eye in the past week, a few minutes each. Temporal headache and pain when chewing for a month. What do you do on top of the stroke work-up?",
+  options: ["Nothing more: the carotid and cardiac work-up is enough", "Temporal artery biopsy before starting any treatment", "Orbital MRI with gadolinium", "ESR, CRP, platelets and corticosteroids without delay"],
+  explain: "Repeated transient loss with headache and jaw claudication after 50: giant cell arteritis until proven otherwise. ESR, CRP, platelets and corticosteroids without waiting for the biopsy.",
+  deep: "**The trap:** labelling every amaurosis fugax as embolic. **Why:** GCA can precede permanent loss in both eyes. **Treatment:** IV methylprednisolone to be considered for amaurosis fugax (EULAR 2018), then prednisone; temporal biopsy or ultrasound afterwards.",
+  why: ["The stroke pathway does not look for giant cell arteritis.", "Waiting for the biopsy before treating can cost both eyes.", "Orbital MRI is not the test for GCA.", "Correct: probable GCA, corticosteroids the same day."]
+ },
+ "F-021": {
+  stem: "A 58-year-old heavy smoker: small pupil and drooping lid on the right for 2 months, right shoulder pain. Where should you suspect a lesion of the sympathetic pathway?",
+  options: ["First-order neuron, in the brainstem", "Second-order neuron, at the lung apex", "Third-order neuron, in the cavernous sinus", "On the oculomotor nerve, near an aneurysm"],
+  explain: "A smoker, shoulder pain and a Horner syndrome: a lung apex (Pancoast) tumour, which involves the second-order neuron as it runs over the pleura. Chest and neck imaging.",
+  deep: "**The pathway:** hypothalamus and spinal cord (1st neuron), then from the cord to the superior cervical ganglion over the lung apex (2nd), then along the internal carotid (3rd). **Why the 2nd here:** smoking and shoulder pain suggest a Pancoast tumour. **Timing:** recent painless Horner: imaging of the whole pathway, this week.",
+  why: ["A first-order lesion comes with other brainstem signs (vertigo, ataxia).", "Correct: lung apex tumour, second-order neuron.", "A cavernous sinus lesion would also involve the nerves of the eye muscles.", "A third nerve palsy gives a large pupil, not a small one."]
+ },
+ "F-022": {
+  stem: "A 35-year-old woman: anisocoria seen on a photo, left lid 1 mm lower, no pain or neurological sign, difference greater in the dark. Horner syndrome is doubtful. Which drop confirms it?",
+  options: ["Pilocarpine 1% in both eyes", "Dilute pilocarpine 0.1%", "Apraclonidine 0.5% or 1%", "Tropicamide 1% in the left eye"],
+  explain: "Apraclonidine dilates the Horner pupil, which has become hypersensitive: after 30 to 60 minutes, the anisocoria reverses. The test never delays imaging of a painful or recent Horner syndrome.",
+  deep: "**Why apraclonidine:** without sympathetic supply, the dilator muscle becomes hypersensitive; apraclonidine then dilates only the affected pupil. **Limits:** possible false negative in the first days; avoid in infants. **Next:** confirmed, unexplained Horner: imaging of the whole pathway.",
+  why: ["Pilocarpine 1% constricts a normal pupil or a third nerve pupil; it is not for Horner.", "Dilute pilocarpine looks for an Adie tonic pupil.", "Correct: the anisocoria reverses in Horner syndrome.", "Tropicamide dilates any pupil: it distinguishes nothing."]
+ },
+ "F-023": {
+  stem: "A 70-year-old woman: since this morning she bumps into things on her right. Here is the visual field of the right eye; the left eye shows the same defect, stopping at the vertical meridian. Where is the lesion?",
+  options: ["Left visual pathway, behind the chiasm", "Right optic nerve, in front of the chiasm", "Optic chiasm, above the pituitary", "Right visual pathway, behind the chiasm"],
+  explain: "The same right half lost in both eyes, stopping at the vertical meridian: a lesion behind the chiasm, on the opposite side, so on the left. Sudden onset: stroke, emergency immediately.",
+  deep: "**The reasoning:** behind the chiasm, each hemisphere sees the opposite half of the world, with both eyes. **Right half lost:** left hemisphere (tract, radiations or occipital cortex). **Sudden:** stroke centre immediately; identical defects in both eyes point to an occipital lesion.",
+  why: ["Correct: right homonymous hemianopia, a left lesion behind the chiasm.", "The optic nerve affects only one eye.", "The chiasm gives a bitemporal hemianopia.", "A right-sided lesion would cause loss of the left half."]
+ },
+ "F-024": {
+  stem: "A 55-year-old man: for a few months he has clipped side mirrors on both sides; bitemporal hemianopia on visual fields. This morning, sudden headache, vision dropping, drooping right lid. What do you do?",
+  options: ["MRI of the sella and endocrinology this week", "Emergency immediately: pituitary apoplexy", "Repeat visual field in a month", "Cabergoline and review in 2 weeks"],
+  explain: "A probable adenoma, then sudden headache, falling vision and a drooping lid: pituitary apoplexy, a bleed or infarct in the tumour. Emergency immediately: imaging, hormone work-up, neurosurgery.",
+  deep: "**The trap:** keeping the “this week” timing of the bitemporal hemianopia when the picture has changed. **Why urgent:** sudden compression of the chiasm and cavernous sinus nerves, and possible acute hormone failure. **Here:** the drooping right lid reflects third nerve involvement in the cavernous sinus.",
+  why: ["That timing held before the sudden headache; the picture is now urgent.", "Correct: pituitary apoplexy, an immediate emergency.", "Waiting a month risks permanent vision loss.", "Cabergoline treats a stable prolactinoma, not apoplexy."]
+ },
+ "F-025": {
+  stem: "A 24-year-old man with no symptoms, referred for a “swollen disc” seen by the optometrist. Acuity 6/6, no headache. Here is his fundus. What is the best next step?",
+  options: ["Brain MRI with venography in the emergency department", "Lumbar puncture with opening pressure", "B-scan ultrasound or autofluorescence of the discs", "Acetazolamide and weight loss"],
+  explain: "Round, sharp-edged deposits, sharp vessels, no haemorrhage, no symptoms: probable optic disc drusen. B-scan ultrasound (calcified drusen are highly reflective) or autofluorescence confirms them.",
+  deep: "**The trap:** treating pseudo-papilledema as raised ICP. **What sets them apart:** in true swelling, the vessels are hidden at the margin and haemorrhages are frequent. **But:** at the slightest doubt (headache, hidden vessels, haemorrhages), brain imaging the same day.",
+  why: ["Brain imaging comes if true swelling is not excluded; here, confirm the drusen first.", "A lumbar puncture has no place with drusen, and never before imaging.", "Correct: confirm drusen with a simple, non-invasive test.", "Raised ICP that is not proven is not treated."]
+ },
+ "F-026": {
+  stem: "A 61-year-old man with diabetes and sleep apnoea: loss of the lower field in both eyes, noticed on waking. Normal ESR and CRP, no symptoms of arteritis. Here are his discs. What is the most likely diagnosis?",
+  options: ["Non-arteritic AION in both eyes", "Papilledema from raised intracranial pressure", "Optic neuritis in both eyes", "Optic disc drusen"],
+  explain: "Swollen discs with flame haemorrhages, altitudinal loss on waking in a vascular patient, normal ESR and CRP: non-arteritic AION. Raised ICP preserves acuity and fields for a long time, without sudden altitudinal loss.",
+  deep: "**What points to it:** sudden onset on waking, altitudinal defect, vascular risk factors, a disc that is hyperaemic rather than pale. **Still:** a normal ESR does not exclude all GCA; symptoms matter. **Treatment:** none has been shown to restore vision; screen for and treat apnoea, diabetes, BP.",
+  why: ["Correct: non-arteritic AION, here in both eyes.", "Raised ICP does not cause sudden altitudinal loss on waking.", "Neuritis affects young adults, with pain on eye movement.", "Drusen cause neither haemorrhage nor sudden loss."]
+ },
+ "F-027": {
+  stem: "A 31-year-old woman: typical-looking right optic neuritis 3 weeks ago, observed without treatment. Vision has not recovered (6/60) and the left eye is starting to drop. What do you do?",
+  options: ["Oral prednisone 1 mg/kg for 2 weeks", "Review in 3 months: recovery is sometimes very slow", "MS disease-modifying therapy without further work-up", "IV corticosteroids, anti-AQP4 and anti-MOG antibodies"],
+  explain: "No recovery at 3 weeks and the other eye involved: atypical features. Think of NMO or anti-MOG disease: antibodies, MRI, IV corticosteroids without delay; plasma exchange if vision does not recover.",
+  deep: "**What is atypical:** no recovery after 3 weeks, second eye, severe loss. **Why it matters:** NMO and anti-MOG disease relapse and leave damage; their treatment differs from that of MS. **Timing:** immediately, with neurology.",
+  why: ["Oral prednisone alone at 1 mg/kg increases relapses (ONTT).", "Waiting lets NMO progress.", "MS treatment does not suit NMO: antibodies come first.", "Correct: atypical form, work-up and IV corticosteroids without delay."]
+ },
+ "F-028": {
+  stem: "A 45-year-old woman: horizontal double vision, worse at distance and when looking right. The right eye does not cross the midline when looking outward. Which nerve is affected?",
+  options: ["Right third nerve (oculomotor)", "Right sixth nerve (abducens)", "Right fourth nerve (trochlear)", "Left sixth nerve (abducens)"],
+  explain: "Limited right abduction, horizontal diplopia worse at distance and toward the affected side: right sixth nerve palsy. Look at the fundus: papilledema would call for a search for raised ICP the same day.",
+  deep: "**The sixth nerve:** supplies the lateral rectus, which turns the eye out. **Why worse at distance:** the eyes diverge to look far, which the weak lateral rectus no longer allows. **Next:** fundus; age 50 or over with vascular risk: glucose, BP, ESR, CRP, MRI; younger: prompt MRI.",
+  why: ["A third nerve palsy gives ptosis, an eye down and out, sometimes a dilated pupil.", "Correct: limited right abduction.", "A fourth nerve palsy gives vertical diplopia.", "A left sixth nerve palsy would limit left abduction."]
  }
 });

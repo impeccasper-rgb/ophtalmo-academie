@@ -16,19 +16,19 @@ G.OPH.photos = G.OPH.photos || {};
         "Cornée terne, d’aspect dépoli : œdème causé par une PIO très élevée.",
         "Rougeur jusqu’au limbe : ce n’est pas une conjonctivite. PIO et ophtalmologiste immédiatement (fiche Crise d’angle)."
       ] },
-    { id: "OPH-005", license: "CC BY-NC-ND 3.0", caption: "Hémorragie sous-conjonctivale : rassurer",
+    { id: "IMG3-135", license: "CC BY 4.0", caption: "Injection ciliaire : couronne rouge collée au limbe",
+      look: "Regarde où la rougeur est la plus forte : au bord de la cornée ou loin vers les culs-de-sac ?",
+      reveal: [
+        "Couronne rouge serrée autour de la cornée : injection ciliaire, l’inflammation est dans l’œil.",
+        "Cornée un peu terne et fibrine blanche dans la chambre antérieure (flèche) : ce n’est pas une conjonctivite.",
+        "Ici, glaucome néovasculaire sur ischémie oculaire : lampe à fente et ophtalmologiste immédiatement."
+      ] },
+    { id: "IMG3-129", license: "Public domain", caption: "Hémorragie sous-conjonctivale : rassurer",
       look: "Regarde les bords de la nappe rouge, puis la cornée.",
       reveal: [
         "Nappe rouge vif, plate et bien limitée, sous la conjonctive : du sang, pas des vaisseaux dilatés.",
         "Cornée claire, pupille ronde : aucun drapeau rouge.",
-        "Résorption en 2 à 3 semaines. Après un trauma, une nappe bombée tout autour de la cornée fait chercher une plaie du globe."
-      ] },
-    { id: "OPH-341", license: "CC BY-NC-ND 3.0", caption: "Conjonctivite folliculaire (paupière inférieure abaissée)",
-      look: "Regarde la face interne de la paupière inférieure.",
-      reveal: [
-        "Follicules : petites élevures pâles et rondes, groupées dans le cul-de-sac inférieur.",
-        "Ils évoquent une conjonctivite virale (adénovirus) ou à chlamydia.",
-        "Vision normale, pas de vraie douleur : soins de soutien et hygiène des mains."
+        "Résorption en 2 à 3 semaines ; prendre la TA. Après un trauma, une nappe bombée tout autour de la cornée fait chercher une plaie du globe."
       ] }
   ],
 
@@ -59,10 +59,27 @@ G.OPH.photos = G.OPH.photos || {};
       ] }
   ],
 
-  "bonus-E": [
+  "u-corps-etranger": [
+    { id: "IMG3-090", license: "CC BY-SA 3.0", caption: "Éclat de fer fiché près du bord de la cornée",
+      look: "Cherche le petit point sombre sur la cornée, à gauche de la pupille.",
+      reveal: [
+        "Petit point noir sur la cornée, à gauche de la pupille : éclat de fer, avec un début de rouille.",
+        "Conjonctive rouge du côté de l’éclat : la cornée est irritée.",
+        "Retrait à la lampe à fente, puis anneau de rouille ; projectile rapide : TDM d’abord."
+      ] },
+    { id: "IMG3-130", license: "CC BY-SA 4.0", caption: "Petit corps étranger près du limbe, œil calme",
+      look: "Regarde le bord de la cornée, du côté gauche de l’image.",
+      reveal: [
+        "Point sombre de moins d’un millimètre près du limbe, à gauche : corps étranger discret.",
+        "Œil blanc et calme : la gêne peut être légère, d’où l’intérêt de la lampe et de la fluorescéine.",
+        "Toujours éverser la paupière supérieure : une seconde particule peut s’y cacher."
+      ] },
     { id: "OPH-366", license: "CC BY-NC-ND 3.0", caption: "Corps étranger métallique de la cornée, à la lampe à fente",
       look: "Suis la fente lumineuse sur la cornée.",
-      reveal: ["Petit point sombre dans l’épaisseur superficielle de la cornée : corps étranger métallique.", "Autour d’un éclat de fer, un anneau de rouille se forme et se retire aussi.", "Projectile à haute vitesse : chercher un corps étranger intraoculaire (TDM)."] },
+      reveal: ["Petit point sombre dans l’épaisseur superficielle de la cornée : corps étranger métallique.", "Autour d’un éclat de fer, un anneau de rouille se forme et se retire aussi.", "Projectile à haute vitesse : chercher un corps étranger intraoculaire (TDM)."] }
+  ],
+
+  "bonus-E": [
     { id: "OPH-280", license: "CC BY-NC-ND 3.0", caption: "Commotion rétinienne après un tir de plomb (montage du fond d’œil)",
       look: "Compare la couleur de la rétine à gauche du montage avec celle de la macula.",
       reveal: ["Zone blanchâtre de la rétine périphérique : commotion rétinienne (œdème de Berlin).", "Aucune déchirure visible ici, mais l’examen dilaté complet est obligatoire.", "Récupération souvent spontanée en quelques semaines."] }

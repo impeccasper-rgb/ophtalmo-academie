@@ -711,5 +711,118 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ],
     qc: ["Champ binoculaire de moins de 30° continus de chaque côté du méridien vertical : essentiellement incompatible avec la conduite (règlement de la SAAQ) ; le dire au patient."]
   }
+},
+{
+  id: "n-amaurose",
+  module: "F",
+  order: 7,
+  title: "Amaurose fugace : perte de vision transitoire d’un œil",
+  en: "Amaurosis fugax: transient monocular vision loss",
+  tags: ["urgent", "highyield", "piege"],
+  oneLiner: "Un œil éteint quelques minutes, puis revenu : AIT de la rétine. Moins de 48 h : urgence ; dès 50 ans : VS, CRP.",
+  definition: "La vision d’un œil s’éteint quelques minutes, comme un rideau, puis revient. Un petit embole a bouché une artère de la rétine : c’est un AIT, avec le même risque d’AVC.",
+  anatomy: {
+    text: "La rétine est nourrie par l’artère centrale de la rétine, branche de l’artère ophtalmique, elle-même première branche de la carotide interne. Un embole venu d’une plaque carotidienne ou du cœur peut s’y bloquer quelques minutes puis se fragmenter : la vision revient. L’œil et le cerveau partagent la même carotide : un AIT de la rétine annonce parfois un AVC.",
+    figure: { type: "eye", highlight: ["acr", "retine", "nerf-optique"] }
+  },
+  causal: {
+    title: "De la plaque carotidienne à l’œil qui s’éteint",
+    steps: [
+      { label: "Plaque ou caillot en amont", detail: "Athérome de la carotide interne, fibrillation auriculaire, valve cardiaque ; plus rarement dissection ou artérite.", kind: "cause" },
+      { label: "Embole dans l’artère de la rétine", detail: "Un fragment de cholestérol, de plaquettes ou de fibrine se bloque dans l’artère centrale ou une branche.", kind: "mecanisme" },
+      { label: "Rideau noir quelques minutes", detail: "Vision d’un œil voilée ou noire, souvent en rideau, indolore ; quelques minutes, rarement plus d’une heure.", kind: "signe" },
+      { label: "Plaque de Hollenhorst", detail: "Parfois, un embole jaune et brillant reste visible à une bifurcation artérielle au fond d’œil.", kind: "signe" },
+      { label: "AVC dans les jours suivants", detail: "Le risque est maximal dans les premiers jours : AVC cérébral, ou occlusion définitive de l’artère centrale.", kind: "complication" }
+    ],
+    levers: [
+      { at: 4, label: "Urgence si moins de 48 h", detail: "Comme un AIT : urgence d’un centre d’AVC, imagerie du cerveau et des vaisseaux (angio-TDM tête et cou), ECG, bilan sanguin." },
+      { at: 0, label: "Prévention secondaire", detail: "Antiplaquettaire, statine, TA ; anticoagulant si fibrillation auriculaire ; chirurgie carotidienne si sténose symptomatique de 50 à 99 %." },
+      { at: 2, label: "Dès 50 ans : VS, CRP", detail: "L’artérite à cellules géantes donne aussi des pertes transitoires : corticostéroïdes sans attendre si elle est suspectée." }
+    ]
+  },
+  risk: [
+    "50 ans ou plus, hypertension, diabète, tabac, dyslipidémie",
+    "Sténose carotidienne connue, souffle carotidien",
+    "Fibrillation auriculaire, valve cardiaque, infarctus récent",
+    "Céphalée, claudication de la mâchoire, douleurs des épaules (ACG)",
+    "Douleur du cou après un effort ou un trauma (dissection)"
+  ],
+  presentation: [
+    "Un seul œil s’éteint, en rideau ou en voile, quelques minutes, sans douleur",
+    "Vision redevenue normale à l’arrivée : examen souvent normal",
+    "Parfois faiblesse, engourdissement ou trouble de la parole : AIT cérébral associé",
+    "Pertes de quelques secondes en se levant : penser plutôt à un œdème papillaire"
+  ],
+  exam: {
+    signs: [
+      { sign: "Un seul œil, vérifié œil caché", why: "Les deux yeux, même moitié du champ : cerveau (occipital), pas la rétine." },
+      { sign: "Plaque de Hollenhorst au fond d’œil", why: "Embole jaune brillant à une bifurcation : origine carotidienne probable ; son absence n’exclut rien." },
+      { sign: "Rétine blanche, tache rouge cerise", why: "La perte n’était pas transitoire : OACR, même filière AVC." },
+      { sign: "Souffle carotidien, pouls irrégulier, TA", why: "Sténose carotidienne, fibrillation auriculaire, hypertension." },
+      { sign: "Artère temporale indurée, sensible", why: "Après 50 ans : ACG à écarter le jour même." }
+    ],
+    tests: [
+      { test: "Angio-TDM tête et cou (sinon angio-IRM ou échographie carotidienne)", when: "Le jour même ; à l’urgence si moins de 48 h", read: "Sténose de 50 à 99 % de la carotide du même côté : chirurgie vasculaire rapide." },
+      { test: "ECG, puis monitorage du rythme", when: "Le jour même", read: "Fibrillation auriculaire : anticoagulation." },
+      { test: "VS, CRP, formule sanguine (plaquettes)", when: "Dès 50 ans, le jour même", read: "Élevées : ACG probable, corticostéroïdes sans attendre la biopsie." },
+      { test: "IRM cérébrale de diffusion", when: "Selon l’équipe AVC", read: "Infarctus cérébral silencieux chez une part des patients : risque plus élevé." }
+    ]
+  },
+  ddx: [
+    { dx: "Obscurcissements de l’œdème papillaire", clue: "Quelques secondes, souvent aux deux yeux, en se levant ; papilles gonflées." },
+    { dx: "Aura migraineuse", clue: "Zigzags scintillants qui s’étendent en 20 à 30 minutes, du même côté du champ des deux yeux, puis céphalée." },
+    { dx: "AIT occipital", clue: "Même moitié du champ aux deux yeux : cerveau, même urgence." },
+    { dx: "Flou du film lacrymal", clue: "Flou qui s’éclaircit en clignant, sans rideau noir." },
+    { dx: "Occlusion de l’artère centrale qui dure", clue: "La vision ne revient pas : fiche OACR, même filière AVC." }
+  ],
+  redFlags: [
+    "Perte transitoire d’un œil dans les 48 dernières heures : urgence immédiatement, comme un AIT",
+    "Faiblesse, engourdissement ou trouble de la parole associés : code AVC",
+    "50 ans ou plus avec céphalée ou claudication de la mâchoire : VS, CRP, corticostéroïdes sans attendre"
+  ],
+  cat: {
+    vignette: "Homme de 67 ans, fumeur : hier soir, rideau noir sur l’œil gauche pendant 5 minutes, puis vision normale. Examen normal ce matin.",
+    algo: [
+      { q: "Un seul œil, l’autre caché ?", yes: "", yesGo: 1, no: { t: "Deux yeux, même moitié : AIT occipital, urgence AVC.", urgent: true } },
+      { q: "Quelques secondes en se levant, papilles gonflées ?", yes: { t: "Œdème papillaire : imagerie cérébrale le jour même.", urgent: true }, no: "", noGo: 2 },
+      { q: "Épisode dans les 48 dernières heures ?", yes: { t: "Urgence d’un centre d’AVC immédiatement.", urgent: true }, yesGo: 3, no: { t: "Clinique de prévention de l’AVC le plus tôt possible.", urgent: true }, noGo: 3 },
+      { q: "50 ans ou plus avec signes d’artérite ?", yes: { t: "VS, CRP, plaquettes ; corticostéroïdes sans attendre.", urgent: true }, no: "Bilan d’AVC complet ; fond d’œil dilaté par l’ophtalmologiste." }
+    ],
+    phases: [
+      { phase: "medical", items: ["Moins de 48 h : urgence d’un centre d’AVC (angio-TDM tête et cou, ECG, bilan sanguin) ; plus tard : clinique de prévention de l’AVC le plus tôt possible", "Antiplaquettaire, statine, TA, diabète, arrêt du tabac ; anticoagulant si fibrillation auriculaire", "ACG suspectée : corticostéroïdes à haute dose sans attendre (fiche NOIA)"] },
+      { phase: "chirurgie", items: ["Sténose carotidienne symptomatique de 50 à 99 % : endartériectomie ou endoprothèse, sans délai, selon la chirurgie vasculaire"] },
+      { phase: "suivi", items: ["Ophtalmologiste : fond d’œil dilaté (embole, ischémie) ; tout nouvel épisode : urgence"] }
+    ],
+    local: "Au Québec, une amaurose fugace de moins de 48 h part à l’urgence d’un centre désigné pour l’AVC ; au-delà, la clinique de prévention secondaire de l’AVC la voit en priorité. L’ophtalmologiste fait le fond d’œil, sans retarder ce bilan."
+  },
+  treatments: [
+    { name: "Bilan et prévention en filière AVC", how: "Angio-TDM tête et cou, ECG et monitorage, bilan sanguin ; antiplaquettaire, statine, TA, diabète, tabac.", why: "Toute amaurose fugace d’allure embolique.", pros: "Réduit le risque d’AVC des jours et semaines suivants.", cons: "Bilan à l’hôpital si moins de 48 h.", cx: "Saignement sous antithrombotique." },
+    { name: "Anticoagulation", how: "Anticoagulant oral choisi avec l’équipe AVC.", why: "Fibrillation auriculaire ou autre source cardiaque.", pros: "Prévient les emboles d’origine cardiaque.", cons: "Suivi, interactions.", cx: "Hémorragie." },
+    { name: "Revascularisation carotidienne", how: "Endartériectomie ou endoprothèse carotidienne.", why: "Sténose symptomatique de 50 à 99 % du même côté.", pros: "Réduit le risque d’AVC, surtout si elle est faite tôt.", cons: "Risque opératoire ; inutile si la sténose est faible.", cx: "AVC autour de l’intervention, atteinte de nerfs du cou." },
+    { name: "Corticostéroïdes (ACG)", how: "Méthylprednisolone IV 250 à 1000 mg/j jusqu’à 3 jours à envisager, puis prednisone 40 à 60 mg/j, sans attendre la biopsie.", why: "Perte transitoire avec signes d’artérite après 50 ans.", pros: "Protège les deux yeux.", cons: "Effets indésirables d’un traitement long.", cx: "Diabète, ostéoporose, infections." }
+  ],
+  pearls: [
+    { q: "Vision revenue, examen normal : peux-tu rassurer et revoir en clinique ?", a: "Non. Une amaurose fugace est un AIT de la rétine : plus de la moitié des AVC qui suivent un AIT surviennent dans les 48 à 72 h. Moins de 48 h : urgence d’un centre d’AVC immédiatement." },
+    { q: "Comment distinguer une amaurose fugace d’une aura migraineuse ?", a: "L’amaurose touche un seul œil, en rideau ou voile noir, sans scintillement, en quelques minutes. L’aura fait des zigzags lumineux qui s’étendent en 20 à 30 minutes, du même côté du champ des deux yeux." },
+    { q: "Que cherches-tu au fond d’œil ?", a: "Une plaque de Hollenhorst : un embole jaune et brillant à une bifurcation artérielle, souvent du cholestérol venu de la carotide. Son absence n’exclut rien : le bilan d’AVC reste nécessaire." }
+  ],
+  sources: [
+    "Cœur + AVC, Recommandations canadiennes pour les pratiques optimales de soins de l’AVC, prévention secondaire, 7e éd. (2020) : triage et évaluation de l’AIT",
+    "AAO EyeNet : Retinal TIAs, a medical emergency (Biousse, Subramanian, Trobe)",
+    "Hellmich B et al. 2018 update of the EULAR recommendations for the management of large vessel vasculitis. Ann Rheum Dis 2020;79:19-30"
+  ],
+  treatment: {
+    delai: "immediat",
+    first: [
+      "**Toi** : un œil ou deux, durée, symptômes neurologiques ; acuité, champ, fond d’œil, TA, pouls, souffle carotidien ; dès 50 ans, VS, CRP, plaquettes.",
+      "**Urgence et équipe AVC** : angio-TDM tête et cou, ECG, prévention secondaire ; l’ophtalmologiste fait le fond d’œil dilaté."
+    ],
+    refer: "Référer à l’urgence : immédiatement si l’épisode date de moins de 48 h, comme un AIT ; plus ancien, clinique de prévention de l’AVC le plus tôt possible ; corticostéroïdes sans attendre si une ACG est possible.",
+    pitfall: [
+      "**Rassurer** parce que la vision est revenue : le risque d’AVC est maximal dans les premiers jours.",
+      "**Adresser en clinique externe d’ophtalmologie** au lieu de la filière AVC : le bilan carotidien et cardiaque est retardé."
+    ],
+    qc: ["Moins de 48 h : urgence d’un centre désigné pour l’AVC.", "Plus ancien : clinique de prévention secondaire de l’AVC, en priorité."]
+  }
 }
 ]);

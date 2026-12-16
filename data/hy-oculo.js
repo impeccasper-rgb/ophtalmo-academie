@@ -134,5 +134,49 @@ Object.assign(G.OPH.hy, {
       { s: "Femme de 72 ans : dacryocystite depuis 3 jours, maintenant paupière gonflée, douleur aux mouvements, œil qui avance.", u: "urgent", why: "Cellulite orbitaire : urgences immédiatement, antibiotiques IV, TDM." }
     ],
     cues: ["Tuméfaction rouge sous le coin interne", "Larmoiement d’un côté, mucus au reflux"]
+  },
+  "o-malpositions": {
+    essentials: [
+      "Œil rouge chronique de la personne âgée : regarde le **bord libre** et les **cils**.",
+      "**Entropion** : bord vers l’œil ; **ectropion** : bord éversé ; **trichiasis** : cils déviés seuls.",
+      "Cause commune : la **laxité horizontale** ; chirurgie : **bandelette tarsale externe**.",
+      "En attendant : **ruban**, larmes le jour, **onguent** la nuit.",
+      "**Infiltrat ou ulcère** sous des cils qui frottent : ophtalmologie **immédiatement**."
+    ],
+    cloze: [
+      "Paupière inférieure tournée vers l’œil, cils qui frottent : [[entropion]].",
+      "Paupière inférieure éversée, larmes sur la joue : [[ectropion]].",
+      "Cils déviés sur une paupière bien placée : [[trichiasis]].",
+      "Chirurgie qui corrige la laxité horizontale : bandelette [[tarsale]] externe.",
+      "Entropion des deux yeux avec culs-de-sac raccourcis : penser à une [[pemphigoïde]] muqueuse."
+    ],
+    triage: [
+      { s: "Femme de 80 ans : cils inférieurs rentrés contre l’œil, piqueté à la fluorescéine, pas d’infiltrat.", u: "rapide", why: "Entropion avec atteinte de la cornée : ruban, onguent, ophtalmologie cette semaine." },
+      { s: "Homme de 76 ans : paupière inférieure éversée, larmes sur la joue, cornée claire.", u: "routine", why: "Ectropion sans kératite : lubrifiant, chirurgie de la paupière en suivi régulier." },
+      { s: "Femme de 85 ans, entropion connu : œil très douloureux, tache blanche sur la cornée.", u: "urgent", why: "Ulcère de cornée : ophtalmologie immédiatement." }
+    ],
+    cues: ["Cils rentrés contre la cornée", "Paupière inférieure éversée, larmes sur la joue"]
+  },
+  "o-paralysie-faciale": {
+    essentials: [
+      "Paralysie faciale : la menace pour l’œil est la **cornée qui sèche**, surtout la nuit.",
+      "Pour tous : **larmes** le jour, **onguent** et **fermeture** la nuit.",
+      "**Signe de Bell** absent ou cornée **insensible** : risque d’ulcère, ophtalmologie dans les 24 h.",
+      "**Front épargné** : atteinte centrale, AVC possible, urgences **immédiatement**.",
+      "Paralysie de Bell : **prednisone** dans les **72 h** ; jamais d’antiviral seul."
+    ],
+    cloze: [
+      "Fermeture incomplète des paupières : [[lagophtalmie]].",
+      "L’œil qui roule vers le haut à la fermeture : signe de [[Bell]].",
+      "Paralysie faciale avec vésicules dans l’oreille : syndrome de [[Ramsay Hunt]].",
+      "Paralysie de Bell : corticostéroïde oral dans les [[72]] heures.",
+      "Paralysie qui dure : petit poids d’[[or]] placé dans la paupière supérieure."
+    ],
+    triage: [
+      { s: "Homme de 45 ans : paralysie faciale gauche depuis hier, front compris ; cornée claire, signe de Bell présent.", u: "routine", why: "Paralysie de Bell : prednisone aujourd’hui, larmes et onguent ; ophtalmologie en suivi régulier tant que l’œil ne ferme pas." },
+      { s: "Femme de 60 ans, opérée d’un neurinome de l’acoustique : l’œil ne ferme pas, cornée insensible, piqueté inférieur.", u: "rapide", why: "Cornée insensible et exposée : ophtalmologie dans les 24 h pour la couvrir." },
+      { s: "Homme de 70 ans : bouche qui tombe à droite depuis 1 h, front normal, bras droit faible.", u: "urgent", why: "Paralysie faciale centrale : AVC possible, urgences immédiatement." }
+    ],
+    cues: ["Œil qui ne ferme pas, front immobile", "Piqueté inférieur, œil qui ne roule pas en haut"]
   }
 });

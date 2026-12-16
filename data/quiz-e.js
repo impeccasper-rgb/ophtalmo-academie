@@ -362,5 +362,205 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Le risque principal est bien plus précoce.",
       "Une fois le sang résorbé, le risque principal devient le glaucome par récession de l’angle."
     ]
+  },
+  {
+    id: "E-019", module: "E", topic: "u-corps-etranger", type: "image", level: 1, trap: false,
+    stem: "Homme de 42 ans : hier, il meulait sans lunettes ; depuis, sensation de grain dans l’œil droit. Seidel négatif, pupille ronde. Que montre la photo et que fais-tu ?",
+    figure: { type: "photo", id: "IMG3-090" },
+    options: [
+      "Hémorragie sous-conjonctivale : rassurer, larmes artificielles",
+      "Ulcère dendritique : antiviral et ophtalmologiste",
+      "Éclat de fer cornéen : retrait à la lampe à fente",
+      "Pinguécula irritée : lubrifiant et suivi régulier"
+    ],
+    answer: 2,
+    explain: "Point noir sur la cornée après un meulage, Seidel négatif : corps étranger métallique superficiel. Retrait au coton-tige ou à l’aiguille sous lampe à fente, puis antibiotique topique ; l’anneau de rouille se retire aussi.",
+    deep: "**Ce que c’est :** un éclat de fer fiché dans l’épithélium, avec un début de rouille. **Pourquoi ce geste :** sans projectile à haute vitesse ni Seidel, la particule est superficielle : un médecin formé la retire sous lampe à fente ; sinon, ophtalmologiste dans les 24 h. **Piège :** jamais de goutte anesthésiante à emporter.",
+    why: [
+      "La rougeur n’est pas le signe à retenir : il y a un point noir sur la cornée.",
+      "Un dendrite est une arborisation verte à la fluorescéine, pas un point noir après un meulage.",
+      "Exact : corps étranger superficiel, retrait puis antibiotique topique.",
+      "Une pinguécula est une élevure jaunâtre de la conjonctive, pas un point noir sur la cornée."
+    ]
+  },
+  {
+    id: "E-020", module: "E", topic: "u-corps-etranger", type: "image", level: 2, trap: false,
+    stem: "Femme de 30 ans : grain dans l’œil gauche depuis un coup de vent sur un chantier. La fluorescéine donne l’image ci-dessous ; aucune particule sur la cornée. Quel geste fais-tu ?",
+    figure: { type: "fluo", pattern: "fb-tracking" },
+    options: [
+      "Éverser la paupière supérieure",
+      "Prescrire une goutte anesthésiante",
+      "Poser un pansement compressif 24 h",
+      "Demander une IRM des orbites"
+    ],
+    answer: 0,
+    explain: "Fines rayures verticales : une particule cachée sous la paupière supérieure raye la cornée à chaque clignement. On éverse la paupière et on balaie le cul-de-sac avec un coton-tige humide.",
+    deep: "**Ce que c’est :** des stries verticales de fluorescéine, typiques d’un corps étranger sous la paupière. **Pourquoi :** la particule n’est pas sur la cornée, elle est collée à la face interne de la paupière. **Après :** antibiotique topique jusqu’à la guérison ; revoir si la douleur persiste.",
+    why: [
+      "Exact : la particule est sous la paupière supérieure.",
+      "Une goutte anesthésiante sert à examiner, jamais à emporter.",
+      "Le pansement compressif n’aide pas la guérison et laisse la particule en place.",
+      "L’IRM n’a pas de place ici, et elle est dangereuse si un métal est possible."
+    ]
+  },
+  {
+    id: "E-021", module: "E", topic: "u-corps-etranger", type: "cat", level: 3, trap: true,
+    stem: "Homme de 51 ans : il frappait un ciseau à froid au marteau et a senti un petit choc à l’œil droit. Peu de douleur, vision 6/9, minuscule plaie cornéenne qui prend à peine la fluorescéine. Quelle conduite ?",
+    figure: null,
+    options: [
+      "Antibiotique topique et contrôle dans 48 h",
+      "IRM des orbites pour localiser le métal",
+      "Chercher et retirer la particule à l’aiguille, sous lampe à fente",
+      "Coque rigide, TDM des orbites, ophtalmologiste immédiatement"
+    ],
+    answer: 3,
+    explain: "Marteau sur métal : un éclat très rapide peut traverser la cornée par une plaie minuscule et rester dans l’œil. Coque rigide, TDM des orbites en coupes fines, ophtalmologiste immédiatement ; jamais d’IRM.",
+    deep: "**Le piège :** peu de douleur et une petite plaie rassurent à tort. **Pourquoi la TDM :** elle montre un corps étranger métallique dans l’œil ; l’IRM peut le déplacer et déchirer l’œil. **La suite :** fermeture et retrait au bloc, antibioprophylaxie selon le protocole, tétanos.",
+    why: [
+      "Traiter la surface sans chercher un corps étranger dans l’œil laisse passer une endophtalmie.",
+      "L’IRM peut faire bouger un éclat métallique : contre-indiquée.",
+      "Fouiller une plaie peut-être pénétrante risque d’ouvrir le globe : TDM d’abord.",
+      "Exact : corps étranger dans l’œil jusqu’à preuve du contraire."
+    ]
+  },
+  {
+    id: "E-022", module: "E", topic: "u-oeil-rouge", type: "image", level: 2, trap: false,
+    stem: "Homme de 72 ans : œil droit rouge et douloureux depuis 3 jours, vision floue. Quel signe domine cette photo, et quelle conduite en découle ?",
+    figure: { type: "photo", id: "IMG3-135" },
+    options: [
+      "Rougeur des culs-de-sac : conjonctivite virale, compresses et larmes artificielles",
+      "Injection ciliaire : lampe à fente et ophtalmologiste immédiatement",
+      "Nappe sous-conjonctivale : rassurer et prendre la TA",
+      "Secteur rouge épiscléral : AINS oral et revoir en 3 semaines"
+    ],
+    answer: 1,
+    explain: "Couronne rouge serrée autour de la cornée, cornée terne, fibrine dans la chambre : injection ciliaire. L’inflammation est dans l’œil : lampe à fente, PIO et ophtalmologiste immédiatement.",
+    deep: "**Ce que c’est :** une injection ciliaire, signe que la cornée, l’iris ou le corps ciliaire sont atteints. **Ici :** un glaucome néovasculaire sur ischémie oculaire, mais iritis, kératite et crise d’angle donnent la même couronne. **Pourquoi immédiatement :** vision floue et douleur sont deux drapeaux rouges.",
+    why: [
+      "La conjonctivite rougit surtout la périphérie et les culs-de-sac, pas une couronne au limbe.",
+      "Exact : couronne au limbe, vision floue, douleur : l’œil lui-même est atteint.",
+      "Il n’y a pas de nappe de sang plate, et la douleur sort du bénin.",
+      "L’épisclérite touche un secteur, sans baisse de vision ni fibrine dans la chambre."
+    ]
+  },
+  {
+    id: "E-023", module: "E", topic: "u-oeil-rouge", type: "cat", level: 1, trap: false,
+    stem: "Enseignante de 28 ans : œil droit rouge depuis 2 jours, larmoiement, sensation de sable, ganglion prétragien ; l’œil gauche commence. Vision 6/6, cornée claire. Pendant combien de temps est-elle contagieuse ?",
+    figure: null,
+    options: [
+      "Environ 24 h après le début des gouttes antibiotiques",
+      "Seulement tant que l’écoulement est purulent",
+      "Elle n’est pas contagieuse si la vision est normale",
+      "Environ 10 à 14 jours après le début des symptômes"
+    ],
+    answer: 3,
+    explain: "Conjonctivite virale à adénovirus : très contagieuse, environ 10 à 14 jours après le début. Hygiène des mains, serviette à part, éviter les contacts proches ; l’antibiotique est inutile.",
+    deep: "**Ce que c’est :** une conjonctivite virale (larmoiement, sable, ganglion prétragien, l’autre œil qui suit). **Pourquoi pas d’antibiotique :** il ne raccourcit ni la maladie ni la contagion. **Quand revoir :** pas mieux en 7 à 10 jours, vision qui baisse, douleur ou photophobie (infiltrats de la cornée).",
+    why: [
+      "Les antibiotiques ne changent rien à un adénovirus.",
+      "La conjonctivite virale coule clair : la contagion ne dépend pas du pus.",
+      "Une vision normale n’empêche pas la transmission.",
+      "Exact : environ 10 à 14 jours ; hygiène des mains et pas de contact proche."
+    ]
+  },
+  {
+    id: "E-024", module: "E", topic: "u-vision-brutale", type: "cat", level: 2, trap: true,
+    stem: "Homme de 63 ans : il y a 4 jours, rideau noir sur l’œil gauche pendant 10 minutes. Vu aujourd’hui en clinique : examen normal, VS et CRP normales. Où l’orientes-tu ?",
+    figure: null,
+    options: [
+      "Clinique de prévention de l’AVC, le plus tôt possible",
+      "Aucun suivi : l’épisode date de plus de 48 h",
+      "Ophtalmologiste en clinique externe d’ici 3 mois, sans urgence",
+      "Neurologue sur la liste d’attente habituelle"
+    ],
+    answer: 0,
+    explain: "Amaurose fugace de plus de 48 h : le risque d’AVC reste élevé. Évaluation par une équipe de prévention de l’AVC le plus tôt possible : angio-TDM tête et cou, ECG, prévention secondaire.",
+    deep: "**Pourquoi pas l’urgence :** les recommandations canadiennes envoient à l’urgence les AIT de moins de 48 h ; au-delà, l’évaluation reste prioritaire, par un clinicien expert de l’AVC. **Pourquoi pas rassurer :** une sténose carotidienne opérable ou une fibrillation auriculaire peuvent être en cause. **VS et CRP normales :** l’ACG devient moins probable.",
+    why: [
+      "Exact : AIT de la rétine de plus de 48 h, évaluation prioritaire.",
+      "Le risque d’AVC ne disparaît pas après 48 h : il faut le bilan.",
+      "Trois mois, c’est trop tard pour prévenir l’AVC.",
+      "La liste d’attente habituelle retarde un bilan qui doit être prioritaire."
+    ]
+  },
+  {
+    id: "E-025", module: "E", topic: "u-globe-ouvert", type: "cat", level: 2, trap: false,
+    stem: "Homme de 33 ans : plaie de la cornée par un fil de clôture rouillé. Vaccination de base complète ; dernier rappel antitétanique il y a 7 ans. Que fais-tu pour le tétanos ?",
+    figure: null,
+    options: [
+      "Rien : le rappel date de moins de 10 ans",
+      "Immunoglobulines seules, sans vaccin",
+      "Rappel du vaccin, sans immunoglobulines",
+      "Vaccin et immunoglobulines antitétaniques"
+    ],
+    answer: 2,
+    explain: "Plaie souillée chez un patient bien vacciné : rappel si le dernier date de plus de 5 ans. Les immunoglobulines sont réservées à une vaccination incomplète (moins de 3 doses) ou inconnue.",
+    deep: "**La règle (Guide canadien d’immunisation) :** plaie propre et mineure, rappel après 10 ans ; toute autre plaie, rappel après 5 ans. **Immunoglobulines :** seulement si moins de 3 doses ou statut inconnu, pour une plaie qui n’est pas propre et mineure. **Le reste :** coque rigide, à jeun, antibiotique IV, TDM, ophtalmologiste immédiatement.",
+    why: [
+      "Le seuil de 10 ans vaut pour une plaie propre et mineure, pas pour un fil rouillé.",
+      "Les immunoglobulines ne servent que si la vaccination de base est incomplète ou inconnue.",
+      "Exact : plaie souillée, dernier rappel il y a plus de 5 ans.",
+      "Les immunoglobulines sont inutiles chez un patient qui a reçu ses 3 doses."
+    ]
+  },
+  {
+    id: "E-026", module: "E", topic: "u-hematome-retrobulbaire", type: "image", level: 2, trap: false,
+    stem: "Après une chute sur le visage, cet homme sous anticoagulant a l’œil gauche de la photo : paupières dures, impossibles à ouvrir, vision 6/60, DPAR gauche. Aucun signe de globe ouvert. Quel est le premier geste ?",
+    figure: { type: "photo", id: "IMG3-087" },
+    options: [
+      "TDM des orbites, puis décider selon l’image",
+      "Canthotomie latérale et cantholyse inférieure",
+      "Compresses froides et revoir dans 2 heures",
+      "Pansement compressif pour arrêter le saignement"
+    ],
+    answer: 1,
+    explain: "Paupières tendues, chémosis hémorragique, baisse de vision et DPAR : syndrome compartimental de l’orbite. Canthotomie et cantholyse maintenant, avant la TDM : le nerf optique se perd en quelques heures.",
+    deep: "**Ce que c’est :** un hématome rétrobulbaire qui comprime le nerf optique dans une orbite fermée. **Pourquoi avant la TDM :** le diagnostic est clinique ; intervenir idéalement dans les 2 heures. **Seuil :** baisse de vision, DPAR, ou PIO au-delà de 40 mmHg avec proptose. **Contre-indication :** globe ouvert possible.",
+    why: [
+      "Attendre la TDM fait perdre le temps qui sauve le nerf optique.",
+      "Exact : décompression immédiate au chevet.",
+      "Deux heures d’attente peuvent coûter la vision.",
+      "Un pansement compressif ajoute de la pression sur une orbite déjà pleine."
+    ]
+  },
+  {
+    id: "E-027", module: "E", topic: "u-fracture-orbite", type: "image", level: 1, trap: false,
+    stem: "Homme de 29 ans, coup de poing sur l’œil gauche : vision double en regardant en haut, joue gauche engourdie. Voici sa TDM coronale. Quelle consigne donnes-tu dès maintenant ?",
+    figure: { type: "photo", id: "IMG3-086" },
+    options: [
+      "Masser l’œil pour réduire l’enflure",
+      "Porter une coque rigide jour et nuit",
+      "Faire des exercices de regard vers le haut, plusieurs fois par jour",
+      "Ne pas se moucher pendant plusieurs semaines"
+    ],
+    answer: 3,
+    explain: "Fracture du plancher de l’orbite gauche : l’orbite communique avec le sinus maxillaire. Se moucher y pousse de l’air et des germes : précautions sinusiennes pendant 4 à 6 semaines.",
+    deep: "**Ce que montre la TDM :** le plancher de l’orbite gauche cassé et enfoncé vers le sinus maxillaire. **Pourquoi ne pas se moucher :** emphysème de l’orbite et risque d’infection. **La suite :** examen complet de l’œil, ophtalmologiste cette semaine ; chirurgie si une diplopie gênante persiste après 2 à 3 semaines ou si l’énophtalmie gêne.",
+    why: [
+      "Masser l’œil n’a aucun rôle et peut être dangereux après un trauma.",
+      "La coque sert au globe ouvert, pas à la fracture du plancher.",
+      "Des exercices ne libèrent pas un muscle retenu et n’ont pas de place ici.",
+      "Exact : précautions sinusiennes pendant 4 à 6 semaines."
+    ]
+  },
+  {
+    id: "E-028", module: "E", topic: "u-hyphema", type: "cat", level: 3, trap: false,
+    stem: "Garçon de 16 ans, hyphéma traumatique de grade I depuis hier, PIO 22 mmHg ; parents originaires d’Haïti, statut drépanocytaire inconnu. Que fais-tu avant de choisir un traitement de la PIO ?",
+    figure: null,
+    options: [
+      "Mesurer l’INR et le temps de céphaline activée",
+      "Demander un dépistage de la drépanocytose",
+      "Faire une échographie B de l’œil touché",
+      "Faire une gonioscopie le jour même"
+    ],
+    answer: 1,
+    explain: "Origine africaine ou antillaise et statut inconnu : dépister la drépanocytose. Chez le drépanocytaire ou le porteur du trait, on évite les inhibiteurs de l’anhydrase carbonique et les hyperosmotiques, et les seuils de PIO sont plus bas.",
+    deep: "**Pourquoi :** les globules rouges falciformes bouchent plus vite le trabéculum et le nerf optique tolère moins la PIO. **Conséquences :** ni acétazolamide ni dorzolamide ; chirurgie si la PIO dépasse 25 mmHg plus de 24 h. **Pourquoi pas la gonioscopie maintenant :** elle appuie sur l’œil et peut faire resaigner ; elle se fait plus tard.",
+    why: [
+      "Un bilan de coagulation peut servir, mais il ne change pas le choix du traitement de la PIO.",
+      "Exact : le statut drépanocytaire guide le traitement et les seuils.",
+      "L’échographie B n’aide pas à choisir le traitement de la PIO.",
+      "La gonioscopie se fait après la résorption : elle peut faire resaigner."
+    ]
   }
 ]);

@@ -134,5 +134,25 @@ Object.assign(G.OPH.hy, {
       { s: "Homme de 30 ans, hyphéma il y a 3 jours, suivi en clinique externe : vision qui baisse de nouveau ce soir.", u: "urgent", why: "Resaignement probable : revoir immédiatement, PIO." }
     ],
     cues: ["Niveau de sang au bas de la chambre", "Trait drépanocytaire : pas d’acétazolamide"]
+  },
+  "u-corps-etranger": {
+    essentials: [
+      "Grain après un meulage : **éverser la paupière**, puis fluorescéine.",
+      "**Marteau sur métal** : corps étranger dans l’œil jusqu’à preuve du contraire, **TDM**.",
+      "Retrait au coton-tige ou à l’**aiguille tenue de côté**, sous lampe à fente.",
+      "Éclat de fer : **anneau de rouille** en quelques heures, à retirer aussi."
+    ],
+    cloze: [
+      "Des rayures verticales à la fluorescéine font éverser la paupière [[supérieure]].",
+      "Après un marteau sur métal, l’imagerie de choix est la [[TDM|tomodensitométrie]] des orbites.",
+      "Un éclat de fer laisse un anneau de [[rouille]] dans le stroma.",
+      "L’aiguille approche la cornée de [[côté|biais]], jamais de face.",
+      "Un ruisseau vert qui dilue la fluorescéine : test de [[Seidel]] positif."
+    ],
+    triage: [
+      { s: "Soudeur de 38 ans : point brun hors de l’axe, halo de rouille, Seidel négatif, vision 6/6.", u: "rapide", why: "Retrait à la lampe à fente par un médecin formé, sinon ophtalmologiste dans les 24 h." },
+      { s: "Homme de 50 ans : il frappait un ciseau à froid au marteau, petit choc à l’œil, pupille un peu irrégulière.", u: "urgent", why: "Corps étranger dans l’œil possible : coque, TDM, ophtalmologiste immédiatement." }
+    ],
+    cues: ["Rayures verticales à la fluorescéine", "Halo brun autour d’un point noir"]
   }
 });

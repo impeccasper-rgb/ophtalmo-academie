@@ -342,5 +342,225 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Exact : tout III récent, même à pupille épargnée, demande une imagerie vasculaire le jour même.",
       "Une myasthénie peut imiter un III, mais on élimine d’abord l’anévrisme."
     ]
+  },
+  {
+    id: "F-018", module: "F", topic: "n-amaurose", type: "cat", level: 1, trap: false,
+    stem: "Homme de 66 ans, fumeur : hier soir, un rideau noir a couvert l’œil droit pendant 5 minutes, puis tout est revenu. Ce matin, l’examen est normal. Quelle conduite ?",
+    figure: null,
+    options: [
+      "Rassurer : l’examen est normal",
+      "Ophtalmologiste en clinique externe cette semaine",
+      "Urgence d’un centre d’AVC immédiatement",
+      "Aspirine et revoir s’il y a un nouvel épisode"
+    ],
+    answer: 2,
+    explain: "Perte transitoire d’un œil il y a moins de 48 h : AIT de la rétine. Urgence d’un centre d’AVC immédiatement : angio-TDM tête et cou, ECG, bilan sanguin, prévention secondaire.",
+    deep: "**Ce que c’est :** une amaurose fugace, le plus souvent un embole carotidien ou cardiaque. **Pourquoi immédiatement :** plus de la moitié des AVC qui suivent un AIT surviennent dans les 48 à 72 h. **À ajouter :** dès 50 ans, VS, CRP et plaquettes pour l’artérite.",
+    why: [
+      "Un examen normal est la règle après un AIT : il ne rassure pas.",
+      "La clinique externe retarde le bilan carotidien et cardiaque.",
+      "Exact : moins de 48 h, filière AVC immédiatement.",
+      "L’aspirine sans bilan ne cherche ni sténose ni fibrillation auriculaire."
+    ]
+  },
+  {
+    id: "F-019", module: "F", topic: "n-amaurose", type: "diagnostic", level: 2, trap: false,
+    stem: "Au fond d’œil d’un homme de 70 ans vu pour une perte de vision transitoire de l’œil gauche, tu vois un petit éclat jaune et brillant à une bifurcation artérielle. Que suggère-t-il ?",
+    figure: null,
+    options: [
+      "Un embole de cholestérol, souvent carotidien",
+      "Un drusen papillaire sans conséquence",
+      "Une hémorragie rétinienne ancienne en voie de résorption",
+      "Un exsudat dur de rétinopathie diabétique"
+    ],
+    answer: 0,
+    explain: "Éclat jaune brillant à une bifurcation : plaque de Hollenhorst, un embole de cholestérol venu le plus souvent d’une plaque carotidienne. Elle confirme l’origine embolique : bilan d’AVC complet.",
+    deep: "**Ce que c’est :** une plaque de Hollenhorst. **Pourquoi c’est important :** elle pointe vers une athérosclérose carotidienne ou aortique et un risque d’AVC. **Mais :** son absence n’exclut rien ; tout AIT de la rétine suit la filière AVC.",
+    why: [
+      "Exact : plaque de Hollenhorst, embole de cholestérol.",
+      "Les drusen sont sur la papille, pas dans une artère.",
+      "Une hémorragie est rouge et ne brille pas à une bifurcation.",
+      "Les exsudats durs sont dans la rétine, en amas, pas dans une artère."
+    ]
+  },
+  {
+    id: "F-020", module: "F", topic: "n-amaurose", type: "cat", level: 2, trap: true,
+    stem: "Femme de 77 ans : trois épisodes de voile noir sur l’œil gauche depuis une semaine, de quelques minutes chacun. Céphalée temporale et douleur en mâchant depuis un mois. Que fais-tu en plus du bilan d’AVC ?",
+    figure: null,
+    options: [
+      "Rien de plus : le bilan carotidien et cardiaque suffit",
+      "Biopsie de l’artère temporale avant de commencer tout traitement",
+      "IRM des orbites avec gadolinium",
+      "VS, CRP, plaquettes et corticostéroïdes sans attendre"
+    ],
+    answer: 3,
+    explain: "Pertes transitoires répétées avec céphalée et claudication de la mâchoire après 50 ans : artérite à cellules géantes jusqu’à preuve du contraire. VS, CRP, plaquettes et corticostéroïdes sans attendre la biopsie.",
+    deep: "**Le piège :** classer toute amaurose fugace comme embolique. **Pourquoi :** l’ACG peut précéder une perte définitive des deux yeux. **Le traitement :** méthylprednisolone IV à envisager en cas d’amaurose fugace (EULAR 2018), puis prednisone ; biopsie ou échographie temporale ensuite.",
+    why: [
+      "La filière AVC ne cherche pas l’artérite à cellules géantes.",
+      "Attendre la biopsie pour traiter peut coûter les deux yeux.",
+      "L’IRM des orbites n’est pas l’examen de l’ACG.",
+      "Exact : ACG probable, corticostéroïdes le jour même."
+    ]
+  },
+  {
+    id: "F-021", module: "F", topic: "n-horner", type: "physiopathologie", level: 2, trap: false,
+    stem: "Homme de 58 ans, gros fumeur : petite pupille et paupière tombante à droite depuis 2 mois, douleur de l’épaule droite. Où faut-il penser à une lésion de la voie sympathique ?",
+    figure: null,
+    options: [
+      "Au premier neurone, dans le tronc cérébral",
+      "Au deuxième neurone, à l’apex du poumon",
+      "Au troisième neurone, dans le sinus caverneux",
+      "Sur le nerf oculomoteur, près d’un anévrisme"
+    ],
+    answer: 1,
+    explain: "Fumeur, douleur de l’épaule et Horner : tumeur de l’apex du poumon (Pancoast), qui atteint le deuxième neurone sur son trajet au-dessus de la plèvre. Imagerie du thorax et du cou.",
+    deep: "**La voie :** hypothalamus et moelle (1er neurone), puis de la moelle au ganglion cervical supérieur en passant par l’apex du poumon (2e), puis le long de la carotide interne (3e). **Pourquoi le 2e ici :** tabac et douleur de l’épaule évoquent une tumeur de Pancoast. **Délai :** Horner récent et indolore : imagerie de toute la voie, cette semaine.",
+    why: [
+      "Le premier neurone s’accompagne d’autres signes du tronc cérébral (vertige, ataxie).",
+      "Exact : tumeur de l’apex du poumon, 2e neurone.",
+      "Une atteinte du sinus caverneux toucherait aussi les nerfs des muscles de l’œil.",
+      "Le III donne une grande pupille, pas une petite."
+    ]
+  },
+  {
+    id: "F-022", module: "F", topic: "n-horner", type: "cat", level: 1, trap: false,
+    stem: "Femme de 35 ans : anisocorie vue sur une photo, paupière gauche 1 mm plus basse, aucune douleur ni signe neurologique, écart plus grand au noir. Le Horner est douteux. Quelle goutte le confirme ?",
+    figure: null,
+    options: [
+      "Pilocarpine 1 % dans les deux yeux",
+      "Pilocarpine diluée à 0,1 %",
+      "Apraclonidine 0,5 % ou 1 %",
+      "Tropicamide 1 % dans l’œil gauche"
+    ],
+    answer: 2,
+    explain: "L’apraclonidine dilate la pupille du Horner, devenue hypersensible : après 30 à 60 minutes, l’écart s’inverse. Le test ne retarde jamais l’imagerie d’un Horner douloureux ou récent.",
+    deep: "**Pourquoi l’apraclonidine :** sans innervation sympathique, le muscle dilatateur devient hypersensible ; l’apraclonidine dilate alors la seule pupille malade. **Limites :** faux négatif possible les premiers jours ; à éviter chez le nourrisson. **Ensuite :** Horner confirmé et inexpliqué : imagerie de toute la voie.",
+    why: [
+      "La pilocarpine 1 % contracte une pupille normale ou celle d’un III ; elle ne sert pas au Horner.",
+      "La pilocarpine diluée cherche une pupille tonique d’Adie.",
+      "Exact : l’écart s’inverse si c’est un Horner.",
+      "Le tropicamide dilate toute pupille : il ne distingue rien."
+    ]
+  },
+  {
+    id: "F-023", module: "F", topic: "n-champ-visuel", type: "image", level: 1, trap: false,
+    stem: "Femme de 70 ans : depuis ce matin, elle se cogne à droite. Voici le champ visuel de l’œil droit ; l’œil gauche montre le même déficit, arrêté au méridien vertical. Où est la lésion ?",
+    figure: { type: "vf", pattern: "homonymous-right", eye: "OD", map: "gray" },
+    options: [
+      "Voies visuelles gauches, derrière le chiasma",
+      "Nerf optique droit, avant le chiasma",
+      "Chiasma optique, au-dessus de l’hypophyse",
+      "Voies visuelles droites, derrière le chiasma"
+    ],
+    answer: 0,
+    explain: "Même moitié droite perdue aux deux yeux, arrêtée au méridien vertical : lésion derrière le chiasma, du côté opposé, donc à gauche. Début brutal : AVC, urgence immédiatement.",
+    deep: "**Le raisonnement :** derrière le chiasma, chaque hémisphère voit la moitié opposée du monde, avec les deux yeux. **Droite perdue :** hémisphère gauche (bandelette, radiations ou cortex occipital). **Brutal :** centre de l’AVC immédiatement ; des déficits identiques aux deux yeux évoquent une lésion occipitale.",
+    why: [
+      "Exact : hémianopsie homonyme droite, lésion gauche derrière le chiasma.",
+      "Le nerf optique ne touche qu’un œil.",
+      "Le chiasma donne une hémianopsie bitemporale.",
+      "Une lésion droite ferait perdre la moitié gauche."
+    ]
+  },
+  {
+    id: "F-024", module: "F", topic: "n-champ-visuel", type: "cat", level: 3, trap: true,
+    stem: "Homme de 55 ans : depuis quelques mois, il accroche les rétroviseurs des deux côtés ; hémianopsie bitemporale au champ visuel. Ce matin, céphalée brutale, vision qui chute, paupière droite tombante. Quelle conduite ?",
+    figure: null,
+    options: [
+      "IRM de la selle turcique et endocrinologie cette semaine",
+      "Urgence immédiatement : apoplexie hypophysaire",
+      "Champ visuel de contrôle dans un mois",
+      "Cabergoline et revoir dans 2 semaines"
+    ],
+    answer: 1,
+    explain: "Adénome probable, puis céphalée brutale, chute de vision et paupière tombante : apoplexie hypophysaire, saignement ou infarctus de la tumeur. Urgence immédiatement : imagerie, bilan hormonal, neurochirurgie.",
+    deep: "**Le piège :** garder le délai « cette semaine » de l’hémianopsie bitemporale alors que le tableau a changé. **Pourquoi l’urgence :** compression brutale du chiasma et des nerfs du sinus caverneux, et insuffisance hormonale aiguë possible. **Ici :** la paupière droite tombante traduit une atteinte du III dans le sinus caverneux.",
+    why: [
+      "Ce délai valait avant la céphalée brutale ; le tableau est maintenant urgent.",
+      "Exact : apoplexie hypophysaire, urgence immédiate.",
+      "Attendre un mois expose à une perte de vision définitive.",
+      "La cabergoline traite un prolactinome stable, pas une apoplexie."
+    ]
+  },
+  {
+    id: "F-025", module: "F", topic: "n-oedeme-papillaire", type: "image", level: 2, trap: true,
+    stem: "Homme de 24 ans sans symptôme, adressé pour « papille gonflée » vue par l’optométriste. Acuité 6/6, aucune céphalée. Voici son fond d’œil. Quelle est la meilleure prochaine étape ?",
+    figure: { type: "photo", id: "IMG3-113" },
+    options: [
+      "IRM cérébrale avec veinographie à l’urgence",
+      "Ponction lombaire avec mesure de la pression d’ouverture",
+      "Échographie B ou autofluorescence des papilles",
+      "Acétazolamide et perte de poids"
+    ],
+    answer: 2,
+    explain: "Dépôts ronds à bords nets, vaisseaux nets, aucune hémorragie, patient sans symptôme : drusen papillaires probables. L’échographie B (drusen calcifiés très échogènes) ou l’autofluorescence les confirme.",
+    deep: "**Le piège :** traiter un pseudo-œdème comme une HTIC. **Ce qui distingue :** dans le vrai œdème, les vaisseaux sont voilés au bord et il y a souvent des hémorragies. **Mais :** au moindre doute (céphalée, vaisseaux voilés, hémorragies), imagerie cérébrale le jour même.",
+    why: [
+      "L’imagerie cérébrale vient si un vrai œdème n’est pas exclu ; ici, confirmer d’abord les drusen.",
+      "La ponction lombaire n’a pas de place devant des drusen, et jamais avant l’imagerie.",
+      "Exact : confirmer les drusen par un examen simple et non invasif.",
+      "On ne traite pas une HTIC qui n’est pas prouvée."
+    ]
+  },
+  {
+    id: "F-026", module: "F", topic: "n-noia", type: "image", level: 2, trap: false,
+    stem: "Homme de 61 ans, diabétique et apnéique : perte du champ inférieur des deux yeux, découverte au réveil. VS et CRP normales, aucun symptôme d’artérite. Voici ses papilles. Quel diagnostic est le plus probable ?",
+    figure: { type: "photo", id: "IMG3-115" },
+    options: [
+      "NOIA non artéritique des deux yeux",
+      "Œdème papillaire par hypertension intracrânienne",
+      "Névrite optique des deux yeux",
+      "Drusen papillaires"
+    ],
+    answer: 0,
+    explain: "Papilles gonflées avec hémorragies en flammèche, perte altitudinale au réveil chez un patient vasculaire, VS et CRP normales : NOIA non artéritique. L’HTIC conserve longtemps acuité et champ, sans perte altitudinale brutale.",
+    deep: "**Ce qui oriente :** début brutal au réveil, déficit altitudinal, terrain vasculaire, papille plutôt hyperhémiée que pâle. **Ce qu’on fait quand même :** une VS normale n’exclut pas toute ACG ; les symptômes comptent. **Traitement :** aucun n’a prouvé qu’il rendait la vision ; dépister et traiter l’apnée, le diabète, la TA.",
+    why: [
+      "Exact : NOIA non artéritique, ici aux deux yeux.",
+      "L’HTIC ne donne pas de perte altitudinale brutale au réveil.",
+      "La névrite touche l’adulte jeune, avec douleur aux mouvements des yeux.",
+      "Les drusen ne donnent ni hémorragie ni perte brutale."
+    ]
+  },
+  {
+    id: "F-027", module: "F", topic: "n-nevrite", type: "cat", level: 3, trap: false,
+    stem: "Femme de 31 ans : névrite optique droite d’allure typique il y a 3 semaines, observée sans traitement. La vision ne remonte pas (6/60) et l’œil gauche commence à baisser. Quelle conduite ?",
+    figure: null,
+    options: [
+      "Prednisone orale à 1 mg/kg pendant 2 semaines",
+      "Revoir dans 3 mois : la récupération est parfois très lente",
+      "Traitement de fond de la SEP sans autre bilan",
+      "Corticostéroïdes IV, anticorps anti-AQP4 et anti-MOG"
+    ],
+    answer: 3,
+    explain: "Aucune récupération à 3 semaines et atteinte de l’autre œil : signes atypiques. Penser NMO ou maladie anti-MOG : anticorps, IRM, corticostéroïdes IV sans tarder ; échanges plasmatiques si la vision ne remonte pas.",
+    deep: "**Ce qui est atypique :** pas de récupération après 3 semaines, deuxième œil, perte sévère. **Pourquoi c’est important :** la NMO et la maladie anti-MOG récidivent et laissent des séquelles ; leur traitement diffère de celui de la SEP. **Délai :** immédiatement, avec la neurologie.",
+    why: [
+      "La prednisone orale seule à 1 mg/kg augmente les récidives (ONTT).",
+      "Attendre laisse progresser une NMO.",
+      "Le traitement de la SEP ne convient pas à la NMO : il faut d’abord les anticorps.",
+      "Exact : forme atypique, bilan et corticostéroïdes IV sans tarder."
+    ]
+  },
+  {
+    id: "F-028", module: "F", topic: "n-paralysies", type: "diagnostic", level: 1, trap: false,
+    stem: "Femme de 45 ans : vision double horizontale, pire de loin et en regardant à droite. L’œil droit ne dépasse pas la ligne médiane quand il regarde en dehors. Quel nerf est atteint ?",
+    figure: null,
+    options: [
+      "Le III droit (nerf oculomoteur)",
+      "Le VI droit (nerf abducens)",
+      "Le IV droit (nerf trochléaire)",
+      "Le VI gauche (nerf abducens)"
+    ],
+    answer: 1,
+    explain: "Abduction droite limitée, diplopie horizontale pire de loin et du côté atteint : paralysie du VI droit. Regarder le fond d’œil : un œdème papillaire ferait chercher une HTIC le jour même.",
+    deep: "**Le VI :** commande le droit latéral, qui porte l’œil en dehors. **Pourquoi pire de loin :** les yeux divergent pour regarder loin, ce que le droit latéral faible ne permet plus. **La suite :** fond d’œil ; 50 ans ou plus avec terrain vasculaire : glycémie, TA, VS, CRP, IRM ; plus jeune : IRM rapide.",
+    why: [
+      "Le III donne ptosis, œil en bas et en dehors, parfois pupille dilatée.",
+      "Exact : abduction droite limitée.",
+      "Le IV donne une diplopie verticale.",
+      "Un VI gauche limiterait l’abduction gauche."
+    ]
   }
 ]);

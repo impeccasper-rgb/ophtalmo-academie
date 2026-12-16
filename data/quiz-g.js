@@ -282,5 +282,285 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Exact : massage, nettoyage, sondage vers 12 mois si besoin.",
       "Aucun examen d’imagerie n’est utile pour ce tableau typique."
     ]
+  },
+  {
+    id: "G-015", module: "G", topic: "p-cataracte-congenitale", type: "cat", level: 1, trap: false,
+    stem: "Bébé de 3 semaines : au dépistage, reflet rouge absent à droite, normal à gauche. Grossesse et naissance sans particularité. Quelle conduite ?",
+    figure: null,
+    options: [
+      "Appel direct en ophtalmologie, examen dans les 72 h",
+      "Refaire le test du reflet à la visite de vaccination de 2 mois",
+      "Échographie cérébrale de dépistage",
+      "Gouttes antibiotiques et revoir dans 1 semaine"
+    ],
+    answer: 0,
+    explain: "Reflet absent chez un nourrisson : cataracte dense ou tumeur à éliminer. Appel direct en ophtalmologie dans les 24 h, pour un examen au plus tard dans les 72 h ; une cataracte dense d’un œil s’opère vers 4 à 6 semaines.",
+    deep: "**Ce que c’est :** probablement une cataracte congénitale d’un œil ; un rétinoblastome doit aussi être exclu. **Pourquoi vite :** pendant les deux premiers mois, le cortex visuel se câble ; chaque semaine perdue aggrave l’amblyopie de privation. **La suite :** chirurgie, lentille cornéenne, cache.",
+    why: [
+      "Exact : appel direct, examen dans les 72 h.",
+      "Attendre 2 mois laisse passer la meilleure fenêtre chirurgicale.",
+      "Le problème est dans l’œil : c’est l’ophtalmologiste qui l’examine.",
+      "Il n’y a pas d’infection : le reflet absent vient d’une opacité."
+    ]
+  },
+  {
+    id: "G-016", module: "G", topic: "p-cataracte-congenitale", type: "cat", level: 2, trap: false,
+    stem: "Bébé de 5 semaines : cataracte dense des deux yeux confirmée par l’ophtalmologiste. Aucune histoire familiale, examen général normal. Quel bilan est indiqué ?",
+    figure: null,
+    options: [
+      "Aucun : une cataracte des deux yeux est toujours héréditaire",
+      "Caryotype seulement",
+      "Sérologies TORCH, syphilis et sucres réducteurs dans l’urine",
+      "IRM cérébrale avant la chirurgie"
+    ],
+    answer: 2,
+    explain: "Cataracte des deux yeux sans histoire familiale : chercher une infection congénitale (TORCH, syphilis) et une galactosémie (sucres réducteurs dans l’urine), avec calcium, phosphore et glucose ; génétique si traits dysmorphiques.",
+    deep: "**Pourquoi :** certaines causes se traitent ou changent la prise en charge générale (galactosémie : régime sans galactose). **Un seul œil :** le bilan général est rarement utile. **En parallèle :** la chirurgie n’attend pas, vers 6 à 8 semaines.",
+    why: [
+      "Beaucoup de cataractes des deux yeux ont une cause infectieuse, métabolique ou syndromique.",
+      "Le caryotype ne cherche ni infection ni maladie métabolique.",
+      "Exact : bilan infectieux et métabolique.",
+      "L’IRM n’est pas un examen de routine d’une cataracte isolée."
+    ]
+  },
+  {
+    id: "G-017", module: "G", topic: "p-cataracte-congenitale", type: "physiopathologie", level: 2, trap: true,
+    stem: "Les parents d’un bébé de 2 mois opéré d’une cataracte de l’œil droit demandent pourquoi on ne lui a pas posé un implant, comme à leur grand-mère. Quelle réponse est juste ?",
+    figure: null,
+    options: [
+      "L’implant intraoculaire est interdit chez l’enfant au Canada",
+      "Avant 6 mois, plus de complications, sans meilleure vision",
+      "L’implant empêcherait de traiter l’amblyopie par le cache plus tard",
+      "Un œil d’enfant en croissance ne peut jamais recevoir d’implant"
+    ],
+    answer: 1,
+    explain: "Dans l’essai IATS, l’implant posé dans les premiers mois n’a pas donné une meilleure vision qu’une lentille cornéenne, avec plus de complications et de réinterventions. L’implant se pose surtout après 1 an.",
+    deep: "**Pourquoi :** l’œil du nourrisson est petit, réagit fort à l’inflammation et grandit vite ; la puissance utile change beaucoup. **Ce qu’on fait :** lentille cornéenne d’aphaque, ou lunettes si les deux yeux sont opérés, puis cache sur le bon œil. **À vie :** surveiller la PIO ; environ 1 enfant sur 5 fait un glaucome.",
+    why: [
+      "Ce n’est pas interdit : l’implant est souvent posé après 1 an.",
+      "Exact : c’est le résultat de l’essai IATS.",
+      "Le cache se fait aussi avec un implant.",
+      "Les enfants plus âgés reçoivent souvent un implant."
+    ]
+  },
+  {
+    id: "G-018", module: "G", topic: "p-amblyopie", type: "cat", level: 2, trap: false,
+    stem: "Garçon de 5 ans : amblyopie droite par anisométropie, 6/24 au départ, 6/15 après 16 semaines de lunettes bien portées, puis plus de progrès. Quelle est la prochaine étape ?",
+    figure: null,
+    options: [
+      "Arrêter les lunettes, qui n’aident plus",
+      "Chirurgie réfractive au laser",
+      "Attendre 6 mois de plus avec les lunettes seules",
+      "Cache 2 h par jour sur l’œil gauche, ou atropine"
+    ],
+    answer: 3,
+    explain: "Une fois la vision stabilisée avec les lunettes, on pénalise le bon œil : cache 2 h par jour pour une amblyopie modérée, ou atropine 1 % dans le bon œil, aussi efficace.",
+    deep: "**L’ordre :** lunettes d’abord, jusqu’à ce que la vision plafonne, puis cache ou atropine. **Pourquoi 2 h :** pour l’amblyopie modérée, 2 h par jour font autant que 6 h (PEDIG). **Suivi :** toutes les 6 à 12 semaines ; diminuer progressivement, car la récidive est fréquente.",
+    why: [
+      "Les lunettes restent nécessaires : sans elles, l’image redevient floue.",
+      "La chirurgie réfractive n’a pas de place ici.",
+      "La vision plafonne : attendre fait perdre la période sensible.",
+      "Exact : pénalisation du bon œil, lunettes maintenues."
+    ]
+  },
+  {
+    id: "G-019", module: "G", topic: "p-amblyopie", type: "diagnostic", level: 1, trap: true,
+    stem: "Fillette de 4 ans : 6/18 à l’œil gauche au dépistage. Yeux droits, réfraction presque égale. Au fond d’œil dilaté, la papille gauche est pâle. Quel est le diagnostic le plus juste ?",
+    figure: null,
+    options: [
+      "Atteinte du nerf optique à explorer, pas une amblyopie",
+      "Amblyopie par anisométropie, à traiter par cache et lunettes",
+      "Amblyopie par strabisme",
+      "Amblyopie de privation"
+    ],
+    answer: 0,
+    explain: "L’amblyopie est un diagnostic d’exclusion : l’œil doit être sain. Une papille pâle signe une atteinte du nerf optique : examen par l’ophtalmologiste et imagerie selon son avis.",
+    deep: "**Le piège :** conclure à l’amblyopie devant toute baisse d’un œil chez l’enfant. **Ici :** réfraction égale, yeux droits, papille pâle : rien n’explique une amblyopie. **Délai :** ophtalmologiste rapidement ; IRM selon son avis (compression, gliome du nerf optique).",
+    why: [
+      "Exact : un œil anormal exclut l’amblyopie.",
+      "La réfraction est presque égale : pas d’anisométropie.",
+      "Les yeux sont droits : pas de strabisme.",
+      "Rien ne bloque l’image : pas de privation."
+    ]
+  },
+  {
+    id: "G-020", module: "G", topic: "p-rop", type: "image", level: 1, trap: false,
+    stem: "Né à 27 semaines, maintenant à 35 semaines d’âge postmenstruel : l’ophtalmologiste compare deux fonds d’œil de prématuré. Que montre le panneau B ?",
+    figure: { type: "photo", id: "IMG3-121" },
+    options: [
+      "Une rétine normale, vascularisée jusqu’au bord de l’ora serrata",
+      "Des hémorragies rétiniennes de la naissance",
+      "Une maladie « plus » : vaisseaux dilatés et tortueux",
+      "Un décollement total de la rétine (stade 5)"
+    ],
+    answer: 2,
+    explain: "Veines dilatées et artères tortueuses au pôle postérieur : maladie « plus », signe d’une ROP active et sévère. Avec un stade 2 ou 3 en zone II, c’est une ROP de type 1 : traitement dans les 48 à 72 h.",
+    deep: "**Ce que c’est :** la maladie « plus » de la classification ICROP3. **Pourquoi elle compte :** elle fait passer une ROP au type 1 (ETROP), qui se traite par laser ou anti-VEGF dans les 48 à 72 h. **Panneau A :** vaisseaux fins et réguliers.",
+    why: [
+      "Le panneau B montre des vaisseaux anormaux, pas une rétine normale.",
+      "Les hémorragies de la naissance sont des taches rouges, pas des vaisseaux tortueux.",
+      "Exact : maladie « plus ».",
+      "Aucune rétine décollée n’est visible."
+    ]
+  },
+  {
+    id: "G-021", module: "G", topic: "p-rop", type: "cat", level: 3, trap: true,
+    stem: "Né à 26 semaines, en cours de dépistage de la ROP (zone II, stade 2, sans maladie « plus »), il est transféré demain vers l’hôpital de sa région. Que dois-tu faire avant le transfert ?",
+    figure: null,
+    options: [
+      "Rien : l’hôpital de la région reprendra le dépistage au besoin",
+      "Confier le suivi à un ophtalmologiste formé, rendez-vous écrit",
+      "Arrêter le dépistage : il n’y a pas de maladie « plus »",
+      "Traiter au laser avant le départ, par précaution"
+    ],
+    answer: 1,
+    explain: "Le transfert est le moment où les examens se perdent. La responsabilité du dépistage est remise formellement à un ophtalmologiste formé à la ROP, avec la date du prochain examen écrite.",
+    deep: "**Le piège :** croire que le dépistage suivra tout seul. **Pourquoi :** une ROP de type 1 doit être traitée dans les 48 à 72 h ; un examen manqué peut coûter la vision. **Ici :** zone II, stade 2, sans « plus » : pas de traitement, mais un suivi rapproché (SCP 2026).",
+    why: [
+      "Laisser le dépistage au hasard est la grande cause de cécité évitable par ROP.",
+      "Exact : un responsable nommé et un rendez-vous écrit.",
+      "Le dépistage continue jusqu’à la vascularisation complète ou 50 semaines d’âge postmenstruel.",
+      "Une ROP de stade 2 en zone II sans « plus » ne se traite pas : on la suit."
+    ]
+  },
+  {
+    id: "G-022", module: "G", topic: "p-conjonctivite-nn", type: "physiopathologie", level: 2, trap: false,
+    stem: "Bébé de 3 semaines traité par érythromycine orale pour une conjonctivite à chlamydia : vomissements en jet après chaque boire depuis 2 jours. Que crains-tu ?",
+    figure: null,
+    options: [
+      "Une sténose hypertrophique du pylore",
+      "Une allergie à l’érythromycine",
+      "Une méningite à chlamydia",
+      "Un reflux gastro-œsophagien banal du nourrisson"
+    ],
+    answer: 0,
+    explain: "Un macrolide, surtout l’érythromycine, donné avant 6 semaines de vie augmente le risque de sténose du pylore : vomissements en jet. Évaluation pédiatrique et échographie le jour même.",
+    deep: "**Ce que c’est :** une sténose hypertrophique du pylore, complication connue des macrolides chez le jeune nourrisson. **Pourquoi c’est important :** déshydratation et alcalose possibles. **À retenir :** le risque existe avec les macrolides avant 6 semaines ; prévenir les parents dès la prescription.",
+    why: [
+      "Exact : complication des macrolides avant 6 semaines.",
+      "Une allergie donne plutôt une éruption, pas des vomissements en jet.",
+      "La chlamydia donne une pneumonie, pas une méningite.",
+      "Des vomissements en jet qui s’aggravent ne sont pas un reflux banal."
+    ]
+  },
+  {
+    id: "G-023", module: "G", topic: "p-conjonctivite-nn", type: "diagnostic", level: 1, trap: false,
+    stem: "Bébé de 1 jour : léger écoulement clair et yeux un peu rouges, 12 h après l’onguent d’érythromycine. Il boit bien, aucune fièvre. Quel diagnostic est le plus probable ?",
+    figure: null,
+    options: [
+      "Conjonctivite à gonocoque",
+      "Conjonctivite à chlamydia",
+      "Kératite herpétique néonatale",
+      "Conjonctivite chimique"
+    ],
+    answer: 3,
+    explain: "Dans les 24 premières heures après la pommade, une irritation légère est une conjonctivite chimique : elle guérit en 24 à 48 h. Le gonocoque apparaît plutôt entre J2 et J5, avec un pus abondant.",
+    deep: "**La règle des jours :** J1, chimique ; J2–J5, gonocoque ; J5–J14, chlamydia ; herpès vers J6–J14, avec vésicules. **Ce qui rassure :** écoulement léger et clair, enfant bien. **Revoir si :** le pus devient abondant ou la cornée se trouble.",
+    why: [
+      "Le gonocoque donne un pus abondant, plutôt entre J2 et J5.",
+      "La chlamydia apparaît plutôt entre J5 et J14.",
+      "L’herpès donne des vésicules et apparaît plus tard.",
+      "Exact : irritation par la pommade, guérit en 24 à 48 h."
+    ]
+  },
+  {
+    id: "G-024", module: "G", topic: "p-larmoiement-bebe", type: "cat", level: 2, trap: false,
+    stem: "Bébé de 5 semaines : tuméfaction rouge, chaude et dure sous le coin interne de l’œil gauche, fièvre à 38,6 °C, il boit moins. Quelle conduite ?",
+    figure: null,
+    options: [
+      "Massage du sac et compresses tièdes à la maison",
+      "Hospitalisation, antibiotiques IV, ophtalmologiste immédiatement",
+      "Gouttes antibiotiques et revoir dans 1 semaine",
+      "Sondage du canal lacrymonasal en clinique externe, la semaine prochaine"
+    ],
+    answer: 1,
+    explain: "Dacryocystite aiguë du nourrisson : l’infection du sac lacrymal peut gagner l’orbite ou se généraliser. Hospitalisation, antibiotiques IV et ophtalmologiste immédiatement ; le sondage vient après la phase aiguë.",
+    deep: "**Ce que c’est :** une infection du sac lacrymal sur une obstruction du canal. **Pourquoi IV :** chez le nourrisson, l’infection peut gagner l’orbite ou se généraliser. **Le piège :** le massage et les gouttes, utiles ou suffisants pour l’obstruction simple, ne traitent pas un sac infecté.",
+    why: [
+      "Le massage soigne l’obstruction simple, pas une infection du sac avec fièvre.",
+      "Exact : dacryocystite du nourrisson, traitement IV.",
+      "Les gouttes seules ne traitent pas une infection du sac.",
+      "Le sondage se fait après la phase aiguë, pas à sa place."
+    ]
+  },
+  {
+    id: "G-025", module: "G", topic: "p-strabisme", type: "image", level: 2, trap: false,
+    stem: "Hirschberg chez un enfant de 2 ans, lumière tenue à 33 cm : tu vois les reflets ci-dessous. Que conclus-tu ?",
+    figure: { type: "pedia", view: "hirsch-et" },
+    options: [
+      "Exotropie de l’œil droit",
+      "Reflets normaux : pseudo-strabisme",
+      "Ésotropie de l’œil droit",
+      "Hypertropie de l’œil droit"
+    ],
+    answer: 2,
+    explain: "Le reflet de l’œil droit tombe en dehors du centre de la pupille : l’œil est tourné en dedans, ésotropie droite. À confirmer au test de l’écran ; un strabisme constant se réfère cette semaine.",
+    deep: "**La règle :** le reflet part à l’opposé de la déviation. **Œil en dedans :** reflet en dehors ; **œil en dehors :** reflet en dedans ; **œil en haut :** reflet en bas. **Toujours :** vérifier le reflet rouge, car un strabisme peut révéler un rétinoblastome ou une cataracte.",
+    why: [
+      "Une exotropie déplacerait le reflet vers le nez.",
+      "Les reflets ne sont pas centrés et symétriques.",
+      "Exact : reflet décalé en dehors, œil tourné en dedans.",
+      "Une hypertropie déplacerait le reflet vers le bas."
+    ]
+  },
+  {
+    id: "G-026", module: "G", topic: "p-strabisme", type: "cat", level: 1, trap: false,
+    stem: "Garçon de 3 ans, hypermétrope de +4,00 aux deux yeux : depuis 2 mois, ses yeux « rentrent », surtout quand il regarde des images de près. Reflets rouges égaux, aucun signe neurologique. Quel est le premier traitement ?",
+    figure: null,
+    options: [
+      "Lunettes de la correction complète sous cycloplégie",
+      "Chirurgie des muscles droits internes",
+      "Cache sur l’œil qui dévie",
+      "Toxine botulinique dans les deux muscles droits internes"
+    ],
+    answer: 0,
+    explain: "Ésotropie accommodative : l’effort pour voir net malgré l’hypermétropie fait converger les yeux. Les lunettes de la correction complète, mesurée sous cycloplégie, suffisent souvent à redresser les yeux.",
+    deep: "**Ce que c’est :** une ésotropie accommodative, vers 2 à 3 ans chez l’enfant hypermétrope. **Pourquoi les lunettes :** elles suppriment l’effort d’accommodation, donc la convergence. **La suite :** traiter une amblyopie associée ; chirurgie seulement si une déviation persiste malgré les lunettes.",
+    why: [
+      "Exact : corriger l’hypermétropie redresse souvent les yeux.",
+      "La chirurgie vient seulement si la déviation persiste avec les lunettes.",
+      "On cache le bon œil, pas l’œil dévié, et seulement s’il y a une amblyopie.",
+      "La toxine n’est pas le traitement d’une ésotropie accommodative."
+    ]
+  },
+  {
+    id: "G-027", module: "G", topic: "p-leucocorie", type: "image", level: 2, trap: false,
+    stem: "Garçon de 6 ans : leucocorie de l’œil droit remarquée sur des photos. Voici le fond d’œil. Quel diagnostic cette image évoque-t-elle surtout ?",
+    figure: { type: "photo", id: "IMG3-081" },
+    options: [
+      "Rétinoblastome calcifié",
+      "Maladie de Coats",
+      "Toxocarose oculaire",
+      "Rétinopathie du prématuré"
+    ],
+    answer: 1,
+    explain: "Vaste plage d’exsudats jaunes autour de vaisseaux anormaux, chez un garçon, d’un seul œil : maladie de Coats. Elle donne aussi une leucocorie et se réfère dans les mêmes délais que le rétinoblastome.",
+    deep: "**Ce qui distingue :** le rétinoblastome est une masse blanc crème, souvent calcifiée ; la maladie de Coats est jaune, exsudative, avec des vaisseaux dilatés. **Pourquoi le même délai :** seul l’ophtalmologiste peut trancher, parfois avec l’échographie et l’IRM. **Terrain :** plus souvent un garçon, un seul œil.",
+    why: [
+      "Le rétinoblastome est une masse blanc crème, pas une plage d’exsudats jaunes.",
+      "Exact : exsudats jaunes et vaisseaux anormaux.",
+      "La toxocarose donne un granulome blanc avec des tractions.",
+      "La ROP touche l’ancien grand prématuré, en périphérie."
+    ]
+  },
+  {
+    id: "G-028", module: "G", topic: "p-bonus", type: "cat", level: 2, trap: false,
+    stem: "Nourrisson de 4 mois, amené pour somnolence et vomissements ; l’histoire est vague. Au fond d’œil dilaté : hémorragies rétiniennes nombreuses, dans plusieurs couches, jusqu’en périphérie. Que dois-tu faire en plus des soins urgents ?",
+    figure: null,
+    options: [
+      "Revoir dans 2 semaines pour vérifier la résorption",
+      "Attribuer les hémorragies à l’accouchement",
+      "Signaler la situation au DPJ, comme la loi l’exige",
+      "Attendre la confirmation par l’imagerie avant d’agir"
+    ],
+    answer: 2,
+    explain: "Hémorragies rétiniennes nombreuses, multicouches, jusqu’en périphérie chez un nourrisson somnolent : traumatisme crânien non accidentel à évoquer. Tout professionnel qui a un motif raisonnable de croire un enfant en danger doit le signaler au DPJ.",
+    deep: "**Ce qui oriente :** nombre, plusieurs couches, extension jusqu’en périphérie ; les hémorragies de la naissance disparaissent en quelques semaines. **L’obligation :** Loi sur la protection de la jeunesse, art. 39 : signalement sans délai, même sans certitude. **En parallèle :** imagerie cérébrale, bilan pédiatrique, photos du fond d’œil.",
+    why: [
+      "Attendre la résorption fait perdre des preuves et laisse l’enfant exposé.",
+      "À 4 mois, les hémorragies de la naissance ont disparu depuis longtemps.",
+      "Exact : signalement obligatoire, sans attendre la certitude.",
+      "La loi exige un signalement sans délai, sur un motif raisonnable."
+    ]
   }
 ]);

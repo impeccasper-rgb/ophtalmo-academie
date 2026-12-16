@@ -73,7 +73,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { q: "A flat, sharply bordered red patch?", yes: "Subconjunctival haemorrhage: reassure, check the BP.", no: "Conjunctivitis or episcleritis: supportive care; review if worse." }
   ],
   phases: [
-   { phase: "observation", items: ["Subconjunctival haemorrhage: reassure; clears in 2–3 weeks; BP, INR if on warfarin", "Viral conjunctivitis: cold compresses, artificial tears, hand hygiene; contagious for about 2 weeks"] },
+   { phase: "observation", items: ["Subconjunctival haemorrhage: reassure; clears in 2–3 weeks; BP, INR if on warfarin", "Viral conjunctivitis: cold compresses, artificial tears, hand hygiene; contagious for 10 to 14 days from onset"] },
    { phase: "medical", items: ["Bacterial conjunctivitis: topical antibiotic; contact lens wearer: cover Pseudomonas", "Keratitis, iritis, angle closure: treated by the ophthalmologist (dedicated topics)"] },
    { phase: "suivi", items: ["Review if not better in 7–10 days, if vision drops or if pain appears"] }
   ],
@@ -91,7 +91,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  ],
  treatment: {
   first: [
-   "**You**: acuity of each eye, pupils, fluorescein; remove contact lenses. No red flag: treat the benign cause.",
+   "**You**: acuity of each eye, pupils, fluorescein; remove contact lenses and keep the lens and its case for culture. No red flag: treat the benign cause.",
    "**Ophthalmologist**: slit lamp, IOP, treatment of the cause (keratitis, iritis, angle closure)."
   ],
   refer: "Refer to ophthalmology: immediately for reduced vision, real pain, photophobia, an abnormal pupil or cornea, contact lenses, trauma or a newborn; otherwise, regular follow-up with the family doctor, and review if not better in 7–10 days.",
@@ -173,7 +173,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { q: "Object stuck in the eye?", yes: { t: "Do not remove it: stabilise it without pressure; CT.", urgent: true }, no: { t: "Shield, nil by mouth, orbital CT; never MRI if metal.", urgent: true } }
   ],
   phases: [
-   { phase: "medical", items: ["Rigid shield, nil by mouth, head up 30°, analgesia, antiemetic", "IV antibiotic prophylaxis per the local protocol; tetanus up to date"] },
+   { phase: "medical", items: ["Rigid shield, nil by mouth, head up 30°, analgesia, antiemetic", "IV antibiotic prophylaxis per the local protocol; tetanus: booster if the last one was more than 5 years ago, immune globulin if fewer than 3 doses or unknown status"] },
    { phase: "chirurgie", items: ["Wound closure in the OR, usually within 24 h; removal of an intraocular foreign body"] },
    { phase: "suivi", items: ["Watch for endophthalmitis, retinal detachment, glaucoma; safety glasses afterwards", "Any vision loss in the other eye: seek care (sympathetic ophthalmia, rare)"] }
   ],
@@ -199,7 +199,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**Ointment, drops or a pressure patch**: nothing should enter the eye or press on it before closure.",
    "**Removing an impaled object**: it may be plugging the wound; stabilise it, and the ophthalmologist removes it in the OR."
   ],
-  qc: ["Transfer to a centre with an on-call ophthalmologist and an operating room.", "Work injury: CNESST forms."]
+  qc: ["Transfer to a centre with an on-call ophthalmologist and an operating room.", "Work injury: CNESST forms.", "Tetanus per the Canadian Immunization Guide: dirty wound, booster after 5 years."]
  }
 },
 "u-vision-brutale": {
@@ -268,7 +268,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { q: "Transient, vision back to normal?", yes: { t: "Amaurosis fugax, a TIA of the eye: stroke work-up immediately.", urgent: true }, no: { t: "Ophthalmologist immediately; typical neuritis: within 24 h.", urgent: true } }
   ],
   phases: [
-   { phase: "medical", items: ["CRAO, amaurosis fugax: stroke centre without delay; ESR, CRP, platelets from age 50", "Suspected GCA: high-dose corticosteroids without delay (CRAO topic)"] },
+   { phase: "medical", items: ["CRAO, amaurosis fugax within 48 h: emergency at a stroke centre; older episode: stroke prevention clinic as soon as possible (Amaurosis fugax topic)", "From age 50: ESR, CRP, platelets; suspected GCA: high-dose corticosteroids without delay (CRAO topic)"] },
    { phase: "escalade", items: ["Detachment, vitreous haemorrhage, angle closure, endophthalmitis: ophthalmologist immediately (dedicated topics)", "Typical optic neuritis: ophthalmologist within 24 h; AION: rule out GCA first (work-up per the neuro module)"] }
   ],
   local: "In Quebec, a CRAO or amaurosis fugax seen in clinic goes to the emergency department of a designated stroke centre; the on-call ophthalmologist is called in parallel. The dedicated topics detail each cause."
@@ -288,7 +288,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: acuity, RAPD, finger fields of each eye, red reflex; from age 50, ESR, CRP, platelets.",
    "**By cause**: stroke centre (CRAO, amaurosis fugax, hemianopia), corticosteroids (GCA), ophthalmologist (the rest)."
   ],
-  refer: "Refer: immediately, like a stroke, for CRAO or amaurosis fugax; immediately to ophthalmology for other sudden losses, except typical optic neuritis (within 24 h); corticosteroids without delay if GCA is possible.",
+  refer: "Refer: immediately, like a stroke, for CRAO or amaurosis fugax within 48 h; immediately to ophthalmology for other sudden losses, except typical optic neuritis (within 24 h); corticosteroids without delay if GCA is possible.",
   pitfall: [
    "**Reassuring amaurosis fugax** because vision came back: it is a TIA, and the stroke work-up cannot wait.",
    "**Waiting for the biopsy** before corticosteroids in a patient over 50 with signs of arteritis: the other eye can be lost."
@@ -338,7 +338,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { sign: "Tense proptosis, resistance to retropulsion", why: "The orbit is full: the eye can no longer move back." },
    { sign: "RAPD", why: "The optic nerve is suffering: a sign of absolute urgency." },
    { sign: "Reduced acuity", why: "Vision loss in progress; record acuity before and after the procedure." },
-   { sign: "Very high IOP", why: "Reflects the pressure in the orbit; do not measure it if the globe may be open." },
+   { sign: "Very high IOP", why: "Reflects the pressure in the orbit; above 40 mmHg with proptosis: canthotomy. Do not measure it if the globe may be open." },
    { sign: "Limited eye movements", why: "Herald optic nerve damage, even with a normal IOP." }
   ],
   tests: [
@@ -354,7 +354,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  ],
  redFlags: [
   "Tense proptosis after trauma or surgery: retrobulbar haemorrhage",
-  "Vision loss, RAPD or raised IOP with proptosis: canthotomy without waiting for imaging",
+  "Vision loss, RAPD or IOP > 40 mmHg with proptosis: canthotomy without waiting for imaging",
   "On an anticoagulant: bleeding more frequent and more abundant"
  ],
  cat: {
@@ -362,11 +362,11 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   algo: [
    { q: "Tense proptosis after trauma or surgery?", yes: "", yesGo: 1, no: "Another cause: fracture, cellulitis, open globe (dedicated topics)." },
    { q: "Possible open globe?", yes: { t: "No canthotomy: rigid shield, ophthalmologist immediately.", urgent: true }, no: "", noGo: 2 },
-   { q: "Vision loss, RAPD or raised IOP?", yes: { t: "Canthotomy and cantholysis now, before the CT.", urgent: true }, yesGo: 3, no: { t: "CT and ophthalmologist immediately; re-examine often.", urgent: true } },
+   { q: "Vision loss, RAPD or IOP > 40 mmHg?", yes: { t: "Canthotomy and cantholysis now, before the CT.", urgent: true }, yesGo: 3, no: { t: "CT and ophthalmologist immediately; re-examine often.", urgent: true } },
    { q: "Vision and IOP better after the procedure?", yes: "Orbital CT; monitor vision and pupils.", no: { t: "Check the inferior cantholysis, then cut the superior crus.", urgent: true } }
   ],
   phases: [
-   { phase: "medical", items: ["Possible adjunct: IV acetazolamide 500 mg, without delaying the procedure", "Anticoagulant: management discussed with the team according to its indication"] },
+   { phase: "medical", items: ["Possible adjunct: IV acetazolamide 500 mg or IV mannitol, antiemetic, cough suppressant; never instead of the procedure", "Anticoagulant: management discussed with the team according to its indication"] },
    { phase: "chirurgie", items: ["Lateral canthotomy and inferior cantholysis at the bedside, under local anaesthesia: the sight-saving step", "Evacuation of the haematoma in the OR if the pressure stays high"] },
    { phase: "suivi", items: ["Repeat acuity, pupils and IOP; the canthal wound is repaired later, usually without difficulty"] }
   ],
@@ -384,7 +384,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  ],
  treatment: {
   first: [
-   "**You**: acuity, pupils, IOP; if vision loss, RAPD or raised IOP with proptosis, canthotomy and inferior cantholysis now, then CT.",
+   "**You**: acuity, pupils, IOP; if vision loss, RAPD or IOP > 40 mmHg with proptosis, canthotomy and inferior cantholysis now, then CT.",
    "**Ophthalmologist**: completes the decompression, evacuates the haematoma in the OR if needed."
   ],
   refer: "Refer to ophthalmology: immediately, calling while decompression is being prepared; do not wait for imaging or transfer if vision is falling.",
@@ -467,7 +467,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   phases: [
    { phase: "observation", items: ["No nose blowing; avoid forceful sneezing, straining, swimming and diving for 4 to 6 weeks"] },
    { phase: "medical", items: ["A short prednisone course is sometimes given for swelling (0.75 to 1 mg/kg/day, 5 to 7 days); antibiotic as the team decides"] },
-   { phase: "chirurgie", items: ["Trapdoor or severe entrapment: release the muscle ideally within 24 to 48 h", "Adult without entrapment: wait at least 14 days; operate if disabling diplopia persists"] },
+   { phase: "chirurgie", items: ["Trapdoor or severe entrapment: release the muscle ideally within 24 to 48 h", "Adult without entrapment: wait at least 14 days; operate if disabling diplopia persists after 2 to 3 weeks or if enophthalmos is troublesome; decision by 3 to 4 weeks"] },
    { phase: "suivi", items: ["Review within the week: diplopia, enophthalmos, cheek sensation"] }
   ],
   local: "In Quebec, depending on the centre, orbital fractures are repaired by ophthalmology (oculoplastics), plastic surgery or maxillofacial surgery. A child with a trapdoor is transferred without delay to a paediatric centre."
@@ -558,7 +558,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   ],
   phases: [
    { phase: "observation", items: ["Head raised 45° or more, rigid shield, relative rest; analgesia without aspirin or NSAIDs"] },
-   { phase: "medical", items: ["Topical cycloplegic and corticosteroid as the ophthalmologist decides", "Raised IOP: topical beta-blocker first; sickle cell: avoid CAIs, hyperosmotics and apraclonidine"] },
+   { phase: "medical", items: ["Cycloplegic (atropine 1%) and topical corticosteroid (prednisolone acetate 1%) as the ophthalmologist decides", "Raised IOP: topical beta-blocker first; sickle cell: avoid CAIs, hyperosmotics and apraclonidine"] },
    { phase: "chirurgie", items: ["Chamber washout if IOP is uncontrolled (≥ 50 mmHg for over 5 days; > 25 mmHg for over 24 h in sickle cell), a total hyphaema persists or the cornea starts to stain"] },
    { phase: "suivi", items: ["Close reviews over the first 5 days (rebleeding); long term, cataract, angle recession, glaucoma"] }
   ],
@@ -567,7 +567,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  treatments: [
   { name: "General measures", how: "Head raised 45° or more, rigid shield, relative rest, acetaminophen rather than aspirin or NSAIDs.", why: "Every traumatic hyphaema.", pros: "Blood settles away from the axis; less rebleeding.", cons: "Restrictive for a few days.", cx: "None." },
   { name: "Topical treatment", how: "Cycloplegic (spasm, photophobia) and corticosteroid as the ophthalmologist decides; beta-blocker if the IOP rises.", why: "Inflammation, raised IOP.", pros: "Simple, outpatient.", cons: "Needs close follow-up.", cx: "Depends on the drug." },
-  { name: "Anterior chamber washout", how: "Removal of the blood in the OR.", why: "Uncontrolled IOP, a persistent total hyphaema, a cornea starting to stain.", pros: "Protects the optic nerve and cornea.", cons: "Needed in about 5% of cases.", cx: "Rebleeding, lens injury." }
+  { name: "Anterior chamber washout", how: "Removal of the blood in the OR.", why: "Uncontrolled IOP, a persistent total hyphaema, a cornea starting to stain.", pros: "Protects the optic nerve and cornea.", cons: "Rarely needed; surgical risk.", cx: "Rebleeding, lens injury." }
  ],
  pearls: [
   { q: "Why ask whether the patient has sickle cell disease or trait?", a: "Sickled red cells clog the meshwork more easily and the optic nerve tolerates IOP less well. Avoid carbonic anhydrase inhibitors and hyperosmotic agents, and operate earlier (IOP > 25 mmHg for over 24 h)." },
@@ -585,6 +585,106 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**Aspirin or NSAIDs** for the pain: they promote rebleeding."
   ],
   qc: ["On-call ophthalmologist without delay; follow-up often as an outpatient.", "Sport: eye protection (visor or cage in hockey)."]
+ }
+},
+"u-corps-etranger": {
+ title: "Corneal foreign body",
+ oneLiner: "Gritty feeling after grinding: evert the lid, remove with a needle at the slit lamp; high-speed projectile: CT, possible open globe.",
+ definition: "A particle of metal, glass or plant matter lodges in the surface of the cornea or under the lid. Usually benign once removed, it sometimes hides a penetrating wound or a foreign body inside the eye.",
+ anatomy: { text: "The epithelium, on the surface of the cornea, repairs in 1 to 3 days; the stroma beneath heals slowly and can keep an opacity. An iron fragment oxidises within hours and leaves a rust ring in the superficial stroma. A particle left under the upper lid scratches the cornea with every blink." },
+ compare: {
+  title: "Fluorescein under cobalt blue: normal or a hidden foreign body?",
+  normal: { caption: "No fluorescein uptake" },
+  patho: { caption: "Vertical green scratches", reveal: ["Fine vertical scratches that take up fluorescein: a particle under the upper lid scratches the cornea with every blink.", "Evert the upper lid and sweep the fornix with a moist cotton bud.", "Scratches still present after removal: review in 1 to 2 days."] }
+ },
+ causal: {
+  title: "From a flying fragment to an injured cornea",
+  steps: [
+   { label: "A flying particle", detail: "Grinding, welding, cutting or hammering metal, wind, a branch; usually without safety glasses.", kind: "cause" },
+   { label: "Lodged in the cornea", detail: "It embeds in the epithelium or superficial stroma; under the lid, it scratches the cornea with every blink.", kind: "mecanisme" },
+   { label: "Grit, tears, photophobia", detail: "Pain on blinking, red eye; fluorescein uptake around the particle.", kind: "signe" },
+   { label: "Rust ring", detail: "An iron fragment oxidises within hours: a brown halo that irritates and delays healing.", kind: "lesion" },
+   { label: "Infection, scar, open globe", detail: "Infected ulcer (plant matter, contact lenses), an opacity in the visual axis; high-speed projectile: a hidden penetrating wound.", kind: "complication" }
+  ],
+  levers: [
+   { at: 0, label: "Safety glasses", detail: "CSA-certified for grinding, welding or cutting: they prevent most of these injuries." },
+   { at: 1, label: "Removal at the slit lamp", detail: "Anaesthetic drop, moist cotton bud or a 25 or 27 G needle held sideways; evert the upper lid." },
+   { at: 4, label: "Topical antibiotic", detail: "Until the epithelium heals; contact lens wearer: antipseudomonal cover." }
+  ]
+ },
+ risk: [
+  "Grinding, welding, cutting or hammering metal without glasses",
+  "Gardening, branches, soil work (plant matter: risk of fungal infection)",
+  "Contact lens wear",
+  "Drilling overhead, wind, sand"
+ ],
+ presentation: [
+  "Gritty feeling, pain on blinking",
+  "Tearing, photophobia, red eye",
+  "A brown or black dot on the cornea, sometimes with a rust halo",
+  "Vertical scratches on fluorescein: a particle under the upper lid"
+ ],
+ exam: {
+  signs: [
+   { sign: "Acuity of each eye", why: "Before any procedure; a marked drop calls for a search for axis involvement or a wound." },
+   { sign: "Eversion of the upper lid", why: "A particle under the lid causes vertical scratches; without eversion, it is missed." },
+   { sign: "Particle and rust ring at the slit lamp", why: "Depth, position relative to the visual axis; the rust ring is removed too." },
+   { sign: "Seidel, pupil, anterior chamber", why: "A stream of fluorescein, an irregular pupil, a flat chamber: open globe, remove nothing." },
+   { sign: "White infiltrate around the particle", why: "Early infection: culture and ophthalmologist, especially with plant matter or contact lenses." }
+  ],
+  tests: [
+   { test: "Fluorescein under cobalt blue", when: "Every eye with a foreign body sensation", read: "Uptake around the particle; vertical scratches = a particle under the lid; a green stream = positive Seidel." },
+   { test: "Thin-slice orbital CT", when: "High-speed projectile (hammer on metal, grinder), Seidel or irregular pupil", read: "Foreign body inside the eye; never MRI while metal is possible." }
+  ]
+ },
+ ddx: [
+  { dx: "Corneal abrasion", clue: "An epithelial defect without a particle; fingernail, branch, contact lens (Erosion topic)." },
+  { dx: "Intraocular foreign body", clue: "Hammer on metal, grinder: a tiny entry wound, sometimes little pain; CT." },
+  { dx: "Ultraviolet keratitis", clue: "Both eyes, a few hours after welding: fine punctate keratitis, no particle." },
+  { dx: "Infectious keratitis", clue: "White infiltrate, chamber reaction, contact lens wearer: Bacterial keratitis topic." }
+ ],
+ redFlags: [
+  "Hammer on metal or grinder: foreign body inside the eye until proven otherwise, CT",
+  "Positive Seidel or irregular pupil: open globe, remove nothing",
+  "White infiltrate, central or deep particle: ophthalmologist"
+ ],
+ cat: {
+  vignette: "A 45-year-old man, grinding without glasses: grit in the right eye since yesterday. Brown dot at 4 o’clock, rust halo, Seidel negative.",
+  algo: [
+   { q: "Hammer on metal, Seidel or irregular pupil?", yes: { t: "Possible open globe: shield, CT, ophthalmologist immediately.", urgent: true }, no: "", noGo: 1 },
+   { q: "Particle visible at the slit lamp?", yes: "", yesGo: 2, no: "", noGo: 3 },
+   { q: "Superficial, off-axis, no infiltrate?", yes: "Remove: moist cotton bud or needle; topical antibiotic.", no: { t: "Central, deep or infiltrate: ophthalmologist within 24 h.", urgent: true } },
+   { q: "Vertical scratches on fluorescein?", yes: "Evert the upper lid, sweep the fornix.", no: "Abrasion alone: Erosion topic." }
+  ],
+  phases: [
+   { phase: "medical", items: ["After removal: erythromycin or bacitracin-polymyxin B ointment until healed; contact lenses: a fluoroquinolone (antipseudomonal)", "Short-acting cycloplegic for pain or photophobia; oral analgesic; no pressure patch"] },
+   { phase: "chirurgie", items: ["Rust ring: needle or a small low-speed burr, often by the ophthalmologist", "Deep particle or penetrating wound: removal in the OR"] },
+   { phase: "suivi", items: ["Review in 1 to 2 days if there is residual rust, plant matter or a large defect; sooner if the pain increases", "No contact lenses until healed; safety glasses at work"] }
+  ],
+  local: "In Quebec, a superficial particle is often removed in the emergency department by a physician trained at the slit lamp; otherwise, the on-call ophthalmologist sees it within 24 h. Work injury: CNESST forms."
+ },
+ treatments: [
+  { name: "Removal at the slit lamp", how: "Anaesthetic drop; a moist cotton bud for a loose particle, a 25 or 27 G needle held sideways, never head-on, for an embedded one.", why: "Superficial particle, once an open globe is ruled out.", pros: "Quick; immediate relief.", cons: "Needs a slit lamp and a trained hand.", cx: "Perforation if the needle comes head-on; scar." },
+  { name: "Rust ring removal", how: "Needle or a small low-speed rotary burr.", why: "A rust halo after an iron fragment.", pros: "Relieves and speeds healing.", cons: "Sometimes in two stages; often done by the ophthalmologist.", cx: "A larger epithelial defect, a scar in the axis." },
+  { name: "Topical antibiotic", how: "Erythromycin or bacitracin-polymyxin B ointment until healed; contact lenses: a fluoroquinolone.", why: "Epithelial defect after removal.", pros: "Simple, cheap.", cons: "No study proves that it prevents infection.", cx: "Contact allergy." }
+ ],
+ pearls: [
+  { q: "Why evert the upper lid?", a: "A particle stuck under the lid scratches the cornea with every blink: fine vertical scratches on fluorescein. Without eversion, it is missed and the pain persists." },
+  { q: "He was hammering metal, felt a small impact and has little pain. Do you remove what you see?", a: "Not before ruling out a foreign body inside the eye: a very fast fragment enters through a tiny wound. Seidel, pupil, orbital CT; never MRI." },
+  { q: "Why hold the needle sideways?", a: "Approached head-on, it can perforate the cornea if the patient moves. From the side, the bevel lifts the particle; the patient fixes on a target with the head supported." }
+ ],
+ mnemonic: { title: "Foreign body: « Evert, Seidel, Scan »", text: "**Evert** the lid, look for a **Seidel**, **scan** (CT) if the projectile was fast." },
+ treatment: {
+  first: [
+   "**You**: acuity, lid eversion, fluorescein, Seidel; high-speed projectile: shield and CT. Superficial off-axis particle: removal at the slit lamp if you are trained, then a topical antibiotic.",
+   "**Ophthalmologist**: central or deep particle, rust ring, infiltrate; removal in the OR if there is a penetrating wound."
+  ],
+  refer: "Refer to ophthalmology: within 24 h if the particle is central, deep, surrounded by rust or an infiltrate, or if you cannot remove it; immediately if an open globe or a foreign body inside the eye is possible.",
+  pitfall: [
+   "**Take-home anaesthetic drops**: they hide keratitis and stop the epithelium from healing.",
+   "**MRI**, or removal straight away, after hammering metal: look first for a foreign body inside the eye (CT)."
+  ],
+  qc: ["Work injury: CNESST forms.", "CSA-certified safety glasses for grinding, welding or cutting."]
  }
 }
 });
@@ -721,6 +821,26 @@ G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
    { s: "A 30-year-old man, hyphaema 3 days ago, followed as an outpatient: vision dropping again tonight.", u: "urgent", why: "Probable rebleed: review immediately, IOP." }
   ],
   cues: ["Blood level at the bottom of the chamber", "Sickle cell trait: no acetazolamide"]
+ },
+ "u-corps-etranger": {
+  essentials: [
+   "Grit after grinding: **evert the lid**, then fluorescein.",
+   "**Hammer on metal**: foreign body inside the eye until proven otherwise, **CT**.",
+   "Removal with a cotton bud or a **needle held sideways**, at the slit lamp.",
+   "Iron fragment: a **rust ring** forms within hours and is removed too."
+  ],
+  cloze: [
+   "Vertical scratches on fluorescein call for eversion of the [[upper]] lid.",
+   "After hammering metal, the imaging of choice is orbital [[CT|computed tomography]].",
+   "An iron fragment leaves a [[rust]] ring in the stroma.",
+   "The needle approaches the cornea [[sideways|from the side|tangentially]], never head-on.",
+   "A green stream that dilutes the fluorescein: positive [[Seidel]] test."
+  ],
+  triage: [
+   { s: "A 38-year-old welder: brown dot off the axis, rust halo, Seidel negative, vision 6/6.", u: "rapide", why: "Removal at the slit lamp by a trained physician, otherwise ophthalmologist within 24 h." },
+   { s: "A 50-year-old man was striking a cold chisel with a hammer: small impact to the eye, slightly irregular pupil.", u: "urgent", why: "Possible foreign body inside the eye: shield, CT, ophthalmologist immediately." }
+  ],
+  cues: ["Vertical scratches on fluorescein", "Brown halo around a black dot"]
  }
 });
 
@@ -729,8 +849,8 @@ G.OPH_EN.photos = G.OPH_EN.photos || {};
  var add = function (key, o) { P[key] = P[key] || {}; Object.keys(o).forEach(function (id) { P[key][id] = Object.assign(P[key][id] || {}, o[id]); }); };
  add("u-oeil-rouge", {
   "IMG3-054": { caption: "Red eye with a red flag: acute angle closure", look: "Look at the pupil, then at how clear the cornea is.", reveal: ["Mid-dilated, slightly oval pupil: in angle closure it no longer reacts to light.", "Dull, ground-glass cornea: oedema caused by a very high IOP.", "Redness right up to the limbus: this is not conjunctivitis. IOP and ophthalmologist immediately (Acute angle closure topic)."] },
-  "OPH-005": { caption: "Subconjunctival haemorrhage: reassure", look: "Look at the edges of the red patch, then at the cornea.", reveal: ["A bright red, flat, sharply bordered patch under the conjunctiva: blood, not dilated vessels.", "Clear cornea, round pupil: no red flag.", "Clears in 2 to 3 weeks. After trauma, a bulging patch all around the cornea calls for a search for an open globe."] },
-  "OPH-341": { caption: "Follicular conjunctivitis (lower lid pulled down)", look: "Look at the inner surface of the lower lid.", reveal: ["Follicles: small pale round bumps clustered in the lower fornix.", "They suggest viral (adenovirus) or chlamydial conjunctivitis.", "Normal vision, no real pain: supportive care and hand hygiene."] }
+  "IMG3-135": { caption: "Ciliary injection: a red ring hugging the limbus", look: "Look where the redness is strongest: at the edge of the cornea or far out toward the fornices?", reveal: ["A tight red ring around the cornea: ciliary injection, the inflammation is inside the eye.", "A slightly dull cornea and white fibrin in the anterior chamber (arrow): this is not conjunctivitis.", "Here, neovascular glaucoma from ocular ischaemia: slit lamp and ophthalmologist immediately."] },
+  "IMG3-129": { caption: "Subconjunctival haemorrhage: reassure", look: "Look at the edges of the red patch, then at the cornea.", reveal: ["A bright red, flat, sharply bordered patch under the conjunctiva: blood, not dilated vessels.", "Clear cornea, round pupil: no red flag.", "Clears in 2 to 3 weeks; check the BP. After trauma, a bulging patch all around the cornea calls for a search for an open globe."] }
  });
  add("u-vision-brutale", {
   "IMG3-034": { caption: "Vision loss with a curtain: retinal detachment from a tear", look: "Look for the tear in the lower half of the image.", reveal: ["Horseshoe tear at the bottom: liquid vitreous passes underneath and detaches the retina.", "Painless, one eye, a spreading curtain: ophthalmologist immediately (Retinal detachment topic).", "Unnatural colours: wide-field scanning-laser photo."] },
@@ -740,8 +860,12 @@ G.OPH_EN.photos = G.OPH_EN.photos || {};
   "IMG3-060": { caption: "Traumatic hyphaema filling half of the anterior chamber", look: "Look at the lower half of the anterior chamber, behind the cornea.", reveal: ["Dark red blood settled in the lower half of the chamber, with a horizontal level: grade II hyphaema.", "Red conjunctiva: the blow was violent.", "Rule out an open globe, measure the IOP, ask about sickle cell; ophthalmologist immediately."] }
  });
  add("bonus-E", {
-  "OPH-366": { caption: "Metallic corneal foreign body at the slit lamp", look: "Follow the slit beam across the cornea.", reveal: ["A small dark dot in the superficial cornea: a metallic foreign body.", "Around an iron fragment, a rust ring forms and must also be removed.", "High-speed projectile: look for an intraocular foreign body (CT)."] },
   "OPH-280": { caption: "Commotio retinae after a BB-gun injury (fundus montage)", look: "Compare the colour of the retina on the left of the montage with the macula.", reveal: ["A whitish area of peripheral retina: commotio retinae (Berlin oedema).", "No visible tear here, but a full dilated exam is mandatory.", "Often recovers on its own within a few weeks."] }
+ });
+ add("u-corps-etranger", {
+  "IMG3-090": { caption: "Iron fragment lodged near the edge of the cornea", look: "Find the small dark dot on the cornea, to the left of the pupil.", reveal: ["A small black dot on the cornea, left of the pupil: an iron fragment, with early rust.", "Red conjunctiva on the side of the fragment: the cornea is irritated.", "Removal at the slit lamp, then the rust ring; high-speed projectile: CT first."] },
+  "IMG3-130": { caption: "Small foreign body near the limbus, quiet eye", look: "Look at the edge of the cornea, on the left side of the image.", reveal: ["A dark dot under a millimetre near the limbus, on the left: a subtle foreign body.", "White, quiet eye: discomfort can be mild, hence the slit lamp and fluorescein.", "Always evert the upper lid: a second particle may hide there."] },
+  "OPH-366": { caption: "Metallic corneal foreign body at the slit lamp", look: "Follow the slit beam across the cornea.", reveal: ["A small dark dot in the superficial cornea: a metallic foreign body.", "Around an iron fragment, a rust ring forms and must also be removed.", "High-speed projectile: look for an intraocular foreign body (CT)."] }
  });
  add("u-fracture-orbite", {
   "IMG3-084": { caption: "Coronal CT: left orbital floor fracture", look: "Compare the roof of the two maxillary sinuses, below the orbits.", reveal: ["Fat, inferior rectus and inferior oblique herniate into the left maxillary sinus (arrow).", "The floor, the thinnest bone of the orbit, has given way.", "The fracture happened while blowing the nose: after a floor fracture, no nose blowing."] },
@@ -880,12 +1004,81 @@ Object.assign(G.OPH_EN.quiz, {
   explain: "Rebleeding happens mostly within the first 5 days and is often worse than the first bleed: rest, head up and close reviews during that period.",
   deep: "**Mechanism:** the clot plugging the torn vessel retracts and dissolves over the following days; the vessel can then bleed again. **What it changes:** relative rest, head up, no aspirin or NSAIDs, and close reviews over the first 5 days; come back immediately if vision drops again.",
   why: ["Correct: mostly within the first 5 days, often worse than the first bleed.", "The risk lasts several days, not just a few hours.", "The main risk comes much earlier.", "Once the blood has cleared, the main risk becomes angle-recession glaucoma."]
+ },
+ "E-019": {
+  stem: "A 42-year-old man was grinding without glasses yesterday; since then, a gritty feeling in the right eye. Seidel negative, round pupil. What does the photo show and what do you do?",
+  options: ["Subconjunctival haemorrhage: reassure, artificial tears", "Dendritic ulcer: antiviral and ophthalmologist", "Corneal iron fragment: removal at the slit lamp", "Irritated pinguecula: lubricant and routine follow-up"],
+  explain: "A black dot on the cornea after grinding, Seidel negative: a superficial metallic foreign body. Removal with a cotton bud or a needle at the slit lamp, then a topical antibiotic; the rust ring is removed too.",
+  deep: "**What it is:** an iron fragment lodged in the epithelium, with early rust. **Why this step:** with no high-speed projectile and no Seidel, the particle is superficial: a trained physician removes it at the slit lamp; otherwise, ophthalmologist within 24 h. **Trap:** never take-home anaesthetic drops.",
+  why: ["The redness is not the sign to retain: there is a black dot on the cornea.", "A dendrite is a branching green figure on fluorescein, not a black dot after grinding.", "Correct: superficial foreign body, removal then topical antibiotic.", "A pinguecula is a yellowish bump of the conjunctiva, not a black dot on the cornea."]
+ },
+ "E-020": {
+  stem: "A 30-year-old woman: grit in the left eye since a gust of wind on a building site. Fluorescein gives the image below; no particle on the cornea. What do you do?",
+  options: ["Evert the upper eyelid", "Prescribe anaesthetic drops", "Apply a pressure patch for 24 h", "Order an orbital MRI"],
+  explain: "Fine vertical scratches: a particle hidden under the upper lid scratches the cornea with every blink. Evert the lid and sweep the fornix with a moist cotton bud.",
+  deep: "**What it is:** vertical fluorescein streaks, typical of a foreign body under the lid. **Why:** the particle is not on the cornea, it is stuck to the inner surface of the lid. **Afterwards:** a topical antibiotic until healed; review if the pain persists.",
+  why: ["Correct: the particle is under the upper lid.", "Anaesthetic drops are for examining, never to take home.", "A pressure patch does not help healing and leaves the particle in place.", "MRI has no role here, and it is dangerous if metal is possible."]
+ },
+ "E-021": {
+  stem: "A 51-year-old man was striking a cold chisel with a hammer and felt a small impact to the right eye. Little pain, vision 6/9, a tiny corneal wound that barely takes up fluorescein. What do you do?",
+  options: ["Topical antibiotic and review in 48 h", "Orbital MRI to locate the metal", "Search for and remove the particle with a needle at the slit lamp", "Rigid shield, orbital CT, ophthalmologist immediately"],
+  explain: "Hammer on metal: a very fast fragment can cross the cornea through a tiny wound and stay inside the eye. Rigid shield, thin-slice orbital CT, ophthalmologist immediately; never MRI.",
+  deep: "**The trap:** little pain and a small wound are falsely reassuring. **Why CT:** it shows a metallic foreign body inside the eye; MRI can move it and tear the eye. **Next:** closure and removal in the OR, antibiotic prophylaxis per protocol, tetanus.",
+  why: ["Treating the surface without looking for a foreign body inside the eye lets endophthalmitis through.", "MRI can move a metal fragment: contraindicated.", "Probing a possibly penetrating wound risks opening the globe: CT first.", "Correct: a foreign body inside the eye until proven otherwise."]
+ },
+ "E-022": {
+  stem: "A 72-year-old man: red, painful right eye for 3 days, blurred vision. Which sign dominates this photo, and what follows from it?",
+  options: ["Redness of the fornices: viral conjunctivitis, compresses and artificial tears", "Ciliary injection: slit lamp and ophthalmologist immediately", "Subconjunctival patch: reassure and check the BP", "Red episcleral sector: oral NSAID and review in 3 weeks"],
+  explain: "A tight red ring around the cornea, a dull cornea, fibrin in the chamber: ciliary injection. The inflammation is inside the eye: slit lamp, IOP and ophthalmologist immediately.",
+  deep: "**What it is:** ciliary injection, a sign that the cornea, iris or ciliary body is involved. **Here:** neovascular glaucoma from ocular ischaemia, but iritis, keratitis and angle closure give the same ring. **Why immediately:** blurred vision and pain are two red flags.",
+  why: ["Conjunctivitis reddens mostly the periphery and fornices, not a ring at the limbus.", "Correct: a limbal ring, blurred vision, pain: the eye itself is involved.", "There is no flat sheet of blood, and the pain takes this out of the benign group.", "Episcleritis affects a sector, with no vision loss or fibrin in the chamber."]
+ },
+ "E-023": {
+  stem: "A 28-year-old teacher: red right eye for 2 days, tearing, sandy feeling, preauricular node; the left eye is starting. Vision 6/6, clear cornea. For how long is she contagious?",
+  options: ["About 24 h after starting antibiotic drops", "Only while the discharge is purulent", "She is not contagious if vision is normal", "About 10 to 14 days from symptom onset"],
+  explain: "Adenoviral conjunctivitis: highly contagious, for about 10 to 14 days from onset. Hand hygiene, a separate towel, avoid close contact; an antibiotic is useless.",
+  deep: "**What it is:** viral conjunctivitis (tearing, sandy feeling, preauricular node, the other eye following). **Why no antibiotic:** it shortens neither the illness nor the contagious period. **When to review:** no better in 7 to 10 days, vision dropping, pain or photophobia (corneal infiltrates).",
+  why: ["Antibiotics change nothing in an adenovirus infection.", "Viral conjunctivitis has a watery discharge: contagion does not depend on pus.", "Normal vision does not prevent transmission.", "Correct: about 10 to 14 days; hand hygiene and no close contact."]
+ },
+ "E-024": {
+  stem: "A 63-year-old man: 4 days ago, a black curtain over the left eye for 10 minutes. Seen in clinic today: normal exam, normal ESR and CRP. Where do you send him?",
+  options: ["Stroke prevention clinic, as soon as possible", "No follow-up: the episode was more than 48 h ago", "Outpatient ophthalmologist within 3 months, not urgent", "Neurologist on the usual waiting list"],
+  explain: "Amaurosis fugax more than 48 h ago: the stroke risk is still high. Assessment by a stroke prevention team as soon as possible: CT angiography of head and neck, ECG, secondary prevention.",
+  deep: "**Why not the emergency department:** Canadian guidelines send TIAs within 48 h to the emergency department; beyond that, assessment remains a priority, by a stroke expert. **Why not reassure:** an operable carotid stenosis or atrial fibrillation may be the cause. **Normal ESR and CRP:** GCA becomes less likely.",
+  why: ["Correct: a retinal TIA more than 48 h old, priority assessment.", "The stroke risk does not vanish after 48 h: the work-up is needed.", "Three months is too late to prevent a stroke.", "The usual waiting list delays a work-up that must be a priority."]
+ },
+ "E-025": {
+  stem: "A 33-year-old man: corneal wound from a rusty fence wire. Primary vaccination complete; last tetanus booster 7 years ago. What do you do for tetanus?",
+  options: ["Nothing: the booster was under 10 years ago", "Immune globulin alone, no vaccine", "Vaccine booster, no immune globulin", "Vaccine and tetanus immune globulin"],
+  explain: "A dirty wound in a fully vaccinated patient: booster if the last one was more than 5 years ago. Immune globulin is reserved for incomplete (fewer than 3 doses) or unknown vaccination.",
+  deep: "**The rule (Canadian Immunization Guide):** clean minor wound, booster after 10 years; any other wound, booster after 5 years. **Immune globulin:** only with fewer than 3 doses or unknown status, for a wound that is not clean and minor. **The rest:** rigid shield, nil by mouth, IV antibiotic, CT, ophthalmologist immediately.",
+  why: ["The 10-year threshold applies to a clean minor wound, not a rusty wire.", "Immune globulin is only for incomplete or unknown primary vaccination.", "Correct: dirty wound, last booster more than 5 years ago.", "Immune globulin is useless in a patient who has had 3 doses."]
+ },
+ "E-026": {
+  stem: "After a fall on his face, this man on an anticoagulant has the left eye shown: hard lids that cannot be opened, vision 6/60, left RAPD. No sign of an open globe. What is the first step?",
+  options: ["Orbital CT, then decide from the image", "Lateral canthotomy and inferior cantholysis", "Cold compresses and review in 2 hours", "Pressure patch to stop the bleeding"],
+  explain: "Tense lids, haemorrhagic chemosis, vision loss and an RAPD: orbital compartment syndrome. Canthotomy and cantholysis now, before the CT: the optic nerve is lost within hours.",
+  deep: "**What it is:** a retrobulbar haemorrhage compressing the optic nerve in a closed orbit. **Why before CT:** the diagnosis is clinical; act ideally within 2 hours. **Threshold:** vision loss, RAPD, or IOP above 40 mmHg with proptosis. **Contraindication:** a possible open globe.",
+  why: ["Waiting for the CT loses the time that saves the optic nerve.", "Correct: immediate decompression at the bedside.", "Two hours of waiting can cost the vision.", "A pressure patch adds pressure to an already full orbit."]
+ },
+ "E-027": {
+  stem: "A 29-year-old man punched in the left eye: double vision on upgaze, numb left cheek. Here is his coronal CT. What instruction do you give right away?",
+  options: ["Massage the eye to reduce the swelling", "Wear a rigid shield day and night", "Do upgaze exercises several times a day", "No nose blowing for several weeks"],
+  explain: "Left orbital floor fracture: the orbit now communicates with the maxillary sinus. Nose blowing pushes air and germs into it: sinus precautions for 4 to 6 weeks.",
+  deep: "**What the CT shows:** the left orbital floor broken and pushed down toward the maxillary sinus. **Why no nose blowing:** orbital emphysema and risk of infection. **Next:** full eye exam, ophthalmologist this week; surgery if disabling diplopia persists after 2 to 3 weeks or if enophthalmos is troublesome.",
+  why: ["Massaging the eye has no role and can be dangerous after trauma.", "The shield is for an open globe, not for a floor fracture.", "Exercises do not free a trapped muscle and have no role here.", "Correct: sinus precautions for 4 to 6 weeks."]
+ },
+ "E-028": {
+  stem: "A 16-year-old boy, grade I traumatic hyphaema since yesterday, IOP 22 mmHg; parents from Haiti, sickle cell status unknown. What do you do before choosing an IOP treatment?",
+  options: ["Check the INR and the activated partial thromboplastin time", "Order a sickle cell screen", "Do a B-scan ultrasound of the injured eye", "Do gonioscopy the same day"],
+  explain: "African or Caribbean origin and unknown status: screen for sickle cell disease. In sickle cell disease or trait, carbonic anhydrase inhibitors and hyperosmotics are avoided, and IOP thresholds are lower.",
+  deep: "**Why:** sickled red cells block the trabecular meshwork faster and the optic nerve tolerates IOP less well. **Consequences:** no acetazolamide or dorzolamide; surgery if the IOP stays above 25 mmHg for more than 24 h. **Why not gonioscopy now:** it presses on the eye and can trigger a rebleed; it comes later.",
+  why: ["A coagulation work-up may help, but it does not change the choice of IOP treatment.", "Correct: sickle cell status guides treatment and thresholds.", "A B-scan does not help choose the IOP treatment.", "Gonioscopy comes after the blood clears: it can trigger a rebleed."]
  }
 });
 
 G.OPH_EN.bonus = Object.assign(G.OPH_EN.bonus || {}, {
  E: [
-  { title: "Corneal foreign body", en: "Corneal foreign body", clue: "A particle stuck to the cornea after grinding or a gust of wind; a rust ring around an iron fragment; always evert the upper lid.", action: "Removal at the slit lamp by a trained physician or the ophthalmologist; high-speed projectile: orbital CT, never MRI (Erosion topic)." },
   { title: "Eyelid laceration", en: "Eyelid laceration", clue: "A wound involving the lid margin or the inner corner (lacrimal canaliculus), or fat visible in the wound.", action: "Rule out an open globe first; lid margin, canaliculus or fat: repair by the ophthalmologist; tetanus." },
   { title: "Ultraviolet keratitis", en: "Ultraviolet keratitis", clue: "Severe pain in both eyes a few hours after welding without a mask or a sunny day on snow; fine punctate keratitis.", action: "Lubricants, oral analgesia; never take-home anaesthetic drops; heals in 1 to 3 days, review if it does not." },
   { title: "Traumatic iritis", en: "Traumatic iritis", clue: "In the days after a blow: photophobia, pain, ciliary injection, cells in the anterior chamber.", action: "Ophthalmologist: cycloplegic and topical corticosteroid, IOP check." },

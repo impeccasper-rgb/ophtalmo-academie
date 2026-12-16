@@ -39,6 +39,7 @@
   function flO(cx, cy, r) { return O(cx, cy, r, 'none', EDGE, 5.5) + O(cx, cy, r, 'none', FL, 3); }
   function flArrow(x1, y1, x2, y2) { return arL(x1, y1, x2, y2, EDGE, 5) + arL(x1, y1, x2, y2, FL, 2.6); }
   function svg(inner, label) { return '<svg viewBox="0 0 360 200" role="img" aria-label="' + esc(label) + '" focusable="false">' + inner + '</svg>'; }
+  if (typeof FS !== 'undefined') { P = FS.P; O = FS.O; E = FS.E; R = FS.R; Ln = FS.Ln; T = FS.T; Tb = FS.Tb; head = FS.head; Ar = FS.Ar; arL = FS.arL; flP = FS.flP; flO = FS.flO; svg = FS.svg; } // figure style « Pictogramme » (src/fig-style.js)
   function pol(cx, cy, r, deg) { var a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
   function pt(p) { return n1(p[0]) + ',' + n1(p[1]); }
 
@@ -50,7 +51,7 @@
   function eyes(o) {
     o = o || {}; var s = '', cxs = o.cx || [118, 242], cy = o.cy || 96, w = o.w || 50, h = o.h || 24, ir = o.ir || 17, pr = o.pr || (o.dark ? 8.5 : 6);
     var x0 = Math.max(4, cxs[0] - w - 22), x1 = cxs[1] + w + 22;
-    s += R(x0, cy - h - 26, x1 - x0, 2 * h + 52, o.dark ? 'var(--night-1)' : SKIN, null, 0, 26, o.dark ? '' : ' fill-opacity=".55"');
+    s += R(x0, cy - h - 26, x1 - x0, 2 * h + 52, o.dark ? 'var(--night-1)' : 'var(--fg-wash)', null, 0, 26); // neutral panel, not a face
     for (var e = 0; e < 2; e++) {
       var cx = cxs[e], nas = e === 0 ? 1 : -1, dev = (o.dev || [0, 0])[e] || 0, vdev = (o.vdev || [0, 0])[e] || 0, ix = cx + nas * dev, iy = cy - vdev;
       var almond = 'M' + n1(cx - w) + ',' + cy + ' Q' + cx + ',' + n1(cy - 2 * h) + ' ' + n1(cx + w) + ',' + cy + ' Q' + cx + ',' + n1(cy + 2 * h) + ' ' + n1(cx - w) + ',' + cy + ' Z';
@@ -163,7 +164,7 @@
   var TL = { x0: 24, x1: 336, y: 168 }, DAYX = { 0: 24, 1: 60, 2: 96, 5: 168, 14: 300 };
   function nbEye(o) {
     o = o || {}; var s = '', cx = 180, cy = 70, w = 62, h = 20, sw = o.swell || 0;
-    s += R(cx - w - 26, cy - h - 34, 2 * w + 52, 2 * h + 66, SKIN, null, 0, 22, ' fill-opacity=".55"');
+    s += R(cx - w - 26, cy - h - 34, 2 * w + 52, 2 * h + 66, 'var(--fg-wash)', null, 0, 22);
     if (sw) for (var k = 1; k <= sw + 1; k++) s += P('M' + (cx - w + 6) + ',' + n1(cy - 6 - k * 7) + ' Q' + cx + ',' + n1(cy - 2 * h - 4 - k * 9) + ' ' + (cx + w - 6) + ',' + n1(cy - 6 - k * 7), 'none', LID, 3, ' stroke-linecap="round"') + (k <= sw ? P('M' + (cx - w + 12) + ',' + n1(cy + 8 + k * 6) + ' Q' + cx + ',' + n1(cy + 2 * h + k * 7) + ' ' + (cx + w - 12) + ',' + n1(cy + 8 + k * 6), 'none', LID, 3, ' stroke-linecap="round"') : '');
     var open = sw > 1 ? 0.45 : 1, almond = 'M' + (cx - w) + ',' + cy + ' Q' + cx + ',' + n1(cy - 2 * h * open) + ' ' + (cx + w) + ',' + cy + ' Q' + cx + ',' + n1(cy + 2 * h * open) + ' ' + (cx - w) + ',' + cy + ' Z';
     s += P(almond, o.red ? CONJ : SCL, null, 0);
@@ -196,7 +197,7 @@
   /* ---------- kit 6: lacrimal drainage (front view of the inner canthus, schematic) ---------- */
   function lacri(o) {
     o = o || {}; var s = '';
-    s += R(20, 14, 320, 172, SKIN, null, 0, 20, ' fill-opacity=".35"');
+    s += R(20, 14, 320, 172, 'var(--fg-wash)', null, 0, 20);
     s += P('M70,58 Q140,20 210,58 Q140,96 70,58 Z', SCL, LID, 2.2) + O(140, 58, 13, IRIS) + O(140, 58, 5, PUP); // eye
     s += O(214, 52, 2.6, EDGE) + O(214, 66, 2.6, EDGE); // puncta
     s += P('M214,52 L236,50 M214,66 L236,66', 'none', CW, 5, ' stroke-linecap="round"') + P('M214,52 L236,50 M214,66 L236,66', 'none', C, 1.2);
@@ -343,4 +344,49 @@
   function pedia(fig) { var v = VIEWS[fig && fig.view]; if (!v) return { svg: '', cap: '' }; var r = v(); return { svg: svg(r[0], fx0(r[1])), cap: fx0(r[1]) }; }
   if (typeof Figures !== 'undefined') Figures.pedia = pedia;
   W.MechPedia = { kit: { eyes: eyes, globe: globe, fundus: fundus, brain: brain, nbEye: nbEye, timeline: timeline, lacri: lacri, svg: svg }, views: Object.keys(VIEWS), pedia: pedia };
+})();
+
+/* ===== Dec 16 · p-cataracte-congenitale, style « Pictogramme »: the opaque lens as the accent, then the red reflex and the brain ===== */
+(function () {
+  'use strict';
+  var W = typeof window !== 'undefined' ? window : globalThis;
+  if (typeof FS === 'undefined' || !W.OPH || !W.OPH.mech) return;
+  var K = FS.k, T = FS.T, fx0 = function (s) { return W.fx ? W.fx(s) : s; };
+  function addEN(map) { try { if (W.I18N && I18N.fx) Object.keys(map).forEach(function (k) { if (I18N.fx[k] == null) I18N.fx[k] = map[k]; }); } catch (e) { } }
+  function reg(id, steps, en) { if (en) addEN(en); if (typeof steps === 'function') steps = steps(); W.OPH.mech[id] = { steps: steps.map(function (st) { return { svg: FS.svg(st[0], fx0(st[1])), label: st[1] }; }) }; }
+  function globe(o) { // sagittal globe, cornea to the left; the lens clear or opaque; light rays from the left
+    o = o || {}; var s = K.dot(210, 100, 78, K.SO) + '<path d="M150,52 A60,60 0 0 0 150,148 Z" fill="' + K.CR + '"/>' + '<path d="M276,58 A78,78 0 0 1 276,142" fill="none" stroke="' + K.SK + '" stroke-width="8" stroke-linecap="round"/>';
+    s += '<ellipse' + (o.opaque ? ' class="fs-accf"' : '') + ' cx="168" cy="100" rx="13" ry="32" fill="' + (o.opaque ? K.ACC : K.CR) + '"' + (o.opaque ? '' : ' opacity=".6"') + '/>';
+    if (o.rays) [72, 100, 128].forEach(function (y) { s += K.arrow(40, y, o.opaque ? 150 : 276, o.opaque ? y : 100 + (y - 100) * 0.1, o.opaque ? K.LIN : K.ACC, 3); });
+    return s;
+  }
+  function eyes(o) { // both eyes at 1 m in the dark: red reflexes
+    var s = '';
+    [[96, 'od'], [264, 'og']].forEach(function (e) { var bad = o && o.bad === e[1]; s += K.eye({ mrd: 4.5, pupil: 3.2, pupilCol: bad ? K.SO : K.INF }, e[0], 96, 0.62); if (bad) s += K.ring(e[0], 96, 24); });
+    return s;
+  }
+  function cortex(o) { // two eyes feeding the visual cortex; the deprived eye's input fades
+    var s = K.eye({ pupil: 2.6, pupilCol: K.SO }, 64, 64, 0.45) + K.eye({ pupil: 2.6, pupilCol: K.INF }, 64, 140, 0.45);
+    s += K.line('M120,64 C190,64 220,92 262,96', K.MID, 6, ' stroke-dasharray="3 9"') + K.line('M120,140 C190,140 220,108 262,104', K.CR, 7);
+    s += '<ellipse cx="300" cy="100" rx="44" ry="56" fill="' + K.MID + '"/><path class="fs-accf" d="M300,46 A44,56 0 0 1 300,156 Z" fill="' + K.ACC + '"/>';
+    return s;
+  }
+  function nyst() { // nystagmus in both eyes, one eye turned in
+    return K.eye({ pupil: 1.9 }, 96, 100, 0.62) + K.eye({ pupil: 1.9, gaze: -3.2 }, 264, 100, 0.62) +
+      K.arrow(80, 44, 56, 44, K.ACC, 3.4) + K.arrow(112, 44, 136, 44, K.ACC, 3.4) + K.arrow(248, 44, 224, 44, K.ACC, 3.4) + K.arrow(280, 44, 304, 44, K.ACC, 3.4);
+  }
+  reg('p-cataracte-congenitale', function () { return [
+    [globe({ opaque: true }) + T(168, 160, 'Cristallin opaque', 'middle'), 'Cristallin opaque dès la naissance (héréditaire, infection, métabolique)'],
+    [globe({ opaque: true, rays: true }) + T(250, 160, 'Rétine sans image', 'middle'), 'Une opacité dense et centrale bloque l’image : la rétine ne reçoit rien de net'],
+    [eyes({ bad: 'od' }) + T(96, 156, 'Reflet absent', 'middle') + T(264, 156, 'Reflet rouge', 'middle'), 'Test de Bruckner : reflet rouge absent, gris ou blanc du côté atteint'],
+    [cortex() + T(300, 182, 'Cortex visuel', 'middle'), 'Le cortex ne se câble pas pour cet œil : amblyopie de privation, profonde et rapide'],
+    [nyst() + T(96, 156, 'Nystagmus', 'middle') + T(264, 156, 'Strabisme', 'middle'), 'Non opérée tôt : nystagmus (2 yeux) ou strabisme (1 œil), vision basse']
+  ]; }, {
+    'Cristallin opaque': 'Opaque lens', 'Rétine sans image': 'No image on the retina', 'Reflet absent': 'No reflex', 'Reflet rouge': 'Red reflex', 'Cortex visuel': 'Visual cortex', 'Nystagmus': 'Nystagmus', 'Strabisme': 'Strabismus',
+    'Cristallin opaque dès la naissance (héréditaire, infection, métabolique)': 'A lens opaque from birth (inherited, infection, metabolic)',
+    'Une opacité dense et centrale bloque l’image : la rétine ne reçoit rien de net': 'A dense central opacity blocks the image: the retina receives nothing sharp',
+    'Test de Bruckner : reflet rouge absent, gris ou blanc du côté atteint': 'Bruckner test: red reflex absent, grey or white on the affected side',
+    'Le cortex ne se câble pas pour cet œil : amblyopie de privation, profonde et rapide': 'The cortex does not wire up for that eye: deprivation amblyopia, deep and fast',
+    'Non opérée tôt : nystagmus (2 yeux) ou strabisme (1 œil), vision basse': 'If not operated early: nystagmus (both eyes) or strabismus (one eye), low vision'
+  });
 })();

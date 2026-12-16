@@ -1,7 +1,7 @@
 var G = (typeof window !== 'undefined') ? window : globalThis;
 G.OPH = G.OPH || {};
 
-// QCM du module H (oculoplastie) : 2–3 par fiche. Même schéma que quiz-d (docs/SCHEMA.md §2). Sources : docs/FACTS.md, section L.
+// QCM du module H (oculoplastie) : 3 à 5 par fiche (H-001 à H-017 : nuit du 13 déc. ; H-018 à H-033 : approfondissement du 16 déc.). Même schéma que quiz-d (docs/SCHEMA.md §2). Sources : docs/FACTS.md, section L.
 G.OPH.quiz = (G.OPH.quiz || []).concat([
   {
     id: "H-001", module: "H", topic: "o-cellulite", type: "cat", level: 1, trap: false,
@@ -341,6 +341,326 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Exact : collection à paroi rehaussée contre le globe = abcès de l’orbite.",
       "Une fracture se lit sur l’os ; les flèches désignent ici une collection des tissus mous.",
       "Sans traumatisme ni contenu dense de sang, l’hématome n’explique pas une paroi rehaussée."
+    ]
+  },
+  {
+    id: "H-018", module: "H", topic: "o-malpositions", type: "diagnostic", level: 1, trap: false,
+    stem: "Femme de 82 ans : œil droit rouge et larmoyant depuis 2 mois, sensation de sable. Les cils de la paupière inférieure ne se voient plus et le bord libre est tourné vers l’œil ; quand on tire la peau vers la joue, la gêne disparaît. Quel diagnostic ?",
+    figure: null,
+    options: [
+      "Ectropion involutif de la paupière inférieure",
+      "Conjonctivite bactérienne chronique",
+      "Trichiasis sur une paupière bien placée",
+      "Entropion involutif de la paupière inférieure"
+    ],
+    answer: 3,
+    explain: "Bord libre tourné vers l’œil, cils qui frottent, soulagement quand on remet la paupière en place : entropion involutif, par laxité et désinsertion des rétracteurs.",
+    deep: "**Le mécanisme :** avec l’âge, les tendons canthaux se distendent, les rétracteurs se désinsèrent et l’orbiculaire préseptal chevauche le tarse : le bord bascule vers l’œil. **Quoi faire :** fluorescéine, ruban et lubrifiant en attendant ; chirurgie (bandelette tarsale externe et réinsertion des rétracteurs) en suivi régulier, cette semaine si la cornée se colore.",
+    why: [
+      "L’ectropion éverse le bord ; ici, il est tourné vers l’œil.",
+      "Une conjonctivite ne fait ni disparaître les cils ni basculer le bord libre.",
+      "Dans le trichiasis, la paupière est en place ; seuls quelques cils dévient.",
+      "Exact : bord tourné vers l’œil, cils qui frottent, soulagement quand on tire la paupière."
+    ]
+  },
+  {
+    id: "H-019", module: "H", topic: "o-malpositions", type: "cat", level: 2, trap: false,
+    stem: "Homme de 79 ans : paupière inférieure gauche éversée depuis un an, larmes sur la joue, conjonctive rouge exposée. Au pincement, la paupière se décolle nettement du globe et revient lentement. Cornée claire à la fluorescéine. Quelle conduite ?",
+    figure: null,
+    options: [
+      "Lubrifiant ; chirurgie de resserrement en suivi régulier",
+      "Sondage des voies lacrymales pour le larmoiement",
+      "Gouttes antibiotiques pendant 10 jours",
+      "Ophtalmologie immédiatement pour une tarsorraphie"
+    ],
+    answer: 0,
+    explain: "Ectropion involutif par laxité horizontale, sans atteinte de la cornée : lubrifiant et chirurgie de la paupière (bandelette tarsale externe) en suivi régulier.",
+    deep: "**Pourquoi il larmoie :** le point lacrymal ne trempe plus dans le lac de larmes ; les voies sont souvent libres. **Le geste clé :** le pincement chiffre la laxité ; la fluorescéine dit si la cornée souffre. **Quoi faire :** larmes et onguent ; bandelette tarsale externe en oculoplastie ; cette semaine seulement si la cornée se colore.",
+    why: [
+      "Exact : ectropion par laxité, cornée intacte = lubrifiant et chirurgie programmée.",
+      "Le larmoiement vient du point éversé, pas d’un canal bouché.",
+      "Ce n’est pas une infection ; un antibiotique ne change rien.",
+      "Sans kératite ni ulcère, rien ne presse ; la tarsorraphie n’est pas le traitement de l’ectropion."
+    ]
+  },
+  {
+    id: "H-020", module: "H", topic: "o-malpositions", type: "physiopathologie", level: 3, trap: false,
+    stem: "Femme de 68 ans : trichiasis et entropion des deux paupières supérieures, qui récidivent après deux épilations. À l’éversion : conjonctive cicatricielle, brides entre la paupière et le globe, culs-de-sac raccourcis. Quel mécanisme et quelle démarche ?",
+    figure: null,
+    options: [
+      "Laxité des tendons canthaux : bandelette tarsale externe",
+      "Spasme de l’orbiculaire : toxine botulique seule",
+      "Lamelle postérieure rétractée : chercher une pemphigoïde",
+      "Dysfonction meibomienne : compresses et doxycycline"
+    ],
+    answer: 2,
+    explain: "Entropion des deux côtés avec brides et culs-de-sac raccourcis : entropion cicatriciel, la conjonctive rétractée enroule le bord vers l’œil. On cherche une maladie systémique (pemphigoïde muqueuse, Stevens-Johnson) avant d’opérer.",
+    deep: "**Le mécanisme :** la lamelle postérieure (tarse et conjonctive) se rétracte et enroule le bord vers le globe. **Les causes :** pemphigoïde muqueuse, Stevens-Johnson, trachome, brûlure, gouttes au long cours. **Quoi faire :** ophtalmologie cette semaine ; biopsie de la conjonctive si une pemphigoïde est suspectée ; opérer sans contrôler l’inflammation aggrave la cicatrice.",
+    why: [
+      "La laxité donne un entropion involutif de la paupière inférieure, sans brides.",
+      "Un spasme peut démasquer un entropion, mais n’explique pas les brides.",
+      "Exact : brides et culs-de-sac raccourcis = entropion cicatriciel, cause systémique à chercher.",
+      "La dysfonction meibomienne ne crée ni brides ni culs-de-sac raccourcis."
+    ]
+  },
+  {
+    id: "H-021", module: "H", topic: "o-paralysie-faciale", type: "cat", level: 2, trap: false,
+    stem: "Homme de 41 ans : depuis ce matin, tout le côté gauche du visage est paralysé, front compris. L’œil gauche ne ferme pas complètement mais roule vers le haut ; cornée claire, sensibilité normale. Aucun autre déficit. Quelle conduite ?",
+    figure: null,
+    options: [
+      "Valacyclovir seul pendant 7 jours",
+      "Prednisone orale ; larmes le jour, onguent et fermeture la nuit",
+      "IRM cérébrale en urgence avant tout traitement",
+      "Tarsorraphie dès aujourd’hui pour protéger la cornée"
+    ],
+    answer: 1,
+    explain: "Paralysie de Bell typique vue tôt : prednisone dans les 72 h et protection de l’œil. Pas d’imagerie systématique ; la tarsorraphie vise une kératite qui persiste.",
+    deep: "**Le traitement :** corticostéroïde oral dans les 72 h (par exemple prednisone 50 mg par jour pendant 10 jours) ; antiviral seulement en plus, si la paralysie est sévère ou complète. **L’œil :** larmes le jour, onguent et paupière fermée la nuit ; fluorescéine à chaque visite. **Quand référer :** cornée qui se colore malgré les soins, insensible, ou signe de Bell absent : ophtalmologie dans les 24 h.",
+    why: [
+      "Un antiviral seul n’est pas recommandé dans la paralysie de Bell.",
+      "Exact : prednisone dans les 72 h et protection de la cornée.",
+      "Sans signe atypique, l’imagerie n’est pas systématique et ne doit pas retarder le traitement.",
+      "Cornée claire et signe de Bell présent : la lubrification suffit pour l’instant."
+    ]
+  },
+  {
+    id: "H-022", module: "H", topic: "o-paralysie-faciale", type: "diagnostic", level: 2, trap: true,
+    stem: "Femme de 74 ans, fibrillation auriculaire : depuis 1 heure, la bouche tombe à droite et la joue droite est molle. Elle ferme bien les yeux et plisse normalement les deux côtés du front. Quel est le diagnostic le plus probable ?",
+    figure: null,
+    options: [
+      "Paralysie de Bell droite",
+      "Syndrome de Ramsay Hunt droit",
+      "Ectropion paralytique droit",
+      "AVC avec paralysie faciale centrale"
+    ],
+    answer: 3,
+    explain: "Front épargné, début brutal, fibrillation auriculaire : paralysie faciale centrale, AVC jusqu’à preuve du contraire. Urgences immédiatement.",
+    deep: "**Le piège :** toute paralysie faciale n’est pas une paralysie de Bell. **Pourquoi le front compte :** il reçoit une commande des deux hémisphères ; une lésion centrale l’épargne, une atteinte du nerf (Bell) le paralyse. **Quoi faire :** code AVC, urgences immédiatement.",
+    why: [
+      "Piège : la paralysie de Bell paralyse aussi le front et la fermeture de l’œil.",
+      "Le Ramsay Hunt atteint le nerf lui-même (front compris), avec des vésicules dans l’oreille.",
+      "L’ectropion paralytique est une conséquence d’une atteinte du nerf, pas une cause.",
+      "Exact : front épargné et début brutal = atteinte centrale, AVC à éliminer."
+    ]
+  },
+  {
+    id: "H-023", module: "H", topic: "o-paralysie-faciale", type: "cat", level: 3, trap: false,
+    stem: "Homme de 58 ans, 2 semaines après l’exérèse d’un neurinome de l’acoustique droit : paralysie faciale droite complète, l’œil ne roule pas vers le haut à la fermeture, cornée insensible au coton, piqueté inférieur malgré les larmes. Quelle conduite ?",
+    figure: null,
+    options: [
+      "Ophtalmologie dans les 24 h pour couvrir la cornée",
+      "Larmes artificielles 4 fois par jour, revoir dans 3 mois",
+      "Gouttes antibiotiques et pansement occlusif serré",
+      "Attendre que le nerf récupère avant tout geste"
+    ],
+    answer: 0,
+    explain: "V et VII atteints, signe de Bell absent, kératite malgré les larmes : risque d’ulcère par exposition et par cornée insensible. Ophtalmologie dans les 24 h pour couvrir la cornée (ptosis protecteur, tarsorraphie).",
+    deep: "**Pourquoi c’est grave :** une cornée insensible ne déclenche plus le clignement ni la douleur d’alarme, et sans signe de Bell elle reste découverte. **Quoi faire :** onguent fréquent, fermeture la nuit ; ptosis protecteur par toxine botulique ou tarsorraphie, puis poids d’or si la paralysie dure. **À retenir :** l’ulcère peut perforer sans douleur.",
+    why: [
+      "Exact : cornée insensible, Bell absent et kératite = couvrir la cornée rapidement.",
+      "Trop peu, trop tard : la kératite progresse déjà malgré les larmes.",
+      "Un pansement mal posé frotte ; les antibiotiques ne protègent pas de l’exposition.",
+      "Si le nerf récupère, ce sera en mois ; la cornée n’attend pas."
+    ]
+  },
+  {
+    id: "H-024", module: "H", topic: "o-larmoiement", type: "image", level: 2, trap: false,
+    stem: "Femme de 50 ans : tuméfaction rouge et douloureuse au coin interne gauche, paupière gonflée ; vision et mouvements normaux. TDM avec contraste (coupes coronale et axiale). Quelle structure est distendue au coin interne gauche (à droite des images) ?",
+    figure: { type: "photo", id: "IMG3-110" },
+    options: [
+      "Le droit médial, grossi par une myosite",
+      "Un abcès sous-périosté de la paroi médiale",
+      "Le sac lacrymal, distendu par l’infection",
+      "Le globe, déformé par une rupture"
+    ],
+    answer: 2,
+    explain: "Collection arrondie au coin interne, en avant du septum, avec infiltration de la paupière : sac lacrymal distendu, dacryocystite aiguë avec cellulite préseptale. Antibiotique, ophtalmologie dans les 24 h ; IV si signes orbitaires.",
+    deep: "**Lecture :** le sac lacrymal est dans sa fosse, au coin interne, en avant du septum : sa distension reste préseptale. **Quoi faire :** antibiotique oral actif sur staphylocoques et streptocoques, compresses chaudes ; pas de sondage en phase aiguë ; dacryocystorhinostomie à froid. **Surveiller :** douleur aux mouvements, proptose, vision (cellulite orbitaire).",
+    why: [
+      "Le droit médial longe la paroi, derrière le septum ; il n’est pas au coin interne superficiel.",
+      "Un abcès sous-périosté forme une lentille le long de la paroi médiale, derrière le septum.",
+      "Exact : sac lacrymal distendu au coin interne = dacryocystite avec cellulite préseptale.",
+      "Aucun traumatisme ; le globe garde sa forme."
+    ]
+  },
+  {
+    id: "H-025", module: "H", topic: "o-tumeurs-paupiere", type: "image", level: 2, trap: false,
+    stem: "Femme de 77 ans : « chalazion » de la paupière supérieure gauche curetté deux fois en un an, et rougeur de cet œil qui ne guérit pas. La paupière est éversée sur la photo. Quelle conduite ?",
+    figure: { type: "photo", id: "IMG3-112" },
+    options: [
+      "Troisième curetage et compresses chaudes",
+      "Goutte antibiotique-corticoïde pendant 2 semaines",
+      "Injection de triamcinolone dans la lésion",
+      "Biopsie de pleine épaisseur et de la conjonctive"
+    ],
+    answer: 3,
+    explain: "Nodule jaunâtre sur la face conjonctivale, récidive au même endroit, œil rouge qui ne guérit pas chez une personne âgée : carcinome sébacé jusqu’à preuve du contraire. Biopsie de pleine épaisseur et biopsies de la conjonctive.",
+    deep: "**Lecture :** sur la paupière supérieure éversée, nodule jaunâtre du tarse ; le jaune vient des lipides de la tumeur sébacée. **Pourquoi la biopsie :** le carcinome sébacé imite le chalazion et la conjonctivite chronique, et s’étend dans la conjonctive. **Quoi faire :** ophtalmologie ; biopsie de pleine épaisseur et biopsies cartographiques de la conjonctive ; chercher un syndrome de Muir-Torre.",
+    why: [
+      "Un 3e curetage sans pathologie retarde le diagnostic.",
+      "Les gouttes masquent l’inflammation et retardent le diagnostic.",
+      "Un corticostéroïde peut faire régresser un temps une tumeur.",
+      "Exact : récidive au même endroit et nodule jaunâtre = biopsie, carcinome sébacé à éliminer."
+    ]
+  },
+  {
+    id: "H-026", module: "H", topic: "o-tumeurs-paupiere", type: "cat", level: 3, trap: false,
+    stem: "Homme de 66 ans : plaque plane, ferme, blanchâtre et mal limitée au canthus interne droit depuis 2 ans, d’allure cicatricielle, sans ulcère ; quelques cils manquent. La biopsie montre un carcinome basocellulaire sclérodermiforme. Quel traitement ?",
+    figure: null,
+    options: [
+      "Chirurgie de Mohs, puis reconstruction en oculoplastie",
+      "Exérèse à 2 mm de la lésion visible, sans contrôle des marges",
+      "Imiquimod en crème pendant 6 semaines",
+      "Surveillance photographique tous les 6 mois"
+    ],
+    answer: 0,
+    explain: "Basocellulaire sclérodermiforme du canthus interne : il s’étend au-delà de ce qu’on voit et récidive souvent. Exérèse avec contrôle de toutes les marges (Mohs), puis reconstruction.",
+    deep: "**Pourquoi Mohs :** chaque marge est examinée pendant l’intervention ; c’est la technique au plus faible taux de récidive, surtout au canthus interne et pour les formes mal limitées. **Le danger :** au canthus interne, la tumeur suit les plans profonds vers l’orbite et les voies lacrymales. **Au Québec :** Mohs surtout en dermatologie, reconstruction par l’oculoplasticien.",
+    why: [
+      "Exact : forme mal limitée du canthus interne = marges contrôlées (Mohs).",
+      "Une marge fixe sans contrôle laisse souvent de la tumeur dans cette forme infiltrante.",
+      "L’imiquimod est moins efficace que l’exérèse ; il ne convient pas à cette forme.",
+      "Une tumeur prouvée ne se surveille pas : elle progresse vers l’orbite."
+    ]
+  },
+  {
+    id: "H-027", module: "H", topic: "o-orbitopathie-thyroidienne", type: "image", level: 2, trap: false,
+    stem: "Femme de 55 ans, maladie de Graves : vision gauche à 6/15 et couleurs ternes depuis 10 jours. TDM axiale avec contraste. Que montrent les flèches dans l’orbite gauche (à droite de l’image) ?",
+    figure: { type: "photo", id: "IMG3-106" },
+    options: [
+      "Une tumeur de l’apex qui envahit le nerf optique",
+      "Muscles droits grossis, tendons épargnés, apex encombré",
+      "Un abcès sous-périosté de la paroi médiale",
+      "Un hématome rétrobulbaire qui tend le globe"
+    ],
+    answer: 1,
+    explain: "Ventres des droits médial et latéral gauches grossis, tendons fins épargnés, apex encombré qui comprime le nerf : orbitopathie thyroïdienne avec neuropathie compressive. Ophtalmologie immédiatement, méthylprednisolone IV.",
+    deep: "**Lecture :** dans l’orbitopathie, le ventre du muscle grossit et le tendon reste fin ; dans une myosite, le tendon est pris aussi. **Pourquoi l’urgence :** à l’apex, les muscles grossis écrasent le nerf optique (flèche rouge). **Quoi faire :** méthylprednisolone IV 0,5 à 1 g par jour, 3 jours de suite ; décompression orbitaire si la vision ne remonte pas en 1 à 2 semaines.",
+    why: [
+      "Pas de masse distincte : ce sont les muscles eux-mêmes qui sont grossis.",
+      "Exact : muscles grossis, tendons épargnés, apex encombré = orbitopathie avec compression.",
+      "Ni collection le long de la paroi ni contexte infectieux.",
+      "Ni traumatisme ni sang ; le globe garde sa forme."
+    ]
+  },
+  {
+    id: "H-028", module: "H", topic: "o-orbitopathie-thyroidienne", type: "cat", level: 3, trap: true,
+    stem: "Homme de 66 ans, fumeur, orbitopathie de Graves active : l’œil droit avance à peine (2 mm de plus qu’à gauche), mais sa vision est passée de 6/6 à 6/12 en 3 semaines, avec un DPAR droit. Que conclus-tu ?",
+    figure: null,
+    options: [
+      "Peu d’exophtalmie : neuropathie improbable, revoir dans 3 mois",
+      "Cataracte probable : ophtalmologie en suivi régulier",
+      "Sécheresse d’exposition : larmes et gel la nuit suffisent",
+      "Neuropathie compressive : ophtalmologie immédiatement"
+    ],
+    answer: 3,
+    explain: "Baisse d’acuité et DPAR dans une orbitopathie active : neuropathie optique compressive, même avec peu d’exophtalmie. Une orbite serrée se décomprime mal vers l’avant et l’apex est écrasé.",
+    deep: "**Le piège :** croire que la neuropathie suit l’exophtalmie. **Les faits :** l’exophtalmie n’est pas corrélée à la neuropathie ; des paupières serrées et un apex encombré augmentent la pression sur le nerf. **Quoi faire :** ophtalmologie immédiatement ; couleurs, champ visuel ; méthylprednisolone IV à haute dose, décompression si échec.",
+    why: [
+      "Piège : la neuropathie survient souvent avec peu d’exophtalmie.",
+      "Une cataracte ne donne pas de DPAR.",
+      "La sécheresse ne donne pas de DPAR et n’explique pas cette baisse.",
+      "Exact : acuité qui baisse et DPAR = neuropathie compressive, urgence."
+    ]
+  },
+  {
+    id: "H-029", module: "H", topic: "o-cellulite", type: "cat", level: 2, trap: false,
+    stem: "Femme de 47 ans, diabète mal contrôlé, admise en acidocétose : douleur de l’orbite gauche, paupière gonflée, ophtalmoplégie, vision à 6/60. Une plaque noire recouvre le cornet nasal gauche. Peu de fièvre. Quelle est la priorité ?",
+    figure: null,
+    options: [
+      "Mucormycose : amphotéricine B et débridement en urgence",
+      "Cellulite préseptale : céphalexine orale, revoir dans 48 h",
+      "Orbitopathie thyroïdienne : corticoïdes IV et glycémie",
+      "Zona ophtalmique : valacyclovir oral et lubrifiants"
+    ],
+    answer: 0,
+    explain: "Acidocétose, escarre noire du nez, ophtalmoplégie et baisse de vision : mucormycose rhino-orbitaire. Urgence vitale : amphotéricine B liposomale, débridement chirurgical, biopsie, ORL et ophtalmologie.",
+    deep: "**Le terrain :** acidocétose diabétique, immunodépression, déféroxamine. **Le signe :** escarre noire de la muqueuse du nez ou du palais ; atteinte de l’apex (ophtalmoplégie, baisse de vision). **Quoi faire :** urgences immédiatement ; amphotéricine B liposomale, débridement de tout le tissu nécrosé, parfois exentération ; corriger l’acidocétose.",
+    why: [
+      "Exact : acidocétose, escarre noire et atteinte de l’apex = mucormycose, traitement immédiat.",
+      "Une préseptale ne donne ni ophtalmoplégie ni escarre.",
+      "L’orbitopathie ne donne pas d’escarre ; des corticoïdes aggraveraient l’infection.",
+      "Le zona donne des vésicules sur le front, pas d’escarre du nez."
+    ]
+  },
+  {
+    id: "H-030", module: "H", topic: "o-larmoiement", type: "anatomie", level: 3, trap: false,
+    stem: "Pourquoi une dacryocystite aiguë donne-t-elle le plus souvent une cellulite préseptale plutôt qu’orbitaire ?",
+    figure: null,
+    options: [
+      "Le canal lacrymonasal draine le pus vers le nez",
+      "Les veines du sac se drainent vers la joue",
+      "Le sac lacrymal est situé en avant du septum",
+      "La lame papyracée protège le sac lacrymal"
+    ],
+    answer: 2,
+    explain: "Le sac lacrymal occupe sa fosse en avant du septum orbitaire : l’infection reste d’abord préseptale. Elle peut toutefois franchir le septum et devenir orbitaire.",
+    deep: "**Anatomie :** le sac est logé dans la fosse lacrymale, entre les crêtes lacrymales antérieure et postérieure, devant le septum. **Conséquence :** la dacryocystite gonfle sous le tendon canthal et infiltre la paupière. **À surveiller :** douleur aux mouvements, proptose ou baisse de vision : l’infection a gagné l’orbite, IV et TDM.",
+    why: [
+      "Le canal est justement bouché dans la dacryocystite : il ne draine plus rien.",
+      "Le drainage veineux n’explique pas où siège la cellulite.",
+      "Exact : sac en avant du septum = cellulite d’abord préseptale.",
+      "La lame papyracée sépare l’orbite de l’ethmoïde, pas le sac de l’orbite."
+    ]
+  },
+  {
+    id: "H-031", module: "H", topic: "o-ptosis", type: "image", level: 1, trap: false,
+    stem: "Femme de 70 ans : paupière gauche basse depuis 2 ans, pupilles égales et réactives, motilité normale. Les auteurs ont tracé des repères du reflet cornéen au bord de la paupière supérieure. Quelle mesure chiffrent-ils, et que montre-t-elle ?",
+    figure: { type: "photo", id: "IMG3-137" },
+    options: [
+      "Fonction du releveur, ici normale",
+      "Hauteur du pli palpébral, ici trop basse",
+      "Fente palpébrale, ici élargie",
+      "MRD1, ici nettement réduit"
+    ],
+    answer: 3,
+    explain: "Le MRD1 va du reflet cornéen au bord de la paupière supérieure ; il est normal autour de 4 à 5 mm. Ici, la paupière descend sur le haut de l’iris : MRD1 réduit, ptosis.",
+    deep: "**Les deux chiffres du ptosis :** le MRD1 (position de la paupière) et la fonction du releveur (course de la paupière du regard en bas au regard en haut, sourcil bloqué). **Ici :** pupilles égales et motilité normale, donc ni III ni Horner ; un ptosis aponévrotique est probable si la fonction du releveur est bonne.",
+    why: [
+      "La fonction du releveur est une course, du regard en bas au regard en haut.",
+      "Le pli se mesure du bord libre au pli de la peau.",
+      "La fente va d’un bord libre à l’autre ; ici, elle est rétrécie.",
+      "Exact : du reflet cornéen au bord de la paupière supérieure = MRD1, réduit ici."
+    ]
+  },
+  {
+    id: "H-032", module: "H", topic: "o-ptosis", type: "cat", level: 3, trap: false,
+    stem: "Homme de 39 ans : douleur au cou du côté droit depuis une manipulation cervicale il y a 2 jours. Paupière droite un peu basse (1 à 2 mm) et pupille droite plus petite, surtout dans le noir. Motilité normale. Quelle conduite ?",
+    figure: null,
+    options: [
+      "Angio-TDM ou angio-IRM de la tête et du cou immédiatement",
+      "Test de la glace et anticorps anti-récepteur de l’acétylcholine",
+      "Chirurgie du muscle de Müller en électif",
+      "Anti-inflammatoire et contrôle dans 2 semaines"
+    ],
+    answer: 0,
+    explain: "Ptosis léger, myosis plus marqué dans le noir et douleur cervicale après une manipulation : Horner douloureux, dissection carotidienne jusqu’à preuve du contraire. Imagerie vasculaire immédiatement.",
+    deep: "**Le mécanisme :** la voie sympathique longe la carotide ; une dissection l’interrompt : le muscle de Müller perd son tonus (ptosis de 1 à 2 mm) et la pupille se dilate mal (anisocorie plus grande dans le noir). **Le risque :** AVC. **Quoi faire :** urgences immédiatement, angio-TDM ou angio-IRM de la tête et du cou (module Neuro-ophtalmologie).",
+    why: [
+      "Exact : Horner douloureux = dissection carotidienne à éliminer immédiatement.",
+      "La myasthénie ne touche pas la pupille.",
+      "Opérer la paupière manquerait une dissection.",
+      "Attendre expose au risque d’AVC."
+    ]
+  },
+  {
+    id: "H-033", module: "H", topic: "o-chalazion", type: "physiopathologie", level: 2, trap: false,
+    stem: "Femme de 29 ans : gros chalazion de la paupière supérieure droite depuis 2 mois ; elle voit flou de près et de loin de cet œil. Pourquoi la vision baisse-t-elle ?",
+    figure: null,
+    options: [
+      "L’inflammation gagne le nerf optique",
+      "Le nodule appuie sur la cornée : astigmatisme",
+      "Le sébum trouble le film lacrymal en permanence",
+      "Le chalazion bloque le drainage des larmes"
+    ],
+    answer: 1,
+    explain: "Un gros chalazion de la paupière supérieure appuie sur la cornée et la déforme : astigmatisme. La vision revient quand le nodule disparaît (chaleur, incision ou triamcinolone).",
+    deep: "**Le mécanisme :** effet de masse sur la cornée, qui devient plus courbe dans un axe. **Chez l’enfant :** cet astigmatisme peut causer une amblyopie ; on traite plus tôt. **Quoi faire :** compresses chaudes ; incision et curetage ou triamcinolone s’il persiste.",
+    why: [
+      "Un chalazion reste dans le tarse ; il n’atteint pas le nerf optique.",
+      "Exact : effet de masse sur la cornée = astigmatisme.",
+      "Le film peut être instable, mais cela n’explique pas une baisse durable de la vision.",
+      "Les larmes se drainent par les points lacrymaux, au coin interne."
     ]
   }
 ]);

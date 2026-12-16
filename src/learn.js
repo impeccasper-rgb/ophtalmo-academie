@@ -434,8 +434,9 @@ Views.progression = {
 /* ---------- apprendre hub (all modules, visual) ---------- */
 // D: openly licensed (CC BY-SA 4.0) retinal detachment; C: a real optic disc photo (not an OCT print under the title); E–H: catalogue id to fill by
 // the module agent (open licence preferred), empty = plain cover
-var COVER = { A: 'OPH-192', B: 'OPH-001', C: 'OPH-131', D: 'IMG3-034', E: 'IMG3-060', F: 'IMG3-028', G: '', H: '' }; // E: hyphema (CC BY-SA 2.5), F: papilledema (CC BY 3.0); G, H: no band until an open image is checked
-function coverStyle(m) { return COVER[m] ? 'background-image:url(' + Photo.src(COVER[m]) + ')' : ''; }
+var COVER = { A: 'OPH-192', B: 'OPH-001', C: 'IMG3-055', D: 'IMG3-034', E: 'IMG3-060', F: 'IMG3-118', G: 'IMG3-080', H: 'IMG3-104' }; // C: advanced glaucomatous disc (CC BY-SA 3.0), E: hyphema (CC BY-SA 2.5), F: optic neuritis MRI (CC BY 2.5), G: retinoblastoma fundus (CC BY 2.5, no child shown), H: eyelid BCC, eye-region crop (CC BY 2.0)
+var COVER_POS = { F: 'center 45%;background-size:114% auto', G: 'center 30%', H: '0 80%;background-size:128% auto' }; // keep the lesion in the band; H also hides the source's blank right margin
+function coverStyle(m) { return COVER[m] ? 'background-image:url(' + Photo.src(COVER[m]) + ')' + (COVER_POS[m] ? ';background-position:' + COVER_POS[m] : '') : ''; }
 var THUMB_ALIAS = { 'a-physiologie': 'a-gonioscopie', 'a-examen': 'a-lampe', 'a-imagerie': 'a-oct', 'a-retine': 'a5-retinopathie-diabetique' };
 function thumbFor(key) {
   // real photo first (fiche photos, alias, a photo question on this topic), then the fiche's own schematic; never an empty tile

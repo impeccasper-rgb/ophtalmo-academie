@@ -35,6 +35,13 @@ G.OPH.photos = G.OPH.photos || {};
         "Nodule rosé, translucide et perlé, parcouru de fins vaisseaux (télangiectasies), sur le bord libre inférieur : carcinome basocellulaire.",
         "Il déforme le bord libre ; cherche aussi une perte de cils et un ulcère.",
         "Biopsie, puis exérèse à marges contrôlées."
+      ] },
+    { id: "IMG3-112", license: "CC BY 4.0", caption: "Carcinome sébacé : paupière supérieure éversée, nodule jaunâtre du tarse",
+      look: "La paupière supérieure est retournée : regarde sa face interne, au-dessus de la cornée.",
+      reveal: [
+        "Nodule jaunâtre et irrégulier sur la face conjonctivale du tarse, en haut au centre : aspect typique du carcinome sébacé.",
+        "La conjonctive autour est rouge et épaissie : c’est la « conjonctivite » d’un seul œil qui ne guérit pas.",
+        "Faux chalazion qui récidive : biopsie de pleine épaisseur et biopsies de la conjonctive."
       ] }
   ],
 
@@ -55,6 +62,13 @@ G.OPH.photos = G.OPH.photos || {};
         "Droits médial et latéral gauches épaissis (flèches jaunes), avec des tendons fins épargnés : orbitopathie thyroïdienne.",
         "À l’apex, les muscles grossis encombrent l’orbite et compriment le nerf optique (flèche rouge) : neuropathie compressive.",
         "Urgence : corticoïdes IV à haute dose, décompression si la vision ne remonte pas."
+      ] },
+    { id: "IMG3-138", license: "CC BY 4.0", caption: "Orbitopathie active : paupières gonflées, conjonctive rouge et œdémateuse",
+      look: "Regarde la paupière supérieure, puis la conjonctive sous la cornée.",
+      reveal: [
+        "Paupière supérieure gonflée et rouge (flèche blanche, en haut à droite) : signe d’activité.",
+        "Conjonctive injectée et œdémateuse, le chémosis (flèche grise, en bas à droite) : autre signe d’activité du score CAS.",
+        "Maladie active : ophtalmologie cette semaine ; acuité, couleurs et DPAR à chaque visite."
       ] }
   ]
 });

@@ -71,7 +71,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ]
   },
   ddx: [
-    { dx: "Cataracte congénitale", clue: "Cristallin opaque, reflet absent ou taché ; chirurgie dans les premières semaines pour éviter l’amblyopie." },
+    { dx: "Cataracte congénitale", clue: "Cristallin opaque, reflet absent ou taché ; une cataracte dense s’opère vers 4 à 8 semaines (fiche Cataracte congénitale)." },
     { dx: "Maladie de Coats", clue: "Garçon, un œil : vaisseaux rétiniens dilatés et exsudats jaunes, sans calcification." },
     { dx: "Rétinopathie du prématuré avancée", clue: "Ancien grand prématuré : rétine tirée ou décollée derrière le cristallin." },
     { dx: "Toxocarose oculaire", clue: "Enfant plus âgé, contact avec des chiots : granulome blanc, tractions, inflammation." },
@@ -127,7 +127,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Photo au flash** jugée banale parce que ton examen est normal : la tumeur ne blanchit la pupille que sous certains angles.",
       "**Strabisme** référé sans regarder le reflet rouge : c’est le deuxième mode de découverte du rétinoblastome."
     ],
-    qc: ["Optométriste couvert par la RAMQ avant 18 ans : examen dilaté possible le jour même.", "Traitement dans un centre pédiatrique tertiaire avec oncologie oculaire."]
+    qc: ["Leucocorie : appel direct à l’ophtalmologie, sans détour par une lettre ou un autre rendez-vous.", "Traitement dans un centre pédiatrique tertiaire avec oncologie oculaire."]
   }
 },
 {
@@ -287,7 +287,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { label: "Gain qui diminue avec l’âge", detail: "Plus le traitement est tardif, moins il récupère ; un adulte amblyope perd beaucoup si son bon œil est atteint.", kind: "complication" }
     ],
     levers: [
-      { at: 0, label: "Lever la privation", detail: "Cataracte congénitale dense ou ptosis complet : chirurgie dans les premières semaines de vie." },
+      { at: 0, label: "Lever la privation", detail: "Cataracte congénitale dense : chirurgie vers 4 à 6 semaines (un œil) ou 6 à 8 semaines (deux yeux) ; ptosis complet : chirurgie précoce." },
       { at: 1, label: "Lunettes d’abord", detail: "Portées à temps plein, elles font gagner 2 lignes ou plus à environ 3 enfants sur 4 dans l’amblyopie par anisométropie." },
       { at: 2, label: "Cache ou atropine", detail: "Sur le bon œil : cache 2 h par jour si l’amblyopie est modérée, ou atropine 1 % ; l’œil amblyope doit travailler." }
     ]
@@ -337,7 +337,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ],
     phases: [
       { phase: "medical", items: ["Lunettes à temps plein, puis réévaluation après quelques mois", "Cache sur le bon œil 2 h par jour (6 h si l’amblyopie est sévère) ou atropine 1 % dans le bon œil"] },
-      { phase: "chirurgie", items: ["Cataracte congénitale dense ou ptosis complet : chirurgie dans les premières semaines ; strabisme : chirurgie selon l’ophtalmologiste"] },
+      { phase: "chirurgie", items: ["Cataracte congénitale dense : vers 4 à 6 semaines (un œil) ou 6 à 8 semaines (deux yeux) ; ptosis complet : chirurgie précoce ; strabisme : selon l’ophtalmologiste"] },
       { phase: "suivi", items: ["Visites toutes les 6 à 12 semaines pendant le traitement ; arrêt progressif, car la récidive est fréquente", "Amblyopie profonde : lunettes de protection en polycarbonate pour le bon œil"] }
     ],
     local: "Au Québec, l’examen chez l’optométriste est couvert par la RAMQ avant 18 ans, et la RAMQ rembourse jusqu’à 300 $ de lunettes par période de 24 mois. L’atropine 1 % en gouttes s’obtient sur ordonnance."
@@ -350,7 +350,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   pearls: [
     { q: "Fillette de 4 ans : 6/18 à gauche, œil gauche normal à l’examen. Pourquoi commencer par des lunettes ?", a: "Si l’anisométropie est la cause, une image nette suffit souvent à relancer la vision : environ 3 enfants sur 4 gagnent au moins 2 lignes avec les lunettes seules. Le cache vient ensuite si la vision plafonne." },
     { q: "Jusqu’à quel âge l’amblyopie se traite-t-elle ?", a: "Le gain est maximal avant 7 ans. Entre 7 et 12 ans, ajouter cache ou atropine aux lunettes améliore encore la moitié des enfants (contre 1 sur 4 avec les lunettes seules) ; à l’adolescence, surtout si l’amblyopie n’a jamais été traitée." },
-    { q: "Pourquoi une cataracte congénitale dense est-elle une urgence, et pas une anisométropie ?", a: "Aucune image nette n’atteint la rétine : l’amblyopie de privation est la plus profonde et la plus rapide. Une cataracte dense s’opère dans les premières semaines de vie ; une anisométropie se corrige par des lunettes, sans urgence." }
+    { q: "Pourquoi une cataracte congénitale dense est-elle une urgence, et pas une anisométropie ?", a: "Aucune image nette n’atteint la rétine : l’amblyopie de privation est la plus profonde et la plus rapide. Une cataracte dense s’opère vers 4 à 6 semaines (un œil) ou 6 à 8 semaines (deux yeux) ; une anisométropie se corrige par des lunettes, sans urgence." }
   ],
   mnemonic: { title: "Trois causes : « dévié, flou, bloqué »", text: "**Dévié** (strabisme), **flou** (anisométropie), **bloqué** (privation, la plus urgente)." },
   sources: [
@@ -728,13 +728,133 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ],
     qc: ["Sondage en ophtalmologie pédiatrique, souvent en chirurgie d’un jour.", "Optométriste couvert par la RAMQ avant 18 ans."]
   }
+},
+{
+  id: "p-cataracte-congenitale",
+  module: "G",
+  order: 7,
+  title: "Cataracte congénitale",
+  en: "Congenital cataract",
+  tags: ["urgent", "highyield", "piege"],
+  oneLiner: "Reflet rouge absent ou terne chez un nourrisson : cataracte jusqu’à preuve du contraire ; une cataracte dense s’opère vers 4 à 8 semaines.",
+  definition: "Le cristallin est opaque dès la naissance et prive la rétine d’une image nette. Dense, la cataracte cause l’amblyopie la plus profonde : elle s’opère dans les premières semaines.",
+  voir: { sim: "reflet", cas: "absent-od" },
+  compare: {
+    title: "Le reflet rouge, à 1 m dans la pénombre",
+    normal: { figure: { type: "pedia", view: "reflet-normal" }, caption: "Deux reflets rouges égaux" },
+    patho: { figure: { type: "pedia", view: "leucocorie" }, caption: "Reflet anormal à droite",
+      reveal: [
+        "Pupille droite sans reflet rouge : quelque chose bloque la lumière entre la cornée et la rétine.",
+        "Chez le nourrisson, une cataracte dense rend la pupille terne, grise ou blanche.",
+        "Reflet absent, terne ou blanc : ophtalmologiste dans les 24 h, par appel direct."
+      ] }
+  },
+  anatomy: {
+    text: "Le cristallin, lentille transparente derrière l’iris, focalise l’image sur la rétine. Pendant les deux premiers mois, le cortex visuel a besoin d’une image nette pour se câbler : c’est la période la plus sensible. Une opacité dense et centrale, qui cache le fond d’œil, prive la rétine de toute image nette.",
+    figure: { type: "eye", highlight: ["cristallin", "pupille"] }
+  },
+  causal: {
+    title: "Du cristallin opaque à l’amblyopie",
+    steps: [
+      { label: "Cristallin opaque", detail: "Héréditaire, infection pendant la grossesse (rubéole, toxoplasmose), galactosémie, syndrome génétique, ou sans cause trouvée.", kind: "cause" },
+      { label: "Image bloquée", detail: "Une opacité dense et centrale empêche toute image nette d’atteindre la rétine.", kind: "mecanisme" },
+      { label: "Reflet rouge absent ou terne", detail: "Au test de Bruckner : reflet absent, taché, gris ou blanc ; asymétrique si un seul œil est atteint.", kind: "signe" },
+      { label: "Amblyopie de privation", detail: "Le cortex visuel ne se câble pas pour cet œil : la plus profonde et la plus rapide des amblyopies.", kind: "lesion" },
+      { label: "Nystagmus, strabisme", detail: "Cataracte dense des deux yeux non opérée tôt : nystagmus ; d’un seul œil : strabisme. La vision reste basse.", kind: "complication" }
+    ],
+    levers: [
+      { at: 2, label: "Reflet rouge à chaque visite", detail: "Dès la naissance, puis à chaque visite de suivi : un reflet absent, terne ou asymétrique se réfère." },
+      { at: 1, label: "Chirurgie dans les semaines", detail: "Cataracte dense d’un œil vers 4 à 6 semaines ; des deux yeux vers 6 à 8 semaines, un œil à la fois." },
+      { at: 3, label: "Corriger, puis rééduquer", detail: "Lentille cornéenne ou lunettes d’aphaque, puis cache sur le bon œil si un seul œil a été opéré." }
+    ]
+  },
+  risk: [
+    "Parent atteint de cataracte de l’enfance",
+    "Infection pendant la grossesse (rubéole, toxoplasmose, cytomégalovirus, herpès, syphilis)",
+    "Trisomie 21 et autres syndromes génétiques",
+    "Galactosémie et autres maladies métaboliques",
+    "Prématurité"
+  ],
+  presentation: [
+    "Reflet rouge absent, terne ou blanc au dépistage du nouveau-né",
+    "Pupille grise ou blanche remarquée par les parents",
+    "Bébé qui ne fixe pas et ne suit pas un visage vers 6 à 8 semaines",
+    "Nystagmus ou strabisme qui apparaissent"
+  ],
+  exam: {
+    signs: [
+      { sign: "Reflet rouge absent, terne ou asymétrique (Bruckner)", why: "Le signe d’appel : il se réfère sans attendre une seconde visite." },
+      { sign: "Opacité visible dans la pupille", why: "Blanche, grise ou en étoile ; parfois visible seulement en regardant le reflet." },
+      { sign: "Fixation et poursuite absentes", why: "Cataracte dense des deux yeux : l’enfant ne fixe pas vers 6 à 8 semaines." },
+      { sign: "Nystagmus", why: "Il signe une privation des deux yeux déjà installée : traitement sans délai." },
+      { sign: "Œil plus petit, ou cornée grande et trouble", why: "Persistance du vitré primitif (œil plus petit) ; glaucome congénital (cornée grande et trouble)." }
+    ],
+    tests: [
+      { test: "Reflet rouge (test de Bruckner)", when: "À la naissance et à chaque visite de suivi", read: "Ophtalmoscope direct à environ 1 m, pièce sombre : deux reflets rouges égaux = normal." },
+      { test: "Examen dilaté par l’ophtalmologiste", when: "Au plus tard dans les 72 h devant un reflet anormal", read: "Densité, taille et siège de l’opacité ; fond d’œil, ou échographie B s’il est invisible." },
+      { test: "Bilan si les deux yeux sont atteints", when: "Sans histoire familiale", read: "Sérologies TORCH et syphilis, sucres réducteurs dans l’urine (galactosémie), calcium, phosphore, glucose ; génétique si traits dysmorphiques." }
+    ]
+  },
+  ddx: [
+    { dx: "Rétinoblastome", clue: "Reflet blanc, masse blanche au fond d’œil : fiche Leucocorie." },
+    { dx: "Persistance du vitré primitif", clue: "Un seul œil, plus petit, membrane blanche derrière le cristallin dès la naissance." },
+    { dx: "Glaucome congénital", clue: "Larmoiement, photophobie, cornée grande et trouble : voir le glaucome congénital." },
+    { dx: "Rétinopathie du prématuré avancée", clue: "Ancien grand prématuré : rétine décollée derrière le cristallin." }
+  ],
+  redFlags: [
+    "Reflet rouge absent, terne ou blanc : ophtalmologiste dans les 24 h, par appel direct",
+    "Nystagmus chez un nourrisson qui fixe mal : privation des deux yeux, même délai",
+    "Cataracte des deux yeux sans histoire familiale : bilan infectieux et métabolique"
+  ],
+  cat: {
+    vignette: "Bébé de 3 semaines : au dépistage, reflet rouge absent à droite, normal à gauche. Grossesse et naissance sans particularité.",
+    algo: [
+      { q: "Reflet absent, terne, blanc ou asymétrique ?", yes: { t: "Ophtalmologiste dans les 24 h, par appel direct.", urgent: true }, yesGo: 1, no: "Normal : refaire le reflet à chaque visite." },
+      { q: "Opacité dense, fond d’œil invisible ?", yes: "", yesGo: 2, no: "Opacité partielle : lunettes, cache, suivi rapproché." },
+      { q: "Un seul œil atteint ?", yes: { t: "Chirurgie vers 4 à 6 semaines, puis lentille et cache.", urgent: true }, no: "", noGo: 3 },
+      { q: "Histoire familiale de cataracte ?", yes: { t: "Chirurgie vers 6 à 8 semaines, un œil à la fois.", urgent: true }, no: { t: "Bilan TORCH et métabolique ; chirurgie vers 6 à 8 semaines.", urgent: true } }
+    ],
+    phases: [
+      { phase: "observation", items: ["Opacité petite ou périphérique, reflet visible autour : suivi rapproché de la vision ; lunettes et cache au besoin"] },
+      { phase: "chirurgie", items: ["Cataracte dense d’un œil : vers 4 à 6 semaines ; des deux yeux : vers 6 à 8 semaines, une semaine d’écart entre les yeux", "Implant intraoculaire surtout après 1 an ; avant 6 mois, plus de complications (essai IATS)"] },
+      { phase: "suivi", items: ["Lentille cornéenne ou lunettes d’aphaque dès la chirurgie ; cache sur le bon œil si un seul œil est opéré", "PIO à vie : environ 1 enfant opéré sur 5 développe un glaucome", "Amblyopie, strabisme, opacité de l’axe : suivi jusqu’à l’âge adulte"] }
+    ],
+    local: "Au Québec, le reflet rouge fait partie de l’examen du nouveau-né et des visites de suivi. La chirurgie se fait en centre pédiatrique tertiaire ; la RAMQ rembourse les lunettes avant 18 ans, jusqu’à 300 $ par période de 24 mois."
+  },
+  treatments: [
+    { name: "Chirurgie de la cataracte", how: "Ablation du cristallin, avec ouverture de la capsule postérieure et vitrectomie antérieure, sous anesthésie générale.", why: "Cataracte dense ou centrale qui bloque l’image.", pros: "Lève la privation pendant la période critique.", cons: "Anesthésie générale ; parfois plusieurs interventions.", cx: "Glaucome (environ 1 enfant sur 5), opacité de l’axe, décollement de rétine plus tard." },
+    { name: "Correction optique de l’aphaquie", how: "Lentille cornéenne d’aphaque, ou lunettes si les deux yeux sont opérés ; implant intraoculaire surtout après 1 an.", why: "L’œil opéré sans implant n’a plus de lentille pour focaliser.", pros: "Image nette dès les jours qui suivent ; puissance ajustable à la croissance.", cons: "Lentille à poser chaque jour, pertes fréquentes.", cx: "Kératite liée à la lentille." },
+    { name: "Traitement de l’amblyopie", how: "Cache sur le bon œil plusieurs heures par jour après la chirurgie d’un seul œil.", why: "Amblyopie de privation qui persiste après la chirurgie.", pros: "Indispensable au gain de vision.", cons: "Adhésion difficile, pendant des années.", cx: "Baisse transitoire du bon œil, surveillée." }
+  ],
+  pearls: [
+    { q: "Pourquoi une cataracte dense est-elle urgente chez le nourrisson ?", a: "Pendant les deux premiers mois, le cortex visuel doit recevoir une image nette pour se câbler. Opérée vers 4 à 6 semaines (un œil) ou 6 à 8 semaines (deux yeux), la vision peut se développer ; plus tard, l’amblyopie et le nystagmus s’installent." },
+    { q: "Faut-il poser un implant chez un bébé de 2 mois ?", a: "Le plus souvent non. Dans l’essai IATS, l’implant posé dans les premiers mois n’a pas donné une meilleure vision qu’une lentille cornéenne, et a causé plus de complications et de réinterventions. L’implant se pose surtout après 1 an." },
+    { q: "Après la chirurgie, l’enfant est-il guéri ?", a: "Non. Il faut corriger l’aphaquie, traiter l’amblyopie par le cache et surveiller la PIO à vie : environ 1 enfant opéré sur 5 développe un glaucome." }
+  ],
+  sources: [
+    "EyeWiki (AAO) : Cataracts in Children, Congenital and Acquired (consulté le 16 déc. 2026)",
+    "Infant Aphakia Treatment Study Group (Lambert SR et al.), JAMA Ophthalmol 2014;132:676-82 (résultats à 4,5 ans)",
+    "Société canadienne de pédiatrie, Vision screening in infants, children and youth, Paediatr Child Health 2009;14:246-8"
+  ],
+  treatment: {
+    delai: "24h",
+    first: [
+      "**Toi** : reflet rouge des deux yeux à 1 m, dans la pénombre, à chaque visite ; fixation et poursuite. Reflet anormal : appelle l’ophtalmologie le jour même.",
+      "**Ophtalmologiste** : examen dilaté au plus tard dans les 72 h ; chirurgie dans les premières semaines, correction optique, cache, suivi de la PIO."
+    ],
+    refer: "Référer en ophtalmologie : dans les 24 h, par appel direct, pour un examen au plus tard dans les 72 h ; une cataracte dense s’opère vers 4 à 6 semaines (un œil) ou 6 à 8 semaines (deux yeux).",
+    pitfall: [
+      "**Reflet « un peu terne »** recontrôlé à la visite suivante : les semaines perdues ne se rattrapent pas.",
+      "**Chirurgie sans rééducation** : sans lentille ni cache, l’œil opéré reste amblyope."
+    ],
+    qc: ["Chirurgie en centre pédiatrique tertiaire.", "Lunettes remboursées par la RAMQ avant 18 ans, jusqu’à 300 $ par 24 mois."]
+  }
 }
 ]);
 
 // « À reconnaître aussi » (module G) : sans fiche, un indice et le bon geste.
 G.OPH.bonus = G.OPH.bonus || {};
 G.OPH.bonus.G = [
-  { title: "Cataracte congénitale", en: "Congenital cataract", clue: "Reflet rouge absent ou taché dès la naissance ; cristallin blanc ou gris.", action: "Ophtalmologiste sans délai : une cataracte dense s’opère dans les premières semaines de vie." },
   { title: "Glaucome congénital", en: "Congenital glaucoma", clue: "Larmoiement, photophobie, blépharospasme ; cornée grande et trouble.", action: "Dans les 24 h, par appel direct à l’ophtalmologiste de garde : traitement chirurgical (voir le glaucome congénital)." },
   { title: "Nystagmus du nourrisson", en: "Infantile nystagmus", clue: "Yeux qui oscillent, apparus dans les premiers mois ; l’enfant fixe mal.", action: "Référer en ophtalmologie : chercher une cause de mauvaise vision (cataracte, rétine, nerf optique)." },
   { title: "Hémangiome infantile de la paupière", en: "Periocular infantile haemangioma", clue: "Masse rouge ou bleutée qui grossit les premiers mois et ferme l’œil ou déforme la cornée.", action: "Référer rapidement : risque d’amblyopie ; propranolol oral selon l’équipe." },

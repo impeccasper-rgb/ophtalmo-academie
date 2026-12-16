@@ -81,7 +81,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { q: "Nappe rouge plate, bien limitée ?", yes: "Hémorragie sous-conjonctivale : rassurer, prendre la TA.", no: "Conjonctivite ou épisclérite : soins de soutien ; revoir si pire." }
     ],
     phases: [
-      { phase: "observation", items: ["Hémorragie sous-conjonctivale : rassurer ; résorption en 2–3 semaines ; TA, INR si warfarine", "Conjonctivite virale : compresses froides, larmes artificielles, hygiène des mains ; contagieuse environ 2 semaines"] },
+      { phase: "observation", items: ["Hémorragie sous-conjonctivale : rassurer ; résorption en 2–3 semaines ; TA, INR si warfarine", "Conjonctivite virale : compresses froides, larmes artificielles, hygiène des mains ; contagieuse 10 à 14 jours après le début"] },
       { phase: "medical", items: ["Conjonctivite bactérienne : antibiotique topique ; porteur de lentilles : couvrir Pseudomonas", "Kératite, iritis, crise d’angle : traitement par l’ophtalmologiste (fiches dédiées)"] },
       { phase: "suivi", items: ["Revoir si pas mieux en 7–10 jours, si la vision baisse ou si la douleur apparaît"] }
     ],
@@ -105,7 +105,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   treatment: {
     delai: "immediat",
     first: [
-      "**Toi** : acuité de chaque œil, pupilles, fluorescéine ; retirer les lentilles. Aucun drapeau rouge : traiter la cause bénigne.",
+      "**Toi** : acuité de chaque œil, pupilles, fluorescéine ; retirer les lentilles et garder lentille et étui pour la culture. Aucun drapeau rouge : traiter la cause bénigne.",
       "**Ophtalmologiste** : lampe à fente, PIO, traitement de la cause (kératite, iritis, crise d’angle)."
     ],
     refer: "Référer en ophtalmologie : immédiatement si baisse de vision, vraie douleur, photophobie, pupille ou cornée anormale, lentilles, trauma ou nouveau-né ; sinon, suivi régulier par le médecin de famille et revoir si pas mieux en 7–10 jours.",
@@ -189,7 +189,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { q: "Transitoire, vision revenue ?", yes: { t: "Amaurose fugace, AIT de l’œil : bilan d’AVC immédiatement.", urgent: true }, no: { t: "Ophtalmologiste immédiatement ; névrite typique : dans les 24 h.", urgent: true } }
     ],
     phases: [
-      { phase: "medical", items: ["OACR, amaurose fugace : centre d’AVC sans délai ; VS, CRP, plaquettes dès 50 ans", "ACG suspectée : corticoïdes à haute dose sans attendre (fiche OACR)"] },
+      { phase: "medical", items: ["OACR, amaurose fugace de moins de 48 h : urgence d’un centre d’AVC ; plus ancienne : clinique de prévention de l’AVC le plus tôt possible (fiche Amaurose fugace)", "Dès 50 ans : VS, CRP, plaquettes ; ACG suspectée : corticoïdes à haute dose sans attendre (fiche OACR)"] },
       { phase: "escalade", items: ["Décollement, hémorragie du vitré, crise d’angle, endophtalmie : ophtalmologiste immédiatement (fiches dédiées)", "Névrite optique typique : ophtalmologiste dans les 24 h ; NOIA : écarter l’ACG d’abord (bilan selon le module neuro)"] }
     ],
     local: "Au Québec, une OACR ou une amaurose fugace vue en clinique part à l’urgence d’un centre désigné pour l’AVC ; l’ophtalmologiste de garde est appelé en parallèle. Les fiches dédiées détaillent chaque cause."
@@ -215,7 +215,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : acuité, DPAR, champ au doigt de chaque œil, reflet rouge ; dès 50 ans, VS, CRP, plaquettes.",
       "**Selon la cause** : centre d’AVC (OACR, amaurose fugace, hémianopsie), corticoïdes (ACG), ophtalmologiste (le reste)."
     ],
-    refer: "Référer : immédiatement, comme un AVC, pour une OACR ou une amaurose fugace ; immédiatement en ophtalmologie pour les autres baisses brutales, sauf la névrite optique typique (dans les 24 h) ; corticoïdes sans attendre si ACG possible.",
+    refer: "Référer : immédiatement, comme un AVC, pour une OACR ou une amaurose fugace de moins de 48 h ; immédiatement en ophtalmologie pour les autres baisses brutales, sauf la névrite optique typique (dans les 24 h) ; corticoïdes sans attendre si ACG possible.",
     pitfall: [
       "**Amaurose fugace rassurante** parce que la vision est revenue : c’est un AIT, le bilan d’AVC ne peut pas attendre.",
       "**Attendre la biopsie** avant les corticoïdes chez un patient de plus de 50 ans avec signes d’artérite : l’autre œil peut être perdu."
@@ -302,7 +302,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { q: "Objet planté dans l’œil ?", yes: { t: "Ne pas le retirer : le stabiliser sans appuyer ; TDM.", urgent: true }, no: { t: "Coque, à jeun, TDM des orbites ; jamais d’IRM si métal.", urgent: true } }
     ],
     phases: [
-      { phase: "medical", items: ["Coque rigide, à jeun, tête à 30°, analgésie, antiémétique", "Antibioprophylaxie IV selon le protocole local ; tétanos à jour"] },
+      { phase: "medical", items: ["Coque rigide, à jeun, tête à 30°, analgésie, antiémétique", "Antibioprophylaxie IV selon le protocole local ; tétanos : rappel si le dernier date de plus de 5 ans, immunoglobulines si moins de 3 doses ou statut inconnu"] },
       { phase: "chirurgie", items: ["Fermeture de la plaie au bloc, en général dans les 24 h ; retrait d’un corps étranger intraoculaire"] },
       { phase: "suivi", items: ["Surveiller endophtalmie, décollement de rétine, glaucome ; lunettes de protection ensuite", "Toute baisse de vision de l’autre œil : consulter (ophtalmie sympathique, rare)"] }
     ],
@@ -333,7 +333,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Onguent, gouttes ou pansement compressif** : rien ne doit entrer dans l’œil ni appuyer dessus avant la fermeture.",
       "**Retirer un objet planté** : il fait peut-être bouchon ; on le stabilise, l’ophtalmologiste le retire au bloc."
     ],
-    qc: ["Transfert vers un centre avec ophtalmologiste de garde et bloc opératoire.", "Accident de travail : formulaires CNESST."]
+    qc: ["Transfert vers un centre avec ophtalmologiste de garde et bloc opératoire.", "Accident de travail : formulaires CNESST.", "Tétanos selon le Guide canadien d’immunisation : plaie souillée, rappel après 5 ans."]
   }
 },
 {
@@ -386,7 +386,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { sign: "Proptose tendue, résistance à la rétropulsion", why: "L’orbite est pleine : l’œil ne peut plus reculer." },
       { sign: "DPAR", why: "Le nerf optique souffre : signe d’urgence absolue." },
       { sign: "Baisse d’acuité", why: "Perte de vision en cours ; noter l’acuité avant et après le geste." },
-      { sign: "PIO très élevée", why: "Reflète la pression dans l’orbite ; ne pas la mesurer si le globe peut être ouvert." },
+      { sign: "PIO très élevée", why: "Reflète la pression dans l’orbite ; au-delà de 40 mmHg avec proptose : canthotomie. Ne pas la mesurer si le globe peut être ouvert." },
       { sign: "Mouvements de l’œil limités", why: "Annoncent l’atteinte du nerf, même avec une PIO normale." }
     ],
     tests: [
@@ -402,7 +402,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   ],
   redFlags: [
     "Proptose tendue après un trauma ou une chirurgie : hématome rétrobulbaire",
-    "Baisse de vision, DPAR ou PIO élevée avec proptose : canthotomie sans attendre l’imagerie",
+    "Baisse de vision, DPAR ou PIO > 40 mmHg avec proptose : canthotomie sans attendre l’imagerie",
     "Sous anticoagulant : saignement plus fréquent et plus abondant"
   ],
   cat: {
@@ -410,11 +410,11 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     algo: [
       { q: "Proptose tendue après trauma ou chirurgie ?", yes: "", yesGo: 1, no: "Autre cause : fracture, cellulite, globe ouvert (fiches dédiées)." },
       { q: "Globe ouvert possible ?", yes: { t: "Pas de canthotomie : coque rigide, ophtalmologiste immédiatement.", urgent: true }, no: "", noGo: 2 },
-      { q: "Baisse de vision, DPAR ou PIO élevée ?", yes: { t: "Canthotomie et cantholyse maintenant, avant la TDM.", urgent: true }, yesGo: 3, no: { t: "TDM et ophtalmologiste immédiatement ; réexaminer souvent.", urgent: true } },
+      { q: "Baisse de vision, DPAR ou PIO > 40 mmHg ?", yes: { t: "Canthotomie et cantholyse maintenant, avant la TDM.", urgent: true }, yesGo: 3, no: { t: "TDM et ophtalmologiste immédiatement ; réexaminer souvent.", urgent: true } },
       { q: "Vision et PIO meilleures après le geste ?", yes: "TDM des orbites ; surveiller vision et pupilles.", no: { t: "Vérifier la cantholyse inférieure, puis couper la supérieure.", urgent: true } }
     ],
     phases: [
-      { phase: "medical", items: ["Appoint possible : acétazolamide IV 500 mg, sans retarder le geste", "Anticoagulant : conduite discutée avec l’équipe selon son indication"] },
+      { phase: "medical", items: ["Appoint possible : acétazolamide IV 500 mg ou mannitol IV, antiémétique, antitussif ; jamais à la place du geste", "Anticoagulant : conduite discutée avec l’équipe selon son indication"] },
       { phase: "chirurgie", items: ["Canthotomie latérale et cantholyse inférieure au chevet, sous anesthésie locale : le geste qui sauve", "Évacuation de l’hématome au bloc si la pression reste haute"] },
       { phase: "suivi", items: ["Acuité, pupilles et PIO répétées ; la plaie du canthus est réparée plus tard, souvent sans difficulté"] }
     ],
@@ -438,7 +438,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   treatment: {
     delai: "immediat",
     first: [
-      "**Toi** : acuité, pupilles, PIO ; si baisse de vision, DPAR ou PIO élevée avec proptose, canthotomie et cantholyse inférieure maintenant, puis TDM.",
+      "**Toi** : acuité, pupilles, PIO ; si baisse de vision, DPAR ou PIO > 40 mmHg avec proptose, canthotomie et cantholyse inférieure maintenant, puis TDM.",
       "**Ophtalmologiste** : complète la décompression, évacue l’hématome au bloc si besoin."
     ],
     refer: "Référer en ophtalmologie : immédiatement, en appelant pendant que la décompression se prépare ; ne pas attendre l’imagerie ni le transfert si la vision baisse.",
@@ -529,7 +529,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     phases: [
       { phase: "observation", items: ["Ne pas se moucher ; éviter éternuements forcés, efforts, natation et plongée pendant 4 à 6 semaines"] },
       { phase: "medical", items: ["Prednisone courte parfois prescrite pour l’œdème (0,75 à 1 mg/kg/j, 5 à 7 jours) ; antibiotique selon l’équipe"] },
-      { phase: "chirurgie", items: ["Trappe ou incarcération sévère : libérer le muscle idéalement dans les 24 à 48 h", "Adulte sans incarcération : attendre au moins 14 jours ; opérer si la diplopie gênante persiste"] },
+      { phase: "chirurgie", items: ["Trappe ou incarcération sévère : libérer le muscle idéalement dans les 24 à 48 h", "Adulte sans incarcération : attendre au moins 14 jours ; opérer si une diplopie gênante persiste après 2 à 3 semaines ou si l’énophtalmie gêne ; décision vers 3 à 4 semaines"] },
       { phase: "suivi", items: ["Revoir dans la semaine : diplopie, énophtalmie, sensibilité de la joue"] }
     ],
     local: "Au Québec, selon le centre, la fracture de l’orbite est opérée par l’ophtalmologiste (oculoplastie), la chirurgie plastique ou la chirurgie maxillo-faciale. Un enfant avec une trappe est transféré sans délai vers un centre pédiatrique."
@@ -632,7 +632,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ],
     phases: [
       { phase: "observation", items: ["Tête surélevée à 45° ou plus, coque rigide, repos relatif ; analgésie sans AAS ni AINS"] },
-      { phase: "medical", items: ["Cycloplégique et corticoïde topiques selon l’ophtalmologiste", "PIO élevée : bêtabloquant topique d’abord ; drépanocytose : éviter IAC, hyperosmotiques et apraclonidine"] },
+      { phase: "medical", items: ["Cycloplégique (atropine 1 %) et corticoïde topique (acétate de prednisolone 1 %) selon l’ophtalmologiste", "PIO élevée : bêtabloquant topique d’abord ; drépanocytose : éviter IAC, hyperosmotiques et apraclonidine"] },
       { phase: "chirurgie", items: ["Lavage de la chambre si PIO non contrôlée (≥ 50 mmHg plus de 5 jours ; > 25 mmHg plus de 24 h chez le drépanocytaire), hyphéma total qui persiste ou cornée qui se tache"] },
       { phase: "suivi", items: ["Contrôles rapprochés les 5 premiers jours (resaignement) ; à long terme, cataracte, récession de l’angle, glaucome"] }
     ],
@@ -641,7 +641,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   treatments: [
     { name: "Mesures générales", how: "Tête surélevée à 45° ou plus, coque rigide, repos relatif, acétaminophène plutôt qu’AAS ou AINS.", why: "Tout hyphéma traumatique.", pros: "Le sang se dépose loin de l’axe ; moins de resaignement.", cons: "Contraignant quelques jours.", cx: "Aucune." },
     { name: "Traitement topique", how: "Cycloplégique (spasme, photophobie) et corticoïde selon l’ophtalmologiste ; bêtabloquant si la PIO monte.", why: "Inflammation, PIO élevée.", pros: "Simple, en clinique externe.", cons: "Suivi rapproché nécessaire.", cx: "Selon l’agent." },
-    { name: "Lavage de la chambre antérieure", how: "Évacuation du sang au bloc.", why: "PIO non contrôlée, hyphéma total qui persiste, cornée qui se tache.", pros: "Protège le nerf optique et la cornée.", cons: "Nécessaire dans environ 5 % des cas.", cx: "Resaignement, lésion du cristallin." }
+    { name: "Lavage de la chambre antérieure", how: "Évacuation du sang au bloc.", why: "PIO non contrôlée, hyphéma total qui persiste, cornée qui se tache.", pros: "Protège le nerf optique et la cornée.", cons: "Rarement nécessaire ; risque opératoire.", cx: "Resaignement, lésion du cristallin." }
   ],
   pearls: [
     { q: "Pourquoi demander si le patient est drépanocytaire ?", a: "Les globules rouges falciformes bouchent plus facilement le trabéculum et le nerf optique tolère moins la PIO. On évite les inhibiteurs de l’anhydrase carbonique et les hyperosmotiques, et on opère plus tôt (PIO > 25 mmHg plus de 24 h)." },
@@ -665,13 +665,126 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ],
     qc: ["Ophtalmologiste de garde sans délai ; suivi souvent en clinique externe.", "Sport : protection des yeux (visière ou grille au hockey)."]
   }
+},
+{
+  id: "u-corps-etranger",
+  module: "E",
+  order: 7,
+  title: "Corps étranger de la cornée",
+  en: "Corneal foreign body",
+  tags: ["frequent", "highyield", "piege"],
+  oneLiner: "Sensation de grain après un meulage : éverser la paupière, retirer à l’aiguille sous lampe à fente ; projectile rapide : TDM, globe ouvert possible.",
+  definition: "Une particule de métal, de verre ou de végétal se fiche dans la surface de la cornée ou sous la paupière. Le plus souvent bénigne une fois retirée, elle cache parfois une plaie pénétrante ou un corps étranger dans l’œil.",
+  anatomy: {
+    text: "L’épithélium, en surface de la cornée, se répare en 1 à 3 jours ; le stroma, dessous, cicatrise lentement et peut garder une opacité. Un éclat de fer s’oxyde en quelques heures et laisse un anneau de rouille dans le stroma superficiel. Une particule restée sous la paupière supérieure griffe la cornée à chaque clignement.",
+    figure: { type: "cornea", highlight: ["epithelium", "stroma"] }
+  },
+  compare: {
+    title: "Fluorescéine au bleu cobalt : normal ou corps étranger caché ?",
+    normal: { figure: { type: "fluo", pattern: "normal" }, caption: "Aucune prise de fluorescéine" },
+    patho: { figure: { type: "fluo", pattern: "fb-tracking" }, caption: "Rayures verticales vertes",
+      reveal: ["Fines rayures verticales qui prennent la fluorescéine : une particule sous la paupière supérieure griffe la cornée à chaque clignement.", "Éverser la paupière supérieure et balayer le cul-de-sac avec un coton-tige humide.", "Rayures qui persistent après le retrait : revoir dans 1 à 2 jours."] }
+  },
+  causal: {
+    title: "De l’éclat projeté à la cornée blessée",
+    steps: [
+      { label: "Particule projetée", detail: "Meulage, soudure, coupe ou martelage de métal, vent, branche ; le plus souvent sans lunettes de protection.", kind: "cause" },
+      { label: "Fichée dans la cornée", detail: "Elle s’incruste dans l’épithélium ou le stroma superficiel ; sous la paupière, elle raye la cornée à chaque clignement.", kind: "mecanisme" },
+      { label: "Grain, larmes, photophobie", detail: "Douleur au clignement, œil rouge ; prise de fluorescéine autour de la particule.", kind: "signe" },
+      { label: "Anneau de rouille", detail: "Un éclat de fer s’oxyde en quelques heures : halo brun qui irrite et retarde la guérison.", kind: "lesion" },
+      { label: "Infection, cicatrice, globe ouvert", detail: "Ulcère infecté (végétal, lentilles), opacité dans l’axe ; projectile rapide : plaie pénétrante cachée.", kind: "complication" }
+    ],
+    levers: [
+      { at: 0, label: "Lunettes de protection", detail: "Certifiées CSA pour meuler, souder ou couper : elles préviennent la plupart de ces blessures." },
+      { at: 1, label: "Retrait sous lampe à fente", detail: "Goutte anesthésiante, coton-tige humide ou aiguille 25 ou 27 G tenue de côté ; éverser la paupière supérieure." },
+      { at: 4, label: "Antibiotique topique", detail: "Jusqu’à la guérison de l’épithélium ; porteur de lentilles : couverture antipseudomonas." }
+    ]
+  },
+  risk: [
+    "Meuler, souder, couper ou marteler du métal sans lunettes",
+    "Jardinage, branches, travail de la terre (débris végétal : risque d’infection fongique)",
+    "Port de lentilles cornéennes",
+    "Perçage au-dessus de la tête, vent, sable"
+  ],
+  presentation: [
+    "Sensation de grain, douleur au clignement",
+    "Larmoiement, photophobie, œil rouge",
+    "Point brun ou noir sur la cornée, parfois entouré d’un halo de rouille",
+    "Rayures verticales à la fluorescéine : particule sous la paupière supérieure"
+  ],
+  exam: {
+    signs: [
+      { sign: "Acuité de chaque œil", why: "Avant tout geste ; une baisse marquée fait chercher une atteinte de l’axe ou une plaie." },
+      { sign: "Éversion de la paupière supérieure", why: "Une particule sous la paupière donne des rayures verticales ; sans éversion, elle passe inaperçue." },
+      { sign: "Particule et anneau de rouille à la lampe à fente", why: "Profondeur, position par rapport à l’axe visuel ; l’anneau de rouille se retire aussi." },
+      { sign: "Seidel, pupille, chambre antérieure", why: "Ruisseau de fluorescéine, pupille irrégulière, chambre plate : globe ouvert, ne rien retirer." },
+      { sign: "Infiltrat blanc autour de la particule", why: "Infection débutante : culture et ophtalmologiste, surtout si végétal ou lentilles." }
+    ],
+    tests: [
+      { test: "Fluorescéine au bleu cobalt", when: "Tout œil avec sensation de corps étranger", read: "Prise autour de la particule ; rayures verticales = particule sous la paupière ; ruisseau vert = Seidel positif." },
+      { test: "TDM des orbites en coupes fines", when: "Projectile à haute vitesse (marteau sur métal, meuleuse), Seidel ou pupille irrégulière", read: "Corps étranger dans l’œil ; jamais d’IRM tant qu’un métal est possible." }
+    ]
+  },
+  ddx: [
+    { dx: "Abrasion cornéenne", clue: "Défaut épithélial sans particule ; ongle, branche, lentille (fiche Érosion)." },
+    { dx: "Corps étranger intraoculaire", clue: "Marteau sur métal, meuleuse : plaie d’entrée minuscule, parfois peu de douleur ; TDM." },
+    { dx: "Kératite par ultraviolets", clue: "Deux yeux, quelques heures après une soudure : fine kératite ponctuée, sans particule." },
+    { dx: "Kératite infectieuse", clue: "Infiltrat blanc, réaction de chambre, porteur de lentilles : fiche Kératite bactérienne." }
+  ],
+  redFlags: [
+    "Marteau sur métal ou meuleuse : corps étranger dans l’œil jusqu’à preuve du contraire, TDM",
+    "Seidel positif ou pupille irrégulière : globe ouvert, ne rien retirer",
+    "Infiltrat blanc, particule centrale ou profonde : ophtalmologiste"
+  ],
+  cat: {
+    vignette: "Homme de 45 ans, meulait sans lunettes : grain dans l’œil droit depuis hier. Point brun à 4 h, halo de rouille, Seidel négatif.",
+    algo: [
+      { q: "Marteau sur métal, Seidel ou pupille irrégulière ?", yes: { t: "Globe ouvert possible : coque, TDM, ophtalmologiste immédiatement.", urgent: true }, no: "", noGo: 1 },
+      { q: "Particule visible à la lampe à fente ?", yes: "", yesGo: 2, no: "", noGo: 3 },
+      { q: "Superficielle, hors de l’axe, sans infiltrat ?", yes: "Retirer : coton-tige humide ou aiguille ; antibiotique topique.", no: { t: "Centrale, profonde ou infiltrat : ophtalmologiste dans les 24 h.", urgent: true } },
+      { q: "Rayures verticales à la fluorescéine ?", yes: "Éverser la paupière supérieure, balayer le cul-de-sac.", no: "Abrasion seule : fiche Érosion." }
+    ],
+    phases: [
+      { phase: "medical", items: ["Après le retrait : onguent d’érythromycine ou de bacitracine-polymyxine B jusqu’à la guérison ; lentilles : fluoroquinolone (antipseudomonas)", "Cycloplégique court si douleur ou photophobie ; analgésique par la bouche ; pas de pansement compressif"] },
+      { phase: "chirurgie", items: ["Anneau de rouille : aiguille ou petite fraise à basse vitesse, souvent par l’ophtalmologiste", "Particule profonde ou plaie pénétrante : retrait au bloc"] },
+      { phase: "suivi", items: ["Revoir dans 1 à 2 jours si rouille résiduelle, débris végétal ou grand défaut ; plus tôt si la douleur augmente", "Pas de lentilles jusqu’à la guérison ; lunettes de protection au travail"] }
+    ],
+    local: "Au Québec, la particule superficielle est souvent retirée à l’urgence par un médecin formé à la lampe à fente ; sinon, l’ophtalmologiste de garde la voit dans les 24 h. Accident de travail : formulaires de la CNESST."
+  },
+  treatments: [
+    { name: "Retrait sous lampe à fente", how: "Goutte anesthésiante ; coton-tige humide pour une particule libre, aiguille 25 ou 27 G tenue de côté, jamais de face, pour une particule fichée.", why: "Particule superficielle, une fois un globe ouvert écarté.", pros: "Rapide ; soulage aussitôt.", cons: "Demande une lampe à fente et un geste formé.", cx: "Perforation si l’aiguille arrive de face ; cicatrice." },
+    { name: "Retrait de l’anneau de rouille", how: "Aiguille ou petite fraise rotative à basse vitesse.", why: "Halo de rouille après un éclat de fer.", pros: "Soulage et accélère la guérison.", cons: "Parfois en deux temps ; souvent fait par l’ophtalmologiste.", cx: "Défaut épithélial plus large, cicatrice dans l’axe." },
+    { name: "Antibiotique topique", how: "Onguent d’érythromycine ou de bacitracine-polymyxine B jusqu’à la guérison ; lentilles : fluoroquinolone.", why: "Défaut épithélial après le retrait.", pros: "Simple, peu coûteux.", cons: "Aucune étude ne prouve qu’il prévient l’infection.", cx: "Allergie de contact." }
+  ],
+  pearls: [
+    { q: "Pourquoi éverser la paupière supérieure ?", a: "Une particule collée sous la paupière raye la cornée à chaque clignement : fines rayures verticales à la fluorescéine. Sans éversion, elle passe inaperçue et la douleur persiste." },
+    { q: "Il frappait du métal au marteau, a senti un petit choc, a peu mal. Tu retires ce que tu vois ?", a: "Pas avant d’avoir écarté un corps étranger dans l’œil : un éclat très rapide entre par une plaie minuscule. Seidel, pupille, TDM des orbites ; jamais d’IRM." },
+    { q: "Pourquoi tenir l’aiguille de côté ?", a: "Approchée de face, elle peut perforer la cornée si le patient bouge. De côté, le biseau soulève la particule ; le patient fixe une cible, la tête appuyée." }
+  ],
+  mnemonic: { title: "Corps étranger : « Éverse, Seidel, Scanne »", text: "**Éverse** la paupière, cherche un **Seidel**, **scanne** (TDM) si le projectile était rapide." },
+  sources: [
+    "EyeWiki (AAO) : Removal of Corneal Foreign Bodies (consulté le 16 déc. 2026)",
+    "Manuel Merck (MSD), édition canadienne : Corneal Abrasions and Corneal Foreign Bodies (consulté le 16 déc. 2026)"
+  ],
+  treatment: {
+    delai: "24h",
+    first: [
+      "**Toi** : acuité, éversion de la paupière, fluorescéine, Seidel ; projectile rapide : coque et TDM. Particule superficielle hors de l’axe : retrait à la lampe à fente si tu es formé, puis antibiotique topique.",
+      "**Ophtalmologiste** : particule centrale ou profonde, anneau de rouille, infiltrat ; retrait au bloc si plaie pénétrante."
+    ],
+    refer: "Référer en ophtalmologie : dans les 24 h si la particule est centrale, profonde, entourée de rouille ou d’un infiltrat, ou si tu ne peux pas la retirer ; immédiatement si un globe ouvert ou un corps étranger dans l’œil est possible.",
+    pitfall: [
+      "**Goutte anesthésiante à emporter** : elle masque une kératite et empêche l’épithélium de guérir.",
+      "**IRM**, ou retrait d’emblée, après un marteau sur métal : chercher d’abord un corps étranger dans l’œil (TDM)."
+    ],
+    qc: ["Accident de travail : formulaires de la CNESST.", "Lunettes de protection certifiées CSA pour meuler, souder ou couper."]
+  }
 }
 ]);
 
 // « À reconnaître aussi » du module E (page du module, replié) : ce qui ne justifie pas une fiche complète ou renvoie à une autre fiche.
 G.OPH.bonus = G.OPH.bonus || {};
 G.OPH.bonus.E = [
-  { title: "Corps étranger cornéen", en: "Corneal foreign body", clue: "Particule collée à la cornée après un meulage ou un coup de vent ; anneau de rouille autour d’un éclat de fer ; toujours éverser la paupière supérieure.", action: "Retrait sous lampe à fente par un médecin formé ou l’ophtalmologiste ; projectile à haute vitesse : TDM des orbites, jamais d’IRM (fiche Érosion)." },
   { title: "Plaie de la paupière", en: "Eyelid laceration", clue: "Plaie qui touche le bord libre ou l’angle interne (canalicule lacrymal), ou graisse visible dans la plaie.", action: "Chercher d’abord un globe ouvert ; bord libre, canalicule ou graisse : réparation par l’ophtalmologiste ; tétanos." },
   { title: "Kératite par ultraviolets", en: "Ultraviolet keratitis", clue: "Douleur vive aux deux yeux quelques heures après une soudure sans masque ou une journée au soleil sur la neige ; fine kératite ponctuée.", action: "Lubrifiants, analgésie par la bouche ; jamais d’anesthésiant à emporter ; guérit en 1 à 3 jours, revoir si ce n’est pas le cas." },
   { title: "Iritis traumatique", en: "Traumatic iritis", clue: "Dans les jours qui suivent un choc : photophobie, douleur, injection ciliaire, cellules dans la chambre antérieure.", action: "Ophtalmologiste : cycloplégique et corticoïde topique, contrôle de la PIO." },

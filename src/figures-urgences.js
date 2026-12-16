@@ -29,6 +29,7 @@
   function flP(d, sw) { return P(d, 'none', EDGE, (sw || 3) + 3, ' stroke-linecap="round" stroke-linejoin="round"') + P(d, 'none', FL, sw || 3, ' stroke-linecap="round" stroke-linejoin="round"'); }
   function flO(cx, cy, r) { return O(cx, cy, r, 'none', EDGE, 5.5) + O(cx, cy, r, 'none', FL, 3); }
   function svg(inner, label) { return '<svg viewBox="0 0 360 200" role="img" aria-label="' + esc(label) + '" focusable="false">' + inner + '</svg>'; }
+  if (typeof FS !== 'undefined') { P = FS.P; O = FS.O; E = FS.E; R = FS.R; Ln = FS.Ln; T = FS.T; Tb = FS.Tb; head = FS.head; Ar = FS.Ar; arL = FS.arL; flP = FS.flP; flO = FS.flO; svg = FS.svg; } // figure style « Pictogramme » (src/fig-style.js)
   function pol(cx, cy, r, deg) { var a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
   function pt(p) { return n1(p[0]) + ',' + n1(p[1]); }
   // verdict sticker in the right column: kind 'ok' (benign) | 'red' (red flag) | 'go' (action)
@@ -109,12 +110,13 @@
       return t;
     }
     // nerves and chiasm
-    var n1d = 'M70,' + E1[1] + ' Q110,' + E1[1] + ' ' + CH[0] + ',' + CH[1], n2d = 'M70,' + E2[1] + ' Q110,' + E2[1] + ' ' + CH[0] + ',' + CH[1];
+    var n1d = 'M70,' + E1[1] + ' Q110,' + E1[1] + ' ' + (CH[0] - 8) + ',' + (CH[1] - 9), n2d = 'M70,' + E2[1] + ' Q110,' + E2[1] + ' ' + (CH[0] - 8) + ',' + (CH[1] + 9); // nerves end on the chiasm block: only the nasal fibres cross there
     s += P(n1d, 'none', NERVEE, o.swell ? 9 : 6, ' stroke-linecap="round"') + P(n1d, 'none', NERVE, o.swell ? 6 : 3.5, ' stroke-linecap="round"');
     s += P(n2d, 'none', NERVEE, 6, ' stroke-linecap="round"') + P(n2d, 'none', NERVE, 3.5, ' stroke-linecap="round"');
     if (H === 'nerve') s += flP('M74,' + E1[1] + ' Q100,' + E1[1] + ' 122,' + (E1[1] + 22), 3);
     // tracts → radiations → occipital lobes
-    var tA = 'M' + CH[0] + ',' + CH[1] + ' Q190,70 220,64 Q260,58 292,62', tB = 'M' + CH[0] + ',' + CH[1] + ' Q190,130 220,136 Q260,142 292,138';
+    var tA = 'M' + (CH[0] + 8) + ',' + (CH[1] - 9) + ' Q190,70 220,64 Q260,58 292,62', tB = 'M' + (CH[0] + 8) + ',' + (CH[1] + 9) + ' Q190,130 220,136 Q260,142 292,138';
+    s += R(CH[0] - 9, CH[1] - 16, 18, 32, NERVE, null, 0, 6); // chiasm
     s += P(tA, 'none', NERVEE, 5, ' stroke-linecap="round"') + P(tA, 'none', NERVE, 3, ' stroke-linecap="round"') + P(tB, 'none', NERVEE, 5, ' stroke-linecap="round"') + P(tB, 'none', NERVE, 3, ' stroke-linecap="round"');
     var L1 = 'M292,40 Q336,44 338,64 Q336,84 292,86 Z', L2 = 'M292,114 Q336,116 338,136 Q336,156 292,160 Z';
     s += P(L1, o.stroke ? ART : SUNK, I3, 1.2, o.stroke ? ' fill-opacity=".7"' : '') + P(L2, SUNK, I3, 1.2);
@@ -196,7 +198,7 @@
       if (H === 'trap') s += flP('M106,116 L142,118', 3);
     } else s += P(fl0, 'none', SCLE, 4);
     // globe and recti
-    s += O(cx, cy - 6, 30, VIT, SCLE, 1.6) + O(cx, cy - 6, 9, IRIS, null, 0) + O(cx, cy - 6, 4, EDGE);
+    s += O(cx, cy - 6, 30, VIT, SCLE, 1.6) + O(cx, cy - 6, 7, 'var(--t-nerve)', null, 0); // a coronal cut behind the globe: the globe in section and the optic nerve, no iris
     var irY = o.broken ? 112 : o.trap ? 114 : 104;
     s += E(cx, 36, 15, 5, MUS, null, 0) + E(80, cy - 4, 5, 14, MUS, null, 0) + E(170, cy - 4, 5, 14, MUS, null, 0); // SR, MR, LR
     if (o.trap) s += P('M108,' + (irY - 4) + ' Q124,' + (irY + 14) + ' 140,' + (irY - 4) + ' Q124,' + (irY + 2) + ' 108,' + (irY - 4) + ' Z', MUS, null, 0); // IR dragged into the slit
@@ -352,7 +354,7 @@
       'fracture': function () { return { svg: coronal({ broken: true }), cap: 'Orbite après le coup, à comparer' }; }
     };
     var f = CASES[fig && fig.cas], out = f ? f() : { svg: '', cap: '' };
-    return { svg: '<svg viewBox="0 0 252 200" role="img" aria-label="' + esc(fx0(out.cap)) + '" focusable="false">' + out.svg + '</svg>', cap: fx0(out.cap) };
+    return { svg: typeof FS !== 'undefined' ? FS.wrap(out.svg, '0 0 252 200', fx0(out.cap)) : '<svg viewBox="0 0 252 200" role="img" aria-label="' + esc(fx0(out.cap)) + '" focusable="false">' + out.svg + '</svg>', cap: fx0(out.cap) };
   }
   addEN({ 'Œil normal de face': 'Normal eye, front view', 'Œil blessé de face, à comparer': 'Injured eye, front view: compare', 'Orbite normale vue d’en haut': 'Normal orbit seen from above',
     'Orbite après la chute, à comparer': 'Orbit after the fall: compare', 'Orbite et sinus en coupe frontale': 'Orbit and sinus, coronal section', 'Orbite après le coup, à comparer': 'Orbit after the blow: compare', 'Médial': 'Medial', 'Latéral': 'Lateral', 'Sinus maxillaire': 'Maxillary sinus' });
@@ -360,4 +362,41 @@
   if (typeof Figures !== 'undefined' && !Figures.urg) Figures.urg = urgFigure;
 
   W.MechUrgences = { kit: { front: front, path: path, fields: fields, orbit: orbit, gauge: gauge, coronal: coronal, upgaze: upgaze, heart: heart, pupils: pupils, verdict: verdict, svg: svg } };
+})();
+
+/* ===== Dec 16 · u-corps-etranger, style « Pictogramme » (src/fig-style.js): a front view of the eye, the particle as the accent ===== */
+(function () {
+  'use strict';
+  var W = typeof window !== 'undefined' ? window : globalThis;
+  if (typeof FS === 'undefined' || !W.OPH || !W.OPH.mech) return;
+  var K = FS.k, T = FS.T, fx0 = function (s) { return W.fx ? W.fx(s) : s; };
+  function addEN(map) { try { if (W.I18N && I18N.fx) Object.keys(map).forEach(function (k) { if (I18N.fx[k] == null) I18N.fx[k] = map[k]; }); } catch (e) { } }
+  function reg(id, steps, en) { if (en) addEN(en); if (typeof steps === 'function') steps = steps(); W.OPH.mech[id] = { steps: steps.map(function (st) { return { svg: FS.svg(st[0], fx0(st[1])), label: st[1] }; }) }; }
+  var cx = 138, cy = 100, k = 0.95, fbx = cx + 17, fby = cy + 15;
+  function eyeFB(o) {
+    o = o || {}; var s = K.eye({ mrd: 4, lashes: false }, cx, cy, k);
+    if (o.red) [[-62, -6], [-56, 14], [58, -10], [62, 10], [-48, -20], [50, 22]].forEach(function (q) { s += K.line('M' + (cx + q[0]) + ',' + (cy + q[1]) + ' q' + (q[0] < 0 ? 10 : -10) + ',4 ' + (q[0] < 0 ? 20 : -20) + ',2', K.INF, 2.2); });
+    if (o.stain) s += '<circle class="fs-accf" cx="' + fbx + '" cy="' + fby + '" r="11" fill="' + K.ACC + '" opacity=".75"/>';
+    if (o.rust) s += '<circle cx="' + fbx + '" cy="' + fby + '" r="8.5" fill="none" stroke="' + K.RUST + '" stroke-width="5"/>';
+    if (o.infil) s += '<circle class="fs-accf" cx="' + fbx + '" cy="' + fby + '" r="13" fill="' + K.SO + '" stroke="' + K.INF + '" stroke-width="3"/>';
+    if (o.fb) s += K.dot(fbx, fby, 4.2, K.DK);
+    if (o.ring) s += K.ring(fbx, fby, 16);
+    if (o.tears) s += K.drop(cx - 36, cy + 62) + K.drop(cx - 24, cy + 76);
+    return s;
+  }
+  function spark() { return K.dot(306, 46, 5, K.DK) + K.ring(306, 46, 13) + [[0, 0], [10, -6], [-4, -10]].map(function (q) { return K.line('M' + (322 + q[0]) + ',' + (36 + q[1]) + ' l22,-14', K.LIN, 3, ' opacity=".7"'); }).join('') + K.arrow(296, 54, fbx + 18, fby - 10, K.LIN, 2.6); }
+  reg('u-corps-etranger', function () { return [
+    [eyeFB() + spark() + T(306, 92, 'Éclat de métal', 'middle'), 'Meulage, soudure, martelage : une particule part à grande vitesse'],
+    [eyeFB({ fb: true, ring: true }) + T(fbx + 40, fby + 40, 'Corps étranger', 'middle'), 'Elle se fiche dans la cornée, ou raye sous la paupière à chaque clignement'],
+    [eyeFB({ fb: true, stain: true, red: true, tears: true }) + T(fbx + 46, fby + 38, 'Prise de fluorescéine', 'middle'), 'Grain, larmes, photophobie : la fluorescéine entoure la particule'],
+    [eyeFB({ fb: true, rust: true, ring: true }) + T(fbx + 44, fby + 40, 'Anneau de rouille', 'middle'), 'Un éclat de fer s’oxyde en quelques heures : un anneau de rouille'],
+    [eyeFB({ infil: true, red: true }) + T(fbx + 44, fby + 40, 'Infiltrat', 'middle') + T(292, 40, 'Projectile rapide ?', 'middle'), 'Infection, cicatrice ; un projectile rapide peut cacher un globe ouvert']
+  ]; }, {
+    'Éclat de métal': 'Metal fragment', 'Corps étranger': 'Foreign body', 'Prise de fluorescéine': 'Fluorescein uptake', 'Anneau de rouille': 'Rust ring', 'Infiltrat': 'Infiltrate', 'Projectile rapide ?': 'High-speed projectile?',
+    'Meulage, soudure, martelage : une particule part à grande vitesse': 'Grinding, welding, hammering: a particle flies off at speed',
+    'Elle se fiche dans la cornée, ou raye sous la paupière à chaque clignement': 'It lodges in the cornea, or scratches from under the lid at every blink',
+    'Grain, larmes, photophobie : la fluorescéine entoure la particule': 'Grittiness, tearing, photophobia: fluorescein surrounds the particle',
+    'Un éclat de fer s’oxyde en quelques heures : un anneau de rouille': 'An iron fragment oxidises within hours: a rust ring',
+    'Infection, cicatrice ; un projectile rapide peut cacher un globe ouvert': 'Infection, scarring; a high-speed projectile can hide an open globe'
+  });
 })();

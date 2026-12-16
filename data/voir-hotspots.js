@@ -82,7 +82,8 @@ G.OPH.voirHotspots = {
   // Module G (pédiatrie), 13 déc. 2026 : fonds d’œil libres vérifiés (aucun visage d’enfant) ; le Voir de p-leucocorie est le simulateur du reflet rouge.
   "p-leucocorie": {"photo":"IMG3-132","x":27,"y":28,"r":13,"label":{"fr":"Masse blanche tumorale","en":"White tumour mass"},"alt":[{"x":66,"y":36,"r":7,"label":{"fr":"Second foyer tumoral","en":"Second tumour focus"},"hit":true}]},
   "p-rop": {"photo":"IMG3-121","x":73,"y":52,"r":9,"label":{"fr":"Vaisseaux dilatés et tortueux (maladie « plus »)","en":"Dilated, tortuous vessels (plus disease)"}},
-  "u-fracture-orbite": {"photo":"IMG3-084","x":68,"y":52,"r":7,"label":{"fr":"Hernie dans le sinus maxillaire","en":"Herniation into the maxillary sinus"}}
+  "u-fracture-orbite": {"photo":"IMG3-084","x":68,"y":52,"r":7,"label":{"fr":"Hernie dans le sinus maxillaire","en":"Herniation into the maxillary sinus"}},
+  "u-corps-etranger": {"photo":"IMG3-090","x":51,"y":44,"r":5,"label":{"fr":"Éclat de fer rouillé","en":"Rusty iron fragment"},"choices":[{"fr":"Éclat de fer rouillé","en":"Rusty iron fragment"},{"fr":"Hémorragie sous-conjonctivale","en":"Subconjunctival haemorrhage"},{"fr":"Ulcère dendritique","en":"Dendritic ulcer"}],"central":true}
 };
 
 // Point chaud de la photo réellement affichée : key = id de fiche, id d'entrée A5 ou 'a5-' + id ; photoId = id de la photo montrée.

@@ -35,6 +35,7 @@
   function flO(cx, cy, r) { return O(cx, cy, r, 'none', EDGE, 5.5) + O(cx, cy, r, 'none', FL, 3); }
   function flE(cx, cy, rx, ry) { return E(cx, cy, rx, ry, 'none', EDGE, 5.5) + E(cx, cy, rx, ry, 'none', FL, 3); }
   function svg(inner, label) { return '<svg viewBox="0 0 360 200" role="img" aria-label="' + esc(label) + '" focusable="false">' + inner + '</svg>'; }
+  if (typeof FS !== 'undefined') { P = FS.P; O = FS.O; E = FS.E; R = FS.R; Ln = FS.Ln; T = FS.T; Tb = FS.Tb; head = FS.head; arL = FS.arL; flP = FS.flP; flO = FS.flO; flE = FS.flE; svg = FS.svg; } // figure style « Pictogramme » (src/fig-style.js)
   function pol(cx, cy, r, deg) { var a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
   function pt(p) { return n1(p[0]) + ',' + n1(p[1]); }
   var uid = 0;
@@ -209,7 +210,7 @@
   };
   function neuroFigure(fig) { // tight viewBox around the eyes: the figure stays legible in the two-column « Voir » comparison at 360 px
     var f = CASES[fig && fig.cas]; var out = f ? f() : { svg: '', cap: '' }, vb = /^(horner|pupilles-noir)/.test(fig && fig.cas) ? '52 16 256 146' : /^(lampe|dpar)/.test(fig && fig.cas) ? '18 50 290 126' : /^vf-/.test(fig && fig.cas) ? '48 30 264 152' : '52 54 256 106';
-    return { svg: '<svg viewBox="' + vb + '" role="img" aria-label="' + esc(fx0(out.cap)) + '" focusable="false">' + out.svg + '</svg>', cap: fx0(out.cap) };
+    return { svg: typeof FS !== 'undefined' ? FS.wrap(out.svg, vb, fx0(out.cap)) : '<svg viewBox="' + vb + '" role="img" aria-label="' + esc(fx0(out.cap)) + '" focusable="false">' + out.svg + '</svg>', cap: fx0(out.cap) };
   }
   W.OPH.neuroFigure = neuroFigure;
   if (typeof Figures !== 'undefined' && !Figures.neuro) Figures.neuro = neuroFigure;
@@ -325,3 +326,48 @@
   W.OPH.neuroKit = { nerve: nerve, disc: disc, field: field, eyes: eyes, svg: svg };
 })();
 
+
+/* ===== Dec 16 · n-amaurose, style « Pictogramme »: from the carotid plaque to the retinal artery, the embolus as the accent ===== */
+(function () {
+  'use strict';
+  var W = typeof window !== 'undefined' ? window : globalThis;
+  if (typeof FS === 'undefined' || !W.OPH || !W.OPH.mech) return;
+  var K = FS.k, T = FS.T, fx0 = function (s) { return W.fx ? W.fx(s) : s; };
+  function addEN(map) { try { if (W.I18N && I18N.fx) Object.keys(map).forEach(function (k) { if (I18N.fx[k] == null) I18N.fx[k] = map[k]; }); } catch (e) { } }
+  function reg(id, steps, en) { if (en) addEN(en); if (typeof steps === 'function') steps = steps(); W.OPH.mech[id] = { steps: steps.map(function (st) { return { svg: FS.svg(st[0], fx0(st[1])), label: st[1] }; }) }; }
+  var ART = K.MU;
+  function carotid(o) { // common carotid splitting into internal (to the eye) and external carotid
+    o = o || {}; var s = K.line('M70,196 L70,120', ART, 16) + K.line('M70,124 C70,96 92,80 104,56 L118,22', ART, 12) + K.line('M70,124 C66,100 46,84 40,60 L34,24', ART, 10, ' opacity=".7"');
+    if (o.plaque) s += '<path class="' + (o.hl ? 'fs-accf' : '') + '" d="M72,128 C84,118 86,102 82,96 C74,104 70,116 72,128 Z" fill="' + (o.hl ? K.ACC : K.FAT) + '"/>';
+    if (o.emb) s += K.dot(108, 48, 5, K.ACC, ' class="fs-accf"') + K.arrow(112, 40, 122, 18, K.LIN, 2.6);
+    return s;
+  }
+  function fundus(o) { // the posterior pole: disc, the arterial tree, a branch occluded by an embolus
+    o = o || {}; var cx = 246, cy = 100, s = K.dot(cx, cy, 86, K.SK) + K.dot(cx - 30, cy, 14, K.SO);
+    [[-30, 0, 40, -58], [-30, 0, 60, -20], [-30, 0, 60, 30], [-30, 0, 30, 64]].forEach(function (b, i) { s += K.line('M' + (cx + b[0]) + ',' + (cy + b[1]) + ' C' + (cx + 6) + ',' + (cy + b[3] * 0.4) + ' ' + (cx + b[2] * 0.6) + ',' + (cy + b[3] * 0.9) + ' ' + (cx + b[2]) + ',' + (cy + b[3]), ART, i === 1 && o.pale ? 2 : 4); });
+    s += K.dot(cx + 4, cy, 5, K.INF, ' opacity=".9"'); // fovea
+    if (o.pale) s += '<path d="M' + (cx + 4) + ',' + (cy - 58) + ' C' + (cx + 70) + ',' + (cy - 40) + ' ' + (cx + 76) + ',' + (cy - 4) + ' ' + (cx + 60) + ',' + (cy - 8) + ' C' + (cx + 30) + ',' + (cy - 20) + ' ' + (cx + 10) + ',' + (cy - 30) + ' ' + (cx + 4) + ',' + (cy - 58) + ' Z" fill="' + K.SO + '" opacity=".75"/>';
+    if (o.emb) s += '<path class="fs-accf" d="M' + (cx + 16) + ',' + (cy - 20) + ' l6,-5 l6,5 l-6,5 z" fill="' + K.ACC + '"/>' + (o.ring ? K.ring(cx + 22, cy - 20, 13) : '');
+    return s;
+  }
+  function field(o) { // what the patient sees with the affected eye: a curtain coming down
+    var cx = 250, cy = 100, r = 70, id = 'am' + K.uid();
+    return K.dot(cx, cy, r, K.SO) + '<clipPath id="' + id + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath><g clip-path="url(#' + id + ')"><rect class="fs-accf" x="' + (cx - r) + '" y="' + (cy - r) + '" width="' + 2 * r + '" height="' + r * 1.15 + '" fill="' + K.DK + '"/></g>' +
+      K.arrow(cx + r + 18, cy - 44, cx + r + 18, cy + 6, K.ACC, 4);
+  }
+  function brain() { return '<ellipse cx="250" cy="96" rx="84" ry="62" fill="' + K.MID + '"/><path d="M250,40 C246,70 254,120 250,156" stroke="' + K.BG + '" stroke-width="4" fill="none"/>' + '<ellipse class="fs-accf" cx="214" cy="84" rx="26" ry="20" fill="' + K.ACC + '"/>' + K.dot(250, 96, 0.1, K.BG); }
+  reg('n-amaurose', function () { return [
+    [carotid({ plaque: true, hl: true }) + K.eye({}, 250, 96, 0.7) + T(120, 132, 'Plaque', 'start') + T(130, 30, 'Carotide interne', 'start'), 'Une plaque de la carotide, ou un caillot du cœur, en amont'],
+    [carotid({ plaque: true, emb: true }) + fundus({ emb: true }) + T(246, 196, 'Embole', 'middle'), 'Un embole se bloque dans l’artère centrale de la rétine ou une branche'],
+    [field() + T(250, 196, 'Rideau noir', 'middle') + T(90, 100, 'Quelques minutes', 'middle'), 'Rideau noir sur un œil, indolore, quelques minutes'],
+    [fundus({ emb: true, ring: true }) + T(320, 40, 'Plaque de Hollenhorst', 'middle'), 'Parfois, un embole jaune et brillant reste visible à une bifurcation'],
+    [brain() + T(250, 186, 'AVC', 'middle') + T(84, 100, 'Les premiers jours', 'middle'), 'Risque maximal d’AVC ou d’OACR dans les jours suivants : bilan urgent']
+  ]; }, {
+    'Plaque': 'Plaque', 'Carotide interne': 'Internal carotid', 'Embole': 'Embolus', 'Rideau noir': 'Black curtain', 'Quelques minutes': 'A few minutes', 'Plaque de Hollenhorst': 'Hollenhorst plaque', 'AVC': 'Stroke', 'Les premiers jours': 'The first days',
+    'Une plaque de la carotide, ou un caillot du cœur, en amont': 'A carotid plaque, or a clot from the heart, upstream',
+    'Un embole se bloque dans l’artère centrale de la rétine ou une branche': 'An embolus lodges in the central retinal artery or a branch',
+    'Rideau noir sur un œil, indolore, quelques minutes': 'A black curtain over one eye, painless, for a few minutes',
+    'Parfois, un embole jaune et brillant reste visible à une bifurcation': 'Sometimes a bright yellow embolus stays visible at a bifurcation',
+    'Risque maximal d’AVC ou d’OACR dans les jours suivants : bilan urgent': 'Stroke or CRAO risk peaks in the following days: urgent work-up'
+  });
+})();

@@ -2,7 +2,7 @@ var G = (typeof window !== 'undefined') ? window : globalThis;
 G.OPH = G.OPH || {};
 
 // Module H · Oculoplastie (paupières, orbite, voies lacrymales). Mêmes champs que les fiches du module D (docs/SCHEMA.md, STYLE-PEDAGO §8–9).
-// Sources et doutes : docs/FACTS.md, section L. Mécanismes dessinés : src/figures-oculo.js.
+// Sources et doutes : docs/FACTS.md, sections L (13 déc.) et M (16 déc. : audit, CRDS, o-malpositions, o-paralysie-faciale). Mécanismes dessinés : src/figures-oculo.js.
 // Renvois : fractures, hématome rétrobulbaire et plaies → module E ; Horner et III → module F ; obstruction lacrymale congénitale → module G.
 G.OPH.fiches = (G.OPH.fiches || []).concat([
 {
@@ -53,7 +53,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { sign: "Fièvre, raideur de nuque, état de conscience, atteinte des deux yeux", why: "Cherchent une méningite ou une thrombose du sinus caverneux." }
     ],
     tests: [
-      { test: "TDM des orbites et des sinus avec contraste", when: "Signe orbitaire ou examen impossible ; d’emblée si vision, DPAR, signes neurologiques ou enfant toxique", read: "Sinusite, cellulite orbitaire, abcès sous-périosté ou orbitaire ; IRM si extension intracrânienne suspectée." },
+      { test: "TDM des orbites et des sinus avec contraste", when: "Signe orbitaire ou examen impossible ; d’emblée si vision, DPAR, signes neurologiques ou enfant toxique", read: "Étapes de Chandler : œdème préseptal, cellulite orbitaire, abcès sous-périosté, abcès orbitaire, thrombose du sinus caverneux. IRM si extension intracrânienne suspectée." },
       { test: "FSC, CRP, hémocultures", when: "Cellulite orbitaire ou enfant fébrile", read: "Chez l’enfant, CRP > 120 mg/L ou leucocytes > 20 × 10⁹/L : risque plus élevé d’abcès à opérer." },
       { test: "Culture du pus", when: "Plaie purulente, abcès drainé", read: "Oriente l’antibiotique (Staphylococcus aureus dont SARM, streptocoques)." }
     ]
@@ -63,7 +63,8 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { dx: "Chalazion ou orgelet enflammé", clue: "Nodule localisé de la paupière ; peut se compliquer d’une préseptale." },
     { dx: "Dacryocystite aiguë", clue: "Tuméfaction rouge sous le canthus interne, larmoiement, pus au reflux." },
     { dx: "Orbitopathie thyroïdienne, inflammation ou tumeur de l’orbite", clue: "Pas de fièvre, évolution plus lente ; rhabdomyosarcome chez l’enfant." },
-    { dx: "Fracture de l’orbite ou hématome", clue: "Après un traumatisme : voir le module Urgences et traumatisme." }
+    { dx: "Fracture de l’orbite ou hématome", clue: "Après un traumatisme : voir le module Urgences et traumatisme." },
+    { dx: "Mucormycose rhino-orbitaire", clue: "Diabète en acidocétose ou immunodépression : escarre noire du nez ou du palais, ophtalmoplégie, peu de fièvre." }
   ],
   redFlags: [
     "Proptose, douleur aux mouvements, ophtalmoplégie ou chémosis : orbitaire, urgence immédiatement",
@@ -82,10 +83,10 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { phase: "chirurgie", items: ["Abcès volumineux, vision menacée ou pas d’amélioration sous IV : drainage (ORL, ophtalmologie) ; beaucoup de petits abcès sous-périostés de l’enfant guérissent sous IV"] },
       { phase: "suivi", items: ["À l’hôpital : acuité, pupilles et motilité plusieurs fois par jour", "Préseptale à domicile : revenir sans attendre si douleur aux mouvements, œil qui avance ou vision qui baisse"] }
     ],
-    local: "Chez l’enfant, la Société canadienne de pédiatrie (2026) propose la céphalexine après une plaie, l’amoxicilline si la préseptale vient d’une sinusite, et l’hospitalisation de toute cellulite orbitaire. Le choix final suit l’antibiogramme local et le statut vaccinal."
+    local: "Chez l’enfant, la Société canadienne de pédiatrie (2026) propose la céphalexine après une plaie, l’amoxicilline si la préseptale vient d’une sinusite, et l’hospitalisation de toute cellulite orbitaire. Au Québec, une cellulite orbitaire ne passe pas par le CRDS : appel direct à l’ophtalmologiste de garde (priorité A du formulaire provincial) ou urgence."
   },
   treatments: [
-    { name: "Antibiotique oral (préseptale)", how: "Couvre staphylocoques et streptocoques ; chez l’adulte, amoxicilline-clavulanate 875/125 mg 2 fois par jour ou céphalexine 500 mg 4 fois par jour.", why: "Préseptale chez un patient en bon état, qu’on peut revoir dans 24 à 48 h.", pros: "À domicile.", cons: "SARM possible : ajouter le triméthoprime-sulfaméthoxazole si plaie purulente ou colonisation connue.", cx: "Échec : la cellulite devient orbitaire." },
+    { name: "Antibiotique oral (préseptale)", how: "Couvre staphylocoques et streptocoques. Adulte : amoxicilline-clavulanate 875/125 mg 2 fois par jour après une sinusite ou sans porte d’entrée ; céphalexine 500 mg 4 fois par jour après une plaie ou une piqûre.", why: "Préseptale chez un patient en bon état, qu’on peut revoir dans 24 à 48 h.", pros: "À domicile.", cons: "SARM possible : ajouter le triméthoprime-sulfaméthoxazole si plaie purulente ou colonisation connue.", cx: "Échec : la cellulite devient orbitaire." },
     { name: "Antibiotiques IV (orbitaire)", how: "Ceftriaxone ou céfotaxime ; vancomycine si SARM suspecté ; métronidazole si forme grave ou extension intracrânienne.", why: "Cellulite orbitaire, préseptale grave, nourrisson, enfant toxique.", pros: "Couvre sinusite et staphylocoques ; relais oral dès amélioration.", cons: "Hospitalisation.", cx: "Allergie, diarrhée à Clostridioides difficile." },
     { name: "Drainage chirurgical", how: "Ouverture de l’abcès sous-périosté ou orbitaire, souvent avec les sinus, par l’ORL ou l’ophtalmologiste.", why: "Gros abcès, baisse de vision ou DPAR, pas d’amélioration sous IV.", pros: "Décomprime l’orbite, donne une culture.", cons: "Anesthésie générale.", cx: "Saignement, diplopie transitoire." }
   ],
@@ -98,7 +99,9 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     "Gill PJ et al., Preseptal and orbital cellulitis, Société canadienne de pédiatrie, Paediatr Child Health 2026;31(6):670-5",
     "EyeWiki : Preseptal Cellulitis ; Orbital Cellulitis (2026)",
     "StatPearls : Orbital Cellulitis ; Periorbital Cellulitis",
-    "AAO, Basic and Clinical Science Course, section 7 : Oculofacial Plastic and Orbital Surgery"
+    "EyeWiki : Rhino-Orbital-Cerebral Mucormycosis (2026)",
+    "AAO, Basic and Clinical Science Course, section 7 : Oculofacial Plastic and Orbital Surgery",
+    "MSSS, formulaire AH-745 « Consultation en ophtalmologie » (accès priorisé aux services spécialisés)"
   ],
   treatment: {
     first: [
@@ -110,7 +113,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Antibiotique oral** pour une « préseptale » avec douleur aux mouvements ou proptose : c’est une orbitaire.",
       "**Préseptale qui ne s’améliore pas en 24 à 48 h** gardée à l’oral : passer aux IV et faire la TDM."
     ],
-    qc: ["Enfant : guide de la Société canadienne de pédiatrie (2026).", "Vérifier la vaccination contre Haemophilus influenzae de type b."]
+    qc: ["Signe orbitaire : appel direct à l’ophtalmologiste de garde, pas de demande au CRDS.", "Enfant : guide de la Société canadienne de pédiatrie (2026) ; vérifier la vaccination contre Haemophilus influenzae de type b."]
   }
 },
 {
@@ -141,11 +144,11 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ]
   },
   risk: [
-    "Blépharite postérieure, dysfonction meibomienne",
-    "Rosacée, dermite séborrhéique",
+    "Blépharite postérieure, dysfonction meibomienne, Demodex des cils",
+    "Rosacée",
     "Antécédent de chalazion ou d’orgelet",
-    "Frottement des yeux, maquillage mal retiré, lentilles cornéennes",
-    "Diabète, grossesse (épisodes plus fréquents)"
+    "Tabagisme",
+    "Frottement des yeux, maquillage mal retiré, lentilles cornéennes"
   ],
   presentation: [
     "Chalazion : nodule rond, ferme, peu ou pas douloureux, à distance du bord libre, qui grossit sur des semaines",
@@ -172,24 +175,24 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { dx: "Kyste de Moll ou d’inclusion", clue: "Petite vésicule translucide ou nodule blanc lisse au bord libre." }
   ],
   redFlags: [
-    "Chalazion qui récidive au même endroit chez l’adulte âgé : biopsie, carcinome sébacé à éliminer",
-    "Cils perdus, ulcère ou bord libre déformé : lésion suspecte, ophtalmologie cette semaine",
+    "Chalazion qui récidive au même endroit chez l’adulte âgé : biopsie dans les semaines qui suivent, carcinome sébacé à éliminer",
+    "Cils perdus, ulcère ou bord libre déformé : lésion d’allure maligne, biopsie (fiche Lésions malignes)",
     "Paupière entière rouge et gonflée, fièvre : cellulite, voir la fiche Cellulite"
   ],
   cat: {
     vignette: "Femme de 34 ans : bosse ferme, peu douloureuse, au milieu de la paupière supérieure depuis 3 semaines ; vision normale.",
     algo: [
       { q: "Paupière entière rouge, chaude, fièvre ?", yes: "Cellulite : voir la fiche Cellulite (préseptale ou orbitaire).", no: "", noGo: 1 },
-      { q: "Récidive au même endroit ou cils perdus ?", yes: "Biopsie : ophtalmologie cette semaine.", no: "", noGo: 2 },
+      { q: "Récidive au même endroit ou cils perdus ?", yes: "Biopsie : ophtalmologie dans les semaines qui suivent.", no: "", noGo: 2 },
       { q: "Pustule douloureuse au bord libre ?", yes: "Orgelet : chaleur 2 à 4 fois par jour, guérison spontanée.", no: "", noGo: 3 },
-      { q: "Chalazion présent depuis plus de 4–6 semaines ?", yes: "Ophtalmologie : incision et curetage, ou triamcinolone.", no: "Chaleur, massage, hygiène des paupières ; revoir dans 4 semaines." }
+      { q: "Chalazion qui persiste malgré les soins ?", yes: "Demande en ophtalmologie : incision et curetage, ou triamcinolone.", no: "Chaleur, massage, hygiène des paupières ; revoir dans 4 semaines." }
     ],
     phases: [
       { phase: "observation", items: ["Compresses chaudes 10 à 15 min, 2 à 4 fois par jour, puis massage vers le bord libre", "Hygiène quotidienne des paupières ; traiter la blépharite et la rosacée pour éviter les récidives"] },
       { phase: "medical", items: ["Antibiotiques oraux inutiles sans cellulite", "Récidives multiples avec rosacée : doxycycline orale au long cours, à faible dose, pour son effet anti-inflammatoire"] },
       { phase: "chirurgie", items: ["Chalazion qui persiste : incision et curetage par la conjonctive, ou injection de triamcinolone", "Tout tissu d’un chalazion récidivant ou atypique part en pathologie"] }
     ],
-    local: "L’incision et le curetage se font au bureau de l’ophtalmologiste, sous anesthésie locale. Chez l’enfant qui ne collabore pas, ils demandent parfois une anesthésie générale : on attend plus longtemps si l’axe visuel reste libre."
+    local: "Au Québec, la demande passe par le CRDS (formulaire d’ophtalmologie) : chalazion qui persiste après 3 mois de traitement en priorité E (moins de 12 mois) ; lésion d’allure maligne en priorité D (moins de 3 mois). L’incision se fait au bureau, sous anesthésie locale ; chez l’enfant, parfois sous anesthésie générale."
   },
   treatments: [
     { name: "Compresses chaudes et massage", how: "La chaleur fluidifie le sébum ; le massage vers le bord libre l’aide à sortir par l’orifice.", why: "Premier traitement de tout chalazion et de tout orgelet.", pros: "Simple, sans risque ; beaucoup de chalazions se résorbent en quelques semaines à quelques mois.", cons: "Demande de la constance.", cx: "Brûlure si la compresse est trop chaude." },
@@ -205,19 +208,20 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   sources: [
     "EyeWiki : Chalazion (révisé en septembre 2026) ; Hordeolum ; Sebaceous Gland Carcinoma",
     "StatPearls : Chalazion ; Hordeolum",
-    "AAO, Basic and Clinical Science Course, section 7 : Oculofacial Plastic and Orbital Surgery"
+    "AAO, Basic and Clinical Science Course, section 7 : Oculofacial Plastic and Orbital Surgery",
+    "MSSS, formulaire AH-745 « Consultation en ophtalmologie » (accès priorisé aux services spécialisés)"
   ],
   treatment: {
     first: [
       "**Toi** : compresses chaudes 10 à 15 min, 2 à 4 fois par jour, massage, hygiène des paupières. Pas d’antibiotique oral sans cellulite.",
       "**Ophtalmologiste** : incision et curetage ou triamcinolone si le chalazion persiste ; biopsie s’il récidive."
     ],
-    refer: "Référer en ophtalmologie : cette semaine si récidive au même endroit, cils perdus ou bord libre déformé (biopsie) ; suivi régulier, en rendez-vous non urgent, pour un chalazion qui persiste après 4 à 6 semaines.",
+    refer: "Référer en ophtalmologie : suivi régulier, par le CRDS, pour un chalazion qui persiste malgré les soins ; dans les semaines qui suivent (biopsie) s’il récidive au même endroit, si des cils manquent ou si le bord libre est déformé.",
     pitfall: [
       "**Curetages répétés sans pathologie** d’un « chalazion » qui revient chez l’adulte âgé : carcinome sébacé manqué.",
       "**Antibiotique oral** pour un orgelet ou un chalazion sans cellulite : inutile."
     ],
-    qc: ["Incision et curetage au bureau de l’ophtalmologiste.", "Enfant : anesthésie générale parfois nécessaire ; on attend si l’axe visuel est libre."]
+    qc: ["CRDS : chalazion persistant en priorité E ; lésion d’allure maligne en priorité D.", "Enfant : anesthésie générale parfois nécessaire ; on attend si l’axe visuel est libre."]
   }
 },
 {
@@ -271,11 +275,13 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { test: "Test de la glace", when: "Ptosis qui varie", read: "Paupière remontée d’au moins 2 mm après 2 min de glace : myasthénie probable." },
       { test: "Anticorps anti-récepteur de l’acétylcholine", when: "Myasthénie suspectée", read: "Souvent négatifs dans la forme oculaire pure : un résultat négatif ne l’écarte pas." },
       { test: "Angio-TDM ou angio-IRM cérébrale", when: "Ptosis avec pupille dilatée ou diplopie ; Horner douloureux", read: "Anévrisme, dissection carotidienne : le jour même." },
+      { test: "Test à la phényléphrine (ophtalmologiste)", when: "Ptosis aponévrotique, avant de choisir la chirurgie", read: "La paupière remonte après la goutte : la résection du muscle de Müller donnera un bon résultat." },
       { test: "Champ visuel", when: "Avant une chirurgie fonctionnelle", read: "Documente l’amputation du champ supérieur." }
     ]
   },
   ddx: [
     { dx: "Dermatochalasis", clue: "Excès de peau qui pend sur les cils ; bord libre à sa place, MRD1 normal." },
+    { dx: "Ptosis mécanique", clue: "Chalazion, tumeur ou paupière enflée qui alourdit le bord : palper la paupière." },
     { dx: "Rétraction de l’autre paupière (thyroïde)", clue: "La paupière « normale » est trop haute : sclère visible au-dessus du limbe." },
     { dx: "Énophtalmie ou hypotropie", clue: "Globe reculé ou plus bas : fausse impression de ptosis." },
     { dx: "Blépharospasme, hémispasme facial", clue: "Fermeture active, contractions ; le releveur n’est pas faible." }
@@ -288,7 +294,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   cat: {
     vignette: "Femme de 72 ans, lentilles rigides depuis 30 ans : paupière droite basse depuis un an, pli palpébral haut, pupilles égales.",
     algo: [
-      { q: "Pupille dilatée ou diplopie ?", yes: { t: "III : urgence immédiatement, angio-TDM ou angio-IRM.", urgent: true }, no: "", noGo: 1 },
+      { q: "Pupille dilatée ou diplopie ?", yes: { t: "III possible : urgence immédiatement, angio-TDM ou angio-IRM.", urgent: true }, no: "", noGo: 1 },
       { q: "Petite pupille du même côté ?", yes: { t: "Horner : urgence si douleur ou début récent.", urgent: true }, no: "", noGo: 2 },
       { q: "Ptosis qui varie, pire le soir ?", yes: "Myasthénie : test de la glace, neurologie ; urgences si signes bulbaires.", no: "", noGo: 3 },
       { q: "Enfant : la paupière couvre la pupille ?", yes: "Risque d’amblyopie : ophtalmologie cette semaine.", no: "Aponévrotique probable : MRD1, releveur ; chirurgie si le champ est gêné." }
@@ -299,7 +305,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { phase: "chirurgie", items: ["Aponévrotique : avancement de l’aponévrose du releveur, ou résection du muscle de Müller si la phényléphrine relève la paupière", "Fonction du releveur faible (congénital, III) : suspension au muscle frontal"] },
       { phase: "suivi", items: ["Enfant : réfraction et dépistage de l’amblyopie jusqu’à la chirurgie, puis après"] }
     ],
-    local: "Au Québec, la chirurgie du ptosis se fait en ophtalmologie (oculoplastie) ; un champ visuel documente la gêne fonctionnelle. La myasthénie se suit avec la neurologie."
+    local: "Au Québec, une diplopie avec atteinte de la pupille est une priorité A du formulaire provincial : appel direct à l’ophtalmologiste de garde ou urgence, pas de demande au CRDS. La chirurgie du ptosis se fait en oculoplastie ; un champ visuel documente la gêne fonctionnelle."
   },
   treatments: [
     { name: "Avancement de l’aponévrose du releveur", how: "Par une incision dans le pli, l’aponévrose est réinsérée et avancée sur le tarse.", why: "Ptosis aponévrotique avec une bonne fonction du releveur.", pros: "Réglage précis, pli palpébral refait.", cons: "Asymétrie possible, retouche parfois.", cx: "Sous- ou surcorrection, fermeture incomplète." },
@@ -374,14 +380,14 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     signs: [
       { sign: "Rétraction palpébrale, paupière en retard au regard vers le bas", why: "Signe le plus fréquent ; il oriente vers la thyroïde devant toute exophtalmie." },
       { sign: "Exophtalmie (exophtalmomètre de Hertel)", why: "Chiffre la protrusion et la suit ; souvent asymétrique." },
-      { sign: "Acuité, vision des couleurs, DPAR, champ visuel", why: "Une baisse signe la neuropathie optique compressive : urgence." },
+      { sign: "Acuité, vision des couleurs, DPAR, champ visuel", why: "Une baisse signe la neuropathie optique compressive, parfois sans grande exophtalmie : urgence." },
       { sign: "Fermeture des paupières, fluorescéine", why: "Fermeture incomplète et kératite d’exposition : la cornée est menacée." },
       { sign: "Motilité", why: "Élévation limitée (droit inférieur), abduction limitée (droit médial) : restriction." }
     ],
     tests: [
       { test: "TSH, T4 libre, T3, anticorps anti-récepteur de la TSH", when: "Toute orbitopathie suspectée", read: "Confirme la maladie de Graves ; l’orbitopathie peut précéder l’hyperthyroïdie." },
       { test: "TDM ou IRM des orbites", when: "Atteinte d’un seul côté, doute diagnostique, neuropathie suspectée, avant une chirurgie", read: "Ventre des muscles grossi, tendons épargnés ; apex encombré." },
-      { test: "Score d’activité clinique (CAS)", when: "À chaque visite en ophtalmologie", read: "3 sur 7 ou plus : maladie active, qui répond au traitement anti-inflammatoire." }
+      { test: "Score d’activité clinique (CAS) et gravité", when: "À chaque visite en ophtalmologie", read: "CAS de 3 sur 7 ou plus : maladie active, qui répond au traitement anti-inflammatoire. Gravité : légère, modérée à sévère, ou menaçant la vision." }
     ]
   },
   ddx: [
@@ -408,7 +414,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { phase: "chirurgie", items: ["Neuropathie qui ne répond pas en 1 à 2 semaines : décompression orbitaire urgente", "Maladie inactive : décompression, puis chirurgie du strabisme, puis des paupières, dans cet ordre"] },
       { phase: "suivi", items: ["Iode radioactif chez un patient à risque : prednisone orale de couverture, à diminuer sur 6 semaines à 3 mois"] }
     ],
-    local: "Au Québec, l’orbitopathie se suit en ophtalmologie avec l’endocrinologie ; les formes actives modérées à sévères vont dans un centre qui a l’expérience de l’orbite. Le téprotumumab est homologué au Canada ; son remboursement public reste à vérifier."
+    local: "Au Québec, l’orbitopathie se suit en ophtalmologie avec l’endocrinologie ; les formes actives modérées à sévères vont dans un centre qui a l’expérience de l’orbite. Le téprotumumab est homologué au Canada ; son remboursement public n’est pas acquis (au Québec, l’évaluation relève de l’INESSS)."
   },
   treatments: [
     { name: "Mesures de base", how: "Arrêt du tabac, euthyroïdie stable, larmes artificielles le jour et gel la nuit.", why: "Toutes les formes.", pros: "L’arrêt du tabac limite l’aggravation et améliore la réponse aux traitements.", cons: "Ne traite pas l’inflammation.", cx: "Aucune." },
@@ -418,7 +424,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   ],
   pearls: [
     { q: "Quel signe cherches-tu devant des yeux qui « fixent » ?", a: "La rétraction de la paupière supérieure : la sclère se voit au-dessus du limbe. C’est le signe le plus fréquent de l’orbitopathie thyroïdienne." },
-    { q: "Pourquoi tester la vision des couleurs à chaque visite ?", a: "Elle baisse tôt dans la neuropathie optique compressive, parfois avant l’acuité. Couleurs ternes ou DPAR : ophtalmologie immédiatement." },
+    { q: "Pourquoi tester la vision des couleurs à chaque visite ?", a: "Elle baisse tôt dans la neuropathie optique compressive, parfois avant l’acuité, et même quand l’œil avance peu : une orbite serrée comprime davantage l’apex. Couleurs ternes ou DPAR : ophtalmologie immédiatement." },
     { q: "Que dis-tu au patient qui fume ?", a: "Le tabac aggrave l’orbitopathie, la prolonge et réduit l’effet des traitements : l’arrêt est le premier traitement." }
   ],
   compare: { title: "Normal vs rétraction palpébrale", normal: { figure: { type: "oculo", view: "ted-normal" }, caption: "La paupière couvre le haut du limbe" }, patho: { figure: { type: "oculo", view: "ted-retraction" }, caption: "Sclère visible au-dessus du limbe", reveal: ["Bande de sclère entre le limbe et la paupière : rétraction, signe le plus fréquent.", "Regard fixe : cherche aussi l’exophtalmie et une diplopie.", "Acuité et couleurs à vérifier à chaque visite."] } },
@@ -486,6 +492,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { sign: "Bord perlé, télangiectasies", why: "Typiques du basocellulaire nodulaire." },
       { sign: "Madarose, encoche, orifices meibomiens effacés", why: "La tumeur détruit l’architecture du bord libre : signe de malignité." },
       { sign: "Ulcère central à bords roulés, croûte qui saigne", why: "Basocellulaire ulcéré ou épidermoïde." },
+      { sign: "Plaque plane, ferme, mal limitée, d’allure cicatricielle", why: "Basocellulaire sclérodermiforme : il s’étend plus loin qu’il ne paraît et récidive plus souvent." },
       { sign: "Ganglions prétragiens et sous-mandibulaires", why: "Métastase d’un épidermoïde, d’un sébacé ou d’un mélanome." },
       { sign: "Motilité, position du globe", why: "Lésion du canthus interne qui fixe l’œil : envahissement de l’orbite." }
     ],
@@ -502,15 +509,16 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { dx: "Nævus", clue: "Pigmenté, stable, les cils le traversent ; tout changement mène à la biopsie." }
   ],
   redFlags: [
-    "Cils perdus, ulcère, bord perlé ou bord libre déformé : lésion maligne probable, ophtalmologie cette semaine",
+    "Cils perdus, ulcère, bord perlé ou bord libre déformé : lésion maligne probable, biopsie dans les semaines qui suivent",
     "« Chalazion » qui récidive au même endroit : carcinome sébacé à éliminer, biopsie",
-    "Lésion du canthus interne, diplopie ou œil fixé : extension à l’orbite possible"
+    "Diplopie, œil fixé ou masse du canthus interne qui grossit : extension à l’orbite possible, ophtalmologie cette semaine"
   ],
   cat: {
     vignette: "Homme de 70 ans, agriculteur : nodule perlé de la paupière inférieure gauche depuis un an, croûte centrale, cils absents en regard.",
     algo: [
-      { q: "Cils perdus, ulcère, perles ou bord déformé ?", yes: "Lésion suspecte : biopsie, ophtalmologie cette semaine.", yesGo: 2, no: "", noGo: 1 },
-      { q: "« Chalazion » qui récidive au même endroit ?", yes: "Carcinome sébacé possible : biopsie, ophtalmologie cette semaine.", yesGo: 2, no: "Lésion bénigne probable : photographier, revoir si elle change." },
+      { q: "Cils perdus, ulcère, perles ou bord déformé ?", yes: "Lésion suspecte : biopsie ; demande au CRDS en priorité D.", yesGo: 2, no: "", noGo: 1 },
+      { q: "« Chalazion » qui récidive au même endroit ?", yes: "Carcinome sébacé possible : biopsie, même demande.", yesGo: 2, no: "Lésion bénigne probable : photographier, revoir si elle change." },
+      { q: "Diplopie, œil fixé ou canthus interne envahi ?", yes: "Extension possible : ophtalmologie cette semaine, imagerie de l’orbite.", yesGo: 3, no: "", noGo: 3 },
       { q: "Biopsie : carcinome confirmé ?", yes: "Exérèse à marges contrôlées (Mohs), puis reconstruction.", no: "Exérèse simple ou surveillance selon l’aspect." }
     ],
     phases: [
@@ -518,7 +526,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { phase: "suivi", items: ["Examen de la peau et des paupières régulier : récidive et nouvelles lésions ; protection solaire", "Carcinome sébacé : chercher un syndrome de Muir-Torre (cancer colorectal)"] },
       { phase: "escalade", items: ["Tumeur avancée ou inopérable : radiothérapie, traitement systémique (inhibiteur de la voie Hedgehog pour un basocellulaire avancé) en oncologie"] }
     ],
-    local: "Au Québec, la chirurgie de Mohs se fait surtout en dermatologie dans des centres désignés ; la reconstruction de la paupière revient à l’ophtalmologiste oculoplasticien."
+    local: "Au Québec, la demande passe par le CRDS (formulaire d’ophtalmologie) : lésion d’allure maligne en priorité D (moins de 3 mois), d’allure bénigne en priorité E. La chirurgie de Mohs se fait surtout en dermatologie ; la reconstruction de la paupière revient à l’oculoplasticien."
   },
   treatments: [
     { name: "Biopsie", how: "Prélèvement d’une partie (incisionnelle) ou de toute la lésion (excisionnelle), sous anesthésie locale.", why: "Toute lésion suspecte avant le traitement définitif.", pros: "Diagnostic précis, rapide.", cons: "Une biopsie trop superficielle peut manquer un sébacé.", cx: "Saignement, cicatrice minime." },
@@ -532,21 +540,22 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   ],
   compare: { title: "Bord libre normal vs basocellulaire", normal: { figure: { type: "oculo", view: "lid-normal" }, caption: "Cils alignés, orifices en rang" }, patho: { figure: { type: "oculo", view: "lid-bcc" }, caption: "Nodule perlé ulcéré, cils perdus", reveal: ["Nodule perlé à télangiectasies : basocellulaire.", "Ulcère central et cils absents : la tumeur détruit le bord libre.", "Biopsie, puis exérèse à marges contrôlées."] } },
   sources: [
-    "EyeWiki : Basal Cell Carcinoma ; Squamous Cell Carcinoma of the Eyelid ; Sebaceous Gland Carcinoma",
+    "EyeWiki : Basal Cell Carcinoma (révisé en septembre 2026) ; Squamous Cell Carcinoma of the Eyelid ; Sebaceous Gland Carcinoma",
     "StatPearls : Basal Cell Carcinoma ; Sebaceous Carcinoma",
-    "AAO, Basic and Clinical Science Course, section 7 : Oculofacial Plastic and Orbital Surgery"
+    "AAO, Basic and Clinical Science Course, section 7 : Oculofacial Plastic and Orbital Surgery",
+    "MSSS, formulaire AH-745 « Consultation en ophtalmologie » (accès priorisé aux services spécialisés)"
   ],
   treatment: {
     first: [
       "**Toi** : chercher madarose, ulcère, bord perlé, télangiectasies, bord libre déformé ; photographier, palper les ganglions.",
       "**Ophtalmologiste** : biopsie, puis exérèse à marges contrôlées (Mohs) et reconstruction."
     ],
-    refer: "Référer en ophtalmologie : cette semaine pour toute lésion suspecte de la paupière (biopsie), surtout si elle grossit vite, saigne ou touche le canthus interne ; suivi régulier de la peau après le traitement.",
+    refer: "Référer en ophtalmologie : suivi régulier, dans les semaines qui suivent, pour toute lésion d’allure maligne (biopsie ; CRDS, priorité D) ; cette semaine si diplopie, œil fixé ou masse du canthus interne qui grossit vite.",
     pitfall: [
       "**Crème ou antibiotique** sur une « blépharite » d’un seul œil qui ne guérit pas : carcinome sébacé manqué.",
       "**Exérèse sans contrôle des marges** au canthus interne : récidive en profondeur vers l’orbite."
     ],
-    qc: ["Mohs : surtout en dermatologie, reconstruction en oculoplastie.", "Protection solaire et examen de la peau à chaque visite."]
+    qc: ["CRDS : lésion d’allure maligne en priorité D, d’allure bénigne en priorité E.", "Mohs surtout en dermatologie, reconstruction en oculoplastie ; protection solaire."]
   }
 },
 {
@@ -568,7 +577,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { label: "Larmoiement réflexe", detail: "Œil sec, blépharite, irritation : la glande produit trop, les voies sont libres. Cause la plus fréquente.", kind: "mecanisme" },
       { label: "Paupière mal placée", detail: "Ectropion ou paupière lâche : le point lacrymal ne trempe plus dans le lac de larmes.", kind: "lesion" },
       { label: "Canal bouché", detail: "Obstruction du canal lacrymonasal, surtout chez la femme âgée : larmes et mucus stagnent dans le sac.", kind: "lesion" },
-      { label: "Dacryocystite", detail: "Le sac stagnant s’infecte : tuméfaction rouge et douloureuse sous le tendon canthal ; risque de cellulite.", kind: "complication" }
+      { label: "Dacryocystite", detail: "Le sac stagnant s’infecte : tuméfaction rouge et douloureuse sous le tendon canthal. Le sac est en avant du septum : la cellulite est d’abord préseptale.", kind: "complication" }
     ],
     levers: [
       { at: 1, label: "Traiter la surface", detail: "Larmes artificielles, hygiène des paupières : le larmoiement réflexe diminue." },
@@ -625,7 +634,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { phase: "chirurgie", items: ["Abcès du sac : incision et drainage", "Obstruction du canal ou dacryocystite qui récidive : dacryocystorhinostomie une fois l’infection éteinte", "Ectropion : resserrement de la paupière"] },
       { phase: "suivi", items: ["Dacryocystite traitée à l’oral : revoir dans 48 h"] }
     ],
-    local: "Au Québec, la dacryocystorhinostomie est faite par l’ophtalmologiste oculoplasticien ou par l’ORL. L’obstruction congénitale du nourrisson est traitée dans le module Pédiatrie."
+    local: "Au Québec, le larmoiement chronique de l’adulte est une priorité E du formulaire d’ophtalmologie du CRDS (moins de 12 mois). La dacryocystorhinostomie est faite par l’oculoplasticien ou par l’ORL. L’obstruction congénitale du nourrisson est traitée dans le module Pédiatrie."
   },
   treatments: [
     { name: "Larmes artificielles et hygiène des paupières", how: "Stabilisent le film lacrymal et calment l’irritation qui déclenche le réflexe.", why: "Larmoiement réflexe sur œil sec ou blépharite.", pros: "Simple, sans risque.", cons: "Ne règle pas une obstruction.", cx: "Aucune." },
@@ -641,19 +650,242 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   sources: [
     "EyeWiki : Dacryocystitis (2026) ; Nasolacrimal Duct Obstruction",
     "StatPearls : Dacryocystitis ; Epiphora",
-    "AAO, Basic and Clinical Science Course, section 7 : Oculofacial Plastic and Orbital Surgery"
+    "AAO, Basic and Clinical Science Course, section 7 : Oculofacial Plastic and Orbital Surgery",
+    "MSSS, formulaire AH-745 « Consultation en ophtalmologie » (accès priorisé aux services spécialisés)"
   ],
   treatment: {
     first: [
       "**Toi** : position des paupières, fluorescéine, pression sur le sac. Œil sec : larmes. Dacryocystite : antibiotique oral, compresses chaudes.",
       "**Ophtalmologiste** : irrigation, puis dacryocystorhinostomie si le canal est bouché."
     ],
-    refer: "Référer en ophtalmologie : immédiatement si une dacryocystite s’accompagne de signes orbitaires ; dans les 24 h pour une dacryocystite ; cette semaine pour une masse au-dessus du tendon canthal ou des larmes sanglantes ; suivi régulier pour un larmoiement chronique.",
+    refer: "Référer en ophtalmologie : dans les 24 h pour une dacryocystite ; immédiatement si elle s’accompagne de signes orbitaires ; cette semaine pour une masse au-dessus du tendon canthal ou des larmes sanglantes ; suivi régulier (CRDS, priorité E) pour un larmoiement chronique.",
     pitfall: [
       "**Sondage ou irrigation** d’une dacryocystite aiguë : fausse route, diffusion de l’infection.",
       "**Gouttes antibiotiques seules** pour une dacryocystite : elles n’atteignent pas le sac."
     ],
-    qc: ["Dacryocystorhinostomie en oculoplastie ou en ORL.", "Obstruction congénitale du nourrisson : module Pédiatrie."]
+    qc: ["Larmoiement chronique : CRDS, priorité E ; dacryocystorhinostomie en oculoplastie ou en ORL.", "Obstruction congénitale du nourrisson : module Pédiatrie."]
+  }
+},
+{
+  id: "o-malpositions",
+  module: "H",
+  order: 7,
+  title: "Entropion, ectropion et trichiasis",
+  en: "Entropion, ectropion and trichiasis",
+  tags: ["frequent", "piege"],
+  oneLiner: "Personne âgée, œil rouge qui larmoie : regarde le bord libre. Tourné vers l’œil = entropion ; éversé = ectropion ; quelques cils déviés = trichiasis.",
+  definition: "Avec l’âge, la paupière inférieure se relâche : elle bascule vers l’œil (entropion) ou s’en écarte (ectropion). Dans le trichiasis, la paupière est en place mais des cils mal orientés frottent la cornée.",
+  anatomy: {
+    text: "La paupière a deux lamelles : en avant la peau et l’orbiculaire, en arrière le tarse et la conjonctive. Le tarse inférieur est tendu à l’horizontale par les tendons canthaux interne et externe, et tenu vers le bas par les rétracteurs. Quand ces attaches se relâchent ou qu’une lamelle se rétracte, le bord libre bascule."
+  },
+  causal: {
+    title: "De la paupière lâche à la cornée",
+    steps: [
+      { label: "Bord libre en place", detail: "Tendons canthaux tendus, rétracteurs fixés au tarse : le bord touche le globe, les cils pointent en avant.", kind: "cause" },
+      { label: "Laxité avec l’âge", detail: "Les tendons canthaux se distendent : au pincement, la paupière se décolle du globe et revient lentement.", kind: "mecanisme" },
+      { label: "Entropion : bord vers l’œil", detail: "Rétracteurs désinsérés et orbiculaire préseptal qui chevauche le tarse : le bord bascule en dedans, les cils frottent la cornée.", kind: "lesion" },
+      { label: "Ectropion : bord éversé", detail: "Paupière lâche, peau rétractée (soleil, cicatrice) ou orbiculaire paralysé (VII) : le bord s’éverse, le point lacrymal quitte les larmes.", kind: "lesion" },
+      { label: "Trichiasis : cils déviés", detail: "Paupière en place, mais des cils poussent vers le globe : blépharite chronique, cicatrice, brûlure, pemphigoïde, trachome.", kind: "lesion" },
+      { label: "Cornée qui souffre", detail: "Cils qui frottent ou cornée exposée : piqueté à la fluorescéine, abrasion, puis ulcère, surtout si la cornée est peu sensible.", kind: "complication" }
+    ],
+    levers: [
+      { at: 1, label: "Resserrer la paupière", detail: "Bandelette tarsale externe : le tarse est raccourci et refixé au rebord orbitaire, la laxité disparaît." },
+      { at: 2, label: "Ruban et lubrifiant", detail: "En attendant la chirurgie : ruban qui tire la peau vers la joue, larmes le jour, onguent la nuit ; sutures éversantes au cabinet." },
+      { at: 4, label: "Épilation, électrolyse", detail: "Retirer les cils déviés à la pince ; détruire le follicule (électrolyse, radiofréquence) s’ils repoussent." }
+    ]
+  },
+  risk: [
+    "Âge : laxité des tendons canthaux",
+    "Peau abîmée par le soleil, chirurgie ou cancer de la peau de la joue (ectropion cicatriciel)",
+    "Paralysie faciale (ectropion paralytique)",
+    "Blépharite chronique, brûlure, zona, pemphigoïde muqueuse, Stevens-Johnson (trichiasis, entropion cicatriciel)",
+    "Gouttes pour le glaucome au long cours (cicatrice de la conjonctive)"
+  ],
+  presentation: [
+    "Œil rouge, sensation de sable ou de corps étranger, larmoiement",
+    "Entropion : cils invisibles, rentrés contre l’œil ; soulagement quand on tire la paupière vers le bas",
+    "Ectropion : paupière inférieure éversée, conjonctive rouge exposée, larmes qui coulent sur la joue",
+    "Trichiasis : quelques cils qui touchent la cornée ; douleur au clignement"
+  ],
+  exam: {
+    signs: [
+      { sign: "Bord libre au repos, puis après une fermeture forcée", why: "La fermeture forcée démasque un entropion intermittent." },
+      { sign: "Pincement de la paupière (distraction, retour)", why: "Paupière qui se décolle nettement du globe ou revient lentement : laxité horizontale." },
+      { sign: "Fluorescéine", why: "Piqueté ou abrasion là où les cils frottent ; infiltrat blanc = ulcère, urgence." },
+      { sign: "Conjonctive tarsale et culs-de-sac", why: "Cicatrices, brides ou culs-de-sac raccourcis : entropion cicatriciel, maladie systémique à chercher." },
+      { sign: "Masse, ulcère ou cils absents au bord libre", why: "Une tumeur peut tirer ou pousser la paupière : malposition mécanique, biopsie." }
+    ],
+    tests: [
+      { test: "Fluorescéine sous lumière bleue", when: "Tout œil rouge avec une malposition ou des cils déviés", read: "Piqueté = frottement ou exposition ; infiltrat blanc ou ulcère : ophtalmologie immédiatement." },
+      { test: "Éversion de la paupière, examen des culs-de-sac", when: "Entropion de la paupière supérieure, des deux yeux ou chez un patient jeune", read: "Cicatrices : pemphigoïde muqueuse, Stevens-Johnson, trachome, brûlure." }
+    ]
+  },
+  ddx: [
+    { dx: "Distichiasis", clue: "Rangée de cils en plus, qui sort des orifices meibomiens ; souvent congénitale." },
+    { dx: "Épiblépharon de l’enfant", clue: "Repli de peau qui pousse les cils vers l’œil ; s’améliore souvent avec la croissance." },
+    { dx: "Œil sec, conjonctivite", clue: "Bord libre en place, cils normaux ; le larmoiement est réflexe." },
+    { dx: "Tumeur du bord libre", clue: "Masse, ulcère ou cils perdus qui déforment le bord : biopsie (fiche Lésions malignes)." },
+    { dx: "Paralysie faciale", clue: "Ectropion avec fermeture incomplète et front qui ne se plisse pas : fiche Paralysie faciale." }
+  ],
+  redFlags: [
+    "Infiltrat blanc ou ulcère de cornée sous des cils qui frottent : ophtalmologie immédiatement",
+    "Cornée qui se colore en regard des cils ou d’une paupière éversée : ruban, onguent, ophtalmologie cette semaine",
+    "Entropion cicatriciel, culs-de-sac raccourcis : pemphigoïde ou autre maladie systémique, ophtalmologie cette semaine"
+  ],
+  cat: {
+    vignette: "Femme de 81 ans : œil gauche rouge, qui pique et larmoie depuis 2 mois. Les cils inférieurs ne se voient plus : ils frottent contre l’œil.",
+    algo: [
+      { q: "Infiltrat blanc ou ulcère à la fluorescéine ?", yes: { t: "Ulcère : ophtalmologie immédiatement.", urgent: true }, no: "", noGo: 1 },
+      { q: "Bord libre tourné vers l’œil ou éversé ?", yes: "", yesGo: 2, no: "Cils déviés seuls : trichiasis, épilation ; électrolyse s’ils repoussent." },
+      { q: "Cicatrices des culs-de-sac ?", yes: "Entropion cicatriciel : ophtalmologie cette semaine, cause à chercher.", no: "", noGo: 3 },
+      { q: "La cornée se colore en regard ?", yes: "Ruban et onguent ; ophtalmologie cette semaine.", no: "Lubrifiant ; chirurgie de la paupière en suivi régulier." }
+    ],
+    phases: [
+      { phase: "observation", items: ["Malposition légère sans atteinte de la cornée : lubrifiant, fluorescéine à chaque visite"] },
+      { phase: "medical", items: ["Larmes le jour, onguent la nuit ; ruban adhésif qui remet le bord en place", "Trichiasis : épilation à la pince au cabinet ; les cils repoussent en quelques semaines"] },
+      { phase: "chirurgie", items: ["Entropion ou ectropion par laxité : bandelette tarsale externe, avec réinsertion des rétracteurs pour l’entropion", "Sutures éversantes au cabinet chez le patient fragile : rapides, mais récidive fréquente", "Trichiasis localisé : électrolyse ou radiofréquence ; ectropion cicatriciel : greffe de peau"] },
+      { phase: "suivi", items: ["Fluorescéine après la chirurgie ; récidive possible des années plus tard"] }
+    ],
+    local: "Au Québec, la chirurgie des malpositions se fait en oculoplastie, sous anesthésie locale. En attendant, la première ligne protège la cornée : ruban, lubrifiant, retour rapide si douleur ou baisse de vision."
+  },
+  treatments: [
+    { name: "Lubrifiant et ruban", how: "Larmes et onguent protègent la cornée ; un ruban posé sur la peau remet le bord en place.", why: "En attendant la chirurgie ; patient qui ne peut pas être opéré.", pros: "Simple, immédiat.", cons: "Temporaire ; le ruban irrite la peau.", cx: "Abrasion si le ruban ouvre l’œil." },
+    { name: "Bandelette tarsale externe", how: "Le tarse est raccourci et refixé au rebord orbitaire externe : la paupière est retendue contre le globe.", why: "Entropion et ectropion par laxité horizontale.", pros: "Corrige la cause commune ; anesthésie locale.", cons: "Ne corrige pas seule une désinsertion des rétracteurs ou une peau trop courte.", cx: "Surcorrection, angle externe arrondi, récidive." },
+    { name: "Sutures éversantes", how: "Deux ou trois fils passés à travers la paupière tirent le bord vers l’extérieur.", why: "Entropion involutif chez un patient fragile ; solution rapide au cabinet.", pros: "Quelques minutes, sous anesthésie locale.", cons: "Récidive fréquente.", cx: "Surcorrection en ectropion." },
+    { name: "Épilation et électrolyse", how: "Retirer les cils à la pince ; détruire le follicule par électrolyse, radiofréquence ou laser.", why: "Trichiasis de quelques cils.", pros: "Au cabinet, sans incision.", cons: "Après une épilation, les cils repoussent.", cx: "Cils qui repoussent encore plus déviés, cicatrice du bord libre." }
+  ],
+  pearls: [
+    { q: "Personne âgée, œil rouge d’un seul côté depuis des semaines : quel geste fais-tu avant les gouttes ?", a: "Tu regardes le bord des paupières, au repos et après une fermeture forcée. Un entropion ou des cils déviés se voient à l’œil nu ; aucune goutte ne règle des cils qui frottent." },
+    { q: "Pourquoi l’ectropion fait-il larmoyer ?", a: "Le point lacrymal ne trempe plus dans le lac de larmes et la pompe du clignement perd son efficacité : les larmes coulent sur la joue. La conjonctive exposée s’irrite aussi." },
+    { q: "Quand un trichiasis doit-il inquiéter au-delà de l’œil ?", a: "Quand il touche les deux yeux avec des cicatrices des culs-de-sac : pemphigoïde muqueuse, Stevens-Johnson, trachome. Un trichiasis peut aussi révéler une tumeur du bord libre." }
+  ],
+  compare: { title: "Cornée normale vs kératite de frottement", normal: { figure: { type: "fluo", pattern: "normal" }, caption: "La cornée ne prend pas la fluorescéine" }, patho: { figure: { type: "fluo", pattern: "spk-inferior" }, caption: "Piqueté inférieur là où les cils frottent", reveal: ["Piqueté de fluorescéine dans le tiers inférieur : les cils de la paupière inférieure frottent la cornée.", "Regarde le bord libre : tourné vers l’œil (entropion) ou cils déviés (trichiasis).", "Infiltrat blanc ou ulcère : ophtalmologie immédiatement."] } },
+  sources: [
+    "EyeWiki : Entropion (2026) ; Ectropion ; Trichiasis (révisé en octobre 2026)",
+    "AAO, Basic and Clinical Science Course, section 7 : Oculofacial Plastic and Orbital Surgery"
+  ],
+  treatment: {
+    first: [
+      "**Toi** : bord libre, cils, fluorescéine. Larmes le jour, onguent la nuit, ruban qui remet la paupière en place.",
+      "**Ophtalmologiste** : bandelette tarsale ou sutures éversantes ; électrolyse d’un trichiasis qui récidive."
+    ],
+    refer: "Référer en ophtalmologie : suivi régulier pour une malposition sans atteinte de la cornée (chirurgie de la paupière) ; cette semaine si la cornée se colore ou si les culs-de-sac sont cicatriciels ; immédiatement devant un infiltrat ou un ulcère.",
+    pitfall: [
+      "**Gouttes antibiotiques en série** pour un œil rouge que des cils frottent : la cause reste.",
+      "**Épilations répétées** sans chercher pourquoi les cils dévient : entropion, cicatrice ou tumeur du bord libre manqués."
+    ],
+    qc: ["Chirurgie des malpositions en oculoplastie, sous anesthésie locale.", "Entropion ou trichiasis des deux yeux avec cicatrices : penser à une pemphigoïde."]
+  }
+},
+{
+  id: "o-paralysie-faciale",
+  module: "H",
+  order: 8,
+  title: "Paralysie faciale : protéger l’œil",
+  en: "Facial palsy: protecting the eye",
+  tags: ["frequent", "highyield"],
+  oneLiner: "Paralysie faciale : l’œil ne ferme plus. Larmes le jour, onguent et fermeture la nuit ; cornée qui se colore, insensible ou ulcérée = ophtalmologie.",
+  definition: "Quand le nerf facial (VII) est paralysé, l’orbiculaire ne ferme plus la paupière : c’est la lagophtalmie. La cornée exposée sèche, surtout la nuit, et peut s’ulcérer.",
+  anatomy: {
+    text: "L’orbiculaire, innervé par le VII, ferme la paupière et pompe les larmes vers le sac lacrymal ; le releveur (III) l’ouvre. À la fermeture, l’œil roule vers le haut (signe de Bell) et cache la cornée sous la paupière supérieure. La sensibilité de la cornée (V1) déclenche le clignement."
+  },
+  causal: {
+    title: "De la paupière qui ne ferme plus à l’ulcère",
+    steps: [
+      { label: "Nerf facial paralysé", detail: "Paralysie de Bell le plus souvent ; aussi zona (Ramsay Hunt), Lyme, tumeur de la parotide ou de l’angle, traumatisme, chirurgie.", kind: "cause" },
+      { label: "Orbiculaire inerte", detail: "La paupière ne ferme plus et le clignement est faible : les larmes s’étalent mal et s’évaporent.", kind: "mecanisme" },
+      { label: "Cornée exposée la nuit", detail: "Le tiers inférieur de la cornée sèche en premier : piqueté à la fluorescéine, sable, larmoiement réflexe.", kind: "lesion" },
+      { label: "Ectropion paralytique", detail: "La paupière inférieure tombe et s’éverse : le point lacrymal quitte les larmes, l’œil coule et s’expose encore plus.", kind: "lesion" },
+      { label: "Ulcère, perforation", detail: "Risque majeur si le signe de Bell est faible ou si la cornée est insensible (V et VII atteints) : ulcère, infection, perforation.", kind: "complication" }
+    ],
+    levers: [
+      { at: 0, label: "Prednisone dans les 72 h", detail: "Paralysie de Bell de l’adulte : corticostéroïde oral dans les 72 h ; antiviral ajouté seulement si la paralysie est sévère ou complète." },
+      { at: 2, label: "Larmes, onguent, fermeture", detail: "Larmes sans agent de conservation le jour ; onguent et paupière fermée la nuit (ruban, chambre humide)." },
+      { at: 4, label: "Couvrir la cornée", detail: "Ptosis protecteur par toxine botulique, tarsorraphie ou poids d’or dans la paupière supérieure." }
+    ]
+  },
+  risk: [
+    "Paralysie de Bell, la cause la plus fréquente",
+    "Zona du ganglion géniculé (Ramsay Hunt), maladie de Lyme",
+    "Chirurgie de la parotide ou d’un neurinome de l’acoustique, traumatisme du rocher",
+    "Signe de Bell faible, cornée peu sensible, œil sec préexistant",
+    "Patient sédaté aux soins intensifs : fermeture incomplète"
+  ],
+  presentation: [
+    "Visage asymétrique : front qui ne se plisse pas, bouche qui tombe, œil qui ne ferme pas",
+    "Œil qui pique, larmoie et rougit, pire le matin",
+    "Vision floue qui s’éclaircit en clignant",
+    "Paupière inférieure basse, larmes sur la joue"
+  ],
+  exam: {
+    signs: [
+      { sign: "Fermeture douce puis forcée (écart en mm)", why: "Mesure la lagophtalmie ; on la suit à chaque visite." },
+      { sign: "Signe de Bell", why: "Faible ou absent : la cornée reste découverte à la fermeture, le risque d’ulcère est élevé." },
+      { sign: "Sensibilité de la cornée (coton effilé)", why: "Cornée insensible et œil qui ne ferme pas : l’association la plus dangereuse." },
+      { sign: "Fluorescéine", why: "Piqueté du tiers inférieur = exposition ; infiltrat ou ulcère = urgence." },
+      { sign: "Front, autres nerfs crâniens, oreille", why: "Front épargné = atteinte centrale ; vésicules dans l’oreille = Ramsay Hunt ; autres nerfs touchés : pas une paralysie de Bell." }
+    ],
+    tests: [
+      { test: "Fluorescéine sous lumière bleue", when: "Toute paralysie faciale, à chaque visite", read: "Piqueté inférieur : plus de lubrification, fermeture la nuit ; ulcère : ophtalmologie immédiatement." },
+      { test: "IRM (ou TDM) du trajet du nerf facial", when: "Paralysie qui progresse, qui ne récupère pas, qui récidive ou qui s’accompagne d’autres déficits", read: "Cherche une tumeur (parotide, angle ponto-cérébelleux). Pas d’imagerie ni de bilan sanguin systématiques dans la paralysie de Bell typique." }
+    ]
+  },
+  ddx: [
+    { dx: "AVC (paralysie faciale centrale)", clue: "Front épargné, autres déficits neurologiques : urgences immédiatement." },
+    { dx: "Syndrome de Ramsay Hunt", clue: "Douleur d’oreille, vésicules dans le conduit, parfois surdité ou vertige : antiviral et corticostéroïde." },
+    { dx: "Tumeur de la parotide ou de l’angle", clue: "Installation lente, sur des semaines, récidive du même côté ou spasmes : imagerie." },
+    { dx: "Maladie de Lyme", clue: "Piqûre de tique, érythème migrant, paralysie parfois des deux côtés : sérologie." },
+    { dx: "Orbitopathie thyroïdienne", clue: "Fermeture incomplète par exophtalmie et rétraction, sans paralysie du visage." }
+  ],
+  redFlags: [
+    "Infiltrat blanc ou ulcère de cornée, baisse de vision : ophtalmologie immédiatement",
+    "Front épargné ou autres déficits neurologiques : AVC possible, urgences immédiatement",
+    "Cornée qui se colore malgré les soins, insensible, ou signe de Bell absent : ophtalmologie dans les 24 h"
+  ],
+  cat: {
+    vignette: "Homme de 52 ans : visage droit paralysé depuis hier, front compris. L’œil droit ne ferme pas, il pique et larmoie.",
+    algo: [
+      { q: "Front épargné ou autres déficits neurologiques ?", yes: { t: "AVC possible : urgences immédiatement.", urgent: true }, no: "", noGo: 1 },
+      { q: "Infiltrat, ulcère ou baisse de vision ?", yes: { t: "Ophtalmologie immédiatement.", urgent: true }, no: "", noGo: 2 },
+      { q: "Cornée qui se colore, insensible ou Bell absent ?", yes: "Onguent fréquent, fermeture la nuit ; ophtalmologie dans les 24 h.", yesGo: 3, no: "Larmes le jour, onguent et ruban la nuit.", noGo: 3 },
+      { q: "Paralysie de Bell vue dans les 72 h ?", yes: "Prednisone orale ; antiviral en plus si paralysie complète.", no: "Protection de l’œil ; spécialiste si pas de récupération à 3 mois." }
+    ],
+    phases: [
+      { phase: "medical", items: ["Paralysie de Bell vue dans les 72 h : prednisone orale, par exemple 50 mg par jour pendant 10 jours ; valacyclovir 1 g 3 fois par jour en plus si la paralysie est sévère ou complète", "Œil : larmes sans agent de conservation le jour, onguent la nuit ; fermeture par ruban ou chambre humide"] },
+      { phase: "chirurgie", items: ["Ptosis protecteur par toxine botulique (environ 3 mois), tarsorraphie temporaire ou définitive", "Paralysie qui dure : poids d’or dans la paupière supérieure, resserrement de la paupière inférieure"] },
+      { phase: "suivi", items: ["Fluorescéine à chaque visite tant que l’œil ne ferme pas", "Pas de récupération à 3 mois, aggravation ou récidive : imagerie et spécialiste du nerf facial"] }
+    ],
+    local: "Au Québec, la paralysie de Bell est surtout vue en première ligne et à l’urgence ; l’ophtalmologie intervient pour l’œil à risque. Après une piqûre de tique dans une région à risque, penser à la maladie de Lyme."
+  },
+  treatments: [
+    { name: "Lubrification et fermeture nocturne", how: "Larmes sans agent de conservation jusqu’à toutes les heures, onguent la nuit, paupière fermée par ruban ou chambre humide.", why: "Toute fermeture incomplète.", pros: "Simple, efficace si bien fait.", cons: "Vision floue avec l’onguent.", cx: "Abrasion si le ruban laisse l’œil entrouvert." },
+    { name: "Prednisone orale (± valacyclovir)", how: "Corticostéroïde dans les 72 h ; antiviral ajouté seulement si la paralysie est sévère ou complète.", why: "Paralysie de Bell de l’adulte.", pros: "Augmente la récupération complète.", cons: "Jamais d’antiviral seul.", cx: "Hyperglycémie, insomnie, troubles de l’humeur." },
+    { name: "Ptosis protecteur ou tarsorraphie", how: "Toxine botulique dans le releveur (ptosis d’environ 3 mois), ou paupières suturées en partie l’une à l’autre.", why: "Kératite qui persiste malgré la lubrification ; cornée insensible.", pros: "Couvre la cornée rapidement.", cons: "Champ visuel réduit, aspect.", cx: "Diplopie transitoire après la toxine." },
+    { name: "Poids d’or", how: "Petit poids placé dans la paupière supérieure : la gravité aide la fermeture.", why: "Paralysie durable avec lagophtalmie.", pros: "Réversible, discret.", cons: "Chirurgie.", cx: "Extrusion, ptosis." }
+  ],
+  pearls: [
+    { q: "Paralysie de Bell : qu’est-ce qui menace vraiment la vision ?", a: "La cornée qui sèche parce que l’œil ne ferme pas, surtout la nuit. On protège l’œil dès le premier jour : larmes, onguent, fermeture." },
+    { q: "Pourquoi tester le signe de Bell et la sensibilité de la cornée ?", a: "Si l’œil ne remonte pas à la fermeture ou si la cornée est insensible, rien ne la protège : l’ulcère vient vite. Ce patient va en ophtalmologie dans les 24 h." },
+    { q: "Le front bouge du côté paralysé : qu’en conclus-tu ?", a: "Le front reçoit une commande des deux hémisphères : épargné, il oriente vers une atteinte centrale (AVC), pas vers une paralysie de Bell. Urgences immédiatement." }
+  ],
+  compare: { title: "Cornée normale vs kératite d’exposition", normal: { figure: { type: "fluo", pattern: "normal" }, caption: "La cornée ne prend pas la fluorescéine" }, patho: { figure: { type: "fluo", pattern: "spk-inferior" }, caption: "Piqueté du tiers inférieur : exposition", reveal: ["Piqueté de fluorescéine dans le tiers inférieur : la zone qui reste découverte la nuit.", "Mesure la fermeture, cherche le signe de Bell et teste la sensibilité de la cornée.", "Onguent et fermeture la nuit ; ulcère : ophtalmologie immédiatement."] } },
+  sources: [
+    "de Almeida JR et al., Management of Bell palsy: clinical practice guideline, CMAJ 2014;186(12):917-22",
+    "Baugh RF et al., Clinical practice guideline: Bell’s palsy, Otolaryngol Head Neck Surg 2013;149(3 Suppl):S1-27",
+    "EyeWiki : Exposure Keratopathy (2026)",
+    "AAO, Basic and Clinical Science Course, section 7 : Oculofacial Plastic and Orbital Surgery"
+  ],
+  treatment: {
+    first: [
+      "**Toi** : fermeture, signe de Bell, fluorescéine, front et autres nerfs. Bell vu dans les 72 h : prednisone. Œil : larmes le jour, onguent et ruban la nuit.",
+      "**Ophtalmologiste** : kératite qui persiste, cornée insensible : toxine botulique, tarsorraphie, poids d’or."
+    ],
+    refer: "Référer en ophtalmologie : dans les 24 h si la cornée se colore malgré les soins, si elle est insensible ou si le signe de Bell est absent ; immédiatement si ulcère ou baisse de vision ; suivi régulier tant que l’œil ne ferme pas.",
+    pitfall: [
+      "**Œil laissé ouvert la nuit** sans onguent ni fermeture : ulcère d’exposition en quelques jours.",
+      "**Antiviral seul** dans une paralysie de Bell : inefficace ; le corticostéroïde est le traitement."
+    ],
+    qc: ["Prednisone dès la première ligne, dans les 72 h.", "Piqûre de tique dans une région à risque : sérologie de Lyme."]
   }
 }
 ]);
@@ -661,9 +893,8 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
 G.OPH.bonus = G.OPH.bonus || {};
 G.OPH.bonus.H = [
   { title: "Xanthélasma", en: "Xanthelasma", clue: "Plaques jaunes, molles et planes au coin interne des paupières, des deux côtés.", action: "Doser les lipides ; exérèse ou laser seulement pour l’esthétique." },
-  { title: "Entropion", en: "Entropion", clue: "Bord de la paupière inférieure tourné vers l’œil chez la personne âgée : les cils frottent la cornée, œil rouge et larmoyant.", action: "Lubrifiant et ruban adhésif en attendant ; chirurgie de la paupière pour protéger la cornée." },
-  { title: "Ectropion", en: "Ectropion", clue: "Paupière inférieure éversée, laxe : larmoiement, conjonctive rouge exposée, parfois après une paralysie faciale.", action: "Lubrifiant ; chirurgie de resserrement si gêne ou kératite d’exposition." },
-  { title: "Trichiasis", en: "Trichiasis", clue: "Cils mal orientés qui frottent la cornée sur une paupière par ailleurs normale ; kératite ponctuée en regard.", action: "Épilation au cabinet (récidive en quelques semaines) ; électrolyse ou chirurgie si chronique." },
-  { title: "Lagophtalmie de la paralysie faciale", en: "Lagophthalmos in facial palsy", clue: "Paralysie de Bell : la paupière ne ferme plus, signe de Bell visible, cornée qui sèche en bas.", action: "Larmes artificielles le jour, gel et occlusion la nuit ; ophtalmologie si kératite ou cornée insensible." },
+  { title: "Dermatochalasis", en: "Dermatochalasis", clue: "Peau de la paupière supérieure en excès qui pend sur les cils ; bord libre à sa place, MRD1 normal.", action: "Blépharoplastie si la peau ampute le champ supérieur ; sinon, chirurgie esthétique." },
+  { title: "Syndrome de la paupière flasque", en: "Floppy eyelid syndrome", clue: "Homme obèse, paupières supérieures qui s’éversent toutes seules, conjonctivite papillaire chronique, pire du côté où il dort.", action: "Chercher une apnée du sommeil (étude du sommeil) ; écran protecteur la nuit, lubrifiant, resserrement si échec." },
+  { title: "Mucormycose rhino-orbitaire", en: "Rhino-orbital mucormycosis", clue: "Diabétique en acidocétose ou immunodéprimé : escarre noire du nez ou du palais, ophtalmoplégie, baisse de vision.", action: "Urgences immédiatement : amphotéricine B liposomale, débridement chirurgical, biopsie." },
   { title: "Blépharospasme essentiel", en: "Benign essential blepharospasm", clue: "Fermeture involontaire et forcée des deux paupières, aggravée par la lumière et le stress, après 50 ans.", action: "Injections de toxine botulique tous les 3 à 4 mois ; éliminer une sécheresse ou une irritation qui l’entretient." }
 ];

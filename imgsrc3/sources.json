@@ -2705,6 +2705,193 @@
    ],
    "area": "general",
    "caption_basis": "figure legend (PMC full text)"
+  },
+  {
+   "id": "IMG3-200",
+   "source": "pmc",
+   "url": null,
+   "resolve": {
+    "pmcid": "PMC8604430",
+    "fig": "Figure 2"
+   },
+   "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604430/",
+   "doi": "10.7759/cureus.18945",
+   "article": "Exposure Keratopathy: An Idiopathic Lagophthalmos Case Report",
+   "title": {
+    "fr": "Cicatrice inférieure de la cornée après kératite d’exposition",
+    "en": "Inferior corneal scar after exposure keratopathy"
+   },
+   "caption": {
+    "fr": "Œil droit : cicatrice blanche d’environ 9 × 4 mm dans le tiers inférieur de la cornée, séquelle d’une kératite d’exposition sur lagophtalmie ; femme de 21 ans (légende de l’article).",
+    "en": "Right eye: white scar of about 9 × 4 mm in the lower third of the cornea, the sequel of exposure keratopathy from lagophthalmos; 21-year-old woman (article legend)."
+   },
+   "license": "verify-at-build",
+   "license_url": null,
+   "licence_check": "verify-at-build (pending-H 2026-12-16 : Cureus, CC BY 4.0 attendue ; la licence n’apparaissait pas dans la page PMC lue par WebFetch). Cadrage attendu : un seul œil (légende « Right eye »), adulte. Image non regardée : à contrôler (visage, filigrane) avant tout branchement.",
+   "author": "Authors of Cureus 2021;13(10):e18945 (author list filled at build)",
+   "module": "H",
+   "exam": null,
+   "topics": [
+    "o-paralysie-faciale"
+   ],
+   "area": "general",
+   "caption_basis": "figure legend (PMC full text, read 2026-12-16 via WebFetch)"
+  },
+  {
+   "id": "IMG3-204",
+   "source": "pmc",
+   "url": null,
+   "resolve": {
+    "pmcid": "PMC1388047",
+    "fig": "Figure 4"
+   },
+   "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1388047/",
+   "doi": "10.1371/journal.pmed.0030041",
+   "article": "Trachoma and the Need for a Coordinated Community-Wide Response: A Case-Based Study",
+   "title": {
+    "fr": "Trichiasis trachomateux : cils qui touchent le globe",
+    "en": "Trachomatous trichiasis: lashes touching the globe"
+   },
+   "caption": {
+    "fr": "Stade cicatriciel du trachome : (A) la cicatrice tire le bord libre vers l’œil et les cils touchent le globe (trichiasis) ; (B) opacité de la cornée causée par le frottement des cils (légende de l’article).",
+    "en": "Cicatricial trachoma: (A) scarring pulls the lid margin in and the lashes touch the globe (trichiasis); (B) corneal opacity caused by the rubbing lashes (article legend)."
+   },
+   "license": "verify-at-build",
+   "license_url": null,
+   "licence_check": "verify-at-build (pending-H 2026-12-16 : PLoS Medicine 2006, licence Creative Commons Attribution attendue ; non affichée dans la page PMC lue). Âge non précisé (le trichiasis trachomateux touche surtout l’adulte) ; cadrage inconnu ; panneau B utile pour la cornée. Image non regardée.",
+   "author": "Authors of PLoS Med 2006;3(2):e41 (author list filled at build)",
+   "module": "H",
+   "exam": null,
+   "topics": [
+    "o-malpositions"
+   ],
+   "area": "general",
+   "caption_basis": "figure legend (PMC full text, read 2026-12-16 via WebFetch)"
+  },
+  {
+   "id": "IMG3-301",
+   "source": "pmc",
+   "url": null,
+   "resolve": {
+    "pmcid": "PMC5311945",
+    "fig": "Figure 1"
+   },
+   "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5311945/",
+   "doi": "10.1038/srep42480",
+   "article": "Scientific Reports 2017;7:42480 (optic nerve hypoplasia: fundus and foveal OCT)",
+   "title": {
+    "fr": "Hypoplasie du nerf optique : petites papilles comparées à une papille témoin",
+    "en": "Optic nerve hypoplasia: small discs compared with a control disc"
+   },
+   "caption": {
+    "fr": "Panneaux A à D : rétinographies de papilles petites (hypoplasie du nerf optique) ; E : papille témoin ; F à J : OCT de la fovéa des mêmes yeux et du témoin (légende de l’article, paraphrasée). Fond d’œil et OCT seulement, aucun visage.",
+    "en": "Panels A to D: fundus photographs of small optic discs (optic nerve hypoplasia); E: control disc; F to J: foveal OCT of the same eyes and the control (article legend, paraphrased). Fundus and OCT only, no face."
+   },
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "licence_check": "to confirm at build (Scientific Reports: CC BY 4.0 expected; the PMC figure page read on 2026-12-16 showed no licence field)",
+   "author": "Authors of Sci Rep 2017;7:42480 (author list filled at build)",
+   "module": "G",
+   "exam": "fondoeil",
+   "topics": [
+    "bonus-G",
+    "p-strabisme"
+   ],
+   "area": "fondoeil",
+   "caption_basis": "figure legend (PMC full text, read via WebFetch on 2026-12-16, paraphrased); image not yet viewed: check for overlays, identifiers and readability after download; crop to panels A and E (small disc vs control) is not allowed, keep the full figure"
+  },
+  {
+   "id": "IMG3-302",
+   "source": "pmc",
+   "url": null,
+   "resolve": {
+    "pmcid": "PMC10544804",
+    "fig": "Figure 1"
+   },
+   "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10544804/",
+   "doi": "10.7759/cureus.44558",
+   "article": "Foveal Hypoplasia in a Child With Tyrosinase-Positive Albinism",
+   "title": {
+    "fr": "Albinisme : fond d’œil dépigmenté, reflet fovéolaire absent",
+    "en": "Albinism: hypopigmented fundus, absent foveal reflex"
+   },
+   "caption": {
+    "fr": "Rétinographies de l’œil droit (a) et gauche (b) d’une enfant de 8 ans atteinte d’albinisme : reflet fovéolaire très diminué aux deux yeux (hypoplasie fovéolaire), cause classique de nystagmus du nourrisson (légende de l’article). Fond d’œil seulement.",
+    "en": "Fundus photographs of the right (a) and left (b) eye of an 8-year-old girl with albinism: markedly reduced foveal reflex in both eyes (foveal hypoplasia), a classic cause of infantile nystagmus (article legend). Fundus only."
+   },
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "licence_check": "to confirm at build (Cureus: CC BY 4.0 expected; the PMC page read on 2026-12-16 showed no licence field)",
+   "author": "Kavalaraki A, Paraskevopoulos K, Kavalaraki M, et al. — Cureus 2023;15(9):e44558",
+   "module": "G",
+   "exam": "fondoeil",
+   "topics": [
+    "bonus-G"
+   ],
+   "area": "fondoeil",
+   "caption_basis": "figure legend (PMC full text, read via WebFetch on 2026-12-16, paraphrased); image not yet viewed: check for overlays, identifiers and readability after download"
+  },
+  {
+   "id": "IMG3-303",
+   "source": "pmc",
+   "url": null,
+   "resolve": {
+    "pmcid": "PMC9773548",
+    "fig": "Fig. 1"
+   },
+   "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9773548/",
+   "doi": "10.1186/s12886-022-02687-2",
+   "article": "Recurrent vitreous opacity caused by intraocular Toxocara larva: a case report and literature review",
+   "title": {
+    "fr": "Toxocarose oculaire : granulome et membrane près de la papille",
+    "en": "Ocular toxocariasis: granuloma and membrane near the disc"
+   },
+   "caption": {
+    "fr": "Rétinographies grand champ d’un homme de 34 ans avant et après chirurgie : opacités du vitré, granulome et membrane près de la papille, lésion annulaire temporale supérieure (légende de l’article). Diagnostic différentiel de la leucocorie ; patient adulte.",
+    "en": "Wide-field fundus photographs of a 34-year-old man before and after surgery: vitreous opacity, a granuloma and membrane near the disc, an annular superotemporal lesion (article legend). Differential diagnosis of leukocoria; adult patient."
+   },
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "licence_check": "to confirm at build (BMC Ophthalmology 2022: CC BY 4.0 expected; the PMC page read on 2026-12-16 showed no licence field)",
+   "author": "Lin S, Han X, Dai R, et al. — BMC Ophthalmol 2022 (volume and article number filled at build)",
+   "module": "G",
+   "exam": "fondoeil",
+   "topics": [
+    "p-leucocorie"
+   ],
+   "area": "fondoeil",
+   "caption_basis": "figure legend (PMC full text, read via WebFetch on 2026-12-16, paraphrased); image not yet viewed: check for overlays, identifiers and readability after download; four time-point panels: use only if the granuloma is legible at the displayed size"
+  },
+  {
+   "id": "IMG3-304",
+   "source": "pmc",
+   "url": null,
+   "resolve": {
+    "pmcid": "PMC10912762",
+    "fig": "Figure 1"
+   },
+   "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10912762/",
+   "doi": "10.1038/s41598-024-54664-y",
+   "article": "Retinal hemorrhages and damages from tractional forces associated with infantile abusive head trauma evaluated by wide-field fundus photography",
+   "title": {
+    "fr": "Traumatisme crânien non accidentel : hémorragies rétiniennes jusqu’en périphérie",
+    "en": "Abusive head trauma: retinal haemorrhages out to the periphery"
+   },
+   "caption": {
+    "fr": "Rétinographie grand champ de l’œil gauche d’un nourrisson de 2 mois : pôle postérieur (A), puis moyenne et extrême périphérie avec hémorragies (B) (légende de l’article). Fond d’œil seulement, aucun visage ni corps d’enfant.",
+    "en": "Wide-field fundus photograph of the left eye of a 2-month-old: posterior pole (A), then mid and far periphery with haemorrhages (B) (article legend). Fundus only, no face or body of a child."
+   },
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "licence_check": "to confirm at build (Scientific Reports: CC BY 4.0 expected; the PMC page read on 2026-12-16 showed no licence field)",
+   "author": "Azuma N, Yoshida T, Yokoi T, et al. — Sci Rep 2024 (volume and article number filled at build)",
+   "module": "G",
+   "exam": "fondoeil",
+   "topics": [
+    "bonus-G"
+   ],
+   "area": "fondoeil",
+   "caption_basis": "figure legend (PMC full text, read via WebFetch on 2026-12-16, paraphrased); image not yet viewed: check for overlays, identifiers and readability after download; sensitive topic: confirm that no identifier, date or name is burned into the image"
   }
  ],
  "excluded": {

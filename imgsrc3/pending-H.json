@@ -1,0 +1,161 @@
+{
+ "version": "pending-H 2026-12-16",
+ "note": "Candidats du module H (oculoplastie) proposés par l’agent H le 16 déc. 2026. Même schéma que les entrées « images » de imgsrc3/sources.json. Aucune image n’a été téléchargée ni regardée : licence et cadrage (visage, enfant, filigrane) à contrôler par le pipeline et le critique avant tout branchement.",
+ "images": [
+  {
+   "id": "IMG3-200",
+   "source": "pmc",
+   "url": null,
+   "resolve": {
+    "pmcid": "PMC8604430",
+    "fig": "Figure 2"
+   },
+   "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604430/",
+   "doi": "10.7759/cureus.18945",
+   "article": "Exposure Keratopathy: An Idiopathic Lagophthalmos Case Report",
+   "title": {
+    "fr": "Cicatrice inférieure de la cornée après kératite d’exposition",
+    "en": "Inferior corneal scar after exposure keratopathy"
+   },
+   "caption": {
+    "fr": "Œil droit : cicatrice blanche d’environ 9 × 4 mm dans le tiers inférieur de la cornée, séquelle d’une kératite d’exposition sur lagophtalmie ; femme de 21 ans (légende de l’article).",
+    "en": "Right eye: white scar of about 9 × 4 mm in the lower third of the cornea, the sequel of exposure keratopathy from lagophthalmos; 21-year-old woman (article legend)."
+   },
+   "license": "verify-at-build",
+   "license_url": null,
+   "licence_check": "verify-at-build (pending-H 2026-12-16 : Cureus, CC BY 4.0 attendue ; la licence n’apparaissait pas dans la page PMC lue par WebFetch). Cadrage attendu : un seul œil (légende « Right eye »), adulte. Image non regardée : à contrôler (visage, filigrane) avant tout branchement.",
+   "author": "Authors of Cureus 2021;13(10):e18945 (author list filled at build)",
+   "module": "H",
+   "exam": null,
+   "topics": [
+    "o-paralysie-faciale"
+   ],
+   "area": "general",
+   "caption_basis": "figure legend (PMC full text, read 2026-12-16 via WebFetch)"
+  },
+  {
+   "id": "IMG3-201",
+   "source": "pmc",
+   "url": null,
+   "resolve": {
+    "pmcid": "PMC8604430",
+    "fig": "Figure 1"
+   },
+   "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604430/",
+   "doi": "10.7759/cureus.18945",
+   "article": "Exposure Keratopathy: An Idiopathic Lagophthalmos Case Report",
+   "title": {
+    "fr": "Lagophtalmie : fente de 2 mm à la fermeture des paupières",
+    "en": "Lagophthalmos: 2 mm gap on eyelid closure"
+   },
+   "caption": {
+    "fr": "Lagophtalmie des deux côtés : les paupières laissent une fente d’environ 2 mm à la fermeture (légende de l’article).",
+    "en": "Bilateral lagophthalmos: the lids leave a gap of about 2 mm on closure (article legend)."
+   },
+   "license": "verify-at-build",
+   "license_url": null,
+   "licence_check": "verify-at-build (pending-H 2026-12-16 : Cureus, CC BY 4.0 attendue). RISQUE DE CADRAGE : « bilateral » = probablement les deux yeux, peut-être le nez ; rejeter si visage reconnaissable (règle : une seule région, pas de visage). Image non regardée.",
+   "author": "Authors of Cureus 2021;13(10):e18945 (author list filled at build)",
+   "module": "H",
+   "exam": null,
+   "topics": [
+    "o-paralysie-faciale"
+   ],
+   "area": "general",
+   "caption_basis": "figure legend (PMC full text, read 2026-12-16 via WebFetch)"
+  },
+  {
+   "id": "IMG3-202",
+   "source": "pmc",
+   "url": null,
+   "resolve": {
+    "pmcid": "PMC11272154",
+    "fig": "Figure 3"
+   },
+   "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272154/",
+   "doi": "10.7759/cureus.63071",
+   "article": "Exploring Non-invasive Therapies for Bell's Palsy: A Case Report",
+   "title": {
+    "fr": "Signe de Bell : l’œil roule vers le haut à la tentative de fermeture",
+    "en": "Bell phenomenon: the eye rolls up on attempted closure"
+   },
+   "caption": {
+    "fr": "Paralysie faciale périphérique : à la tentative de fermeture, la paupière ne couvre pas l’œil, qui roule vers le haut (signe de Bell) ; femme de 28 ans (légende de l’article).",
+    "en": "Peripheral facial palsy: on attempted closure the lid does not cover the eye, which rolls up (Bell phenomenon); 28-year-old woman (article legend)."
+   },
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "licence_check": "pending-H 2026-12-16 : page PMC lue par WebFetch, « Creative Commons Attribution License CC-BY 4.0 », sans NC ni ND ; à relire au build. RISQUE DE CADRAGE ÉLEVÉ : les figures 1, 2 et 4 du même article montrent le visage ; la figure 3 peut aussi le montrer. Rejeter si visage. Image non regardée.",
+   "author": "Authors of Cureus 2024;16(6):e63071 (author list filled at build)",
+   "module": "H",
+   "exam": null,
+   "topics": [
+    "o-paralysie-faciale"
+   ],
+   "area": "general",
+   "caption_basis": "figure legend (PMC full text, read 2026-12-16 via WebFetch)"
+  },
+  {
+   "id": "IMG3-203",
+   "source": "pmc",
+   "url": null,
+   "resolve": {
+    "pmcid": "PMC9038510",
+    "fig": "Figure 1"
+   },
+   "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9038510/",
+   "doi": "10.7759/cureus.23462",
+   "article": "Management of Severe Multifactorial Eyelid Ectropion With Lateral Tarsal Strip Procedure and Full-Thickness Skin Graft",
+   "title": {
+    "fr": "Ectropion sévère de la paupière inférieure gauche",
+    "en": "Severe ectropion of the left lower eyelid"
+   },
+   "caption": {
+    "fr": "Ectropion sévère de la paupière inférieure gauche (laxité, cicatrices de chirurgie et de radiothérapie d’un cancer de la peau, paralysie faciale) ; homme de 80 ans, avant la chirurgie (légende de l’article).",
+    "en": "Severe ectropion of the left lower eyelid (laxity, scarring from skin cancer surgery and radiotherapy, facial palsy); 80-year-old man, before surgery (article legend)."
+   },
+   "license": "verify-at-build",
+   "license_url": null,
+   "licence_check": "verify-at-build (pending-H 2026-12-16 : page PMC lue par WebFetch, « Creative Commons Attribution License », version non précisée, sans NC ni ND). RISQUE DE CADRAGE ÉLEVÉ : la légende cite des cicatrices du front, de la tempe et de la parotide, donc une vue large ; rejeter si visage. Image non regardée.",
+   "author": "Authors of Cureus 2022;14(3):e23462 (author list filled at build)",
+   "module": "H",
+   "exam": null,
+   "topics": [
+    "o-malpositions"
+   ],
+   "area": "general",
+   "caption_basis": "figure legend (PMC full text, read 2026-12-16 via WebFetch)"
+  },
+  {
+   "id": "IMG3-204",
+   "source": "pmc",
+   "url": null,
+   "resolve": {
+    "pmcid": "PMC1388047",
+    "fig": "Figure 4"
+   },
+   "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1388047/",
+   "doi": "10.1371/journal.pmed.0030041",
+   "article": "Trachoma and the Need for a Coordinated Community-Wide Response: A Case-Based Study",
+   "title": {
+    "fr": "Trichiasis trachomateux : cils qui touchent le globe",
+    "en": "Trachomatous trichiasis: lashes touching the globe"
+   },
+   "caption": {
+    "fr": "Stade cicatriciel du trachome : (A) la cicatrice tire le bord libre vers l’œil et les cils touchent le globe (trichiasis) ; (B) opacité de la cornée causée par le frottement des cils (légende de l’article).",
+    "en": "Cicatricial trachoma: (A) scarring pulls the lid margin in and the lashes touch the globe (trichiasis); (B) corneal opacity caused by the rubbing lashes (article legend)."
+   },
+   "license": "verify-at-build",
+   "license_url": null,
+   "licence_check": "verify-at-build (pending-H 2026-12-16 : PLoS Medicine 2006, licence Creative Commons Attribution attendue ; non affichée dans la page PMC lue). Âge non précisé (le trichiasis trachomateux touche surtout l’adulte) ; cadrage inconnu ; panneau B utile pour la cornée. Image non regardée.",
+   "author": "Authors of PLoS Med 2006;3(2):e41 (author list filled at build)",
+   "module": "H",
+   "exam": null,
+   "topics": [
+    "o-malpositions"
+   ],
+   "area": "general",
+   "caption_basis": "figure legend (PMC full text, read 2026-12-16 via WebFetch)"
+  }
+ ]
+}

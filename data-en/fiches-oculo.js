@@ -45,7 +45,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { sign: "Fever, neck stiffness, level of consciousness, both eyes involved", why: "Look for meningitis or cavernous sinus thrombosis." }
   ],
   tests: [
-   { test: "Contrast CT of the orbits and sinuses", when: "Any orbital sign or an exam that cannot be done; at once for vision loss, RAPD, neurological signs or a toxic child", read: "Sinusitis, orbital cellulitis, subperiosteal or orbital abscess; MRI if intracranial spread is suspected." },
+   { test: "Contrast CT of the orbits and sinuses", when: "Any orbital sign or an exam that cannot be done; at once for vision loss, RAPD, neurological signs or a toxic child", read: "Chandler stages: preseptal oedema, orbital cellulitis, subperiosteal abscess, orbital abscess, cavernous sinus thrombosis. MRI if intracranial spread is suspected." },
    { test: "CBC, CRP, blood cultures", when: "Orbital cellulitis or a febrile child", read: "In children, CRP > 120 mg/L or WBC > 20 × 10⁹/L: higher risk of an abscess needing surgery." },
    { test: "Culture of pus", when: "Purulent wound, drained abscess", read: "Guides the antibiotic (Staphylococcus aureus including MRSA, streptococci)." }
   ]
@@ -55,7 +55,8 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   { dx: "Inflamed chalazion or stye", clue: "A localised lid nodule; can be complicated by preseptal cellulitis." },
   { dx: "Acute dacryocystitis", clue: "Red swelling below the medial canthus, tearing, pus on pressure." },
   { dx: "Thyroid eye disease, orbital inflammation or tumour", clue: "No fever, slower course; rhabdomyosarcoma in children." },
-  { dx: "Orbital fracture or haematoma", clue: "After trauma: see the Emergencies and trauma module." }
+  { dx: "Orbital fracture or haematoma", clue: "After trauma: see the Emergencies and trauma module." },
+  { dx: "Rhino-orbital mucormycosis", clue: "Diabetic ketoacidosis or immunosuppression: black eschar in the nose or on the palate, ophthalmoplegia, little fever." }
  ],
  redFlags: [
   "Proptosis, pain on eye movement, ophthalmoplegia or chemosis: orbital, an emergency immediately",
@@ -74,10 +75,10 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { phase: "chirurgie", items: ["Large abscess, vision at risk or no improvement on IV therapy: drainage (ENT, ophthalmology); many small subperiosteal abscesses in children settle on IV antibiotics"] },
    { phase: "suivi", items: ["In hospital: acuity, pupils and eye movements several times a day", "Preseptal at home: come back at once for pain on eye movement, a forward-pushed eye or falling vision"] }
   ],
-  local: "In children, the Canadian Paediatric Society (2026) suggests cephalexin after a wound, amoxicillin when preseptal cellulitis comes from sinusitis, and admission for any orbital cellulitis. The final choice follows the local antibiogram and immunisation status."
+  local: "In children, the Canadian Paediatric Society (2026) suggests cephalexin after a wound, amoxicillin when preseptal cellulitis comes from sinusitis, and admission for any orbital cellulitis. In Quebec, orbital cellulitis does not go through the CRDS: call the on-call ophthalmologist directly (priority A on the provincial form) or send to the emergency department."
  },
  treatments: [
-  { name: "Oral antibiotic (preseptal)", how: "Covers staphylococci and streptococci; in adults, amoxicillin-clavulanate 875/125 mg twice daily or cephalexin 500 mg four times daily.", why: "Preseptal cellulitis in a well patient who can be reviewed in 24 to 48 h.", pros: "At home.", cons: "MRSA possible: add trimethoprim-sulfamethoxazole for a purulent wound or known colonisation.", cx: "Failure: the cellulitis becomes orbital." },
+  { name: "Oral antibiotic (preseptal)", how: "Covers staphylococci and streptococci. Adults: amoxicillin-clavulanate 875/125 mg twice daily after sinusitis or with no entry point; cephalexin 500 mg four times daily after a wound or an insect bite.", why: "Preseptal cellulitis in a well patient who can be reviewed in 24 to 48 h.", pros: "At home.", cons: "MRSA possible: add trimethoprim-sulfamethoxazole for a purulent wound or known colonisation.", cx: "Failure: the cellulitis becomes orbital." },
   { name: "IV antibiotics (orbital)", how: "Ceftriaxone or cefotaxime; vancomycin if MRSA is suspected; metronidazole for severe disease or intracranial spread.", why: "Orbital cellulitis, severe preseptal cellulitis, infant, toxic child.", pros: "Covers sinusitis and staphylococci; oral step-down once better.", cons: "Admission.", cx: "Allergy, Clostridioides difficile diarrhoea." },
   { name: "Surgical drainage", how: "Opening of the subperiosteal or orbital abscess, often with the sinuses, by ENT or the ophthalmologist.", why: "Large abscess, vision loss or RAPD, no improvement on IV therapy.", pros: "Decompresses the orbit, provides a culture.", cons: "General anaesthesia.", cx: "Bleeding, transient diplopia." }
  ],
@@ -96,7 +97,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**Oral antibiotic** for a “preseptal” cellulitis with pain on eye movement or proptosis: it is orbital.",
    "**Preseptal cellulitis not improving within 24 to 48 h** kept on oral therapy: switch to IV and get the CT."
   ],
-  qc: ["Children: Canadian Paediatric Society guidance (2026).", "Check Haemophilus influenzae type b vaccination."]
+  qc: ["Any orbital sign: call the on-call ophthalmologist directly, no CRDS request.", "Children: Canadian Paediatric Society guidance (2026); check Haemophilus influenzae type b vaccination."]
  }
 },
 "o-chalazion": {
@@ -120,11 +121,11 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   ]
  },
  risk: [
-  "Posterior blepharitis, meibomian gland dysfunction",
-  "Rosacea, seborrhoeic dermatitis",
+  "Posterior blepharitis, meibomian gland dysfunction, Demodex mites in the lashes",
+  "Rosacea",
   "Previous chalazion or stye",
-  "Eye rubbing, poorly removed make-up, contact lenses",
-  "Diabetes, pregnancy (more frequent episodes)"
+  "Smoking",
+  "Eye rubbing, poorly removed make-up, contact lenses"
  ],
  presentation: [
   "Chalazion: a round, firm, barely tender lump away from the lid margin, growing over weeks",
@@ -151,24 +152,24 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   { dx: "Cyst of Moll or inclusion cyst", clue: "Small translucent blister or smooth white nodule at the lid margin." }
  ],
  redFlags: [
-  "Chalazion recurring in the same place in an older adult: biopsy, rule out sebaceous carcinoma",
-  "Lost lashes, ulceration or a distorted margin: suspicious lesion, ophthalmology this week",
+  "Chalazion recurring in the same place in an older adult: biopsy within the following weeks, rule out sebaceous carcinoma",
+  "Lost lashes, ulceration or a distorted margin: malignant-looking lesion, biopsy (Malignant tumours fiche)",
   "Whole lid red and swollen, fever: cellulitis, see the Cellulitis fiche"
  ],
  cat: {
   vignette: "A 34-year-old woman: a firm, barely tender lump in the middle of the upper lid for 3 weeks; normal vision.",
   algo: [
    { q: "Whole lid red, warm, with fever?", yes: "Cellulitis: see the Cellulitis fiche (preseptal or orbital).", no: "", noGo: 1 },
-   { q: "Recurring in the same place, or lashes lost?", yes: "Biopsy: ophthalmology this week.", no: "", noGo: 2 },
+   { q: "Recurring in the same place, or lashes lost?", yes: "Biopsy: ophthalmology within the following weeks.", no: "", noGo: 2 },
    { q: "Painful pustule at the lid margin?", yes: "Stye: heat 2 to 4 times a day, heals on its own.", no: "", noGo: 3 },
-   { q: "Chalazion present for over 4 to 6 weeks?", yes: "Ophthalmology: incision and curettage, or triamcinolone.", no: "Heat, massage, lid hygiene; review in 4 weeks." }
+   { q: "Chalazion persisting despite treatment?", yes: "Ophthalmology request: incision and curettage, or triamcinolone.", no: "Heat, massage, lid hygiene; review in 4 weeks." }
   ],
   phases: [
    { phase: "observation", items: ["Warm compresses for 10 to 15 min, 2 to 4 times a day, then massage towards the lid margin", "Daily lid hygiene; treat blepharitis and rosacea to prevent recurrences"] },
    { phase: "medical", items: ["Oral antibiotics are useless without cellulitis", "Repeated recurrences with rosacea: long-term low-dose oral doxycycline for its anti-inflammatory effect"] },
    { phase: "chirurgie", items: ["Persistent chalazion: incision and curettage through the conjunctiva, or triamcinolone injection", "Any tissue from a recurrent or atypical chalazion goes to pathology"] }
   ],
-  local: "Incision and curettage are done in the ophthalmologist’s office under local anaesthesia. In a child who cannot cooperate they sometimes need a general anaesthetic: you wait longer if the visual axis stays clear."
+  local: "In Quebec, the request goes through the CRDS (ophthalmology form): a chalazion persisting after 3 months of treatment is priority E (within 12 months); a malignant-looking lesion is priority D (within 3 months). Incision is done in the office under local anaesthesia; in children, sometimes under general anaesthesia."
  },
  treatments: [
   { name: "Warm compresses and massage", how: "Heat thins the secretion; massage towards the lid margin helps it out through the opening.", why: "First treatment of every chalazion and every stye.", pros: "Simple, no risk; many chalazia resolve within weeks to months.", cons: "Needs persistence.", cx: "Burn if the compress is too hot." },
@@ -186,12 +187,12 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: warm compresses for 10 to 15 min, 2 to 4 times a day, massage, lid hygiene. No oral antibiotic without cellulitis.",
    "**Ophthalmologist**: incision and curettage or triamcinolone if the chalazion persists; biopsy if it recurs."
   ],
-  refer: "Refer to ophthalmology: this week for recurrence in the same place, lost lashes or a distorted margin (biopsy); regular follow-up, as a non-urgent appointment, for a chalazion persisting after 4 to 6 weeks.",
+  refer: "Refer to ophthalmology: regular follow-up, through the CRDS, for a chalazion persisting despite treatment; within the following weeks (biopsy) if it recurs in the same place, lashes are missing or the lid margin is distorted.",
   pitfall: [
    "**Repeated curettage without pathology** of a recurring “chalazion” in an older adult: missed sebaceous carcinoma.",
    "**Oral antibiotic** for a stye or a chalazion without cellulitis: useless."
   ],
-  qc: ["Incision and curettage in the ophthalmologist’s office.", "Children: a general anaesthetic is sometimes needed; you wait if the visual axis is clear."]
+  qc: ["CRDS: persistent chalazion priority E; malignant-looking lesion priority D.", "Children: a general anaesthetic is sometimes needed; you wait if the visual axis is clear."]
  }
 },
 "o-ptosis": {
@@ -238,11 +239,13 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { test: "Ice test", when: "Variable ptosis", read: "Lid raised by at least 2 mm after 2 min of ice: myasthenia likely." },
    { test: "Acetylcholine receptor antibodies", when: "Suspected myasthenia", read: "Often negative in purely ocular disease: a negative result does not rule it out." },
    { test: "Brain CT or MR angiography", when: "Ptosis with a dilated pupil or diplopia; painful Horner", read: "Aneurysm, carotid dissection: the same day." },
+   { test: "Phenylephrine test (ophthalmologist)", when: "Aponeurotic ptosis, before choosing the operation", read: "The lid rises after the drop: Müller muscle resection will work well." },
    { test: "Visual field", when: "Before functional surgery", read: "Documents the loss of the upper field." }
   ]
  },
  ddx: [
   { dx: "Dermatochalasis", clue: "Excess skin hanging over the lashes; lid margin in place, normal MRD1." },
+  { dx: "Mechanical ptosis", clue: "A chalazion, tumour or swollen lid that weighs the margin down: feel the lid." },
   { dx: "Retraction of the other lid (thyroid)", clue: "The “normal” lid sits too high: sclera visible above the limbus." },
   { dx: "Enophthalmos or hypotropia", clue: "The globe sits back or lower: a false impression of ptosis." },
   { dx: "Blepharospasm, hemifacial spasm", clue: "Active closure, twitches; the levator is not weak." }
@@ -255,7 +258,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  cat: {
   vignette: "A 72-year-old woman, rigid contact lenses for 30 years: right lid low for a year, high lid crease, equal pupils.",
   algo: [
-   { q: "Dilated pupil or diplopia?", yes: { t: "CN III: emergency immediately, CT or MR angiography.", urgent: true }, no: "", noGo: 1 },
+   { q: "Dilated pupil or diplopia?", yes: { t: "Possible CN III: emergency immediately, CT or MR angiography.", urgent: true }, no: "", noGo: 1 },
    { q: "Smaller pupil on the same side?", yes: { t: "Horner: emergency if painful or of recent onset.", urgent: true }, no: "", noGo: 2 },
    { q: "Ptosis that varies, worse at night?", yes: "Myasthenia: ice test, neurology; emergency if bulbar signs.", no: "", noGo: 3 },
    { q: "Child: does the lid cover the pupil?", yes: "Amblyopia risk: ophthalmology this week.", no: "Probably aponeurotic: MRD1, levator; surgery if the field is affected." }
@@ -266,7 +269,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { phase: "chirurgie", items: ["Aponeurotic: advancement of the levator aponeurosis, or Müller muscle resection if phenylephrine lifts the lid", "Poor levator function (congenital, CN III): frontalis sling"] },
    { phase: "suivi", items: ["Children: refraction and amblyopia screening until surgery, and after"] }
   ],
-  local: "In Quebec, ptosis surgery is done in ophthalmology (oculoplastics); a visual field documents the functional impairment. Myasthenia is followed with neurology."
+  local: "In Quebec, diplopia with pupil involvement is priority A on the provincial form: call the on-call ophthalmologist directly or send to the emergency department, no CRDS request. Ptosis surgery is done in oculoplastics; a visual field documents the functional impairment."
  },
  treatments: [
   { name: "Levator aponeurosis advancement", how: "Through an incision in the crease, the aponeurosis is reattached and advanced onto the tarsus.", why: "Aponeurotic ptosis with good levator function.", pros: "Precise adjustment, crease rebuilt.", cons: "Possible asymmetry, sometimes a revision.", cx: "Under- or overcorrection, incomplete closure." },
@@ -329,14 +332,14 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   signs: [
    { sign: "Lid retraction, lid lag on downgaze", why: "The commonest sign; it points to the thyroid in any proptosis." },
    { sign: "Proptosis (Hertel exophthalmometer)", why: "Quantifies the protrusion and tracks it; often asymmetric." },
-   { sign: "Acuity, colour vision, RAPD, visual field", why: "A drop means compressive optic neuropathy: an emergency." },
+   { sign: "Acuity, colour vision, RAPD, visual field", why: "A drop means compressive optic neuropathy, sometimes without much proptosis: an emergency." },
    { sign: "Lid closure, fluorescein", why: "Incomplete closure and exposure keratopathy: the cornea is at risk." },
    { sign: "Eye movements", why: "Limited elevation (inferior rectus), limited abduction (medial rectus): restriction." }
   ],
   tests: [
    { test: "TSH, free T4, T3, TSH-receptor antibodies", when: "Any suspected orbitopathy", read: "Confirms Graves disease; the orbitopathy can precede hyperthyroidism." },
    { test: "CT or MRI of the orbits", when: "One-sided disease, diagnostic doubt, suspected neuropathy, before surgery", read: "Enlarged muscle bellies, spared tendons; crowded apex." },
-   { test: "Clinical activity score (CAS)", when: "At every ophthalmology visit", read: "3 out of 7 or more: active disease, which responds to anti-inflammatory treatment." }
+   { test: "Clinical activity score (CAS) and severity", when: "At every ophthalmology visit", read: "CAS of 3 out of 7 or more: active disease, which responds to anti-inflammatory treatment. Severity: mild, moderate-to-severe, or sight-threatening." }
   ]
  },
  ddx: [
@@ -363,7 +366,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { phase: "chirurgie", items: ["Neuropathy not responding within 1 to 2 weeks: urgent orbital decompression", "Inactive disease: decompression, then squint surgery, then eyelid surgery, in that order"] },
    { phase: "suivi", items: ["Radioactive iodine in an at-risk patient: oral prednisone cover, tapered over 6 weeks to 3 months"] }
   ],
-  local: "In Quebec, the orbitopathy is followed in ophthalmology with endocrinology; active moderate-to-severe disease goes to a centre experienced with the orbit. Teprotumumab is approved in Canada; its public coverage remains to be checked."
+  local: "In Quebec, the orbitopathy is followed in ophthalmology with endocrinology; active moderate-to-severe disease goes to a centre experienced with the orbit. Teprotumumab is approved in Canada; public coverage is not secured (in Quebec, the assessment belongs to INESSS)."
  },
  treatments: [
   { name: "Basic measures", how: "Stop smoking, stable euthyroidism, artificial tears by day and gel at night.", why: "Every form.", pros: "Stopping smoking limits worsening and improves the response to treatment.", cons: "Does not treat the inflammation.", cx: "None." },
@@ -373,7 +376,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  ],
  pearls: [
   { q: "Which sign do you look for in eyes that seem to stare?", a: "Upper lid retraction: the sclera shows above the limbus. It is the commonest sign of thyroid eye disease." },
-  { q: "Why test colour vision at every visit?", a: "It drops early in compressive optic neuropathy, sometimes before acuity. Washed-out colours or an RAPD: ophthalmology immediately." },
+  { q: "Why test colour vision at every visit?", a: "It drops early in compressive optic neuropathy, sometimes before acuity, and even when the eye barely protrudes: a tight orbit squeezes the apex more. Washed-out colours or an RAPD: ophthalmology immediately." },
   { q: "What do you tell a patient who smokes?", a: "Smoking worsens the orbitopathy, prolongs it and blunts the treatments: stopping is the first treatment." }
  ],
  compare: { title: "Normal vs lid retraction", normal: { caption: "The lid covers the top of the limbus" }, patho: { caption: "Sclera visible above the limbus", reveal: ["A band of sclera between the limbus and the lid: retraction, the commonest sign.", "Staring look: also look for proptosis and diplopia.", "Check acuity and colours at every visit."] } },
@@ -428,6 +431,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { sign: "Pearly edge, telangiectasias", why: "Typical of nodular basal cell carcinoma." },
    { sign: "Madarosis, notch, effaced meibomian openings", why: "The tumour destroys the margin architecture: a sign of malignancy." },
    { sign: "Central ulcer with rolled edges, a bleeding crust", why: "Ulcerated basal cell or squamous cell carcinoma." },
+   { sign: "Flat, firm, ill-defined, scar-like plaque", why: "Morpheaform basal cell carcinoma: it extends further than it looks and recurs more often." },
    { sign: "Preauricular and submandibular nodes", why: "Spread of a squamous, sebaceous carcinoma or a melanoma." },
    { sign: "Eye movements, globe position", why: "A medial canthal lesion that tethers the eye: orbital invasion." }
   ],
@@ -444,15 +448,16 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   { dx: "Naevus", clue: "Pigmented, stable, lashes grow through it; any change leads to a biopsy." }
  ],
  redFlags: [
-  "Lost lashes, ulceration, a pearly edge or a distorted margin: probable malignancy, ophthalmology this week",
+  "Lost lashes, ulceration, a pearly edge or a distorted margin: probable malignancy, biopsy within the following weeks",
   "A “chalazion” that recurs in the same place: rule out sebaceous carcinoma, biopsy",
-  "Medial canthal lesion, diplopia or a tethered eye: possible spread into the orbit"
+  "Diplopia, a tethered eye or a growing medial canthal mass: possible spread into the orbit, ophthalmology this week"
  ],
  cat: {
   vignette: "A 70-year-old farmer: a pearly nodule on the left lower lid for a year, a central crust, no lashes over it.",
   algo: [
-   { q: "Lost lashes, ulcer, pearly or distorted margin?", yes: "Suspicious lesion: biopsy, ophthalmology this week.", yesGo: 2, no: "", noGo: 1 },
-   { q: "A “chalazion” recurring in the same place?", yes: "Possible sebaceous carcinoma: biopsy, ophthalmology this week.", yesGo: 2, no: "Probably benign: photograph it, review if it changes." },
+   { q: "Lost lashes, ulcer, pearly or distorted margin?", yes: "Suspicious lesion: biopsy; CRDS request, priority D.", yesGo: 2, no: "", noGo: 1 },
+   { q: "A “chalazion” recurring in the same place?", yes: "Possible sebaceous carcinoma: biopsy, same request.", yesGo: 2, no: "Probably benign: photograph it, review if it changes." },
+   { q: "Diplopia, tethered eye or invaded medial canthus?", yes: "Possible spread: ophthalmology this week, orbital imaging.", yesGo: 3, no: "", noGo: 3 },
    { q: "Biopsy: carcinoma confirmed?", yes: "Excision with controlled margins (Mohs), then reconstruction.", no: "Simple excision or observation depending on the look." }
   ],
   phases: [
@@ -460,7 +465,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { phase: "suivi", items: ["Regular skin and eyelid checks: recurrence and new lesions; sun protection", "Sebaceous carcinoma: look for Muir-Torre syndrome (colorectal cancer)"] },
    { phase: "escalade", items: ["Advanced or inoperable tumour: radiotherapy, systemic therapy (a Hedgehog pathway inhibitor for advanced basal cell carcinoma) in oncology"] }
   ],
-  local: "In Quebec, Mohs surgery is mostly done in dermatology at designated centres; eyelid reconstruction falls to the oculoplastic ophthalmologist."
+  local: "In Quebec, the request goes through the CRDS (ophthalmology form): a malignant-looking lesion is priority D (within 3 months), a benign-looking one priority E. Mohs surgery is mostly done in dermatology; eyelid reconstruction falls to the oculoplastic surgeon."
  },
  treatments: [
   { name: "Biopsy", how: "Removal of part (incisional) or all (excisional) of the lesion, under local anaesthesia.", why: "Any suspicious lesion before definitive treatment.", pros: "Precise, quick diagnosis.", cons: "A biopsy that is too superficial can miss sebaceous carcinoma.", cx: "Bleeding, minimal scar." },
@@ -478,12 +483,12 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: look for madarosis, ulceration, a pearly edge, telangiectasias, a distorted margin; take a photo, feel the lymph nodes.",
    "**Ophthalmologist**: biopsy, then excision with controlled margins (Mohs) and reconstruction."
   ],
-  refer: "Refer to ophthalmology: this week for any suspicious eyelid lesion (biopsy), especially if it grows fast, bleeds or involves the medial canthus; regular skin follow-up after treatment.",
+  refer: "Refer to ophthalmology: regular follow-up, within the following weeks, for any malignant-looking lesion (biopsy; CRDS, priority D); this week for diplopia, a tethered eye or a fast-growing medial canthal mass.",
   pitfall: [
    "**Cream or antibiotic** for a one-sided “blepharitis” that does not heal: missed sebaceous carcinoma.",
    "**Excision without margin control** at the medial canthus: deep recurrence towards the orbit."
   ],
-  qc: ["Mohs: mostly in dermatology, reconstruction in oculoplastics.", "Sun protection and a skin check at every visit."]
+  qc: ["CRDS: malignant-looking lesion priority D, benign-looking priority E.", "Mohs mostly in dermatology, reconstruction in oculoplastics; sun protection."]
  }
 },
 "o-larmoiement": {
@@ -498,7 +503,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { label: "Reflex tearing", detail: "Dry eye, blepharitis, irritation: the gland overproduces, the ducts are open. The commonest cause.", kind: "mecanisme" },
    { label: "Malpositioned lid", detail: "Ectropion or a lax lid: the punctum no longer dips into the tear lake.", kind: "lesion" },
    { label: "Blocked duct", detail: "Nasolacrimal duct obstruction, mostly in older women: tears and mucus pool in the sac.", kind: "lesion" },
-   { label: "Dacryocystitis", detail: "The stagnant sac becomes infected: a red, painful swelling below the canthal tendon; risk of cellulitis.", kind: "complication" }
+   { label: "Dacryocystitis", detail: "The stagnant sac becomes infected: a red, painful swelling below the canthal tendon. The sac lies in front of the septum: the cellulitis is preseptal at first.", kind: "complication" }
   ],
   levers: [
    { at: 1, label: "Treat the surface", detail: "Artificial tears, lid hygiene: reflex tearing settles." },
@@ -555,7 +560,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { phase: "chirurgie", items: ["Sac abscess: incision and drainage", "Duct obstruction or recurrent dacryocystitis: dacryocystorhinostomy once the infection has settled", "Ectropion: lid tightening"] },
    { phase: "suivi", items: ["Dacryocystitis treated orally: review in 48 h"] }
   ],
-  local: "In Quebec, dacryocystorhinostomy is done by the oculoplastic ophthalmologist or by ENT. Congenital obstruction in infants is covered in the Paediatrics module."
+  local: "In Quebec, chronic tearing in adults is priority E on the CRDS ophthalmology form (within 12 months). Dacryocystorhinostomy is done by the oculoplastic surgeon or by ENT. Congenital obstruction in infants is covered in the Paediatrics module."
  },
  treatments: [
   { name: "Artificial tears and lid hygiene", how: "Stabilise the tear film and calm the irritation that triggers the reflex.", why: "Reflex tearing from dry eye or blepharitis.", pros: "Simple, no risk.", cons: "Does not fix an obstruction.", cx: "None." },
@@ -573,12 +578,210 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: lid position, fluorescein, pressure on the sac. Dry eye: tears. Dacryocystitis: oral antibiotic, warm compresses.",
    "**Ophthalmologist**: irrigation, then dacryocystorhinostomy if the duct is blocked."
   ],
-  refer: "Refer to ophthalmology: immediately if dacryocystitis comes with orbital signs; within 24 h for dacryocystitis; this week for a mass above the canthal tendon or bloody tears; regular follow-up for chronic tearing.",
+  refer: "Refer to ophthalmology: within 24 h for dacryocystitis; immediately if it comes with orbital signs; this week for a mass above the canthal tendon or bloody tears; regular follow-up (CRDS, priority E) for chronic tearing.",
   pitfall: [
    "**Probing or irrigating** an acute dacryocystitis: false passage, spread of infection.",
    "**Antibiotic drops alone** for dacryocystitis: they do not reach the sac."
   ],
-  qc: ["Dacryocystorhinostomy in oculoplastics or ENT.", "Congenital obstruction in infants: Paediatrics module."]
+  qc: ["Chronic tearing: CRDS, priority E; dacryocystorhinostomy in oculoplastics or ENT.", "Congenital obstruction in infants: Paediatrics module."]
+ }
+},
+"o-malpositions": {
+ title: "Entropion, ectropion and trichiasis",
+ oneLiner: "Older patient with a red, watering eye: look at the lid margin. Turned in = entropion; turned out = ectropion; a few misdirected lashes = trichiasis.",
+ definition: "With age, the lower lid becomes lax: it rolls in towards the eye (entropion) or away from it (ectropion). In trichiasis, the lid is in place but misdirected lashes rub the cornea.",
+ anatomy: { text: "The lid has two lamellae: skin and orbicularis in front, tarsus and conjunctiva behind. The lower tarsus is held horizontally by the medial and lateral canthal tendons and held down by the retractors. When these attachments loosen or a lamella contracts, the lid margin tips over." },
+ causal: {
+  title: "From a lax lid to the cornea",
+  steps: [
+   { label: "Lid margin in place", detail: "Taut canthal tendons, retractors attached to the tarsus: the margin rests on the globe and the lashes point forward.", kind: "cause" },
+   { label: "Laxity with age", detail: "The canthal tendons stretch: when pinched, the lid pulls away from the globe and snaps back slowly.", kind: "mecanisme" },
+   { label: "Entropion: margin turned in", detail: "Disinserted retractors and preseptal orbicularis overriding the tarsus: the margin rolls in and the lashes rub the cornea.", kind: "lesion" },
+   { label: "Ectropion: margin turned out", detail: "Lax lid, contracted skin (sun damage, scar) or paralysed orbicularis (CN VII): the margin everts and the punctum leaves the tear lake.", kind: "lesion" },
+   { label: "Trichiasis: misdirected lashes", detail: "The lid is in place, but some lashes grow towards the globe: chronic blepharitis, scarring, burns, pemphigoid, trachoma.", kind: "lesion" },
+   { label: "A suffering cornea", detail: "Rubbing lashes or an exposed cornea: punctate fluorescein staining, abrasion, then ulcer, especially if corneal sensation is poor.", kind: "complication" }
+  ],
+  levers: [
+   { at: 1, label: "Tighten the lid", detail: "Lateral tarsal strip: the tarsus is shortened and refixed to the orbital rim, and the laxity is gone." },
+   { at: 2, label: "Tape and lubricant", detail: "While waiting for surgery: tape pulling the skin towards the cheek, tears by day, ointment at night; everting sutures in the office." },
+   { at: 4, label: "Epilation, electrolysis", detail: "Pull the misdirected lashes with forceps; destroy the follicle (electrolysis, radiofrequency) if they grow back." }
+  ]
+ },
+ risk: [
+  "Age: canthal tendon laxity",
+  "Sun-damaged skin, surgery or skin cancer of the cheek (cicatricial ectropion)",
+  "Facial palsy (paralytic ectropion)",
+  "Chronic blepharitis, burns, shingles, mucous membrane pemphigoid, Stevens-Johnson (trichiasis, cicatricial entropion)",
+  "Long-term glaucoma drops (conjunctival scarring)"
+ ],
+ presentation: [
+  "Red eye, gritty or foreign-body feeling, tearing",
+  "Entropion: lashes not visible, turned in against the eye; relief when the lid is pulled down",
+  "Ectropion: everted lower lid, exposed red conjunctiva, tears running down the cheek",
+  "Trichiasis: a few lashes touching the cornea; pain on blinking"
+ ],
+ exam: {
+  signs: [
+   { sign: "Lid margin at rest, then after forced closure", why: "Forced closure unmasks an intermittent entropion." },
+   { sign: "Lid pinch (distraction, snap-back)", why: "A lid that pulls well away from the globe or returns slowly: horizontal laxity." },
+   { sign: "Fluorescein", why: "Punctate staining or abrasion where the lashes rub; a white infiltrate = ulcer, an emergency." },
+   { sign: "Tarsal conjunctiva and fornices", why: "Scarring, bands or shortened fornices: cicatricial entropion, look for a systemic disease." },
+   { sign: "Mass, ulcer or missing lashes at the margin", why: "A tumour can pull or push the lid: mechanical malposition, biopsy." }
+  ],
+  tests: [
+   { test: "Fluorescein under blue light", when: "Any red eye with a malposition or misdirected lashes", read: "Punctate staining = rubbing or exposure; white infiltrate or ulcer: ophthalmology immediately." },
+   { test: "Lid eversion, examination of the fornices", when: "Upper-lid entropion, both eyes involved or a young patient", read: "Scarring: mucous membrane pemphigoid, Stevens-Johnson, trachoma, burn." }
+  ]
+ },
+ ddx: [
+  { dx: "Distichiasis", clue: "An extra row of lashes emerging from the meibomian openings; often congenital." },
+  { dx: "Epiblepharon in children", clue: "A skin fold pushing the lashes towards the eye; often improves with growth." },
+  { dx: "Dry eye, conjunctivitis", clue: "Lid margin in place, normal lashes; the tearing is reflex." },
+  { dx: "Lid-margin tumour", clue: "A mass, ulcer or lost lashes distorting the margin: biopsy (Malignant tumours fiche)." },
+  { dx: "Facial palsy", clue: "Ectropion with incomplete closure and a forehead that does not wrinkle: Facial palsy fiche." }
+ ],
+ redFlags: [
+  "White infiltrate or corneal ulcer under rubbing lashes: ophthalmology immediately",
+  "Cornea staining under the lashes or an everted lid: tape, ointment, ophthalmology this week",
+  "Cicatricial entropion, shortened fornices: pemphigoid or another systemic disease, ophthalmology this week"
+ ],
+ cat: {
+  vignette: "An 81-year-old woman: red, itchy, watering left eye for 2 months. The lower lashes are no longer visible: they rub against the eye.",
+  algo: [
+   { q: "White infiltrate or ulcer with fluorescein?", yes: { t: "Ulcer: ophthalmology immediately.", urgent: true }, no: "", noGo: 1 },
+   { q: "Lid margin turned in or out?", yes: "", yesGo: 2, no: "Misdirected lashes only: trichiasis, epilation; electrolysis if they regrow." },
+   { q: "Scarring of the fornices?", yes: "Cicatricial entropion: ophthalmology this week, look for the cause.", no: "", noGo: 3 },
+   { q: "Does the cornea stain opposite?", yes: "Tape and ointment; ophthalmology this week.", no: "Lubricant; eyelid surgery as regular follow-up." }
+  ],
+  phases: [
+   { phase: "observation", items: ["Mild malposition without corneal involvement: lubricant, fluorescein at every visit"] },
+   { phase: "medical", items: ["Tears by day, ointment at night; tape that puts the margin back in place", "Trichiasis: epilation with forceps in the office; the lashes grow back within weeks"] },
+   { phase: "chirurgie", items: ["Entropion or ectropion from laxity: lateral tarsal strip, with retractor reinsertion for entropion", "Everting sutures in the office for a frail patient: quick, but recurrence is common", "Localised trichiasis: electrolysis or radiofrequency; cicatricial ectropion: skin graft"] },
+   { phase: "suivi", items: ["Fluorescein after surgery; recurrence is possible years later"] }
+  ],
+  local: "In Quebec, malposition surgery is done in oculoplastics under local anaesthesia. Meanwhile, primary care protects the cornea: tape, lubricant, prompt return for pain or falling vision."
+ },
+ treatments: [
+  { name: "Lubricant and tape", how: "Tears and ointment protect the cornea; tape on the skin puts the margin back in place.", why: "While waiting for surgery; patient who cannot be operated on.", pros: "Simple, immediate.", cons: "Temporary; tape irritates the skin.", cx: "Abrasion if the tape leaves the eye open." },
+  { name: "Lateral tarsal strip", how: "The tarsus is shortened and refixed to the lateral orbital rim: the lid is tightened against the globe.", why: "Entropion and ectropion from horizontal laxity.", pros: "Corrects the common cause; local anaesthesia.", cons: "On its own, does not fix retractor disinsertion or skin that is too short.", cx: "Overcorrection, rounded lateral canthus, recurrence." },
+  { name: "Everting sutures", how: "Two or three sutures passed through the lid pull the margin outwards.", why: "Involutional entropion in a frail patient; a quick office fix.", pros: "A few minutes, under local anaesthesia.", cons: "Frequent recurrence.", cx: "Overcorrection into ectropion." },
+  { name: "Epilation and electrolysis", how: "Pull the lashes with forceps; destroy the follicle by electrolysis, radiofrequency or laser.", why: "Trichiasis of a few lashes.", pros: "In the office, no incision.", cons: "After epilation, the lashes grow back.", cx: "Lashes regrowing even more misdirected, lid-margin scarring." }
+ ],
+ pearls: [
+  { q: "Older patient, one red eye for weeks: what do you do before prescribing drops?", a: "You look at the lid margins, at rest and after forced closure. An entropion or misdirected lashes are visible to the naked eye; no drop fixes lashes that rub." },
+  { q: "Why does ectropion cause tearing?", a: "The punctum no longer dips into the tear lake and the blink pump loses efficiency: tears run down the cheek. The exposed conjunctiva is irritated too." },
+  { q: "When should trichiasis worry you beyond the eye?", a: "When it affects both eyes with scarring of the fornices: mucous membrane pemphigoid, Stevens-Johnson, trachoma. Trichiasis can also reveal a lid-margin tumour." }
+ ],
+ compare: { title: "Normal cornea vs rubbing keratopathy", normal: { caption: "The cornea does not take up fluorescein" }, patho: { caption: "Inferior staining where the lashes rub", reveal: ["Punctate fluorescein staining in the lower third: the lower-lid lashes rub the cornea.", "Look at the lid margin: turned in (entropion) or misdirected lashes (trichiasis).", "White infiltrate or ulcer: ophthalmology immediately."] } },
+ treatment: {
+  first: [
+   "**You**: lid margin, lashes, fluorescein. Tears by day, ointment at night, tape that puts the lid back in place.",
+   "**Ophthalmologist**: lateral tarsal strip or everting sutures; electrolysis for recurrent trichiasis."
+  ],
+  refer: "Refer to ophthalmology: regular follow-up for a malposition without corneal involvement (eyelid surgery); this week if the cornea stains or the fornices are scarred; immediately for an infiltrate or ulcer.",
+  pitfall: [
+   "**Repeated courses of antibiotic drops** for a red eye that lashes are rubbing: the cause remains.",
+   "**Repeated epilation** without asking why the lashes are misdirected: entropion, scarring or a lid-margin tumour missed."
+  ],
+  qc: ["Malposition surgery in oculoplastics, under local anaesthesia.", "Entropion or trichiasis of both eyes with scarring: think of pemphigoid."]
+ }
+},
+"o-paralysie-faciale": {
+ title: "Facial palsy: protecting the eye",
+ oneLiner: "Facial palsy: the eye no longer closes. Tears by day, ointment and closure at night; a staining, numb or ulcerated cornea = ophthalmology.",
+ definition: "When the facial nerve (CN VII) is paralysed, the orbicularis no longer closes the lid: this is lagophthalmos. The exposed cornea dries, especially at night, and can ulcerate.",
+ anatomy: { text: "The orbicularis, supplied by CN VII, closes the lid and pumps tears towards the lacrimal sac; the levator (CN III) opens it. On closure, the eye rolls up (Bell phenomenon) and hides the cornea under the upper lid. Corneal sensation (V1) triggers the blink." },
+ causal: {
+  title: "From a lid that no longer closes to an ulcer",
+  steps: [
+   { label: "Paralysed facial nerve", detail: "Most often Bell palsy; also shingles (Ramsay Hunt), Lyme disease, a parotid or cerebellopontine angle tumour, trauma, surgery.", kind: "cause" },
+   { label: "Inert orbicularis", detail: "The lid no longer closes and the blink is weak: tears spread poorly and evaporate.", kind: "mecanisme" },
+   { label: "Cornea exposed at night", detail: "The lower third of the cornea dries first: punctate fluorescein staining, grittiness, reflex tearing.", kind: "lesion" },
+   { label: "Paralytic ectropion", detail: "The lower lid sags and everts: the punctum leaves the tear lake, the eye waters and is even more exposed.", kind: "lesion" },
+   { label: "Ulcer, perforation", detail: "Major risk if the Bell phenomenon is weak or the cornea is numb (CN V and VII involved): ulcer, infection, perforation.", kind: "complication" }
+  ],
+  levers: [
+   { at: 0, label: "Prednisone within 72 h", detail: "Bell palsy in adults: oral corticosteroid within 72 h; an antiviral is added only for severe or complete palsy." },
+   { at: 2, label: "Tears, ointment, closure", detail: "Preservative-free tears by day; ointment and a closed lid at night (tape, moisture chamber)." },
+   { at: 4, label: "Cover the cornea", detail: "Protective ptosis with botulinum toxin, tarsorrhaphy or a gold weight in the upper lid." }
+  ]
+ },
+ risk: [
+  "Bell palsy, the commonest cause",
+  "Geniculate zoster (Ramsay Hunt), Lyme disease",
+  "Parotid or acoustic neuroma surgery, temporal bone trauma",
+  "Weak Bell phenomenon, poor corneal sensation, pre-existing dry eye",
+  "Sedated patient in intensive care: incomplete closure"
+ ],
+ presentation: [
+  "Asymmetric face: forehead that does not wrinkle, drooping mouth, eye that does not close",
+  "Gritty, watering, red eye, worse in the morning",
+  "Blurred vision that clears with blinking",
+  "Low lower lid, tears on the cheek"
+ ],
+ exam: {
+  signs: [
+   { sign: "Gentle then forced closure (gap in mm)", why: "Measures the lagophthalmos; tracked at every visit." },
+   { sign: "Bell phenomenon", why: "Weak or absent: the cornea stays uncovered on closure and the ulcer risk is high." },
+   { sign: "Corneal sensation (wisp of cotton)", why: "A numb cornea in an eye that does not close: the most dangerous combination." },
+   { sign: "Fluorescein", why: "Lower-third punctate staining = exposure; infiltrate or ulcer = emergency." },
+   { sign: "Forehead, other cranial nerves, ear", why: "Spared forehead = central lesion; vesicles in the ear = Ramsay Hunt; other nerves involved: not Bell palsy." }
+  ],
+  tests: [
+   { test: "Fluorescein under blue light", when: "Any facial palsy, at every visit", read: "Inferior staining: more lubrication, closure at night; ulcer: ophthalmology immediately." },
+   { test: "MRI (or CT) of the facial nerve course", when: "Palsy that progresses, does not recover, recurs or comes with other deficits", read: "Looks for a tumour (parotid, cerebellopontine angle). No routine imaging or blood tests in typical Bell palsy." }
+  ]
+ },
+ ddx: [
+  { dx: "Stroke (central facial palsy)", clue: "Spared forehead, other neurological deficits: emergency department immediately." },
+  { dx: "Ramsay Hunt syndrome", clue: "Ear pain, vesicles in the canal, sometimes deafness or vertigo: antiviral and corticosteroid." },
+  { dx: "Parotid or cerebellopontine angle tumour", clue: "Slow onset over weeks, recurrence on the same side or twitching: imaging." },
+  { dx: "Lyme disease", clue: "Tick bite, erythema migrans, palsy sometimes on both sides: serology." },
+  { dx: "Thyroid eye disease", clue: "Incomplete closure from proptosis and retraction, with no facial weakness." }
+ ],
+ redFlags: [
+  "White infiltrate or corneal ulcer, falling vision: ophthalmology immediately",
+  "Spared forehead or other neurological deficits: possible stroke, emergency department immediately",
+  "Cornea staining despite treatment, numb, or absent Bell phenomenon: ophthalmology within 24 h"
+ ],
+ cat: {
+  vignette: "A 52-year-old man: right side of the face paralysed since yesterday, forehead included. The right eye does not close; it is gritty and watering.",
+  algo: [
+   { q: "Spared forehead or other neurological deficits?", yes: { t: "Possible stroke: emergency department immediately.", urgent: true }, no: "", noGo: 1 },
+   { q: "Infiltrate, ulcer or falling vision?", yes: { t: "Ophthalmology immediately.", urgent: true }, no: "", noGo: 2 },
+   { q: "Cornea staining, numb, or Bell absent?", yes: "Frequent ointment, closure at night; ophthalmology within 24 h.", yesGo: 3, no: "Tears by day, ointment and tape at night.", noGo: 3 },
+   { q: "Bell palsy seen within 72 h?", yes: "Oral prednisone; add an antiviral if the palsy is complete.", no: "Protect the eye; specialist if no recovery at 3 months." }
+  ],
+  phases: [
+   { phase: "medical", items: ["Bell palsy seen within 72 h: oral prednisone, for example 50 mg daily for 10 days; add valacyclovir 1 g three times daily for severe or complete palsy", "Eye: preservative-free tears by day, ointment at night; closure with tape or a moisture chamber"] },
+   { phase: "chirurgie", items: ["Protective ptosis with botulinum toxin (about 3 months), temporary or permanent tarsorrhaphy", "Long-lasting palsy: gold weight in the upper lid, lower-lid tightening"] },
+   { phase: "suivi", items: ["Fluorescein at every visit while the eye does not close", "No recovery at 3 months, worsening or recurrence: imaging and a facial nerve specialist"] }
+  ],
+  local: "In Quebec, Bell palsy is mostly seen in primary care and the emergency department; ophthalmology steps in for the eye at risk. After a tick bite in an at-risk area, think of Lyme disease."
+ },
+ treatments: [
+  { name: "Lubrication and night-time closure", how: "Preservative-free tears up to hourly, ointment at night, lid closed with tape or a moisture chamber.", why: "Any incomplete closure.", pros: "Simple, effective when done well.", cons: "Blurred vision with ointment.", cx: "Abrasion if the tape leaves the eye half open." },
+  { name: "Oral prednisone (± valacyclovir)", how: "Corticosteroid within 72 h; an antiviral is added only for severe or complete palsy.", why: "Bell palsy in adults.", pros: "Increases complete recovery.", cons: "Never an antiviral alone.", cx: "Hyperglycaemia, insomnia, mood changes." },
+  { name: "Protective ptosis or tarsorrhaphy", how: "Botulinum toxin in the levator (ptosis lasting about 3 months), or the lids partly sutured together.", why: "Keratopathy persisting despite lubrication; numb cornea.", pros: "Covers the cornea quickly.", cons: "Reduced visual field, appearance.", cx: "Transient diplopia after the toxin." },
+  { name: "Gold weight", how: "A small weight placed in the upper lid: gravity helps closure.", why: "Lasting palsy with lagophthalmos.", pros: "Reversible, discreet.", cons: "Surgery.", cx: "Extrusion, ptosis." }
+ ],
+ pearls: [
+  { q: "Bell palsy: what really threatens vision?", a: "The cornea drying because the eye does not close, especially at night. Protect the eye from day one: tears, ointment, closure." },
+  { q: "Why test the Bell phenomenon and corneal sensation?", a: "If the eye does not roll up on closure or the cornea is numb, nothing protects it: an ulcer comes quickly. This patient sees ophthalmology within 24 h." },
+  { q: "The forehead moves on the paralysed side: what do you conclude?", a: "The forehead receives input from both hemispheres: when it is spared, think of a central lesion (stroke), not Bell palsy. Emergency department immediately." }
+ ],
+ compare: { title: "Normal cornea vs exposure keratopathy", normal: { caption: "The cornea does not take up fluorescein" }, patho: { caption: "Lower-third staining: exposure", reveal: ["Punctate fluorescein staining in the lower third: the area left uncovered at night.", "Measure closure, look for the Bell phenomenon and test corneal sensation.", "Ointment and closure at night; ulcer: ophthalmology immediately."] } },
+ treatment: {
+  first: [
+   "**You**: closure, Bell phenomenon, fluorescein, forehead and other nerves. Bell palsy within 72 h: prednisone. Eye: tears by day, ointment and tape at night.",
+   "**Ophthalmologist**: persistent keratopathy, numb cornea: botulinum toxin, tarsorrhaphy, gold weight."
+  ],
+  refer: "Refer to ophthalmology: within 24 h if the cornea stains despite treatment, is numb or the Bell phenomenon is absent; immediately for an ulcer or falling vision; regular follow-up while the eye does not close.",
+  pitfall: [
+   "**Eye left open at night** without ointment or closure: exposure ulcer within days.",
+   "**Antiviral alone** for Bell palsy: ineffective; the corticosteroid is the treatment."
+  ],
+  qc: ["Prednisone from primary care, within 72 h.", "Tick bite in an at-risk area: Lyme serology."]
  }
 }
 });
@@ -715,6 +918,50 @@ G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
    { s: "A 72-year-old woman: dacryocystitis for 3 days, now a swollen lid, pain on eye movement, a forward-pushed eye.", u: "urgent", why: "Orbital cellulitis: emergency department immediately, IV antibiotics, CT." }
   ],
   cues: ["Red swelling below the inner corner", "One-sided tearing, mucus on reflux"]
+ },
+ "o-malpositions": {
+  essentials: [
+   "Chronic red eye in an older person: look at the **lid margin** and the **lashes**.",
+   "**Entropion**: margin turned in; **ectropion**: margin turned out; **trichiasis**: misdirected lashes only.",
+   "Common cause: **horizontal laxity**; surgery: **lateral tarsal strip**.",
+   "Meanwhile: **tape**, tears by day, **ointment** at night.",
+   "**Infiltrate or ulcer** under rubbing lashes: ophthalmology **immediately**."
+  ],
+  cloze: [
+   "Lower lid turned in, lashes rubbing: [[entropion]].",
+   "Everted lower lid, tears on the cheek: [[ectropion]].",
+   "Misdirected lashes on a well-placed lid: [[trichiasis]].",
+   "Surgery that corrects horizontal laxity: lateral [[tarsal]] strip.",
+   "Entropion of both eyes with shortened fornices: think of mucous membrane [[pemphigoid]]."
+  ],
+  triage: [
+   { s: "An 80-year-old woman: lower lashes turned in against the eye, punctate staining, no infiltrate.", u: "rapide", why: "Entropion with corneal involvement: tape, ointment, ophthalmology this week." },
+   { s: "A 76-year-old man: everted lower lid, tears on the cheek, clear cornea.", u: "routine", why: "Ectropion without keratopathy: lubricant, eyelid surgery as regular follow-up." },
+   { s: "An 85-year-old woman with known entropion: very painful eye, white spot on the cornea.", u: "urgent", why: "Corneal ulcer: ophthalmology immediately." }
+  ],
+  cues: ["Lashes turned in against the cornea", "Everted lower lid, tears on the cheek"]
+ },
+ "o-paralysie-faciale": {
+  essentials: [
+   "Facial palsy: the threat to the eye is a **drying cornea**, especially at night.",
+   "For everyone: **tears** by day, **ointment** and **closure** at night.",
+   "Absent **Bell phenomenon** or **numb** cornea: ulcer risk, ophthalmology within 24 h.",
+   "**Spared forehead**: central lesion, possible stroke, emergency department **immediately**.",
+   "Bell palsy: **prednisone** within **72 h**; never an antiviral alone."
+  ],
+  cloze: [
+   "Incomplete eyelid closure: [[lagophthalmos]].",
+   "The eye rolling up on closure: the [[Bell]] phenomenon.",
+   "Facial palsy with vesicles in the ear: [[Ramsay Hunt]] syndrome.",
+   "Bell palsy: oral corticosteroid within [[72]] hours.",
+   "Lasting palsy: a small [[gold]] weight placed in the upper lid."
+  ],
+  triage: [
+   { s: "A 45-year-old man: left facial palsy since yesterday, forehead included; clear cornea, Bell phenomenon present.", u: "routine", why: "Bell palsy: prednisone today, tears and ointment; regular ophthalmology follow-up while the eye does not close." },
+   { s: "A 60-year-old woman after acoustic neuroma surgery: the eye does not close, numb cornea, inferior staining.", u: "rapide", why: "Numb, exposed cornea: ophthalmology within 24 h to cover it." },
+   { s: "A 70-year-old man: mouth drooping on the right for 1 h, normal forehead, weak right arm.", u: "urgent", why: "Central facial palsy: possible stroke, emergency department immediately." }
+  ],
+  cues: ["Eye that does not close, still forehead", "Inferior staining, eye that does not roll up"]
  }
 });
 
@@ -735,6 +982,12 @@ G.OPH_EN.photos = G.OPH_EN.photos || {};
  });
  add("o-cellulite", {
   "IMG3-057": { caption: "Axial contrast CT: orbital abscess lateral to the right globe", look: "Compare the tissues around both globes, then look lateral to the right globe (on the left of the image).", reveal: ["Rim-enhancing collection lateral to the right globe (arrowheads): an orbital abscess.", "Thickened soft tissue in front of and lateral to the right globe: the eyelid is involved too.", "Orbital abscess: admission, IV antibiotics, ENT and ophthalmology opinion for drainage."] }
+ });
+ add("o-tumeurs-paupiere", {
+  "IMG3-112": { caption: "Sebaceous carcinoma: everted upper lid, yellowish tarsal nodule", look: "The upper lid is turned over: look at its inner surface, above the cornea.", reveal: ["An irregular yellowish nodule on the conjunctival surface of the tarsus, top centre: the typical look of sebaceous carcinoma.", "The surrounding conjunctiva is red and thickened: this is the one-sided “conjunctivitis” that does not heal.", "A recurring false chalazion: full-thickness biopsy and conjunctival biopsies."] }
+ });
+ add("o-orbitopathie-thyroidienne", {
+  "IMG3-138": { caption: "Active orbitopathy: swollen lids, red and oedematous conjunctiva", look: "Look at the upper lid, then at the conjunctiva below the cornea.", reveal: ["Swollen, red upper lid (white arrow, top right): a sign of activity.", "Injected, oedematous conjunctiva, or chemosis (grey arrow, bottom right): another activity sign of the CAS.", "Active disease: ophthalmology this week; acuity, colours and RAPD at every visit."] }
  });
 })(G.OPH_EN.photos);
 
@@ -858,16 +1111,127 @@ Object.assign(G.OPH_EN.quiz, {
   explain: "A rim-enhancing collection lateral to the right globe: an orbital abscess. Admission, IV antibiotics, ENT and ophthalmology opinion for drainage.",
   deep: "**Reading:** a fluid collection surrounded by an enhancing wall, behind the septum and against the globe: an abscess. The soft tissue in front of the right globe is thickened too (eyelid involvement). **What to do:** IV antibiotics, ENT and ophthalmology without delay; monitor acuity, pupils and eye movements; drainage depending on size and vision.",
   why: ["Preseptal cellulitis stays in front of the septum, with no collection against the globe.", "Correct: a rim-enhancing collection against the globe = orbital abscess.", "A fracture is read on the bone; here the arrowheads point to a soft-tissue collection.", "Without trauma or dense blood, a haematoma does not explain an enhancing wall."]
+ },
+ "H-018": {
+  stem: "An 82-year-old woman: red, watering right eye for 2 months, gritty feeling. The lower lashes are no longer visible and the lid margin is turned towards the eye; pulling the skin down towards the cheek relieves the discomfort. What is the diagnosis?",
+  options: ["Involutional ectropion of the lower lid", "Chronic bacterial conjunctivitis", "Trichiasis on a well-placed lid", "Involutional entropion of the lower lid"],
+  explain: "Lid margin turned towards the eye, rubbing lashes, relief when the lid is put back in place: involutional entropion, from laxity and retractor disinsertion.",
+  deep: "**Mechanism:** with age, the canthal tendons stretch, the retractors disinsert and the preseptal orbicularis overrides the tarsus: the margin rolls towards the eye. **What to do:** fluorescein, tape and lubricant meanwhile; surgery (lateral tarsal strip and retractor reinsertion) as regular follow-up, this week if the cornea stains.",
+  why: ["Ectropion turns the margin out; here it is turned in.", "Conjunctivitis neither hides the lashes nor tips the lid margin.", "In trichiasis the lid is in place; only a few lashes are misdirected.", "Correct: margin turned in, rubbing lashes, relief when the lid is pulled down."]
+ },
+ "H-019": {
+  stem: "A 79-year-old man: everted left lower lid for a year, tears on the cheek, exposed red conjunctiva. When pinched, the lid pulls well away from the globe and returns slowly. Clear cornea with fluorescein. What do you do?",
+  options: ["Lubricant; tightening surgery as regular follow-up", "Probing of the tear ducts for the tearing", "Antibiotic drops for 10 days", "Ophthalmology immediately for a tarsorrhaphy"],
+  explain: "Involutional ectropion from horizontal laxity, without corneal involvement: lubricant and eyelid surgery (lateral tarsal strip) as regular follow-up.",
+  deep: "**Why it waters:** the punctum no longer dips into the tear lake; the ducts are often open. **The key manoeuvre:** the pinch quantifies laxity; fluorescein shows whether the cornea is suffering. **What to do:** tears and ointment; lateral tarsal strip in oculoplastics; this week only if the cornea stains.",
+  why: ["Correct: ectropion from laxity, intact cornea = lubricant and planned surgery.", "The tearing comes from the everted punctum, not a blocked duct.", "This is not an infection; an antibiotic changes nothing.", "Without keratopathy or ulcer nothing is pressing; tarsorrhaphy is not the treatment for ectropion."]
+ },
+ "H-020": {
+  stem: "A 68-year-old woman: trichiasis and entropion of both upper lids, recurring after two epilations. On eversion: scarred conjunctiva, bands between lid and globe, shortened fornices. What mechanism and what approach?",
+  options: ["Canthal tendon laxity: lateral tarsal strip", "Orbicularis spasm: botulinum toxin alone", "Contracted posterior lamella: look for pemphigoid", "Meibomian gland dysfunction: compresses and doxycycline"],
+  explain: "Bilateral entropion with bands and shortened fornices: cicatricial entropion, the contracted conjunctiva rolls the margin towards the eye. Look for a systemic disease (mucous membrane pemphigoid, Stevens-Johnson) before operating.",
+  deep: "**Mechanism:** the posterior lamella (tarsus and conjunctiva) contracts and rolls the margin towards the globe. **Causes:** mucous membrane pemphigoid, Stevens-Johnson, trachoma, burns, long-term drops. **What to do:** ophthalmology this week; conjunctival biopsy if pemphigoid is suspected; operating without controlling the inflammation worsens the scarring.",
+  why: ["Laxity causes involutional entropion of the lower lid, without bands.", "A spasm can unmask entropion but does not explain the bands.", "Correct: bands and shortened fornices = cicatricial entropion, look for a systemic cause.", "Meibomian gland dysfunction creates neither bands nor shortened fornices."]
+ },
+ "H-021": {
+  stem: "A 41-year-old man: since this morning, the whole left side of the face is paralysed, forehead included. The left eye does not close completely but rolls up; clear cornea, normal sensation. No other deficit. What do you do?",
+  options: ["Valacyclovir alone for 7 days", "Oral prednisone; tears by day, ointment and closure at night", "Urgent brain MRI before any treatment", "Tarsorrhaphy today to protect the cornea"],
+  explain: "Typical Bell palsy seen early: prednisone within 72 h and eye protection. No routine imaging; tarsorrhaphy is for persistent keratopathy.",
+  deep: "**Treatment:** oral corticosteroid within 72 h (for example prednisone 50 mg daily for 10 days); an antiviral only as an add-on for severe or complete palsy. **The eye:** tears by day, ointment and a closed lid at night; fluorescein at every visit. **When to refer:** cornea staining despite treatment, numb, or absent Bell phenomenon: ophthalmology within 24 h.",
+  why: ["An antiviral alone is not recommended for Bell palsy.", "Correct: prednisone within 72 h and corneal protection.", "Without atypical features, imaging is not routine and must not delay treatment.", "Clear cornea and Bell phenomenon present: lubrication is enough for now."]
+ },
+ "H-022": {
+  stem: "A 74-year-old woman with atrial fibrillation: for 1 hour, her mouth has drooped on the right and the right cheek is slack. She closes her eyes well and wrinkles both sides of the forehead normally. What is the most likely diagnosis?",
+  options: ["Right Bell palsy", "Right Ramsay Hunt syndrome", "Right paralytic ectropion", "Stroke with central facial palsy"],
+  explain: "Spared forehead, sudden onset, atrial fibrillation: central facial palsy, stroke until proven otherwise. Emergency department immediately.",
+  deep: "**The trap:** not every facial palsy is Bell palsy. **Why the forehead matters:** it receives input from both hemispheres; a central lesion spares it, a nerve lesion (Bell) paralyses it. **What to do:** stroke code, emergency department immediately.",
+  why: ["Trap: Bell palsy also paralyses the forehead and eye closure.", "Ramsay Hunt affects the nerve itself (forehead included), with vesicles in the ear.", "Paralytic ectropion is a consequence of a nerve lesion, not a cause.", "Correct: spared forehead and sudden onset = central lesion, rule out stroke."]
+ },
+ "H-023": {
+  stem: "A 58-year-old man, 2 weeks after removal of a right acoustic neuroma: complete right facial palsy, the eye does not roll up on closure, cornea numb to cotton, inferior staining despite tears. What do you do?",
+  options: ["Ophthalmology within 24 h to cover the cornea", "Artificial tears four times daily, review in 3 months", "Antibiotic drops and a tight occlusive patch", "Wait for the nerve to recover before any procedure"],
+  explain: "CN V and VII involved, absent Bell phenomenon, keratopathy despite tears: risk of ulcer from exposure and a numb cornea. Ophthalmology within 24 h to cover the cornea (protective ptosis, tarsorrhaphy).",
+  deep: "**Why it is serious:** a numb cornea no longer triggers blinking or warning pain, and without the Bell phenomenon it stays uncovered. **What to do:** frequent ointment, closure at night; protective ptosis with botulinum toxin or tarsorrhaphy, then a gold weight if the palsy persists. **Remember:** the ulcer can perforate painlessly.",
+  why: ["Correct: numb cornea, absent Bell phenomenon and keratopathy = cover the cornea quickly.", "Too little, too late: the keratopathy is already progressing despite tears.", "A poorly placed patch rubs; antibiotics do not protect against exposure.", "If the nerve recovers, it will take months; the cornea cannot wait."]
+ },
+ "H-024": {
+  stem: "A 50-year-old woman: red, painful swelling at the left inner corner, swollen lid; normal vision and eye movements. Contrast CT (coronal and axial slices). Which structure is distended at the left inner corner (on the right of the images)?",
+  options: ["The medial rectus, enlarged by myositis", "A subperiosteal abscess of the medial wall", "The lacrimal sac, distended by infection", "The globe, deformed by a rupture"],
+  explain: "A round collection at the inner corner, in front of the septum, with lid infiltration: distended lacrimal sac, acute dacryocystitis with preseptal cellulitis. Antibiotic, ophthalmology within 24 h; IV if orbital signs.",
+  deep: "**Reading:** the lacrimal sac sits in its fossa at the inner corner, in front of the septum: its distension stays preseptal. **What to do:** oral antibiotic active on staphylococci and streptococci, warm compresses; no probing in the acute phase; dacryocystorhinostomy once it has settled. **Watch for:** pain on eye movement, proptosis, vision (orbital cellulitis).",
+  why: ["The medial rectus runs along the wall, behind the septum; it is not at the superficial inner corner.", "A subperiosteal abscess forms a lens along the medial wall, behind the septum.", "Correct: distended lacrimal sac at the inner corner = dacryocystitis with preseptal cellulitis.", "No trauma; the globe keeps its shape."]
+ },
+ "H-025": {
+  stem: "A 77-year-old woman: a “chalazion” of the left upper lid curetted twice in a year, and redness of that eye that does not heal. The lid is everted in the photo. What do you do?",
+  options: ["A third curettage and warm compresses", "Antibiotic-steroid drop for 2 weeks", "Triamcinolone injection into the lesion", "Full-thickness and conjunctival biopsy"],
+  explain: "A yellowish nodule on the conjunctival surface, recurrence in the same place, a red eye that does not heal in an older person: sebaceous carcinoma until proven otherwise. Full-thickness biopsy and conjunctival biopsies.",
+  deep: "**Reading:** on the everted upper lid, a yellowish tarsal nodule; the yellow comes from the lipid of the sebaceous tumour. **Why biopsy:** sebaceous carcinoma mimics chalazion and chronic conjunctivitis and spreads within the conjunctiva. **What to do:** ophthalmology; full-thickness biopsy and conjunctival mapping biopsies; look for Muir-Torre syndrome.",
+  why: ["A third curettage without pathology delays the diagnosis.", "Drops mask the inflammation and delay the diagnosis.", "A corticosteroid can shrink a tumour for a while.", "Correct: recurrence in the same place and a yellowish nodule = biopsy to rule out sebaceous carcinoma."]
+ },
+ "H-026": {
+  stem: "A 66-year-old man: a flat, firm, whitish, ill-defined plaque at the right medial canthus for 2 years, scar-like, without ulceration; a few lashes are missing. Biopsy shows morpheaform basal cell carcinoma. What treatment?",
+  options: ["Mohs surgery, then oculoplastic reconstruction", "Excision 2 mm beyond the visible lesion, without margin control", "Imiquimod cream for 6 weeks", "Photographic monitoring every 6 months"],
+  explain: "Morpheaform basal cell carcinoma of the medial canthus: it extends beyond what is visible and recurs often. Excision with control of every margin (Mohs), then reconstruction.",
+  deep: "**Why Mohs:** every margin is examined during the procedure; it has the lowest recurrence rate, especially at the medial canthus and for ill-defined forms. **The danger:** at the medial canthus, the tumour follows deep planes towards the orbit and the tear ducts. **In Quebec:** Mohs mostly in dermatology, reconstruction by the oculoplastic surgeon.",
+  why: ["Correct: ill-defined form at the medial canthus = controlled margins (Mohs).", "A fixed margin without control often leaves tumour behind in this infiltrative form.", "Imiquimod is less effective than excision and unsuitable for this form.", "A proven tumour is not monitored: it progresses towards the orbit."]
+ },
+ "H-027": {
+  stem: "A 55-year-old woman with Graves disease: left vision 6/15 and dull colours for 10 days. Axial contrast CT. What do the arrows show in the left orbit (on the right of the image)?",
+  options: ["An apical tumour invading the optic nerve", "Enlarged recti, spared tendons, crowded apex", "A subperiosteal abscess of the medial wall", "A retrobulbar haematoma tenting the globe"],
+  explain: "Enlarged bellies of the left medial and lateral recti, thin spared tendons, a crowded apex compressing the nerve: thyroid eye disease with compressive neuropathy. Ophthalmology immediately, IV methylprednisolone.",
+  deep: "**Reading:** in thyroid eye disease the muscle belly enlarges and the tendon stays thin; in myositis the tendon is involved too. **Why the emergency:** at the apex, the enlarged muscles crush the optic nerve (red arrow). **What to do:** IV methylprednisolone 0.5 to 1 g daily for 3 days; orbital decompression if vision does not recover within 1 to 2 weeks.",
+  why: ["No separate mass: the muscles themselves are enlarged.", "Correct: enlarged muscles, spared tendons, crowded apex = thyroid eye disease with compression.", "No collection along the wall and no infectious context.", "No trauma and no blood; the globe keeps its shape."]
+ },
+ "H-028": {
+  stem: "A 66-year-old smoker with active Graves orbitopathy: the right eye barely protrudes (2 mm more than the left), but its vision has dropped from 6/6 to 6/12 in 3 weeks, with a right RAPD. What do you conclude?",
+  options: ["Little proptosis: neuropathy unlikely, review in 3 months", "Probable cataract: regular ophthalmology follow-up", "Exposure dryness: tears and night gel are enough", "Compressive neuropathy: ophthalmology immediately"],
+  explain: "Falling acuity and an RAPD in active orbitopathy: compressive optic neuropathy, even with little proptosis. A tight orbit decompresses poorly forwards and the apex is crushed.",
+  deep: "**The trap:** believing that neuropathy follows proptosis. **The facts:** proptosis is not correlated with neuropathy; tight lids and a crowded apex raise the pressure on the nerve. **What to do:** ophthalmology immediately; colours, visual field; high-dose IV methylprednisolone, decompression if it fails.",
+  why: ["Trap: neuropathy often occurs with little proptosis.", "A cataract does not cause an RAPD.", "Dryness does not cause an RAPD and does not explain this drop.", "Correct: falling acuity and an RAPD = compressive neuropathy, an emergency."]
+ },
+ "H-029": {
+  stem: "A 47-year-old woman with poorly controlled diabetes, admitted in ketoacidosis: left orbital pain, swollen lid, ophthalmoplegia, vision 6/60. A black plaque covers the left nasal turbinate. Little fever. What is the priority?",
+  options: ["Mucormycosis: amphotericin B and urgent debridement", "Preseptal cellulitis: oral cephalexin, review in 48 h", "Thyroid eye disease: IV steroids and glucose control", "Herpes zoster ophthalmicus: oral valacyclovir and lubricants"],
+  explain: "Ketoacidosis, black nasal eschar, ophthalmoplegia and vision loss: rhino-orbital mucormycosis. Life-threatening emergency: liposomal amphotericin B, surgical debridement, biopsy, ENT and ophthalmology.",
+  deep: "**The setting:** diabetic ketoacidosis, immunosuppression, deferoxamine. **The sign:** black eschar on the nasal or palatal mucosa; apex involvement (ophthalmoplegia, vision loss). **What to do:** emergency department immediately; liposomal amphotericin B, debridement of all necrotic tissue, sometimes exenteration; correct the ketoacidosis.",
+  why: ["Correct: ketoacidosis, black eschar and apex involvement = mucormycosis, immediate treatment.", "Preseptal cellulitis causes neither ophthalmoplegia nor an eschar.", "Thyroid eye disease causes no eschar; steroids would worsen the infection.", "Shingles causes vesicles on the forehead, not a nasal eschar."]
+ },
+ "H-030": {
+  stem: "Why does acute dacryocystitis usually cause preseptal rather than orbital cellulitis?",
+  options: ["The nasolacrimal duct drains the pus into the nose", "The sac’s veins drain towards the cheek", "The lacrimal sac lies in front of the septum", "The lamina papyracea protects the lacrimal sac"],
+  explain: "The lacrimal sac sits in its fossa in front of the orbital septum: the infection is preseptal at first. It can, however, cross the septum and become orbital.",
+  deep: "**Anatomy:** the sac lies in the lacrimal fossa, between the anterior and posterior lacrimal crests, in front of the septum. **Consequence:** dacryocystitis swells below the canthal tendon and infiltrates the lid. **Watch for:** pain on eye movement, proptosis or falling vision: the infection has reached the orbit, IV and CT.",
+  why: ["The duct is precisely what is blocked in dacryocystitis: it drains nothing.", "Venous drainage does not explain where the cellulitis sits.", "Correct: sac in front of the septum = cellulitis that is preseptal at first.", "The lamina papyracea separates the orbit from the ethmoid, not the sac from the orbit."]
+ },
+ "H-031": {
+  stem: "A 70-year-old woman: left lid low for 2 years, equal and reactive pupils, normal eye movements. The authors drew marks from the corneal light reflex to the upper lid margin. Which measurement do they quantify, and what does it show?",
+  options: ["Levator function, normal here", "Lid crease height, too low here", "Palpebral fissure, widened here", "MRD1, clearly reduced here"],
+  explain: "MRD1 runs from the corneal light reflex to the upper lid margin; it is normally about 4 to 5 mm. Here the lid comes down over the upper iris: reduced MRD1, ptosis.",
+  deep: "**The two numbers of ptosis:** MRD1 (lid position) and levator function (lid excursion from downgaze to upgaze, brow held). **Here:** equal pupils and normal eye movements, so neither CN III nor Horner; aponeurotic ptosis is likely if levator function is good.",
+  why: ["Levator function is an excursion, from downgaze to upgaze.", "The crease is measured from the lid margin to the skin fold.", "The fissure runs from one lid margin to the other; here it is narrowed.", "Correct: from the corneal reflex to the upper lid margin = MRD1, reduced here."]
+ },
+ "H-032": {
+  stem: "A 39-year-old man: right neck pain since a cervical manipulation 2 days ago. The right lid is slightly low (1 to 2 mm) and the right pupil smaller, especially in the dark. Normal eye movements. What do you do?",
+  options: ["CT or MR angiography of the head and neck immediately", "Ice test and acetylcholine receptor antibodies", "Elective Müller muscle surgery", "Anti-inflammatory and review in 2 weeks"],
+  explain: "Mild ptosis, miosis more marked in the dark and neck pain after a manipulation: painful Horner, carotid dissection until proven otherwise. Vascular imaging immediately.",
+  deep: "**Mechanism:** the sympathetic pathway runs along the carotid; a dissection interrupts it: Müller muscle loses its tone (1 to 2 mm of ptosis) and the pupil dilates poorly (anisocoria larger in the dark). **The risk:** stroke. **What to do:** emergency department immediately, CT or MR angiography of the head and neck (Neuro-ophthalmology module).",
+  why: ["Correct: painful Horner = rule out carotid dissection immediately.", "Myasthenia does not affect the pupil.", "Operating on the lid would miss a dissection.", "Waiting exposes the patient to a stroke."]
+ },
+ "H-033": {
+  stem: "A 29-year-old woman: a large right upper-lid chalazion for 2 months; vision in that eye is blurred for near and distance. Why is vision reduced?",
+  options: ["The inflammation reaches the optic nerve", "The lump presses on the cornea: astigmatism", "The oily secretion clouds the tear film permanently", "The chalazion blocks tear drainage"],
+  explain: "A large upper-lid chalazion presses on the cornea and distorts it: astigmatism. Vision returns when the lump goes (heat, incision or triamcinolone).",
+  deep: "**Mechanism:** a mass effect on the cornea, which becomes steeper along one axis. **In children:** this astigmatism can cause amblyopia; treat earlier. **What to do:** warm compresses; incision and curettage or triamcinolone if it persists.",
+  why: ["A chalazion stays within the tarsus; it does not reach the optic nerve.", "Correct: mass effect on the cornea = astigmatism.", "The tear film may be unstable, but that does not explain a lasting drop in vision.", "Tears drain through the puncta at the inner corner."]
  }
 });
 
 G.OPH_EN.bonus = Object.assign(G.OPH_EN.bonus || {}, {
  H: [
   { title: "Xanthelasma", en: "Xanthelasma", clue: "Soft, flat yellow plaques at the inner corners of the eyelids, on both sides.", action: "Check lipids; excision or laser for cosmetic reasons only." },
-  { title: "Entropion", en: "Entropion", clue: "Lower lid margin turned in towards the eye in an older person: lashes rub the cornea, red and watery eye.", action: "Lubricant and tape in the meantime; eyelid surgery to protect the cornea." },
-  { title: "Ectropion", en: "Ectropion", clue: "Lax, everted lower lid: tearing, exposed red conjunctiva, sometimes after facial palsy.", action: "Lubricant; tightening surgery if bothersome or with exposure keratopathy." },
-  { title: "Trichiasis", en: "Trichiasis", clue: "Misdirected lashes rubbing the cornea on an otherwise normal lid; punctate keratitis underneath.", action: "Epilation in the office (regrowth within weeks); electrolysis or surgery if chronic." },
-  { title: "Lagophthalmos in facial palsy", en: "Lagophthalmos in facial palsy", clue: "Bell palsy: the lid no longer closes, Bell phenomenon visible, the lower cornea dries out.", action: "Artificial tears by day, gel and taping at night; ophthalmology for keratitis or a numb cornea." },
+  { title: "Dermatochalasis", en: "Dermatochalasis", clue: "Excess upper-lid skin hanging over the lashes; lid margin in place, normal MRD1.", action: "Blepharoplasty if the skin cuts off the upper field; otherwise, cosmetic surgery." },
+  { title: "Floppy eyelid syndrome", en: "Floppy eyelid syndrome", clue: "Obese man, upper lids that evert on their own, chronic papillary conjunctivitis, worse on the side he sleeps on.", action: "Look for sleep apnoea (sleep study); night shield, lubricant, lid tightening if that fails." },
+  { title: "Rhino-orbital mucormycosis", en: "Rhino-orbital mucormycosis", clue: "Diabetic in ketoacidosis or immunosuppressed: black eschar in the nose or on the palate, ophthalmoplegia, vision loss.", action: "Emergency department immediately: liposomal amphotericin B, surgical debridement, biopsy." },
   { title: "Benign essential blepharospasm", en: "Benign essential blepharospasm", clue: "Involuntary, forceful closure of both eyelids, worse with light and stress, after age 50.", action: "Botulinum toxin injections every 3 to 4 months; treat any dryness or irritation that drives it." }
  ]
 });
