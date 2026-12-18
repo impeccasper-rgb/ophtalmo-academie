@@ -273,6 +273,12 @@ input[type="range"] { width: 100%; accent-color: var(--cobalt); }
 .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); cursor: pointer; user-select: none; }
 .toggle input { width: 18px; height: 18px; accent-color: var(--cobalt); }
 select, input[type="date"], input[type="number"], input[type="text"] { font: inherit; font-size: var(--fs-sm); padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+/* « Mes stages »: module + start date + remove, one line; wraps on a phone */
+.rot-list { gap: 8px; }
+.rot-row { gap: 8px; flex-wrap: nowrap; align-items: center; }
+.rot-row .rot-m { flex: 1 1 auto; min-width: 0; max-width: 16rem; }
+.rot-row input[type="date"] { flex: 0 1 11rem; min-width: 0; }
+.rot-row .rot-del { flex: none; min-width: 36px; padding-inline: 0; font-size: 1.1rem; line-height: 1; }
 
 .pbar { height: 8px; border-radius: 99px; background: var(--sunk); overflow: hidden; }
 .pbar i { display: block; height: 100%; background: var(--cobalt); border-radius: 99px; }

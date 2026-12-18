@@ -325,7 +325,7 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
   },
   {
     id: "H-017", module: "H", topic: "o-cellulite", type: "image", level: 2, trap: false,
-    stem: "TDM des orbites avec contraste chez un patient fébrile dont la paupière droite est rouge et gonflée. Que montrent les pointes de flèche, en dehors du globe droit ?",
+    stem: "TDM des orbites avec contraste chez un patient fébrile dont la paupière droite est rouge et gonflée. Que montre l’orbite droite, en dehors du globe ?",
     figure: { type: "photo", id: "IMG3-057" },
     options: [
       "Une cellulite préseptale seule",
@@ -525,7 +525,7 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
   },
   {
     id: "H-027", module: "H", topic: "o-orbitopathie-thyroidienne", type: "image", level: 2, trap: false,
-    stem: "Femme de 55 ans, maladie de Graves : vision gauche à 6/15 et couleurs ternes depuis 10 jours. TDM axiale avec contraste. Que montrent les flèches dans l’orbite gauche (à droite de l’image) ?",
+    stem: "Femme de 55 ans, maladie de Graves : vision gauche à 6/15 et couleurs ternes depuis 10 jours. TDM axiale avec contraste. Que montre l’orbite gauche (à droite de l’image) ?",
     figure: { type: "photo", id: "IMG3-106" },
     options: [
       "Une tumeur de l’apex qui envahit le nerf optique",

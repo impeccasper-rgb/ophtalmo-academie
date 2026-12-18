@@ -93,7 +93,7 @@
     // order (brief): an openly licensed photo of the fiche, else its drawn sign, else (last resort) its EyeRounds photo
     var ph = (W.OPH.photos && W.OPH.photos[c.id]) || [], free = null, any = null;
     for (var i = 0; i < ph.length && !free; i++) { var e0 = W.D && D.cat ? D.cat(ph[i].id) : null; if (!e0) continue; if (!any) any = e0; if (e0.license && !/NC/i.test(e0.license)) free = e0; }
-    var img = function (e) { return '<figure class="st-media" style="margin:0"><img src="' + Photo.src(e.id) + '" width="' + (e.tw || 440) + '" height="' + (e.th || 300) + '" alt="' + esc(S('Signe clé du patient', 'The patient’s key sign')) + '" decoding="async">' + Photo.credit(e, true) + '</figure>'; };
+    var img = function (e) { return '<figure class="st-media" style="margin:0"><img src="' + Photo.pre(e.id) + '" width="' + (e.tw || 440) + '" height="' + (e.th || 300) + '" alt="' + esc(S('Signe clé du patient', 'The patient’s key sign')) + '" decoding="async">' + Photo.credit(e, true) + '</figure>'; };
     if (free && W.Photo) return img(free);
     var f = c.f, fig = (f.compare && f.compare.patho && f.compare.patho.figure) || (f.anatomy && f.anatomy.figure);
     if (fig && W.Figures && Figures.render) return '<figure class="st-media st-fig" style="margin:0">' + Figures.render(fig) + '</figure>';

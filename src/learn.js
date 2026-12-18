@@ -159,7 +159,7 @@ var SRS = {
     var keyTitle = function (k) { return /^a5-/.test(k) ? HY.title(k) : D.fiche(k) ? D.fiche(k).title : null; };
     Object.keys(OPH.photos || {}).forEach(function (k) {
       var tt = Mods.keyOk(k) && keyTitle(k); if (!tt) return;
-      (OPH.photos[k] || []).forEach(function (p) { if (D.cat(p.id)) out.push({ id: 'i:' + k + ':' + p.id, deck: 'images', mod: /^a5-/.test(k) ? 'A' : D.fiche(k).module, ref: k, img: p.id, front: t('srs.whatimg'), hint: p.look, back: '**' + tt + '** : ' + p.caption, list: p.reveal }); });
+      (OPH.photos[k] || []).forEach(function (p) { if (D.cat(p.id) && !Photo.marked(p.id)) out.push({ id: 'i:' + k + ':' + p.id, deck: 'images', mod: /^a5-/.test(k) ? 'A' : D.fiche(k).module, ref: k, img: p.id, front: t('srs.whatimg'), hint: p.look, back: '**' + tt + '** : ' + p.caption, list: p.reveal }); });
     });
     var gl = OPH.glossary || {};
     Object.keys(gl).forEach(function (term) { out.push({ id: 'v:' + term, deck: 'vocab', mod: '', ref: null, front: term, back: gl[term] }); });
@@ -188,7 +188,7 @@ var SRS = {
   },
   face: function (c, back) {
     var scope = Gloss.scope();
-    var img = c.img && D.cat(c.img) ? '<button type="button" class="fc-img" data-act="lightbox" data-id="' + c.img + '" data-cap="' + (back ? U.esc(D.cat(c.img).title) : t('img.hiddencap')) + '"' + (back ? '' : ' data-quiz="1"') + '><img src="' + Photo.src(c.img) + '" alt="' + t('img.clin') + '"></button>' : '';
+    var img = c.img && D.cat(c.img) ? '<button type="button" class="fc-img" data-act="lightbox" data-id="' + c.img + '" data-cap="' + (back ? U.esc(D.cat(c.img).title) : t('img.hiddencap')) + '"' + (back ? '' : ' data-quiz="1"') + '><img src="' + (back ? Photo.src(c.img) : Photo.pre(c.img)) + '" alt="' + t('img.clin') + '"></button>' : '';
     if (!back) return img + '<div class="fc-q">' + U.md(c.front) + '</div>' + (c.hint ? '<details class="fc-hint"><summary>' + t('srs.hint') + '</summary><span class="small">' + U.md(c.hint) + '</span></details>' : '');
     return img + '<div class="fc-q small muted">' + U.md(c.front) + '</div>' + (c.back ? '<div class="fc-a">' + T(c.back, scope) + '</div>' : '') + (c.list ? '<ul class="blist fc-list">' + c.list.map(function (x) { return '<li>' + T(x, scope) + '</li>'; }).join('') + '</ul>' : '') +
       (c.img && D.cat(c.img) ? Photo.credit(D.cat(c.img)) : '') + (c.ref ? '<div class="small"><a href="#' + HY.href(c.ref) + '">' + U.esc(t('srs.open', { t: HY.title(c.ref) })) + '</a></div>' : '');
@@ -222,7 +222,7 @@ var ImgGame = {
     var out = [], byPhoto = {};
     Object.keys(OPH.photos || {}).forEach(function (k) {
       var m = /^a5-/.test(k) ? 'A' : (D.fiche(k) ? D.fiche(k).module : null); if (!m || !Mods.keyOk(k)) return;
-      (OPH.photos[k] || []).forEach(function (p) { (byPhoto[p.id] = byPhoto[p.id] || []).push(k); if (!mod || m === mod) out.push({ key: k, p: p, mod: m }); });
+      (OPH.photos[k] || []).forEach(function (p) { (byPhoto[p.id] = byPhoto[p.id] || []).push(k); if ((!mod || m === mod) && !Photo.marked(p.id)) out.push({ key: k, p: p, mod: m }); });
     });
     out.forEach(function (x) { x.keys = byPhoto[x.p.id]; });
     return out;
@@ -230,12 +230,12 @@ var ImgGame = {
   render: function (it, body, record, next) {
     var keys = Object.keys(OPH.photos).filter(function (k) { return (/^a5-/.test(k) ? 'A' : (D.fiche(k) ? D.fiche(k).module : null)) === it.mod && it.keys.indexOf(k) < 0; });
     var opts = U.shuffle([it.key].concat(U.shuffle(keys).slice(0, 3)));
-    body.innerHTML = '<div class="game-img"><button type="button" class="ph-img" data-act="lightbox" data-id="' + it.p.id + '" data-cap="' + t('img.hiddencap') + '" data-quiz="1"><img src="' + Photo.src(it.p.id) + '" alt="' + t('img.toid') + '"></button></div><p class="small muted">' + t('game.img.q') + '</p>' +
+    body.innerHTML = '<div class="game-img"><button type="button" class="ph-img" data-act="lightbox" data-id="' + it.p.id + '" data-cap="' + t('img.hiddencap') + '" data-quiz="1"><img src="' + Photo.pre(it.p.id) + '"' + Photo.preAttr(it.p.id) + ' alt="' + t('img.toid') + '"></button></div><p class="small muted">' + t('game.img.q') + '</p>' +
       '<div class="opts">' + opts.map(function (k, j) { return '<button type="button" class="opt" data-k="' + k + '"><span class="key">' + (j + 1) + '</span><span>' + U.esc(HY.title(/^a5-/.test(k) ? k : k)) + '</span></button>'; }).join('') + '</div><div data-fb></div>';
     body.onclick = function (ev) {
       var b = ev.target.closest('[data-k]'); if (b && !body._done) {
         body._done = true; var k = b.getAttribute('data-k'), ok = it.keys.indexOf(k) >= 0;
-        U.$$('[data-k]', body).forEach(function (x) { x.disabled = true; if (it.keys.indexOf(x.getAttribute('data-k')) >= 0) x.classList.add('correct'); else if (x === b) x.classList.add('wrong'); });
+        Photo.unveil(body); U.$$('[data-k]', body).forEach(function (x) { x.disabled = true; if (it.keys.indexOf(x.getAttribute('data-k')) >= 0) x.classList.add('correct'); else if (x === b) x.classList.add('wrong'); });
         record(ok, it.key);
         Store.p.games = Store.p.games || {}; var g = Store.p.games.img || { best: 0, cur: 0 }; g.cur = ok ? g.cur + 1 : 0; g.best = Math.max(g.best, g.cur); g.t = Date.now(); Store.p.games.img = g; Store.touch();
         U.$('[data-fb]', body).innerHTML = '<div class="feedback ' + (ok ? 'ok' : 'bad') + '"><div class="verdict">' + (ok ? t('quiz.v.ok') : U.esc(t('game.img.was', { t: HY.title(it.key) }))) + (g.cur > 1 ? t('game.streak', { n: g.cur }) : '') + '</div>' + Photo.card(it.p) + '<div class="small"><a href="#' + HY.href(it.key) + '">' + t('game.openfiche') + '</a> · ' + t('game.best', { n: g.best }) + '</div>' + nextBtn() + '</div>';
@@ -385,10 +385,11 @@ function mountTrainers(host) {
 Photo.carousel = function (list, opts) {
   opts = opts || {};
   if (!list || !list.length) return '';
+  list = list.filter(function (p) { return !Photo.marked(p.id); }).concat(list.filter(function (p) { return Photo.marked(p.id); })); // worked examples last: the first slide stays a question
   var id = 'car' + Math.floor(Math.random() * 1e7);
   return '<div class="carousel" data-car="' + id + '" data-i="0">' + list.map(function (p, i) { return '<div class="car-slide"' + (i ? ' hidden' : '') + ' data-slide="' + i + '">' + Photo.card(p, opts) + '</div>'; }).join('') +
     (list.length > 1 ? '<div class="car-nav"><button type="button" class="btn sm" data-car-step="-1" aria-label="' + t('car.prev') + '">‹</button><span class="mono small" data-car-count>1 / ' + list.length + '</span><button type="button" class="btn sm" data-car-step="1" aria-label="' + t('car.next') + '">›</button></div><div class="car-thumbs">' +
-      list.map(function (p, i) { return '<button type="button" class="car-th' + (i ? '' : ' on') + '" data-car-go="' + i + '" aria-label="' + t('car.n', { n: i + 1 }) + '"><img loading="lazy" src="' + Photo.src(p.id) + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>';
+      list.map(function (p, i) { return '<button type="button" class="car-th' + (i ? '' : ' on') + '" data-car-go="' + i + '" aria-label="' + t('car.n', { n: i + 1 }) + '"><img loading="lazy" src="' + (opts.voir || opts.quiz || (p.reveal && p.reveal.length) ? Photo.pre(p.id) : Photo.src(p.id)) + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>';
 };
 document.addEventListener('click', function (ev) {
   var b = ev.target.closest && ev.target.closest('[data-car-step],[data-car-go]'); if (!b) return;
@@ -424,7 +425,7 @@ Views.progression = {
       '<div class="row"><span class="small" style="min-width:9rem">' + t('prog.size') + '</span><div class="seg sm">' + opt('size', 's', 'A−', s.size) + opt('size', 'm', 'A', s.size) + opt('size', 'l', 'A+', s.size) + opt('size', 'xl', 'A++', s.size) + '</div></div>' +
       '<div class="row"><span class="small" style="min-width:9rem">' + t('prog.theme') + '</span><div class="seg sm">' + opt('theme', 'auto', t('prog.auto'), s.theme) + opt('theme', 'light', t('prog.light'), s.theme) + opt('theme', 'dark', t('prog.dark'), s.theme) + '</div></div>' +
       '<div class="row"><span class="small" style="min-width:9rem">' + t('prog.motion') + '</span><div class="seg sm">' + opt('motion', 'on', t('prog.on'), s.motion ? 'on' : 'off') + opt('motion', 'off', t('prog.off'), s.motion ? 'on' : 'off') + '</div></div>' + (window.Privacy ? Privacy.settingsRow() : '') + '</div>' +
-      '<div class="card stack"><div class="eyebrow">' + t('prog.dates') + '</div><p class="small muted">' + t('prog.dates.d') + '</p><div class="row"><label class="small" for="d-c">' + t('prog.dateC') + '</label><input type="date" id="d-c" value="' + Dates.get('cornee') + '"><label class="small" for="d-g">' + t('prog.dateG') + '</label><input type="date" id="d-g" value="' + Dates.get('glaucome') + '"><button class="btn" data-act="save-dates">' + t('prog.savedates') + '</button></div>' +
+      '<div class="card stack"><div class="eyebrow">' + t('prog.dates') + '</div><p class="small muted">' + t('prog.dates.d') + '</p>' + Plan.rotsHtml() +
       '<div class="row"><button class="btn" data-act="reset-ask">' + t('prog.reset') + '</button><span data-reset></span></div></div>' +
       (reps.length ? '<div class="card stack"><div class="eyebrow">' + t('prog.reports', { n: reps.length }) + '</div><ul class="blist small">' + reps.slice(0, 10).map(function (r) { return '<li><b>' + U.esc(HY.title(r.where) || r.where) + '</b> : ' + U.esc(r.text) + '</li>'; }).join('') + '</ul><span class="xs muted">' + t('prog.reports.d') + '</span><div class="row"><button type="button" class="btn sm" data-act="reports-copy">' + t('rep.copy') + '</button></div></div>' : '') +
       '</div>';
@@ -496,7 +497,7 @@ var Daily = {
     // openly licensed images only (CC0, public domain, CC BY, CC BY-SA: catalogue lc = 'open') or own schematics; never a module loaded on
     // demand (the image of the day must not change once it arrives); everything as before if nothing qualifies
     var out = [], all = [], open = function (id) { var e = id && D.cat(id); return !!(e && e.lc === 'open'); };
-    ((window.OPH && OPH.invPractice) || []).forEach(function (p) { if (!p || !p.options || p.options.length < 2) return; var x = { kind: 'inv', id: p.id, item: p }, m = OPH.invMedia && OPH.invMedia[p.media]; all.push(x); if (!(m && m.kind === 'photo') || open(m.photo)) out.push(x); });
+    ((window.OPH && OPH.invPractice) || []).forEach(function (p) { if (!p || !p.options || p.options.length < 2) return; var x = { kind: 'inv', id: p.id, item: p }, m = OPH.invMedia && OPH.invMedia[p.media]; if (m && m.photo && Photo.marked(m.photo)) return; all.push(x); if (!(m && m.kind === 'photo') || open(m.photo)) out.push(x); });
     SRS.all().forEach(function (c) { if (c.deck !== 'images' || !c.img || (window.Lazy && Lazy.isLazy(c.mod))) return; var x = { kind: 'card', id: c.id, card: c }; all.push(x); if (open(c.img)) out.push(x); });
     return (out.length ? out : all).sort(function (a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
   },
@@ -509,7 +510,7 @@ var Daily = {
   card: function () {
     var d = Daily.today(); if (!d) return '';
     var ph = Daily.photoOf(d), done = Streak.doneToday();
-    return '<a class="next-step daily-card' + (done ? ' done' : '') + '" href="#image-du-jour">' + (ph ? '<span class="daily-th"><img loading="lazy" src="' + Photo.src(ph) + '" alt=""></span>' : '') +
+    return '<a class="next-step daily-card' + (done ? ' done' : '') + '" href="#image-du-jour">' + (ph ? '<span class="daily-th"><img loading="lazy" src="' + Photo.pre(ph) + '" alt=""></span>' : '') +
       '<span class="eyebrow">' + t('daily.title') + '</span><b>' + (done ? t('daily.done') : t('daily.cta')) + '</b><span class="small daily-streak">' + Streak.html() + '</span></a>';
   },
   finish: function (host) {

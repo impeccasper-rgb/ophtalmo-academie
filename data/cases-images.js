@@ -334,24 +334,6 @@ G.OPH.imageCases = [
     reveal: { fr: "Fins vaisseaux en dentelle sur l’iris, près du bord pupillaire : néovascularisation irienne.", en: "Fine lacy vessels on the iris near the pupil margin: iris neovascularization." }
   },
   {
-    id: "ic-g07", topic: "glaucome", media: "mi-g07", level: 1,
-    q: { fr: "Jeune patient aux cornées anormalement grandes des deux côtés. Quelle cause éliminer en premier?", en: "Young patient with abnormally large corneas in both eyes. Which cause must be ruled out first?" },
-    options: [
-      { fr: "Glaucome congénital (buphtalmie)", en: "Congenital glaucoma (buphthalmos)" },
-      { fr: "Obstruction congénitale du canal lacrymonasal", en: "Congenital nasolacrimal duct obstruction" },
-      { fr: "Myopie forte isolée", en: "Isolated high myopia" },
-      { fr: "Exophtalmie thyroïdienne", en: "Thyroid exophthalmos" }
-    ],
-    answer: 0,
-    why: [
-      { fr: "Juste : avant 3 ans, la PIO élevée distend la cornée et le globe. Cornée > 12 mm la 1re année = suspect. Larmoiement, photophobie, blépharospasme; examen sous anesthésie, chirurgie de l’angle.", en: "Correct: before age 3, high IOP stretches the cornea and globe. Cornea > 12 mm in the first year = suspicious. Tearing, photophobia, blepharospasm; exam under anesthesia, angle surgery." },
-      { fr: "L’obstruction lacrymale fait larmoyer, mais sans grande cornée ni photophobie.", en: "Duct obstruction causes tearing, but without large corneas or photophobia." },
-      { fr: "La myopie allonge l’œil sans agrandir la cornée.", en: "Myopia lengthens the eye without enlarging the cornea." },
-      { fr: "L’exophtalmie pousse le globe en avant; la cornée garde sa taille.", en: "Exophthalmos pushes the globe forward; the cornea keeps its size." }
-    ],
-    reveal: { fr: "Cornées grandes aux deux yeux : buphtalmie, glaucome congénital jusqu’à preuve du contraire.", en: "Large corneas in both eyes: buphthalmos — congenital glaucoma until proven otherwise." }
-  },
-  {
     id: "ic-g08", topic: "glaucome", media: "mi-g08", level: 3,
     q: { fr: "Glaucome congénital connu. Regarde la cornée en profondeur. Comment s’appellent ces lignes ?", en: "Known congenital glaucoma. Look deep in the cornea. What are these lines called?" },
     options: [
@@ -680,8 +662,6 @@ G.OPH.imageCasesMedia = {
     hotspots: [{ x: 42, y: 45, r: 10, decisive: true, label: { fr: "Ligne pigmentée en périphérie du cristallin", en: "Pigmented line at the lens periphery" } }] },
   "mi-g06": { kind: "photo", photo: "OPH-319", alt: { fr: "Néovascularisation irienne (œil droit) après une OACR : vaisseaux fins en dentelle près du bord pupillaire (cercle sur la photo).", en: "Iris neovascularization (right eye) after CRAO: fine lacy vessels near the pupil margin (circle on the photo)." },
     hotspots: [{ x: 55, y: 48, r: 15, decisive: true, label: { fr: "Vaisseaux en dentelle à la surface de l’iris", en: "Lacy vessels on the iris surface" } }] },
-  "mi-g07": { kind: "photo", photo: "OPH-167", alt: { fr: "Buphtalmie bilatérale : cornées agrandies.", en: "Bilateral buphthalmos: enlarged corneas." },
-    hotspots: [{ x: 36, y: 48, r: 6, decisive: true, label: { fr: "Cornée agrandie (OD)", en: "Enlarged cornea (OD)" } }, { x: 69, y: 48, r: 6, decisive: true, label: { fr: "Cornée agrandie (OG)", en: "Enlarged cornea (OS)" } }] },
   "mi-g08": { kind: "photo", photo: "OPH-170", alt: { fr: "Stries de Haab de l’œil droit.", en: "Haab striae, right eye." },
     hotspots: [{ x: 42, y: 50, r: 18, decisive: true, label: { fr: "Lignes curvilignes à double contour (Descemet)", en: "Double-contoured curvilinear lines (Descemet)" } }] },
   "mi-g09": { kind: "photo", photo: "OPH-148", alt: { fr: "Fente lumineuse : iris bombé, convexe, presque au contact de la cornée.", en: "Slit beam: iris bombé, convex, almost touching the cornea." },

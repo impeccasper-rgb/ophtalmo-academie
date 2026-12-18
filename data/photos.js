@@ -890,13 +890,6 @@ G.OPH.photos = {
   ],
 
   "bonus-C": [
-    { id: "OPH-167", caption: "Glaucome congénital : buphtalmie bilatérale chez un garçon de 11 ans",
-      look: "Compare la taille des yeux et des cornées avec le reste du visage.",
-      reveal: [
-        "Yeux et cornées grands par rapport au visage, des deux côtés : buphtalmie (buphthalmos), globe distendu par une PIO élevée dans la petite enfance.",
-        "Cornée et sclère de l’enfant élastiques : elles s’étirent sous la pression, ce qui n’arrive pas chez l’adulte.",
-        "Chez le nourrisson : larmoiement, photophobie, blépharospasme, cornée grande et trouble."
-      ] },
     { id: "OPH-170", caption: "Stries de Haab : ruptures horizontales de la Descemet (glaucome congénital)",
       look: "Cherche des lignes courbes ou horizontales dans la cornée.",
       reveal: [

@@ -1155,8 +1155,8 @@ G.OPH.openCases = [
   "media": "mo-23",
   "level": 3,
   "q": {
-   "fr": "Garçon de 12 ans frappé au visage par une batte. Échographie (A : technique du bain d’eau, B : méthode conventionnelle) et scanner (C). Que montrent les flèches?",
-   "en": "12-year-old boy hit in the face by a bat. Ultrasound (A: water-bath technique, B: conventional) and CT (C). What do the arrows show?"
+   "fr": "Garçon de 12 ans frappé au visage par une batte. Échographie (A : technique du bain d’eau, B : méthode conventionnelle) et scanner (C). Que montre l’échographie?",
+   "en": "12-year-old boy hit in the face by a bat. Ultrasound (A: water-bath technique, B: conventional) and CT (C). What does the ultrasound show?"
   },
   "options": [
    {
@@ -1207,8 +1207,8 @@ G.OPH.openCases = [
   "media": "mo-24",
   "level": 2,
   "q": {
-   "fr": "Blessure par feu d’artifice, œil gauche. Échographie (A : œil droit, B : œil gauche) et scanner (C). Les structures marquées d’un astérisque sont :",
-   "en": "Fireworks injury, left eye. Ultrasound (A: right eye, B: left eye) and CT (C). The structures marked with asterisks are:"
+   "fr": "Blessure par feu d’artifice, œil gauche. Échographie (A : œil droit, B : œil gauche) et scanner (C). Les structures anormales visibles en B sont :",
+   "en": "Fireworks injury, left eye. Ultrasound (A: right eye, B: left eye) and CT (C). The abnormal structures seen in B are:"
   },
   "options": [
    {
@@ -1259,8 +1259,8 @@ G.OPH.openCases = [
   "media": "mo-25",
   "level": 3,
   "q": {
-   "fr": "Agression, œil droit. Échographie (A : conventionnelle, B : bain d’eau) et scanner (C). Que montrent les flèches?",
-   "en": "Assault, right eye. Ultrasound (A: conventional, B: water bath) and CT (C). What do the arrows show?"
+   "fr": "Agression, œil droit. Échographie (A : conventionnelle, B : bain d’eau) et scanner (C). Que montre l’échographie?",
+   "en": "Assault, right eye. Ultrasound (A: conventional, B: water bath) and CT (C). What does the ultrasound show?"
   },
   "options": [
    {
@@ -1363,8 +1363,8 @@ G.OPH.openCases = [
   "media": "mo-27",
   "level": 3,
   "q": {
-   "fr": "Voile noir brutal après une quinte d’éternuements, sans anticoagulant. Échographie. Regarde où passe la bande hyperéchogène (flèche) par rapport au nerf optique. Que conclure ?",
-   "en": "Sudden dark curtain after a sneezing fit, no anticoagulant. Ultrasound. Look at where the hyperechoic band (arrow) runs relative to the optic nerve. What do you conclude?"
+   "fr": "Voile noir brutal après une quinte d’éternuements, sans anticoagulant. Échographie. Repère la bande hyperéchogène et regarde où elle passe par rapport au nerf optique. Que conclure ?",
+   "en": "Sudden dark curtain after a sneezing fit, no anticoagulant. Ultrasound. Find the hyperechoic band and look at where it runs relative to the optic nerve. What do you conclude?"
   },
   "options": [
    {
@@ -1571,8 +1571,8 @@ G.OPH.openCases = [
   "media": "mo-31",
   "level": 3,
   "q": {
-   "fr": "Femme de 30 ans, éclairs depuis 2 semaines dans l’œil gauche. Échographie B. Que montre la flèche, sous le liquide sous-rétinien ?",
-   "en": "A 30-year-old woman, flashes for 2 weeks in the left eye. B-scan. What does the arrow show, beneath the subretinal fluid?"
+   "fr": "Femme de 30 ans, éclairs depuis 2 semaines dans l’œil gauche. Échographie B. Que vois-tu sous le liquide sous-rétinien ?",
+   "en": "A 30-year-old woman, flashes for 2 weeks in the left eye. B-scan. What do you see beneath the subretinal fluid?"
   },
   "options": [
    {
@@ -1623,8 +1623,8 @@ G.OPH.openCases = [
   "media": "mo-32",
   "level": 2,
   "q": {
-   "fr": "Opéré de cataracte il y a des années; vision floue brutale « comme un rideau ». Échographie. La structure curviligne fléchée est :",
-   "en": "Cataract surgery years ago; sudden blurred vision “like a curtain”. Ultrasound. The arrowed curvilinear structure is:"
+   "fr": "Opéré de cataracte il y a des années; vision floue brutale « comme un rideau ». Échographie. La structure curviligne visible dans le vitré est :",
+   "en": "Cataract surgery years ago; sudden blurred vision “like a curtain”. Ultrasound. The curvilinear structure seen in the vitreous is:"
   },
   "options": [
    {
@@ -1675,8 +1675,8 @@ G.OPH.openCases = [
   "media": "mo-33",
   "level": 2,
   "q": {
-   "fr": "Œil droit rouge et douloureux depuis 7 jours, chémosis, exophtalmie, fièvre. Scanner des orbites. Que montrent les pointes de flèche?",
-   "en": "Red, painful right eye for 7 days, chemosis, proptosis, fever. Orbital CT. What do the arrowheads show?"
+   "fr": "Œil droit rouge et douloureux depuis 7 jours, chémosis, exophtalmie, fièvre. Scanner des orbites. Que montre l’orbite droite?",
+   "en": "Red, painful right eye for 7 days, chemosis, proptosis, fever. Orbital CT. What does the right orbit show?"
   },
   "options": [
    {
@@ -1779,8 +1779,8 @@ G.OPH.openCases = [
   "media": "mo-35",
   "level": 3,
   "q": {
-   "fr": "Femme de 52 ans, diabétique, cataractes opérées. Œil droit rouge et douloureux depuis 7 jours, vision perdue, chémosis, exophtalmie, fièvre; PIO 40 mmHg. Échographie (A–D). Que signent les débris marqués d’une étoile en B?",
-   "en": "52-year-old diabetic woman, prior cataract surgery. Red, painful right eye for 7 days, vision lost, chemosis, proptosis, fever; IOP 40 mmHg. Ultrasound (A–D). What do the starred debris in B indicate?"
+   "fr": "Femme de 52 ans, diabétique, cataractes opérées. Œil droit rouge et douloureux depuis 7 jours, vision perdue, chémosis, exophtalmie, fièvre; PIO 40 mmHg. Échographie (A–D). Que signent les débris visibles dans le vitré en B?",
+   "en": "52-year-old diabetic woman, prior cataract surgery. Red, painful right eye for 7 days, vision lost, chemosis, proptosis, fever; IOP 40 mmHg. Ultrasound (A–D). What do the vitreous debris in B indicate?"
   },
   "options": [
    {

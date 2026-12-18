@@ -1327,15 +1327,6 @@ G.OPH_EN.photos = G.OPH_EN.photos || {};
     }
   });
   add("bonus-C", {
-    "OPH-167": {
-      "caption": "Congenital glaucoma: bilateral buphthalmos in an 11-year-old boy",
-      "look": "Compare the size of the eyes and corneas with the rest of the face.",
-      "reveal": [
-        "Eyes and corneas large relative to the face, on both sides: buphthalmos, globe distended by high IOP in early childhood.",
-        "A child's cornea and sclera are elastic: they stretch under pressure, which does not happen in adults.",
-        "In an infant: tearing, photophobia, blepharospasm, large and hazy cornea."
-      ]
-    },
     "OPH-170": {
       "caption": "Haab striae: horizontal breaks in Descemet (congenital glaucoma)",
       "look": "Look for curved or horizontal lines in the cornea.",

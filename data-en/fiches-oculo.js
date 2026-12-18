@@ -1106,7 +1106,7 @@ Object.assign(G.OPH_EN.quiz, {
   why: ["Correct: free drainage and an irritated surface = reflex tearing.", "Irrigation is open: there is no obstruction.", "Dacryocystitis gives a swollen sac and pus on reflux.", "Facial palsy prevents closure; it would be obvious on examination."]
  },
  "H-017": {
-  stem: "Contrast CT of the orbits in a febrile patient whose right eyelid is red and swollen. What do the arrowheads show, lateral to the right globe?",
+  stem: "Contrast CT of the orbits in a febrile patient whose right eyelid is red and swollen. What does the right orbit show, lateral to the globe?",
   options: ["Preseptal cellulitis alone", "A rim-enhancing orbital abscess", "A lateral wall fracture", "A traumatic subperiosteal haematoma"],
   explain: "A rim-enhancing collection lateral to the right globe: an orbital abscess. Admission, IV antibiotics, ENT and ophthalmology opinion for drainage.",
   deep: "**Reading:** a fluid collection surrounded by an enhancing wall, behind the septum and against the globe: an abscess. The soft tissue in front of the right globe is thickened too (eyelid involvement). **What to do:** IV antibiotics, ENT and ophthalmology without delay; monitor acuity, pupils and eye movements; drainage depending on size and vision.",
@@ -1176,7 +1176,7 @@ Object.assign(G.OPH_EN.quiz, {
   why: ["Correct: ill-defined form at the medial canthus = controlled margins (Mohs).", "A fixed margin without control often leaves tumour behind in this infiltrative form.", "Imiquimod is less effective than excision and unsuitable for this form.", "A proven tumour is not monitored: it progresses towards the orbit."]
  },
  "H-027": {
-  stem: "A 55-year-old woman with Graves disease: left vision 6/15 and dull colours for 10 days. Axial contrast CT. What do the arrows show in the left orbit (on the right of the image)?",
+  stem: "A 55-year-old woman with Graves disease: left vision 6/15 and dull colours for 10 days. Axial contrast CT. What does the left orbit show (on the right of the image)?",
   options: ["An apical tumour invading the optic nerve", "Enlarged recti, spared tendons, crowded apex", "A subperiosteal abscess of the medial wall", "A retrobulbar haematoma tenting the globe"],
   explain: "Enlarged bellies of the left medial and lateral recti, thin spared tendons, a crowded apex compressing the nerve: thyroid eye disease with compressive neuropathy. Ophthalmology immediately, IV methylprednisolone.",
   deep: "**Reading:** in thyroid eye disease the muscle belly enlarges and the tendon stays thin; in myositis the tendon is involved too. **Why the emergency:** at the apex, the enlarged muscles crush the optic nerve (red arrow). **What to do:** IV methylprednisolone 0.5 to 1 g daily for 3 days; orbital decompression if vision does not recover within 1 to 2 weeks.",

@@ -338,7 +338,7 @@ try:
                 page.evaluate("h => { location.hash = h }", 'atlas'); page.wait_for_timeout(500)
                 step('atlas filter', lambda: (page.fill('#atlas-q', 'Fuchs'), page.wait_for_timeout(350)))
                 page.evaluate("h => { location.hash = h }", 'progression'); page.wait_for_timeout(300)
-                step('dates', lambda: (page.fill('#d-g', '2026-11-09'), page.click('[data-act="save-dates"]')))
+                step('dates', lambda: (page.click('[data-act="rot-add"]'), page.fill('[data-rot-row] >> nth=-1 >> input', '2026-11-09'), page.click('[data-act="save-dates"]')))
                 step('display size', lambda: page.click('[data-act="size"][data-v="l"]'))
                 step('display size back', lambda: page.click('[data-act="size"][data-v="m"]'))
                 step('unlock', lambda: page.click('a.chart-line >> nth=1'))

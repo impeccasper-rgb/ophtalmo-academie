@@ -97,8 +97,6 @@ G.OPH_EN.photos = G.OPH_EN.photos || {};
       reveal: ["Finely granular, shiny endothelium, like hammered metal, at the edge of the light reflex", "The abnormal endothelial cells of ICE syndrome", "Reminiscent of Fuchs guttae, but ICE affects one eye only", "Confirm with specular microscopy"] },
     "OPH-387": { caption: "Essential iris atrophy: horizontally oval corectopia", look: "Look at the shape of the pupil and the iris stroma.",
       reveal: ["Oval pupil stretched horizontally (corectopia)", "Iris atrophy", "The endothelial membrane covering the angle contracts and pulls on the iris", "To do: gonioscopy (high synechiae) and IOP"] },
-    "OPH-318": { caption: "Sturge-Weber syndrome: facial port-wine stain", look: "Look at the skin of the forehead and cheeks: color, texture, borders.",
-      reveal: ["Flat pinkish red discoloration of the forehead and cheeks", "More marked on one side of the forehead, with a sharp border near the midline", "Involvement of the V1 territory (forehead, upper lid): risk of glaucoma on the same side", "Measure IOP and examine the discs regularly"] },
     "OPH-390": { caption: "Sturge-Weber: diffuse choroidal hemangioma (OD) and fellow eye", look: "Compare the fundus color in the two photos.",
       reveal: ["Left photo (OD): uniform dark red fundus, choroidal pattern hidden", "Right photo (fellow eye): orange fundus, choroidal vessels visible", "The “tomato ketchup” fundus of diffuse choroidal hemangioma", "Risk of suprachoroidal effusion or hemorrhage during filtering surgery"] }
   });

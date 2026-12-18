@@ -18,7 +18,7 @@ if '--out' in _sys.argv: OUT = os.path.abspath(_sys.argv[_sys.argv.index('--out'
 SITE_URL = os.environ.get('SITE_URL', '').rstrip('/') + ('/' if os.environ.get('SITE_URL') else '')
 SITE_BASE = os.environ.get('SITE_BASE', '')
 
-RESTRICTED_IDS = ['OPH-%03d' % i for i in list(range(12, 16)) + list(range(114, 131)) + list(range(187, 192)) + list(range(200, 210)) + [211, 212, 213, 215, 216, 227, 292, 293]]
+RESTRICTED_IDS = ['OPH-%03d' % i for i in list(range(12, 16)) + list(range(114, 131)) + list(range(187, 192)) + list(range(200, 210)) + [167, 211, 212, 213, 215, 216, 227, 292, 293, 318]]  # 167, 318: a child's face (no children in images)
 # Content-Security-Policy (meta): everything is local; the only third parties are GoatCounter (off until GOATCOUNTER_CODE is set
 # in src/privacy.js) and the Google Fonts fallback (used only when fonts/ is missing).
 CSP_POLICY = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
@@ -234,6 +234,7 @@ def catalog3(root):
         d = {'id': e['id'], 'title': e.get('title', ''), 'caption': e.get('caption', ''), 'page_url': e.get('page_url') or e.get('source_url', ''), 'module': e.get('module', ''), 'kind': e.get('kind', 'clinical'),
              'tw': tw, 'th': th, 'license': e.get('license', ''), 'license_url': e.get('license_url', ''), 'author': e.get('author', ''), 'source_url': e.get('source_url', ''),
              'share_alike': bool(e.get('share_alike')) or '-SA' in e.get('license', '').upper().replace(' ', '-'), 'exam': e.get('exam', ''), 'src': 'imgsrc3'}
+        if os.path.exists(os.path.join(root, 'imgsrc3', 'clean', e['id'] + '.jpg')): d['pre'] = 1  # copy without the author's arrows, shown before the reveal (tools/clean_marks.py)
         out.append(d)
     return out
 
@@ -556,6 +557,11 @@ def main():
     for extra in glob.glob(os.path.join(ROOT, 'dist', 'img', '*')):  # any other supporting image the artifact build ships (e.g. inv media)
         b = os.path.basename(extra)
         if b not in want and os.path.splitext(b)[0] not in restricted and os.path.isfile(extra): shutil.copy2(extra, os.path.join(img, b)); want.add(b)
+    # pre-reveal copies (imgsrc3/clean, author's arrows removed) → img/q/<ID>.jpg
+    q = os.path.join(img, 'q'); shutil.rmtree(q, ignore_errors=True); os.makedirs(q)
+    for e in slim:
+        if e.get('pre'): shutil.copy2(os.path.join(ROOT, 'imgsrc3', 'clean', e['id'] + '.jpg'), os.path.join(q, e['id'] + '.jpg'))
+    want.add('q')
     for n in os.listdir(img):
         if n not in want: os.remove(os.path.join(img, n))
 

@@ -49,24 +49,39 @@ function mountMinis(host) { U.$$('[data-miniquiz]', host).forEach(function (el) 
 
 /* ---------- study plan ---------- */
 var Plan = {
-  tasks: function () {
-    var B = D.ordered('B'), C = D.ordered('C'), hb = Math.ceil(B.length / 2), hc = Math.ceil(C.length / 2);
-    var ids = function (list, a, b) { return list.slice(a, b).map(function (f) { return f.id; }); };
-    return {
-      pre1: [
-        { t: t('plan.t1'), ids: ['a-anatomie', 'a-physiologie'] },
-        { t: t('plan.t2'), ids: ['a-examen', 'a-imagerie', 'a-retine'], quiz: 'A' },
-        { t: t('plan.t3', { n: hb }), ids: ['b-bases'].concat(ids(B, 0, hb)) },
-        { t: t('plan.t4', { a: hb + 1, b: B.length }), ids: ids(B, hb, B.length), quiz: 'B' }
-      ],
-      pre2: [
-        { t: t('plan.t5', { n: hc }), ids: ['c-bases'].concat(ids(C, 0, hc)) },
-        { t: t('plan.t6', { a: hc + 1, b: C.length }), ids: ids(C, hc, C.length) },
-        { t: t('plan.t7'), ids: [], quiz: 'C', cases: 'C' },
-        { t: t('plan.t8'), ids: [], review: true }
-      ]
-    };
+  /* modules a rotation can be: A (general clinic) and every clinical module on show */
+  rotMods: function () { return ['A'].concat(Mods.shown()); },
+  rotRow: function (r) {
+    return '<div class="row rot-row" data-rot-row><select class="rot-m" aria-label="' + U.esc(t('rot.mod')) + '">' + Plan.rotMods().map(function (m) { return '<option value="' + m + '"' + (m === r.m ? ' selected' : '') + '>' + U.esc(L.modules[m]) + '</option>'; }).join('') + '</select>' +
+      '<input type="date" aria-label="' + U.esc(t('rot.date')) + '" value="' + U.esc(r.d || '') + '"><button type="button" class="btn sm ghost rot-del" data-act="rot-del" aria-label="' + U.esc(t('rot.del')) + '" title="' + U.esc(t('rot.del')) + '">×</button></div>';
   },
+  rotsHtml: function () {
+    var l = Dates.rots(); if (!l.length) l = [{ m: 'B', d: '' }];
+    return '<div class="stack rot-list" data-rots>' + l.map(Plan.rotRow).join('') + '</div><div class="row"><button type="button" class="btn sm ghost" data-act="rot-add">+ ' + t('rot.add') + '</button><button type="button" class="btn" data-act="save-dates">' + t('prog.savedates') + '</button></div>';
+  },
+  /* a module's fiche ids, also before a lazy module's data arrive (ids from the build's manifest) */
+  modIds: function (m) {
+    var l = D.ordered(m).map(function (f) { return f.id; }); if (l.length) return l;
+    var mm = window.OPH_LAZY && OPH_LAZY.mods && OPH_LAZY.mods[m]; return mm && mm.t ? Object.keys(mm.t) : [];
+  },
+  modTasks: function (m) {
+    if (m === 'A') return [{ t: t('plan.t1'), ids: ['a-anatomie', 'a-physiologie'] }, { t: t('plan.t2'), ids: ['a-examen', 'a-imagerie', 'a-retine'], quiz: 'A' }];
+    var ids = Plan.modIds(m), h = Math.ceil(ids.length / 2), mod = L.modules[m], cs = (OPH.cases || []).some(function (c) { return c.module === m; }) ? m : '';
+    if (!ids.length) return [{ t: t('plan.m0', { mod: mod, m: m }), ids: [], quiz: m }];
+    return [{ t: t(CAPS[m] ? 'plan.m1f' : 'plan.m1', { mod: mod, n: h }), ids: (CAPS[m] ? [CAPS[m]] : []).concat(ids.slice(0, h)) },
+      { t: t(cs ? 'plan.m2c' : 'plan.m2', { mod: mod, a: h + 1, b: ids.length, m: m }), ids: ids.slice(h), quiz: m, cases: cs }];
+  },
+  /* one segment per upcoming rotation, in date order (all past: same modules, undated; none entered: cornea then glaucoma, undated);
+     module A first unless already covered; targeted review at the end */
+  segs: function () {
+    var r = Dates.upcoming(); if (!r.length) r = Dates.rots().map(function (x) { return { m: x.m }; }); if (!r.length) r = [{ m: 'B' }, { m: 'C' }];
+    var seen = {}, out = [];
+    r.forEach(function (x) { if (seen[x.m]) { if (x.d) out.push({ m: x.m, d: x.d, tasks: [] }); return; } seen[x.m] = 1; out.push({ m: x.m, d: x.d || '', tasks: Plan.modTasks(x.m) }); });
+    if (!seen.A) out[0].tasks = Plan.modTasks('A').concat(out[0].tasks);
+    out[out.length - 1].tasks.push({ t: t('plan.t8'), ids: [], review: true });
+    return out;
+  },
+  tasks: function () { return Plan.segs().reduce(function (a, s) { return a.concat(s.tasks); }, []); },
   done: function (task) {
     var ok = task.ids.every(function (id) { return Prog.ficheDone(id) || (!D.fiche(id) && Prog.ficheSeen(id)); });
     if (task.quiz) { var s = Prog.stat(task.quiz); ok = ok && s.answered >= Math.min(15, s.total); }
@@ -83,13 +98,12 @@ var Plan = {
   },
   html: function () {
     var today = new Date(); today.setHours(0, 0, 0, 0);
-    var d1 = Dates.parse(Dates.get('cornee')), d2 = Dates.parse(Dates.get('glaucome')), T2 = Plan.tasks();
-    var rows = [];
-    Plan.spread(T2.pre1, today, d1).forEach(function (r) { rows.push(r); });
-    if (Dates.custom()) rows.push({ day: d1, stage: t('plan.stageC') });
-    var after = new Date(d1); after.setDate(after.getDate() + 1);
-    Plan.spread(T2.pre2, after > today ? after : today, d2).forEach(function (r) { rows.push(r); });
-    if (Dates.custom()) rows.push({ day: d2, stage: t('plan.stageG') });
+    var rows = [], start = today;
+    Plan.segs().forEach(function (s) {
+      var end = s.d ? Dates.parse(s.d) : start;
+      Plan.spread(s.tasks, start, end).forEach(function (r) { if (r.tasks.length) rows.push(r); });
+      if (s.d) { rows.push({ day: end, stage: t('plan.stage', { m: L.modules[s.m] }) }); var a = new Date(end); a.setDate(a.getDate() + 1); if (a > start) start = a; }
+    });
     return '<ul class="plan">' + rows.map(function (r) {
       if (r.stage) return '<li><span class="ck on" aria-hidden="true">★</span><div><div class="when">' + U.esc(r.day ? Dates.short(r.day) : '') + '</div><b>' + U.esc(r.stage) + '</b></div></li>';
       return r.tasks.map(function (tk, i) { var ok = Plan.done(tk); return '<li><span class="ck ' + (ok ? 'on' : '') + '" aria-label="' + (ok ? t('plan.done') : t('plan.todo')) + '">' + (ok ? '✓' : '') + '</span><div>' + (i === 0 ? '<div class="when">' + U.esc(r.day ? Dates.short(r.day) : t('plan.asap')) + '</div>' : '') + U.esc(tk.t) + '</div></li>'; }).join('');
@@ -106,13 +120,12 @@ function eyeSvg() {
     '<div class="hero-art"><figure class="hero-photo" style="margin:0"><div class="hero-img" data-loop="53.5,32,23,17"><img src="' + Photo.src('IMG3-035') + '" width="853" height="788" alt="' + U.esc(t('hero.photoAlt')) + '" decoding="async"></div>' +
     '<figcaption class="hero-cred"><details><summary aria-label="' + U.esc(t('hero.credit')) + '" title="' + U.esc(t('hero.credit')) + '"><span aria-hidden="true">i</span></summary><span class="hero-cred-t">' + credit + '</span></details></figcaption><span class="mo-sticker" aria-hidden="true" style="--mo-delay:1.75s">' + U.esc(t('hero.sticker')) + '</span></figure></div>';
 }
-Plan.next = function () { var T2 = Plan.tasks(), all = T2.pre1.concat(T2.pre2); for (var i = 0; i < all.length; i++) if (!Plan.done(all[i])) return all[i]; return null; };
+Plan.next = function () { var all = Plan.tasks(); for (var i = 0; i < all.length; i++) if (!Plan.done(all[i])) return all[i]; return null; };
 Views.accueil = {
   title: t('home.title'),
   render: function () {
-    var dc = Dates.get('cornee'), dg = Dates.get('glaucome'), d = Settings.get().depth;
-    var cd = '<div class="hero-cd"><span><b>' + L.modules.B + '</b> ' + U.esc(Dates.rel(dc)) + '</span><span><b>' + L.modules.C + '</b> ' + U.esc(Dates.rel(dg)) + '</span></div>';
-    if (!Dates.custom()) cd = '';
+    var d = Settings.get().depth, up = Dates.upcoming().slice(0, 3);
+    var cd = up.length ? '<div class="hero-cd">' + up.map(function (r) { return '<span><b>' + L.modules[r.m] + '</b> ' + U.esc(Dates.rel(r.d)) + '</span>'; }).join('') + '</div>' : '';
     // « Reprendre » only goes back to a fiche (loaded or not yet), a foundations capsule, a module A section or a module page, with a readable title
     var lid = Store.p.last || '', lmod = /^module-([a-h])$/.exec(lid), lfiche = !!(D.fiche(lid) || (window.Lazy && Lazy.title(lid)));
     var ltitle = lmod ? 'Module ' + lmod[1].toUpperCase() + ' · ' + (L.modules[lmod[1].toUpperCase()] || '') : (lfiche || D.capsule(lid) || A_SECTIONS.some(function (x) { return x.id === lid; })) ? D.title(lid) : '';
@@ -120,7 +133,7 @@ Views.accueil = {
     var q = SRS.queue(DAILY, '', 15), nx = Plan.next();
     var nxt = nx ? (function () { var id = nx.ids.filter(function (x) { return !Prog.ficheDone(x); })[0] || (nx.quiz ? 'quiz' : nx.cases ? 'cas' : 'reviser'); return '<a class="next-step" href="#' + id + '"><span class="eyebrow">' + t('home.next') + '</span><b>' + U.esc(nx.t) + '</b><span class="small">' + U.esc(t('home.open', { t: D.title(id) || t('nav.review') })) + '</span></a>'; })() : '<div class="next-step"><span class="eyebrow">' + t('home.plan') + '</span><b>' + t('home.plandone') + '</b></div>';
     var levels = [1, 2, 3].map(function (k) { return '<button type="button" class="level-card' + (d === k ? ' on' : '') + '" data-act="depth" data-v="' + k + '" aria-pressed="' + (d === k) + '"><span class="lvl-n">' + k + '</span><b>' + DEPTHS[k].t + '</b><span class="xs muted">' + DEPTHS[k].en + '</span><span class="small">' + U.esc(DEPTHS[k].d) + '</span></button>'; }).join('');
-    var mods = [['A', 'module-a', L.modules.A, t('home.modA.d')]].concat(Mods.shown().map(function (m) { var n = D.ordered(m).length || (window.Lazy ? Lazy.n(m) : 0), dt = m === 'B' ? dc : m === 'C' ? dg : null; return [m, 'module-' + m.toLowerCase(), L.modules[m], Dates.custom() && dt ? t('home.mod.d', { n: n, d: Dates.fmt(dt) }) : t('home.mod.d0', { n: n })]; })).map(function (x) {
+    var mods = [['A', 'module-a', L.modules.A, t('home.modA.d')]].concat(Mods.shown().map(function (m) { var n = D.ordered(m).length || (window.Lazy ? Lazy.n(m) : 0), dt = Dates.forMod(m); return [m, 'module-' + m.toLowerCase(), L.modules[m], Dates.custom() && dt ? t('home.mod.d', { n: n, d: Dates.fmt(dt) }) : t('home.mod.d0', { n: n })]; })).map(function (x) {
       var st = Prog.stat(x[0]), unl = Prog.unlocked(x[0]);
       return '<a class="mod-card' + (COVER[x[0]] ? '' : ' nocover') + '" href="#' + x[1] + '">' + (COVER[x[0]] ? '<span class="mod-img" style="' + coverStyle(x[0]) + '"></span>' : '') + '<span class="stack mod-body"><span class="eyebrow">Module ' + x[0] + (unl ? '' : t('home.tounlock')) + '</span><b class="mod-t">' + x[2] + '</b><span class="small muted">' + x[3] + '</span><span class="pbar"><i style="width:' + (100 * st.mastery).toFixed(0) + '%"></i></span><span class="xs mono">' + t('learn.mastered', { a: st.mastered, b: st.total }) + '</span></span></a>';
     }).join('');
@@ -133,7 +146,18 @@ Views.accueil = {
       '<p class="xs muted disclaimer">' + t('disclaimer') + ' · <a href="#sources">' + t('nav.sources') + '</a> · <a href="#confidentialite">' + t('nav.privacy') + '</a></p></div>';
   }
 };
-Actions['save-dates'] = function () { var c = U.$('#d-c').value, g = U.$('#d-g').value; if (!c || !g) { U.toast(t('dates.invalid')); return; } Store.p.settings = Object.assign({}, Store.p.settings || {}, { cornee: c, glaucome: g, t: Date.now() }); Store.touch(); Router.refresh(); U.toast(t('dates.saved')); };
+/* rotations (Progression → « Mes stages »): one row per rotation, module + start date; rows without a date are ignored */
+Actions['save-dates'] = function () {
+  var rot = U.$$('[data-rot-row]').map(function (r) { return { m: U.$('select', r).value, d: U.$('input', r).value }; }).filter(function (r) { return /^[A-H]$/.test(r.m) && r.d; });
+  var s = Object.assign({}, Store.p.settings || {}, { rot: rot, t: Date.now() }); delete s.cornee; delete s.glaucome;
+  Store.p.settings = s; Store.touch(); Router.refresh(); U.toast(t(rot.length ? 'dates.saved' : 'dates.cleared'));
+};
+Actions['rot-add'] = function () {
+  var box = U.$('[data-rots]'); if (!box || U.$$('[data-rot-row]', box).length >= 8) return;
+  var used = U.$$('[data-rot-row] select', box).map(function (x) { return x.value; }), free = Plan.rotMods().filter(function (m) { return used.indexOf(m) < 0; })[0] || 'B';
+  box.insertAdjacentHTML('beforeend', Plan.rotRow({ m: free, d: '' })); var rows = U.$$('[data-rot-row]', box); U.$('select', rows[rows.length - 1]).focus();
+};
+Actions['rot-del'] = function (el) { var r = el.closest('[data-rot-row]'), box = U.$('[data-rots]'); if (!r) return; if (U.$$('[data-rot-row]', box).length > 1) r.remove(); else U.$('input', r).value = ''; };
 Actions['reset-ask'] = function () { U.$('[data-reset]').innerHTML = '<span class="small">' + t('reset.ask') + '</span><button class="btn sm" data-act="reset-yes">' + t('reset.yes') + '</button> <button class="btn sm ghost" data-act="reset-no">' + t('common.cancel') + '</button>'; };
 Actions['reset-yes'] = function () { Store.reset(); Router.refresh(); U.toast(t('reset.done')); };
 Actions['reset-no'] = function () { U.$('[data-reset]').innerHTML = ''; };
@@ -446,7 +470,7 @@ function moduleView(m) {
   return {
     title: L.modules[m], render: function () {
       var unl = Prog.unlocked(m), list = D.ordered(m), cap = CAPS[m], capD = cap ? D.capsule(cap) : null;
-      var dateK = m === 'B' ? 'cornee' : 'glaucome';
+      var dateK = Dates.forMod(m);
       var cards = list.map(function (f, i) {
         var st = Prog.ficheDone(f.id) ? t('st.read') : Prog.ficheSeen(f.id) ? t('st.started') : '';
         return '<a class="card link fcard" href="#' + f.id + '"><span class="fcard-img">' + thumbFor(f.id) + '</span><span class="eyebrow">' + m + (i + 1) + (st ? ' · ' + st : '') + '</span><h3>' + U.esc(I18N.title(f)) + '</h3><span class="row tight">' + (f.tags || []).filter(function (x) { return x === 'urgent' || x === 'frequent'; }).slice(0, 1).map(L.tag).join('') + '</span></a>'; // micro-card: photo + title + one tag
@@ -454,7 +478,7 @@ function moduleView(m) {
       var bonus = (OPH.bonus[m] || []).map(function (b) { return '<div class="card stack"><h3 class="h4">' + U.esc(I18N.title(b)) + '</h3>' + (I18N.lang === 'en' ? '' : '<span class="small muted"><i>' + U.esc(b.en) + '</i></span>') + '<span class="small"><b>' + t('mod.clue') + '</b>' + U.md(b.clue) + '</span><span class="small"><b>' + t('mod.action') + '</b>' + U.md(b.action) + '</span></div>'; }).join('');
       var bph = photosFor('bonus-' + m);
       return '<div class="page">' + crumbs([[t('nav.learn'), 'apprendre'], ['Module ' + m, null]]) +
-        '<div class="phead"><div class="eyebrow">' + U.esc(Dates.custom() && CAPS[m] ? t('mod.eyebrow', { m: m, d: Dates.fmt(Dates.get(dateK)), r: Dates.rel(Dates.get(dateK)) }) : 'Module ' + m) + '</div><h1>' + L.modules[m] + '</h1><p class="muted" style="max-width:62ch">' + (CAPS[m] ? t('mod.lead2') : m === 'D' ? t('mod.lead.nocap') : t('mod.lead.gen')) + '</p></div>' +
+        '<div class="phead"><div class="eyebrow">' + U.esc(dateK ? t('mod.eyebrow', { m: m, d: Dates.fmt(dateK), r: Dates.rel(dateK) }) : 'Module ' + m) + '</div><h1>' + L.modules[m] + '</h1><p class="muted" style="max-width:62ch">' + (CAPS[m] ? t('mod.lead2') : m === 'D' ? t('mod.lead.nocap') : t('mod.lead.gen')) + '</p></div>' +
         (unl ? '' : lockHtml(m)) +
         (cap ? '<a class="card link" href="#' + cap + '" style="border-color:var(--cobalt)"><span class="eyebrow">' + t('mod.first', { m: m }) + (Prog.ficheDone(cap) ? ' · ' + t('st.read') : '') + '</span><h3>' + U.esc(capD ? capD.title : t('nav.foundations')) + '</h3><span class="small muted">' + t('mod.caps.d') + '</span></a>' : '') +
         '<div class="grid2 micro-grid">' + (cards || '<div class="empty">' + t('mod.empty') + '</div>') + '</div>' +
@@ -853,9 +877,9 @@ function expressView(m) {
           '<div class="phases">' + f.cat.phases.map(function (p) { return '<div class="phase p-' + p.phase + '"><div class="ph"><i></i>' + (L.phases[p.phase] || p.phase) + '</div><span class="small">' + T(p.items[0], scope) + '</span></div>'; }).join('') + '</div>' +
           '<details class="acc"><summary>' + t('x.pearls') + '</summary><div style="padding:0 14px 14px" class="stack">' + f.pearls.map(function (p) { return '<div class="small"><b>' + U.md(p.q) + '</b><br>' + T(p.a, scope) + '</div>'; }).join('') + '</div></details></div>';
       }).join('');
-      var dk = m === 'B' ? 'cornee' : 'glaucome';
+      var dk = Dates.forMod(m);
       return '<div class="page read" style="margin:0 auto;width:100%">' + crumbs([['Module ' + m, 'module-' + m.toLowerCase()], [t('mod.express'), null]]) +
-        '<div class="phead"><div class="eyebrow">' + (Dates.custom() && CAPS[m] ? t('x.eyebrow', { d: U.esc(Dates.fmt(Dates.get(dk))) }) : t('x.eyebrow0')) + '</div><h1>' + t('x.h1', { m: L.modules[m].toLowerCase() }) + '</h1><p class="muted">' + t('x.lead') + '</p></div>' +
+        '<div class="phead"><div class="eyebrow">' + (dk ? t('x.eyebrow', { d: U.esc(Dates.fmt(dk)) }) : t('x.eyebrow0')) + '</div><h1>' + t('x.h1', { m: L.modules[m].toLowerCase() }) + '</h1><p class="muted">' + t('x.lead') + '</p></div>' +
         (items || '<div class="empty">' + t('mod.empty') + '</div>') + '<div class="row"><a class="btn primary" href="#quiz">' + t('x.last') + '</a></div></div>';
     }
   };

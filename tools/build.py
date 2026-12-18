@@ -40,6 +40,7 @@ def catalog3(root):
         d = {'id': e['id'], 'title': e.get('title', ''), 'caption': e.get('caption', ''), 'page_url': e.get('page_url') or e.get('source_url', ''), 'module': e.get('module', ''), 'kind': e.get('kind', 'clinical'),
              'tw': tw, 'th': th, 'license': e.get('license', ''), 'license_url': e.get('license_url', ''), 'author': e.get('author', ''), 'source_url': e.get('source_url', ''),
              'share_alike': bool(e.get('share_alike')) or '-SA' in e.get('license', '').upper().replace(' ', '-'), 'exam': e.get('exam', ''), 'src': 'imgsrc3'}
+        if os.path.exists(os.path.join(root, 'imgsrc3', 'clean', e['id'] + '.jpg')): d['pre'] = 1  # copy without the author's arrows, shown before the reveal (tools/clean_marks.py)
         out.append(d)
     return out
 
@@ -137,6 +138,9 @@ for e in slim:
     if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
         shutil.copy2(src, dst)
     n += 1
+q_dir = os.path.join(img_dir, 'q'); shutil.rmtree(q_dir, ignore_errors=True); os.makedirs(q_dir)
+for e in slim:  # pre-reveal copies without the author's arrows (tools/clean_marks.py)
+    if e.get('pre'): shutil.copy2(os.path.join(ROOT, 'imgsrc3', 'clean', e['id'] + '.jpg'), os.path.join(q_dir, e['id'] + '.jpg'))
 size = os.path.getsize(os.path.join(DIST, 'index.html'))
 imgbytes = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(img_dir) for f in fs)
 print('index.html %.1f KB · images %d files %.1f MB · missing data: %s' % (size / 1024, n, imgbytes / 1e6, ', '.join(missing) or 'none'))

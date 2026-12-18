@@ -121,9 +121,18 @@ var A_SECTIONS = [
 /* ---------- dates ---------- */
 var Dates = {
   defaults: { cornee: '2026-11-04', glaucome: '2026-11-09' },
-  get: function (k) { return (Store.p.settings && Store.p.settings[k]) || Dates.defaults[k]; },
+  /* the learner's rotations, chosen by them: [{ m: 'A'…'H', d: 'YYYY-MM-DD' }] in date order (settings.rot);
+     the former two fixed dates (settings.cornee / glaucome) still read as rotations B and C */
+  rots: function () {
+    var s = Store.p.settings || {}, l = Array.isArray(s.rot) ? s.rot : [];
+    if (!Array.isArray(s.rot)) { if (s.cornee) l = l.concat({ m: 'B', d: s.cornee }); if (s.glaucome) l = l.concat({ m: 'C', d: s.glaucome }); }
+    return l.filter(function (r) { return r && /^[A-H]$/.test(r.m) && /^\d{4}-\d{2}-\d{2}$/.test(r.d || ''); }).slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  },
+  upcoming: function () { return Dates.rots().filter(function (r) { return Dates.daysTo(r.d) >= 0; }); },
+  forMod: function (m) { var u = Dates.upcoming().filter(function (r) { return r.m === m; })[0] || Dates.rots().filter(function (r) { return r.m === m; })[0]; return u ? u.d : ''; },
+  get: function (k) { return Dates.forMod(k === 'cornee' ? 'B' : k === 'glaucome' ? 'C' : k) || Dates.defaults[k] || ''; },
   parse: function (iso) { var p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); },
-  custom: function () { var s = Store.p.settings || {}; return !!(s.cornee || s.glaucome); }, // learner entered rotation dates (public site: no countdown otherwise)
+  custom: function () { return Dates.rots().length > 0; }, // learner entered rotation dates (public site: no countdown otherwise)
   daysTo: function (iso) { var t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((Dates.parse(iso) - t) / 864e5); },
   fmt: function (iso) { try { return Dates.parse(iso).toLocaleDateString(Dates.loc(), { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return iso; } },
   short: function (d) { try { return d.toLocaleDateString(Dates.loc(), { weekday: 'short', day: 'numeric', month: 'short' }); } catch (e) { return ''; } },
@@ -320,13 +329,31 @@ function T(s, scope) { return Gloss.link(U.md(s), scope); }
 /* ---------- photos & lightbox ---------- */
 var Photo = {
   src: function (id) { return 'img/' + id + '.jpg'; },
+  /* before the answer: the copy without the author's arrows/labels when one exists (catalog `pre`, tools/clean_marks.py);
+     Photo.unveil(root) swaps every such <img data-full> back to the original once the answer is shown. */
+  pre: function (id) { var e = D.cat(id); return e && e.pre ? 'img/q/' + id + '.jpg' : Photo.src(id); },
+  preAttr: function (id) { var e = D.cat(id); return e && e.pre ? ' data-full="' + Photo.src(id) + '"' : ''; },
+  /* EyeRounds images (CC BY-NC-ND: no derivative, the arrows cannot be removed) whose author's marks point at the answer:
+     never used as a question; shown as worked examples (answer visible), last in a carousel. */
+  MARKED: { 'OPH-131': 1, 'OPH-156': 1, 'OPH-174': 1, 'OPH-180': 1, 'OPH-197': 1, 'OPH-266': 1, 'OPH-287': 1, 'OPH-319': 1, 'OPH-320': 1, 'OPH-325': 1, 'OPH-223': 1, 'OPH-255': 1, 'OPH-288': 1, 'OPH-323': 1 },
+  marked: function (id) { return !!Photo.MARKED[id]; },
+  worked: function (p, e) {
+    var cap = (window.I18N && I18N.lang === 'en' && p.caption && !p._en && e._en) ? e.title : (p.caption || e.title), all = [p.look].concat(p.reveal || []).filter(Boolean);
+    return '<figure class="ph-card ph-worked" style="margin:0">' +
+      '<button type="button" class="ph-img" data-act="lightbox" data-id="' + e.id + '" data-cap="' + U.esc(cap) + '" aria-label="' + U.esc(t('photo.enlarge', { c: cap })) + '">' +
+      '<img loading="lazy" decoding="async" src="' + Photo.src(e.id) + '" width="' + (e.tw || 440) + '" height="' + (e.th || 300) + '" alt="' + U.esc(cap) + '"></button>' +
+      '<figcaption class="ph-b"><span class="eyebrow">' + t('photo.worked') + '</span><div class="cap">' + U.md(cap) + '</div>' +
+      (all.length ? '<ul class="reveal-list">' + all.map(function (r) { return '<li>' + U.md(r) + '</li>'; }).join('') + '</ul>' : '') +
+      Photo.credit(e) + '</figcaption></figure>';
+  },
+  unveil: function (root) { if (!root || !root.querySelectorAll) return; [].forEach.call(root.querySelectorAll('img[data-full]'), function (im) { im.src = im.getAttribute('data-full'); im.removeAttribute('data-full'); }); },
   /* licence: openly licensed sources (catalog3: license/author/source_url) or EyeRounds (CC BY-NC-ND 3.0 atlas, tutorials under EyeRounds terms) */
   licUrl: function (l) {
     var m = /^CC[ -]?(BY(?:[- ](?:NC|SA|ND))*)[ -]?(\d\.\d)?/i.exec(String(l || '').trim()); if (!m) return /^CC0|public domain|domaine public/i.test(l || '') ? 'https://creativecommons.org/publicdomain/zero/1.0/' : '';
     return 'https://creativecommons.org/licenses/' + m[1].toLowerCase().replace(/ /g, '-') + '/' + (m[2] || '4.0') + '/';
   },
   lic: function (e) {
-    if (e.license) { var u = e.license_url || Photo.licUrl(e.license), sa = e.share_alike || /-SA\b|\bSA\b/i.test(e.license) ? ' (' + t('lic.sa') + ')' : ''; return (u ? '<a href="' + U.esc(u) + '" target="_blank" rel="noopener">' + U.esc(e.license) + '</a>' : U.esc(e.license)) + sa + (/^IMG3-/.test(e.id || '') ? ' · ' + t('lic.mod') : ''); }
+    if (e.license) { var u = e.license_url || Photo.licUrl(e.license), sa = e.share_alike || /-SA\b|\bSA\b/i.test(e.license) ? ' (' + t('lic.sa') + ')' : ''; return (u ? '<a href="' + U.esc(u) + '" target="_blank" rel="noopener">' + U.esc(e.license) + '</a>' : U.esc(e.license)) + sa + (/^IMG3-/.test(e.id || '') ? ' · ' + t('lic.mod') + (e.pre ? ' · ' + t('lic.pre') : '') : ''); }
     return e.cc === false ? t('photo.lic.eyerounds') : '<a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank" rel="noopener">CC BY-NC-ND 3.0</a>';
   },
   owner: function (e) { return e.license ? (e.author ? U.esc(e.author) : t('photo.author.unknown')) : '© EyeRounds.org, University of Iowa'; },
@@ -338,13 +365,15 @@ var Photo = {
   card: function (p, opts) {
     opts = opts || {}; var e = D.cat(p.id); if (!e) return '';
     if (opts.brief && p.look) p = Object.assign({}, p, { look: '', reveal: [p.look].concat(p.reveal || []) }); // brief: the observation prompt sits behind « Révéler »
+    if (Photo.marked(e.id) && (opts.voir || (p.reveal && p.reveal.length))) return Photo.worked(p, e);
     if (opts.voir) return Photo.voirCard(p, e, opts.voir);
     var rid = 'rv-' + p.id + '-' + Math.floor(Math.random() * 1e6);
     // in English, an untranslated photo caption falls back to the translated catalogue title
     var cap = (window.I18N && I18N.lang === 'en' && p.caption && !p._en && e._en) ? e.title : (p.caption || e.title);
+    var hide = opts.quiz || (p.reveal && p.reveal.length); // still a question: show the copy without the author's arrows
     return '<figure class="ph-card" style="margin:0">' +
       '<button type="button" class="ph-img" data-act="lightbox" data-id="' + e.id + '" data-cap="' + U.esc(cap) + '"' + (opts.quiz ? ' data-quiz="1"' : '') + ' aria-label="' + U.esc(t('photo.enlarge', { c: cap })) + '">' +
-      '<img loading="lazy" decoding="async" src="' + Photo.src(e.id) + '" width="' + (e.tw || 440) + '" height="' + (e.th || 300) + '" alt="' + U.esc(cap) + '"></button>' +
+      '<img loading="lazy" decoding="async" src="' + (hide ? Photo.pre(e.id) + '"' + Photo.preAttr(e.id) : Photo.src(e.id) + '"') + ' width="' + (e.tw || 440) + '" height="' + (e.th || 300) + '" alt="' + U.esc(cap) + '"></button>' +
       '<figcaption class="ph-b">' + (opts.hideCaption ? '' : '<div class="cap">' + U.md(cap) + '</div>') +
       (p.look ? '<div class="muted">' + U.md(p.look) + '</div>' : '') +
       (p.reveal && p.reveal.length ? '<div><button type="button" class="btn sm" data-act="reveal" data-target="' + rid + '" aria-expanded="false">' + t('photo.reveal') + '</button>' +
@@ -376,7 +405,7 @@ var Photo = {
     else ask = '<div class="voir-ask"><span class="eyebrow">' + t('voir.observe') + '</span><b>' + U.esc(p.look || t('voir.which')) + '</b><button type="button" class="btn sm" data-act="voir-idk">' + t('voir.reveal') + '</button></div>';
     return '<figure class="ph-card voir-card" style="margin:0" data-voir data-photo="' + e.id + '"' + (hot ? ' data-key="' + U.esc(key) + '" data-ratio="' + ((e.tw || 440) / (e.th || 300)).toFixed(3) + '"' : '') + '>' +
       '<div class="voir-media inv-media"' + (hot ? ' data-act="voir-tap" role="button" tabindex="0" aria-label="' + U.esc(q || t('voir.tap')) + '"' : '') + '>' +
-      '<img loading="lazy" decoding="async" src="' + Photo.src(e.id) + '" width="' + (e.tw || 440) + '" height="' + (e.th || 300) + '" alt="' + U.esc(t('img.toid')) + '">' + hots + '</div>' +
+      '<img loading="lazy" decoding="async" src="' + Photo.pre(e.id) + '"' + Photo.preAttr(e.id) + ' width="' + (e.tw || 440) + '" height="' + (e.th || 300) + '" alt="' + U.esc(t('img.toid')) + '">' + hots + '</div>' +
       '<figcaption class="ph-b">' + ask +
       '<div class="voir-ans" hidden><div class="cap">' + U.md(cap) + '</div><div class="voir-sign" role="status"><div class="verdict"></div><div><b>' + t('voir.sign') + ' :</b> ' + U.md(sign) + '</div></div>' +
       (rest.length ? '<details class="acc"><summary>' + t('voir.more') + '</summary><ul class="reveal-list">' + rest.map(function (r) { return '<li>' + U.md(r) + '</li>'; }).join('') + '</ul></details>' : '') +
@@ -387,7 +416,7 @@ var Photo = {
   voirReveal: function (vc, ok) {
     if (!vc || vc.getAttribute('data-done')) return;
     var part = ok && vc.getAttribute('data-hinted') === '1'; if (part) ok = false; // found only after the hint: neutral verdict, partial credit, no sticker
-    vc.setAttribute('data-done', ok ? 'ok' : part ? 'hint' : 'shown');
+    vc.setAttribute('data-done', ok ? 'ok' : part ? 'hint' : 'shown'); Photo.unveil(vc);
     try { var sv = Store.p.voir = Store.p.voir || {}, pk = vc.getAttribute('data-photo'), sc = ok ? 1 : part ? .5 : 0; if (!sv[pk] || sv[pk].s < sc || !ok) sv[pk] = { s: Math.max(sc, (sv[pk] && sv[pk].s) || 0), last: sc, t: Date.now() }; Store.saveLocal(); } catch (e) { }
     var ask = U.$('.voir-ask', vc), ans = U.$('.voir-ans', vc), hw = U.$('.inv-hots', vc), sg = U.$('.voir-sign', vc);
     U.$$('[data-act="voir-opt"], [data-act="voir-idk"]', vc).forEach(function (b) { b.disabled = true; });
@@ -435,7 +464,7 @@ var Photo = {
     var e = D.cat(id); if (!e) return;
     var lb = U.$('#lightbox');
     lb.innerHTML = '<div class="lb-top"><span>' + U.md(cap || e.title) + '</span><button type="button" class="btn sm" data-act="lb-close">' + t('lb.close') + '</button></div>' +
-      '<div class="lb-img"><img src="' + Photo.src(id) + '" alt="' + U.esc(cap || e.title) + '"></div>' +
+      '<div class="lb-img"><img src="' + (quiz || (Photo.opener && Photo.opener.querySelector && Photo.opener.querySelector('img[data-full]')) ? Photo.pre(id) : Photo.src(id)) + '" alt="' + U.esc(cap || e.title) + '"></div>' +
       '<div class="lb-bot"><span class="xs">' + (quiz ? t('lb.hidden') : U.esc(e.id) + ' · ' + t('lb.srccap') + U.esc(e.caption) + (e.dossier ? ' · ' + t('lb.srccase') + U.esc(e.dossier) : '')) + '</span><span class="xs">' + Photo.owner(e) + ' · ' + Photo.lic(e) + (Photo.srcUrl(e) && !quiz ? ' · <a href="' + U.esc(Photo.srcUrl(e)) + '" target="_blank" rel="noopener">' + t('photo.source') + '</a>' : '') + '</span></div>';
     lb.hidden = false; U.$('[data-act="lb-close"]', lb).focus();
   },
@@ -621,10 +650,10 @@ document.addEventListener('click', function (ev) {
   if (act === 'voir-tap') { Photo.voirTap(el, ev); return; }
   if (act === 'voir-idk') { Photo.voirReveal(el.closest('[data-voir]'), false); return; }
   if (act === 'voir-opt') { var vc2 = el.closest('[data-voir]'), okk = el.getAttribute('data-ok') === '1'; U.$$('[data-act="voir-opt"]', vc2).forEach(function (b) { if (b.getAttribute('data-ok') === '1') b.classList.add('correct'); }); if (!okk) el.classList.add('wrong'); Photo.voirReveal(vc2, okk); return; }
-  if (act === 'ph-reveal') { var vc = el.closest('[data-voir]'); if (vc) { var ask = U.$('.voir-ask', vc), ans = U.$('.voir-ans', vc), hw = U.$('.inv-hots', vc); if (ask) ask.hidden = true; if (ans) ans.hidden = false; if (hw) { hw.hidden = false; hw.parentNode.classList.add('revealed'); } var lb = U.$('[data-act="lightbox"]', vc); if (lb) { lb.removeAttribute('data-quiz'); var cp = U.$('.cap', vc); lb.setAttribute('data-cap', cp ? cp.textContent : ''); } } return; }
+  if (act === 'ph-reveal') { var vc = el.closest('[data-voir]'); if (vc) { Photo.unveil(vc); var ask = U.$('.voir-ask', vc), ans = U.$('.voir-ans', vc), hw = U.$('.inv-hots', vc); if (ask) ask.hidden = true; if (ans) ans.hidden = false; if (hw) { hw.hidden = false; hw.parentNode.classList.add('revealed'); } var lb = U.$('[data-act="lightbox"]', vc); if (lb) { lb.removeAttribute('data-quiz'); var cp = U.$('.cap', vc); lb.setAttribute('data-cap', cp ? cp.textContent : ''); } } return; }
   if (act === 'figzoom') { Photo.openFig(el.closest('figure')); return; }
   if (act === 'lb-zoom') { var lbx = U.$('#lightbox'); Photo.zoom((+lbx.getAttribute('data-z') || 1) + (+el.getAttribute('data-z')) * 0.5); return; }
-  if (act === 'reveal') { var tg = document.getElementById(el.getAttribute('data-target')); if (tg) { tg.hidden = !tg.hidden; el.setAttribute('aria-expanded', String(!tg.hidden)); el.textContent = tg.hidden ? I18N.t('photo.reveal') : I18N.t('photo.hide'); } return; }
+  if (act === 'reveal') { var tg = document.getElementById(el.getAttribute('data-target')); if (tg) { if (tg.hidden) Photo.unveil(el.closest('figure, .card, .ph-card')); tg.hidden = !tg.hidden; el.setAttribute('aria-expanded', String(!tg.hidden)); el.textContent = tg.hidden ? I18N.t('photo.reveal') : I18N.t('photo.hide'); } return; }
   if (act === 'goto') { var sel = document.getElementById(el.getAttribute('data-target')); if (sel) sel.scrollIntoView({ behavior: U.reduced() ? 'auto' : 'smooth', block: 'start' }); return; }
   if (Actions[act]) Actions[act](el, ev);
 });

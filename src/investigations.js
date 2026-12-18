@@ -159,6 +159,8 @@
     var m = (W.OPH.invMedia && W.OPH.invMedia[id]) || (W.OPH.imageCasesMedia && W.OPH.imageCasesMedia[id]) || FIX.media[id] || null;
     return m;
   }
+  // EyeRounds photo whose author's arrows give the answer away (no derivative allowed): kept out of the exercises (Photo.MARKED, src/core.js)
+  function markedMedia(id) { var m = mediaById(id); return !!(m && m.photo && W.Photo && Photo.marked && Photo.marked(m.photo)); }
   function practiceFor(inv) {
     var pool = practicePool(), byId = {};
     pool.forEach(function (p) { byId[p.id] = p; });
@@ -168,7 +170,7 @@
       else { var m = W.OPH.invMedia && W.OPH.invMedia[pid]; if (m && m.q) list.push(Object.assign({ id: pid, inv: inv.id, media: pid }, m)); }
     });
     if (!list.length) list = pool.filter(function (p) { return p.inv === inv.id; });
-    return list.filter(function (p) { return p && p.options && p.options.length; }).sort(function (a, b) { return (a.level || 1) - (b.level || 1); });
+    return list.filter(function (p) { return p && p.options && p.options.length && !markedMedia(p.media); }).sort(function (a, b) { return (a.level || 1) - (b.level || 1); });
   }
   function invStore() { if (!Store.p.inv) Store.p.inv = {}; return Store.p.inv; }
   function progressFor(inv) {
@@ -599,7 +601,7 @@
     var body = '', hots = m.hotspots, foot = '', zoom = '', alt = revealed && m.alt ? pick(m.alt) : S('media.hidden', 'Image d’examen (légende masquée)', 'Investigation image (caption hidden)');
     if (m.kind === 'photo' && m.photo) {
       var e = W.D && D.cat ? D.cat(m.photo) : null;
-      body = '<img src="' + Photo.src(m.photo) + '" alt="' + E(alt) + '"' + (e ? ' width="' + (e.tw || 440) + '" height="' + (e.th || 300) + '"' : '') + ' decoding="async">';
+      body = '<img src="' + (revealed ? Photo.src(m.photo) : Photo.pre(m.photo)) + '" alt="' + E(alt) + '"' + (e ? ' width="' + (e.tw || 440) + '" height="' + (e.th || 300) + '"' : '') + ' decoding="async">';
       // openly licensed catalogue images (IMG3-*, catalog3: author + licence) always use the catalogue credit line
       if (e && e.license) foot = Photo.credit(e, !revealed);
       else foot = m.credit ? '<div class="credit">' + PE(m.credit) + (revealed && m.source ? ' · <a href="' + E(m.source) + '" target="_blank" rel="noopener">' + E(S('media.src', 'page source', 'source page')) + '</a>' : '') + '</div>' : (e ? Photo.credit(e, !revealed) : '');
@@ -1181,7 +1183,7 @@
      ====================================================================== */
   var IC_TOPICS = [['', { fr: 'Tous', en: 'All' }], ['cornee', { fr: 'Cornée', en: 'Cornea' }], ['glaucome', { fr: 'Glaucome', en: 'Glaucoma' }], ['general', { fr: 'Général', en: 'General' }]];
   var IC_PAGE = 12, icState = { topic: '', level: 0, run: null, shown: IC_PAGE };
-  function icList() { return ((W.OPH.imageCases) || []).filter(function (c) { return c && c.options && c.options.length && resolveMedia(c.media); }); }
+  function icList() { return ((W.OPH.imageCases) || []).filter(function (c) { return c && c.options && c.options.length && resolveMedia(c.media) && !markedMedia(c.media); }); }
   function icById(id) { return icList().filter(function (c) { return c.id === id; })[0] || null; }
   function icFiltered() { return icList().filter(function (c) { return (!icState.topic || c.topic === icState.topic) && (!icState.level || +c.level === icState.level); }); }
   function icStatus(c) { var r = Store.p && Store.p.inv && Store.p.inv[c.id]; return !r ? 'new' : (r.ok && r.conf === 'sure') ? 'ok' : r.ok ? 'shaky' : 'bad'; }
