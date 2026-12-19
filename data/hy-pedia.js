@@ -19,7 +19,7 @@ Object.assign(G.OPH.hy, {
     ],
     triage: [
       { s: "Garçon de 18 mois : sa mère a vu une pupille blanche sur des photos de Noël. Il joue normalement.", u: "urgent", why: "Leucocorie : rétinoblastome à éliminer ; appel direct en ophtalmologie, examen dans les 72 h." },
-      { s: "Bébé de 2 mois : reflet rouge absent à droite au bureau ; il fixe mal de cet œil.", u: "urgent", why: "Cataracte congénitale ou tumeur : référer sans délai ; une cataracte dense s’opère dans les premières semaines." },
+      { s: "Bébé de 2 mois : reflet rouge absent à droite au bureau ; il fixe mal de cet œil.", u: "urgent", why: "Cataracte congénitale ou tumeur : appel direct dans les 24 h, examen dilaté dans les 72 h ; une cataracte dense s’opère dans les premières semaines." },
       { s: "Fillette de 4 ans : reflets rouges égaux, reflets cornéens centrés, acuité 6/9 aux deux yeux.", u: "routine", why: "Examen normal pour l’âge : poursuivre le dépistage aux visites habituelles." }
     ],
     cues: ["Pupille blanche sur une photo au flash", "Reflet rouge absent ou asymétrique au Bruckner"]

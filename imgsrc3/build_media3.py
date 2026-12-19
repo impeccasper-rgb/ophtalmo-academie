@@ -490,6 +490,15 @@ def main():
                 raise RuntimeError("download failed: " + " | ".join(cands))
             dst = os.path.join(WEB, id_ + ".jpg")
             w, h = to_web(raw, dst)
+            if s.get("crop"):  # [x0, y0, x1, y1] as fractions of the resized image (e.g. a blank band); noted in "modified"
+                x0, y0, x1, y1 = s["crop"]
+                cw, ch, cx, cy = round((x1 - x0) * w), round((y1 - y0) * h), round(x0 * w), round(y0 * h)
+                r = subprocess.run(CONVERT + ["-quiet", dst, "-crop", f"{cw}x{ch}+{cx}+{cy}", "+repage",
+                                              "-interlace", "JPEG", "-quality", str(QUALITY), "jpeg:" + dst],
+                                   capture_output=True, text=True)
+                if r.returncode != 0:
+                    raise RuntimeError("ImageMagick crop: " + r.stderr.strip()[:200])
+                w, h = cw, ch
             keep.add(id_ + ".jpg")
             entry = {
                 "id": id_, "file": f"imgsrc3/web/{id_}.jpg",
@@ -500,7 +509,7 @@ def main():
                 "source_url": got, "source": s["source"], "doi": s.get("doi"), "article": s.get("article"),
                 "module": s["module"], "exam": s.get("exam"), "topics": s.get("topics", []),
                 "w": w, "h": h, "bytes": os.path.getsize(dst),
-                "modified": "resized/re-encoded only (max 1200 px, no crop)",
+                "modified": ("resized/re-encoded; cropped: " + s.get("crop_note", "edges")) if s.get("crop") else "resized/re-encoded only (max 1200 px, no crop)",
                 "share_alike": "BY-SA" in (info["license"] or "").upper(),
                 "caption_basis": s.get("caption_basis"),
                 "source_description": info.get("source_description", ""),

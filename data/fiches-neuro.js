@@ -346,7 +346,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : cacher un œil (diplopie binoculaire ?), pupilles, paupières, mouvements des yeux, fond d’œil ; dès 50 ans, VS et CRP. Tout III récent : angio-TDM le jour même, immédiatement si pupille atteinte.",
       "**Urgence, neurologie, ophtalmologie** : angio-TDM ou IRM selon le tableau ; cache ou prisme pour la diplopie."
     ],
-    refer: "Référer à l’urgence : immédiatement si III avec pupille atteinte, céphalée ou plusieurs nerfs, car un anévrisme peut se rompre ; tout autre III récent, le jour même pour l’angio-TDM. IV ou VI isolé chez un patient vasculaire : dans les 24 h en ophtalmologie.",
+    refer: "Référer à l’urgence : immédiatement si III avec pupille atteinte, céphalée ou plusieurs nerfs ; tout autre III récent, le jour même. IV ou VI isolé chez un patient vasculaire : ophtalmologie dans les 24 h.",
     pitfall: [
       "**Pupille normale** prise pour une garantie : un III à pupille épargnée, surtout partiel, peut cacher un anévrisme.",
       "**Paralysie du VI** sans fond d’œil : l’œdème papillaire d’une HTIC passe inaperçu."

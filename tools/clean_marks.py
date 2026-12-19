@@ -34,7 +34,18 @@ MARKS = {
   'IMG3-135': [('white', (428, 340, 474, 398))],
   'IMG3-138': [('gray', (592, 28, 678, 110)), ('gray', (584, 480, 674, 560))],
   'IMG3-121': [('fill:255,255,255', (85, 10, 290, 48)), ('fill:255,255,255', (445, 10, 610, 48))],
+  # ptosis: the authors' MRD1 grid (horizontal scale + ticks, vertical line ending on the lid margin, two crosses, N/T labels) and a faint
+  # violet frame in the corner; 'bright' spares the sclera (v ≤ 185 there, marks ≥ 200)
+  'IMG3-137': [('vthin-soft', (219, 176, 232, 290)), ('vthin', (166, 196, 314, 224)), ('hthin', (104, 212, 344, 232)),
+               ('bright', (108, 214, 340, 229)), ('bright', (215, 156, 235, 176)), ('bright', (339, 213, 359, 233)), ('bright', (140, 224, 327, 253)),
+               ('vthin', (215, 156, 235, 176)), ('hthin', (215, 156, 235, 176)), ('vthin', (339, 213, 359, 233)), ('hthin', (339, 213, 359, 233)),
+               ('bright-iris', (178, 224, 268, 254)), ('bright-band', (104, 217, 344, 229)), ('bright-dot', (300, 222, 312, 234)), ('violet', (0, 0, 40, 40))],
 }
+  # fracture « en trappe » (CT): the authors' straight and curved white arrows on the herniated tissue; air and soft tissue around, bone spared (v > 215 only)
+MARKS['IMG3-085'] = [('white-hi', (289, 249, 306, 273)), ('white-hi', (282, 265, 297, 282)), ('white-hi', (233, 291, 272, 327))]
+  # disc drusen: the outlined dark arrow under the druse (darker than its 9-px neighbourhood); the druse itself stays
+MARKS['IMG3-113'] = [('darkline', (194, 202, 220, 236))]
+RADIUS = {'IMG3-137': 5, 'IMG3-085': 5, 'IMG3-113': 5}  # inpainting radius (default 7): thin 1-px strokes over the iris need less
 
 def mask_for(img, mode, box):
     x0, y0, x1, y1 = box
@@ -47,6 +58,26 @@ def mask_for(img, mode, box):
     elif mode == 'red':    sel = ((h <= 10) | (h >= 165)) & (s > 80) & (v > 70)
     elif mode == 'orange': sel = (h >= 5) & (h <= 28) & (s > 90) & (v > 110)
     elif mode == 'dark':   sel = v < 60
+    elif mode == 'bright': sel = (v > 198) & (s < 70)   # pure white strokes over a light sclera (white mode would take the sclera too)
+    elif mode == 'bright-iris': sel = (v > 135) & (s < 95)   # white labels over the dark iris
+    elif mode == 'white-hi': sel = (v > 215) & (s < 60)       # pure white arrows on a CT (bone edges below 215 are kept)
+    elif mode == 'darkline':                                   # thin dark outline: darker than the local median by > 26
+        gr = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.int16); md = cv2.medianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), 9).astype(np.int16)
+        m[y0:y1, x0:x1] = ((gr[y0:y1, x0:x1] < md[y0:y1, x0:x1] - 26) * 255).astype(np.uint8)
+        return cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=1)
+    elif mode == 'bright-band': sel = (v > 185) & (s < 60)
+    elif mode == 'bright-dot': sel = (v > 150) & (s < 70)
+    elif mode == 'violet': sel = (h >= 105) & (h <= 165) & (s > 20) & (v > 90)
+    elif mode in ('vthin', 'vthin-soft', 'hthin'):  # 1-px straight lines: brighter than both neighbours 2 px away (left/right or up/down)
+        gr = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.int16); th, vmin = {'vthin': (18, 90), 'vthin-soft': (10, 55), 'hthin': (12, 80)}[mode]
+        sel = np.zeros(roi.shape[:2], bool); H, W = gr.shape
+        for yy in range(y0, y1):
+            for xx in range(x0, x1):
+                if not (2 <= xx < W - 2 and 2 <= yy < H - 2): continue
+                c = gr[yy, xx]; a, b = (gr[yy, xx - 2], gr[yy, xx + 2]) if mode != 'hthin' else (gr[yy - 2, xx], gr[yy + 2, xx])
+                if c > vmin and c - max(a, b) > th: sel[yy - y0, xx - x0] = True
+        m[y0:y1, x0:x1] = sel.astype(np.uint8) * 255
+        return cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=1)
     elif mode == 'gray':   sel = (s < 50) & (v > 40)   # white/grey filled arrows on coloured skin
     elif mode == 'tint':   # faint yellow lines (calipers) on a grey image
         r, g, b = [roi[..., k].astype(int) for k in (2, 1, 0)]
@@ -71,7 +102,7 @@ def clean(i):
             x0, y0, x1, y1 = box; img[y0:y1, x0:x1] = (b, g, r)
         else:
             total |= mask_for(img, mode, box)
-    if total.any(): img = cv2.inpaint(img, total, 7, cv2.INPAINT_TELEA)
+    if total.any(): img = cv2.inpaint(img, total, RADIUS.get(i, 7), cv2.INPAINT_TELEA)
     os.makedirs(OUT, exist_ok=True)
     cv2.imwrite(os.path.join(OUT, i + '.jpg'), img, [cv2.IMWRITE_JPEG_QUALITY, 88])
     return int((total > 0).sum())

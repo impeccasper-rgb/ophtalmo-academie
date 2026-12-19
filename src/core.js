@@ -74,7 +74,7 @@ var ORDER = {
   'B': ['c-secheresse', 'c-surface', 'c-erosion', 'c-bacterienne', 'c-atypiques', 'c-herpes', 'c-peripherie', 'c-pterygion', 'c-depots', 'c-keratocone', 'c-dystrophies', 'c-fuchs', 'c-greffe', 'c-brulure'],
   'C': ['g-gpao', 'g-hto', 'g-gpn', 'g-papille', 'g-fermeture', 'g-crise', 'g-pxf', 'g-pigmentaire', 'g-neovasculaire', 'g-secondaires', 'g-cristallin', 'g-dev', 'g-postop'],
   'D': ['r-dpv', 'r-decollement', 'r-oacr', 'r-ovr', 'r-diabete', 'r-hta', 'r-dmla', 'r-endophtalmie'],
-  'E': ['u-oeil-rouge', 'u-vision-brutale', 'u-globe-ouvert', 'u-hyphema', 'u-hematome-retrobulbaire', 'u-fracture-orbite', 'u-corps-etranger'],
+  'E': ['u-oeil-rouge', 'u-vision-brutale', 'u-globe-ouvert', 'u-hyphema', 'u-hematome-retrobulbaire', 'u-fracture-orbite', 'u-corps-etranger', 'u-plaie-paupiere'],
   'F': ['n-oedeme-papillaire', 'n-noia', 'n-nevrite', 'n-paralysies', 'n-horner', 'n-champ-visuel', 'n-amaurose'],
   'G': ['p-leucocorie', 'p-strabisme', 'p-amblyopie', 'p-rop', 'p-conjonctivite-nn', 'p-larmoiement-bebe', 'p-cataracte-congenitale'],
   'H': ['o-cellulite', 'o-chalazion', 'o-ptosis', 'o-tumeurs-paupiere', 'o-orbitopathie-thyroidienne', 'o-larmoiement', 'o-malpositions', 'o-paralysie-faciale']
@@ -145,7 +145,7 @@ var Store = {
   key: 'oph-r1-progress-v1',
   p: null,
   status: 'local',
-  blank: function () { return { v: 1, answers: {}, visited: {}, read: {}, cases: {}, srs: {}, cloze: {}, games: {}, reports: [], unlocked: {}, settings: {}, last: '', t: 0 }; },
+  blank: function () { return { v: 1, answers: {}, visited: {}, read: {}, cases: {}, srs: {}, cloze: {}, games: {}, later: {}, reports: [], unlocked: {}, settings: {}, last: '', t: 0 }; },
   init: function () {
     var p = null;
     try { var raw = localStorage.getItem(Store.key); if (raw) p = JSON.parse(raw); Store.status = 'local'; } catch (e) { Store.status = 'none'; }
@@ -154,7 +154,7 @@ var Store = {
   },
   merge: function (a, b) {
     var out = JSON.parse(JSON.stringify(a));
-    ['answers', 'visited', 'read', 'cases', 'srs', 'cloze', 'games', 'inv', 'fstep', 'voir'].forEach(function (k) {
+    ['answers', 'visited', 'read', 'cases', 'srs', 'cloze', 'games', 'inv', 'fstep', 'voir', 'later'].forEach(function (k) { // later: « À revoir ce soir » {id: {on, t}}, removals kept as on: 0 so they sync
       var src = b[k] || {}; out[k] = out[k] || {};
       Object.keys(src).forEach(function (id) {
         var x = out[k][id], y = src[id];
@@ -225,8 +225,12 @@ var Prog = {
     if (window.Lazy) (m ? [m] : CLIN.filter(Mods.live)).forEach(function (k) { l = l.concat(Lazy.qstubs(k)); });
     return l;
   },
-  stat: function (m) {
+  /* d (optional): the reading level (1 Essentiel, 2 Approfondi, 3 Expert) → only the QCM of that level or below count (level-adapted bars);
+     a module still loading reads the levels from the build's manifest (js/lazy.js: ql), unknown level = 1 */
+  lvl: function (q) { if (q.level) return q.level; var mm = window.OPH_LAZY && OPH_LAZY.mods && OPH_LAZY.mods[q.module], l = mm && mm.ql && mm.ql[q.id]; return l || 1; },
+  stat: function (m, d) {
     var list = Prog.qs(m), ans = 0, ok = 0, wrong = 0, shaky = 0;
+    if (d && d < 3) list = list.filter(function (q) { return Prog.lvl(q) <= d; });
     list.forEach(function (q) { var a = Store.p.answers[q.id]; if (a) { ans++; if (a.last) { ok++; if (a.conf === 'unsure') shaky++; } else wrong++; } });
     return { total: list.length, answered: ans, correct: ok, mastered: ok - shaky, shaky: shaky, wrong: wrong, acc: ans ? ok / ans : 0, mastery: list.length ? (ok - shaky) / list.length : 0 };
   },
@@ -406,7 +410,7 @@ var Photo = {
     return '<figure class="ph-card voir-card" style="margin:0" data-voir data-photo="' + e.id + '"' + (hot ? ' data-key="' + U.esc(key) + '" data-ratio="' + ((e.tw || 440) / (e.th || 300)).toFixed(3) + '"' : '') + '>' +
       '<div class="voir-media inv-media"' + (hot ? ' data-act="voir-tap" role="button" tabindex="0" aria-label="' + U.esc(q || t('voir.tap')) + '"' : '') + '>' +
       '<img loading="lazy" decoding="async" src="' + Photo.pre(e.id) + '"' + Photo.preAttr(e.id) + ' width="' + (e.tw || 440) + '" height="' + (e.th || 300) + '" alt="' + U.esc(t('img.toid')) + '">' + hots + '</div>' +
-      '<figcaption class="ph-b">' + ask +
+      '<figcaption class="ph-b">' + ask + '<span class="sr-only" aria-live="polite" data-voir-live></span>' +
       '<div class="voir-ans" hidden><div class="cap">' + U.md(cap) + '</div><div class="voir-sign" role="status"><div class="verdict"></div><div><b>' + t('voir.sign') + ' :</b> ' + U.md(sign) + '</div></div>' +
       (rest.length ? '<details class="acc"><summary>' + t('voir.more') + '</summary><ul class="reveal-list">' + rest.map(function (r) { return '<li>' + U.md(r) + '</li>'; }).join('') + '</ul></details>' : '') +
       '<button type="button" class="btn ghost xs" data-act="lightbox" data-id="' + e.id + '" data-cap="' + U.esc(cap) + '">' + t('lb.zoomin') + '</button></div>' +
@@ -451,11 +455,23 @@ var Photo = {
     var sec = (h.alt || []).filter(function (a) { if (a.hit) return false; var dx = px - a.x, dy = (py - a.y) / ratio; return Math.sqrt(dx * dx + dy * dy) <= a.r + 3; })[0];
     if (sec) { U.toast((sec.label ? I18N.pick(sec.label) + ' — ' : '') + t('voir.sec')); return; } // secondary finding: neutral, no miss counted
     var n = (+vc.getAttribute('data-miss') || 0) + 1; vc.setAttribute('data-miss', n);
-    var mk = document.createElement('span'); mk.className = 'voir-miss'; mk.setAttribute('aria-hidden', 'true'); mk.textContent = t('voir.miss'); mk.style.left = px + '%'; mk.style.top = py + '%';
+    var mk = document.createElement('span'); mk.className = 'voir-miss'; mk.setAttribute('aria-hidden', 'true'); mk.textContent = t('voir.miss'); mk.style.left = Math.min(86, Math.max(14, px)) + '%'; mk.style.top = py + '%'; if (py < 30) mk.classList.add('below'); // kept inside the photo (QA-1 n° 6)
+    var lv = U.$('[data-voir-live]', vc); if (lv) { lv.textContent = ''; setTimeout(function () { lv.textContent = t('voir.miss.sr', { n: n }); }, 30); } // screen readers hear the miss (the bubble is visual)
     U.$$('.voir-miss', media).forEach(function (x) { x.remove(); }); media.appendChild(mk);
     if (n === 2) vc.setAttribute('data-hinted', '1');
     if (n === 2 && !U.$('.voir-hint', media)) { var z0 = zs[0], hr = Math.max(z0.r * 2.5, 12), off = (U.hash(vc.getAttribute('data-photo')) % 2 ? 1 : -1) * z0.r * .8; var hc = document.createElement('span'); hc.className = 'voir-hint'; hc.setAttribute('aria-hidden', 'true'); hc.style.left = Math.min(92, Math.max(8, z0.x + off)) + '%'; hc.style.top = Math.min(90, Math.max(10, z0.y - off / 2)) + '%'; hc.style.setProperty('--r', hr); media.appendChild(hc); U.toast(t('voir.hint')); }
     if (n >= 3) Photo.voirReveal(vc, false);
+  },
+  /* keyboard on the photo (no pointer to tap with): name the sign among the authored choices when there are some, else go to « Je ne trouve pas » */
+  voirKey: function (media) {
+    var vc = media.closest('[data-voir]'); if (!vc || vc.getAttribute('data-done')) return;
+    var h = Photo.voirEntry(vc.getAttribute('data-key'), vc.getAttribute('data-photo')), ask = U.$('.voir-ask', vc);
+    if (h && h.choices && h.choices.length > 1 && ask && vc.getAttribute('data-step') !== 'name') {
+      vc.setAttribute('data-step', 'name'); vc.setAttribute('data-hinted', '1'); // named without locating it: partial credit, like after the hint
+      ask.innerHTML = '<span class="eyebrow">' + t('voir.observe') + '</span><b>' + t('voir.name') + '</b>' + Photo.voirChoices(h, vc.getAttribute('data-photo') + 'n') + '<button type="button" class="btn ghost sm" data-act="voir-idk">' + t('voir.idk') + '</button>';
+      var f = U.$('[data-act="voir-opt"]', ask); if (f) f.focus(); return;
+    }
+    var idk = U.$('[data-act="voir-idk"]', vc); if (idk) idk.focus(); U.toast(t('voir.kbd'));
   },
   gallery: function (list, opts) { if (!list || !list.length) return ''; return '<div class="gallery">' + list.map(function (p) { return Photo.card(p, opts); }).join('') + '</div>'; },
   opener: null,
@@ -493,7 +509,7 @@ var Photo = {
 var Views = {};
 var Router = {
   cur: '',
-  alias: { home: 'accueil', learn: 'apprendre', cases: 'cas', 'case': 'cas', review: 'reviser', progress: 'progression', flashcards: 'cartes', search: 'recherche', mcq: 'quiz' },
+  alias: { home: 'accueil', learn: 'apprendre', cases: 'cas', 'case': 'cas', review: 'reviser', progress: 'progression', flashcards: 'cartes', search: 'recherche', mcq: 'quiz', saved: 'revoir', later: 'revoir', tonight: 'revoir', 'a-revoir': 'revoir' },
   parse: function () {
     var h = (location.hash || '').replace(/^#/, ''); try { h = decodeURIComponent(h); } catch (e) { }
     h = h.split('?')[0].replace(/\/+$/, '');
@@ -547,7 +563,8 @@ var ICO = (function () {
     cards: svg('<rect x="3.2" y="6.2" width="9.8" height="11" rx="1.5"/><path d="M6.8 3.2h8.5a1.5 1.5 0 0 1 1.5 1.5v9.1"/>'),
     flask: svg('<path d="M7.5 2.8h5M8.5 2.8v5L4 15.4a1.3 1.3 0 0 0 1.1 1.9h9.8a1.3 1.3 0 0 0 1.1-1.9L11.5 7.8v-5M6.2 12.2h7.6"/>'),
     bars: svg('<path d="M4.5 16.5v-5M10 16.5V4.5M15.5 16.5v-8M3 17h14"/>'),
-    scan: svg('<path d="M2.8 10s2.7-4.6 7.2-4.6 7.2 4.6 7.2 4.6-2.7 4.6-7.2 4.6S2.8 10 2.8 10z"/><circle cx="10" cy="10" r="2.3"/><path d="M3 3.5v-1h2M15 2.5h2v1M17 16.5v1h-2M5 17.5H3v-1"/>')
+    scan: svg('<path d="M2.8 10s2.7-4.6 7.2-4.6 7.2 4.6 7.2 4.6-2.7 4.6-7.2 4.6S2.8 10 2.8 10z"/><circle cx="10" cy="10" r="2.3"/><path d="M3 3.5v-1h2M15 2.5h2v1M17 16.5v1h-2M5 17.5H3v-1"/>'),
+    search: svg('<circle cx="8.6" cy="8.6" r="5.3"/><path d="m12.6 12.6 4.6 4.6"/>')
   };
 })();
 
@@ -562,10 +579,10 @@ var Shell = {
       return '<a href="#' + id + '" class="' + (cur === id ? 'on' : '') + '"' + (cur === id ? ' aria-current="page"' : '') + '>' + (n ? '<span class="n">' + n + '</span>' : '') + '<span>' + label + '</span>' + (extra || Prog.dot(dot)) + '</a>';
     }
     function p(id, ic, label, also) { var on = cur === id || (also || []).indexOf(cur) >= 0; return '<a href="#' + id + '" class="prim' + (on ? ' on' : '') + '"' + (on ? ' aria-current="page"' : '') + '><span class="ic" aria-hidden="true">' + ic + '</span><span>' + label + '</span></a>'; }
-    var games = ['cartes', 'cartes-vocab', 'mots-troues', 'jeu-images', 'triage', 'associe', 'quiz', 'quiz-run'];
+    var games = ['cartes', 'cartes-vocab', 'mots-troues', 'jeu-images', 'triage', 'associe', 'quiz', 'quiz-run', 'revoir', 'revoir/seance', 'sosies'];
     var h = '<a class="brand" href="#accueil">' + Shell.logo() + '<span><b>' + t('brand.name') + '</b><span>' + t('brand.sub') + '</span></span></a>';
     h += '<nav class="nav" aria-label="' + t('nav.main') + '">';
-    h += '<div class="prims">' + p('accueil', ICO.home, t('nav.home')) + p('apprendre', ICO.book, t('nav.learn')) + p('cas', ICO.cas, t('nav.cases')) + p('reviser', ICO.cards, t('nav.review'), games) + (Views.investigations ? p('investigations', ICO.scan, t('nav.inv'), Shell.invRoutes().filter(function (r) { return !window.Labo || Labo.routes().indexOf(r) < 0; })) : '') + (window.Labo && Views.labo ? p('labo', ICO.flask, I18N.lang === 'en' ? 'The Lab' : 'Le Labo', Labo.routes()) : '') + p('progression', ICO.bars, t('nav.progress')) + '</div>';
+    h += '<div class="prims">' + p('accueil', ICO.home, t('nav.home')) + p('recherche', ICO.search, t('nav.search')) + p('apprendre', ICO.book, t('nav.learn')) + p('cas', ICO.cas, t('nav.cases')) + p('reviser', ICO.cards, t('nav.review'), games) + (Views.investigations ? p('investigations', ICO.scan, t('nav.inv'), Shell.invRoutes().filter(function (r) { return !window.Labo || Labo.routes().indexOf(r) < 0; })) : '') + (window.Labo && Views.labo ? p('labo', ICO.flask, I18N.lang === 'en' ? 'The Lab' : 'Le Labo', Labo.routes()) : '') + p('progression', ICO.bars, t('nav.progress')) + '</div>';
     var inA = A_SECTIONS.some(function (x) { return x.id === cur; }) || cur === 'module-a';
     h += '<details class="grp"' + (inA ? ' open' : '') + '><summary class="grp-h">' + t('nav.module', { m: 'A', name: L.modules.A }) + '</summary>';
     A_SECTIONS.forEach(function (x) { h += a(x.id, x.title, null, x.n); });
@@ -587,7 +604,7 @@ var Shell = {
     return h;
   },
   tabHtml: function () {
-    var cur = Router.base || Router.cur, games = ['cartes', 'cartes-vocab', 'mots-troues', 'jeu-images', 'triage', 'associe', 'quiz', 'quiz-run'];
+    var cur = Router.base || Router.cur, games = ['cartes', 'cartes-vocab', 'mots-troues', 'jeu-images', 'triage', 'associe', 'quiz', 'quiz-run', 'revoir', 'revoir/seance', 'sosies'];
     var tb = function (id, ic, label, also) { var on = cur === id || (also || []).indexOf(cur) >= 0 || (id === 'apprendre' && (D.fiche(cur) || /^(a-|b-bases|c-bases|module-)/.test(cur))); return '<a href="#' + id + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '><span class="ic" aria-hidden="true">' + ic + '</span><span>' + label + '</span></a>'; };
     return tb('apprendre', ICO.book, t('nav.learn')) + tb('cas', ICO.cas, t('nav.cases')) + (Views.investigations ? tb('investigations', ICO.scan, t('nav.inv.short'), Shell.invRoutes()) : '') + tb('reviser', ICO.cards, t('nav.review'), games) + tb('progression', ICO.bars, t('nav.progress'));
   },
@@ -608,21 +625,30 @@ var Shell = {
     var lbx0 = U.$('#lightbox'); if (lbx0) lbx0.setAttribute('aria-modal', 'true');
     var sk = U.$('.skip-link'); if (sk) sk.textContent = t('a11y.skip');
     var br = U.$('.brand > span', tb); if (br) br.innerHTML = '<b>' + t('brand.name') + '</b><span>' + t('brand.sub') + '</span>';
+    var bl = U.$('.brand', tb); if (bl) bl.setAttribute('aria-label', t('brand.name') + ' ' + t('brand.sub')); // phones hide the text: the logo link keeps a name, the same as the visible text (QA-1 n° 1, WCAG 2.5.3)
     var tbar = U.$('#tabbar'); if (tbar) tbar.setAttribute('aria-label', t('nav.quick'));
     var lbx = U.$('#lightbox'); if (lbx) lbx.setAttribute('aria-label', t('lb.aria'));
     if (window.I18N && !U.$('.langsw', tb)) tb.insertAdjacentHTML('beforeend', I18N.switchHtml('top'));
     if (!U.$('.themesw', tb)) tb.insertAdjacentHTML('beforeend', Shell.themeHtml());
+    // search in one tap from every screen (« entre deux patients »): magnifier right after the brand
+    if (!U.$('.top-search', tb) && br) br.parentNode.insertAdjacentHTML('afterend', '<a class="top-search" href="#recherche" aria-label="' + U.esc(t('nav.search.open')) + '" title="' + U.esc(t('nav.search.open')) + '"><span class="ic" aria-hidden="true">' + ICO.search + '</span></a>');
   },
   themeHtml: function () {
     var sun = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
     var moon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z"/></svg>';
     var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark', fr = !window.I18N || I18N.lang === 'fr';
     var b = function (v, ico, lab) { return '<button type="button" data-act="themeq" data-v="' + v + '" aria-pressed="' + (cur === v) + '" aria-label="' + lab + '" title="' + lab + '">' + ico + '</button>'; };
-    return '<div class="seg sm themesw" role="group" aria-label="' + (fr ? 'Thème' : 'Theme') + '">' + b('light', sun, fr ? 'Mode clair' : 'Light mode') + b('dark', moon, fr ? 'Mode sombre' : 'Dark mode') + '</div>';
+    // narrow phones (≤ 400 px, styles.css): the pair gives way to ONE button that names its action (« Passer au mode clair »)
+    var other = cur === 'light' ? 'dark' : 'light', one = '<button type="button" class="theme-one" data-act="themeq" data-v="' + other + '" aria-label="' + Shell.themeLab(other) + '" title="' + Shell.themeLab(other) + '">' + (other === 'light' ? sun : moon) + '</button>';
+    return '<div class="seg sm themesw" role="group" aria-label="' + (fr ? 'Thème' : 'Theme') + '">' + b('light', sun, fr ? 'Mode clair' : 'Light mode') + b('dark', moon, fr ? 'Mode sombre' : 'Dark mode') + '</div>' + one;
   },
+  themeLab: function (v) { var fr = !window.I18N || I18N.lang === 'fr'; return v === 'light' ? (fr ? 'Passer au mode clair' : 'Switch to light mode') : (fr ? 'Passer au mode sombre' : 'Switch to dark mode'); },
   syncTheme: function () {
     var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-    U.$$('[data-act="themeq"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === cur)); });
+    U.$$('[data-act="themeq"]').forEach(function (x) {
+      if (x.classList.contains('theme-one')) { var o = cur === 'light' ? 'dark' : 'light', src = U.$('.themesw [data-v="' + o + '"] svg'); x.setAttribute('data-v', o); x.setAttribute('aria-label', Shell.themeLab(o)); x.setAttribute('title', Shell.themeLab(o)); if (src) x.innerHTML = src.outerHTML; return; }
+      x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === cur));
+    });
   },
   sync: function () {
     var txt = Store.status === 'sync' ? ['ok', t('sync.sync')] : Store.status === 'local' ? ['ok', t('sync.local')] : ['warn', t('sync.none')];
@@ -659,6 +685,9 @@ document.addEventListener('click', function (ev) {
 });
 document.addEventListener('keydown', function (ev) {
   if (ev.key === 'Escape') { Gloss.hide(); Photo.close(); Shell.close(); return; }
+  // « / » opens the search from anywhere (not while typing)
+  if (ev.key === '/' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/input|select|textarea/i.test((ev.target && ev.target.tagName) || '') && !(ev.target && ev.target.isContentEditable) && Router.cur !== 'recherche') { ev.preventDefault(); location.hash = 'recherche'; return; }
+  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.getAttribute && ev.target.getAttribute('data-act') === 'voir-tap') { ev.preventDefault(); Photo.voirKey(ev.target); return; }
   // SVG structures with role=button (cornea layers, angle, disc, adnexa): Enter/Space act like a click (the eye explorer has its own handler)
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.namespaceURI === 'http://www.w3.org/2000/svg' && ev.target.getAttribute('role') === 'button' && !ev.target.hasAttribute('data-anat')) { ev.preventDefault(); ev.target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); return; }
   // focus trap inside the open modal (lightbox, then drawer)

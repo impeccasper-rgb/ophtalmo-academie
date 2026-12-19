@@ -859,7 +859,7 @@ Object.assign(G.OPH_EN.fiches, {
    "**You**: look at the corneas (clear, normal size?) and the light (photophobia?); show the parents the sac massage.",
    "**Ophthalmologist**: probing around 12 months if tearing persists; within 24 h for congenital glaucoma, immediately for dacryocystitis."
   ],
-  refer: "Refer to ophthalmology: regular follow-up; massage and patience, probing if tearing persists around 12 months; within 24 h, by direct call to the on-call ophthalmologist, for photophobia or a large or cloudy cornea; immediately for dacryocystitis.",
+  refer: "Refer to ophthalmology: regular follow-up, probing around 12 months; within 24 h, by direct call, for photophobia or an abnormal cornea; immediately for dacryocystitis (orbital cellulitis, sepsis).",
   pitfall: [
    "**Congenital glaucoma** mistaken for a blocked duct: always check the size and clarity of the corneas.",
    "**Continuous antibiotic drops** for a blocked duct: useless without pus, they open nothing."

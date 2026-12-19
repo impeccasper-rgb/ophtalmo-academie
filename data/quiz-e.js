@@ -285,7 +285,7 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
   },
   {
     id: "E-015", module: "E", topic: "u-fracture-orbite", type: "cat", level: 2, trap: false,
-    stem: "Homme de 35 ans : fracture du plancher de l’orbite droite à la TDM après un coup de poing. Légère diplopie en haut, vision et pupilles normales, pas de bradycardie ni de douleur vive. Que lui conseilles-tu ?",
+    stem: "Homme de 35 ans : fracture du plancher de l’orbite droite à la TDM après un coup de poing. Joue engourdie, pas de vision double même paupière soulevée, acuité 6/6, pupilles normales. Que lui conseilles-tu ?",
     figure: null,
     options: [
       "Se moucher souvent pour dégager le sinus",
@@ -294,13 +294,13 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Aucun suivi : la vision est normale"
     ],
     answer: 1,
-    explain: "Sans incarcération sévère, on attend : précautions sinusiennes (ne pas se moucher 4 à 6 semaines) et ophtalmologiste cette semaine. Chirurgie seulement si la diplopie gênante persiste après 2 à 3 semaines.",
-    deep: "**Ce que c’est :** une fracture du plancher de l’adulte sans incarcération sévère. **Pourquoi attendre :** l’œdème régresse et la diplopie s’améliore souvent seule ; opérer tout de suite n’apporte rien. **Quoi faire :** ne pas se moucher, éviter les efforts 4 à 6 semaines ; revoir dans la semaine ; chirurgie si la diplopie gênante persiste 2 à 3 semaines après le trauma.",
+    explain: "Sans critère d’urgence (ni diplopie paupière soulevée, ni acuité de 6/12 ou moins, ni incarcération) : précautions sinusiennes (ne pas se moucher 4 à 6 semaines) et consultation dans 1 à 2 semaines. Chirurgie seulement si une diplopie gênante ou une énophtalmie apparaît et persiste.",
+    deep: "**Ce que c’est :** une fracture du plancher de l’adulte sans critère d’urgence. **Pourquoi attendre :** l’œdème régresse ; opérer tout de suite n’apporte rien. **Quoi faire :** ne pas se moucher, éviter les efforts 4 à 6 semaines ; ophtalmologiste en consultation dans 1 à 2 semaines ; chirurgie si une diplopie gênante ou une énophtalmie persiste 2 à 3 semaines après le trauma.",
     why: [
       "Se moucher pousse l’air du sinus dans l’orbite.",
-      "Exact : précautions sinusiennes, puis réévaluation cette semaine.",
+      "Exact : précautions sinusiennes, puis consultation en ophtalmologie dans 1 à 2 semaines.",
       "La chirurgie urgente vaut pour la trappe et l’incarcération sévère, pas pour toute fracture.",
-      "Il faut revoir la diplopie et l’énophtalmie, qui décident d’une chirurgie."
+      "Il faut revoir la motilité et l’énophtalmie, qui décident d’une chirurgie."
     ]
   },
   {
@@ -534,8 +534,8 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Ne pas se moucher pendant plusieurs semaines"
     ],
     answer: 3,
-    explain: "Fracture du plancher de l’orbite gauche : l’orbite communique avec le sinus maxillaire. Se moucher y pousse de l’air et des germes : précautions sinusiennes pendant 4 à 6 semaines.",
-    deep: "**Ce que montre la TDM :** le plancher de l’orbite gauche cassé et enfoncé vers le sinus maxillaire. **Pourquoi ne pas se moucher :** emphysème de l’orbite et risque d’infection. **La suite :** examen complet de l’œil, ophtalmologiste cette semaine ; chirurgie si une diplopie gênante persiste après 2 à 3 semaines ou si l’énophtalmie gêne.",
+    explain: "Fracture du plancher de l’orbite gauche : l’orbite communique avec le sinus maxillaire. Se moucher y pousse de l’air et des germes : précautions sinusiennes pendant 4 à 6 semaines. La diplopie en regardant en haut impose aussi une référence urgente en ophtalmologie.",
+    deep: "**Ce que montre la TDM :** le plancher de l’orbite gauche cassé et enfoncé vers le sinus maxillaire. **Pourquoi ne pas se moucher :** emphysème de l’orbite et risque d’infection. **La suite :** examen complet de l’œil ; la diplopie en haut impose une référence urgente en ophtalmologie (sans critère d’urgence : consultation dans 1 à 2 semaines) ; chirurgie si une diplopie gênante persiste après 2 à 3 semaines ou si l’énophtalmie gêne.",
     why: [
       "Masser l’œil n’a aucun rôle et peut être dangereux après un trauma.",
       "La coque sert au globe ouvert, pas à la fracture du plancher.",
@@ -561,6 +561,106 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Exact : le statut drépanocytaire guide le traitement et les seuils.",
       "L’échographie B n’aide pas à choisir le traitement de la PIO.",
       "La gonioscopie se fait après la résorption : elle peut faire resaigner."
+    ]
+  },
+  {
+    id: "E-029", module: "E", topic: "u-fracture-orbite", type: "image", level: 2, trap: true,
+    stem: "Homme de 32 ans, coup de poing à l’œil gauche hier. Acuité 6/6. Quand on soulève la paupière enflée, il voit double en regardant en haut. Voici la TDM coronale. Quelle est la conduite ?",
+    figure: { type: "photo", id: "IMG3-084" },
+    options: [
+      "Référence urgente en ophtalmologie, sans attendre",
+      "Ne pas se moucher et consulter dans 1 à 2 semaines",
+      "Attendre 3 semaines avant tout avis",
+      "Rassurer : l’acuité est normale"
+    ],
+    answer: 0,
+    explain: "Diplopie binoculaire quand on soulève la paupière (regard en haut) avec œdème périoculaire : critère de référence urgente, même si l’acuité est normale. La TDM montre la hernie dans le sinus maxillaire.",
+    deep: "**Ce que montre la TDM :** plancher de l’orbite cassé, graisse et muscle herniés dans le sinus. **Pourquoi urgent :** la diplopie binoculaire paupière soulevée peut signer une incarcération musculaire. **Les autres critères :** rupture du globe possible, acuité de 6/12 (20/40) ou moins, incarcération à la TDM. **Dans tous les cas :** ne pas se moucher 4 à 6 semaines.",
+    why: [
+      "Exact : diplopie binoculaire paupière soulevée avec œdème = référence urgente.",
+      "La consultation dans 1 à 2 semaines vaut pour la fracture sans critère d’urgence ; ici il y en a un.",
+      "Attendre sans avis risque de laisser un muscle incarcéré.",
+      "Une acuité normale n’écarte pas l’incarcération : la diplopie décide."
+    ]
+  },
+  {
+    id: "E-030", module: "E", topic: "u-fracture-orbite", type: "cat", level: 2, trap: true,
+    stem: "Femme de 28 ans, ballon de soccer à l’œil droit hier : TDM avec fracture du plancher sans hernie visible, œil calme, pas de diplopie. Acuité 6/15 à droite, 6/6 à gauche. Que fais-tu ?",
+    figure: null,
+    options: [
+      "Consultation en ophtalmologie dans 1 à 2 semaines",
+      "Ne pas se moucher et revoir au besoin",
+      "Prednisone orale et contrôle dans 4 semaines",
+      "Référence urgente : acuité de 6/12 ou moins"
+    ],
+    answer: 3,
+    explain: "Une acuité de 6/12 (20/40) ou moins après une fracture du plancher est un critère de référence urgente : il faut écarter un globe ouvert, un hyphéma, un décollement ou une neuropathie optique.",
+    deep: "**Pourquoi urgent :** la fracture n’explique pas à elle seule une baisse d’acuité ; c’est le globe ou le nerf optique qu’il faut examiner. **Les autres critères :** rupture du globe possible, diplopie binoculaire paupière soulevée avec œdème, incarcération à la TDM. **Sinon :** consultation en 1 à 2 semaines, sans se moucher.",
+    why: [
+      "Le délai de 1 à 2 semaines vaut sans critère d’urgence ; ici l’acuité en est un.",
+      "Les précautions sinusiennes sont utiles mais ne règlent pas la baisse d’acuité.",
+      "Un corticoïde n’explique ni ne traite une baisse d’acuité inexpliquée.",
+      "Exact : acuité de 6/12 ou moins = référence urgente."
+    ]
+  },
+  {
+    id: "E-031", module: "E", topic: "u-corps-etranger", type: "cat", level: 2, trap: true,
+    stem: "Homme de 40 ans : éclat de fer superficiel retiré de la cornée, hors de l’axe, anneau de rouille compris ; Seidel négatif, pas de lentilles. Quelle prescription est la plus appropriée ?",
+    figure: null,
+    options: [
+      "Pansement compressif pendant 24 h",
+      "Antibiotique topique à large spectre, puis revoir à 24 h",
+      "Cycloplégique et corticoïde topique d’emblée",
+      "Goutte anesthésiante à utiliser au besoin"
+    ],
+    answer: 1,
+    explain: "Après le retrait : antibiotique topique à large spectre, analgésique par la bouche, tétanos si indiqué, et réévaluation à 24 h. Pansement, AINS topique, corticoïde et cycloplégique n’améliorent ni la douleur ni la guérison.",
+    deep: "**Ce qui aide :** l’antibiotique peut prévenir la surinfection (couverture antipseudomonas chez le porteur de lentilles) ; la réévaluation à 24 h attrape l’évolution défavorable. **Ce qui n’aide pas :** pansement, AINS topique, corticoïde, cycloplégique. **Piège :** l’anesthésique à emporter masque la douleur et ralentit la guérison.",
+    why: [
+      "Le pansement n’améliore ni la douleur ni la guérison.",
+      "Exact : antibiotique topique, analgésique par la bouche, relecture à 24 h.",
+      "Corticoïde et cycloplégique n’améliorent pas la guérison dans cette situation.",
+      "L’anesthésique à emporter masque une kératite et empêche l’épithélium de guérir."
+    ]
+  },
+  {
+    id: "E-033", module: "E", topic: "u-plaie-paupiere", type: "cat", level: 2, trap: true,
+    stem: "Homme de 30 ans, coup de poing : plaie de 1 cm de la paupière inférieure droite, en dedans du point lacrymal, larmoiement depuis le coup. Acuité 6/6, pupille ronde. Quel est le meilleur plan ?",
+    figure: null,
+    options: [
+      "La suturer tout de suite au 6-0 et revoir dans 5 jours",
+      "Ophtalmologiste dans les 24 h : lacération canaliculaire probable",
+      "Pommade antibiotique et revoir dans 2 semaines",
+      "IRM des orbites avant toute décision"
+    ],
+    answer: 1,
+    explain: "Plaie en dedans du point lacrymal avec larmoiement : lacération canaliculaire jusqu’à preuve du contraire. L’ophtalmologiste sonde et répare sur un tuteur, idéalement dans les 24 h.",
+    deep: "**Ce que c’est :** le canalicule court dans la paupière, en dedans du point ; coupé et non réparé, il laisse un larmoiement permanent. **Pourquoi 24 h :** la réparation est précise et se fait au bloc ; l’œil lui-même a été examiné d’abord (normal ici). **Pièges :** une suture cutanée seule referme sur le canalicule coupé ; si un corps étranger est possible, TDM, jamais d’IRM.",
+    why: [
+      "Une suture cutanée seule laisse le canalicule coupé : larmoiement permanent.",
+      "Exact : plaie en dedans du point et larmoiement = canalicule ; ophtalmologiste dans les 24 h.",
+      "Les soins locaux ne conviennent qu’à une plaie simple et superficielle qui épargne le bord libre et le canalicule.",
+      "L’IRM n’est pas indiquée ; si un corps étranger est possible, la TDM est l’imagerie de choix."
+    ]
+  },
+  {
+    id: "E-034", module: "E", topic: "u-plaie-paupiere", type: "cat", level: 2, trap: true,
+    stem: "Homme de 55 ans, chute sur une branche : petite plaie de la paupière d’allure bénigne, mais il rapporte une vision floue et la pupille est un peu ovale. Que fais-tu d’abord ?",
+    figure: null,
+    options: [
+      "Suturer la paupière, puis examiner l’œil",
+      "Soins locaux et revoir dans 1 semaine",
+      "Coque rigide, TDM, ophtalmologiste immédiatement : globe ouvert possible",
+      "Pommade antibiotique et pansement compressif"
+    ],
+    answer: 2,
+    explain: "Plaie de paupière avec baisse de vision et pupille irrégulière : globe ouvert jusqu’à preuve du contraire. L’œil passe avant la paupière ; coque, TDM, ophtalmologiste immédiatement.",
+    deep: "**Pourquoi l’œil d’abord :** une plaie de paupière peut cacher une blessure pénétrante ou un corps étranger. **Quoi faire :** coque rigide sans pression, à jeun, TDM des orbites (jamais d’IRM), ophtalmologiste immédiatement. **Piège :** le pansement compressif ou la manipulation du globe.",
+    why: [
+      "Suturer d’abord retarde le diagnostic d’un globe ouvert.",
+      "Les soins locaux et un délai d’une semaine sont dangereux avec une baisse de vision et une pupille irrégulière.",
+      "Exact : examiner l’œil avant la paupière ; coque, TDM, ophtalmologiste immédiatement.",
+      "Un pansement compressif peut chasser le contenu de l’œil par la plaie."
     ]
   }
 ]);

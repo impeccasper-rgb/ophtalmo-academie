@@ -106,7 +106,7 @@ var Plan = {
     });
     return '<ul class="plan">' + rows.map(function (r) {
       if (r.stage) return '<li><span class="ck on" aria-hidden="true">★</span><div><div class="when">' + U.esc(r.day ? Dates.short(r.day) : '') + '</div><b>' + U.esc(r.stage) + '</b></div></li>';
-      return r.tasks.map(function (tk, i) { var ok = Plan.done(tk); return '<li><span class="ck ' + (ok ? 'on' : '') + '" aria-label="' + (ok ? t('plan.done') : t('plan.todo')) + '">' + (ok ? '✓' : '') + '</span><div>' + (i === 0 ? '<div class="when">' + U.esc(r.day ? Dates.short(r.day) : t('plan.asap')) + '</div>' : '') + U.esc(tk.t) + '</div></li>'; }).join('');
+      return r.tasks.map(function (tk, i) { var ok = Plan.done(tk); return '<li><span class="ck ' + (ok ? 'on' : '') + '" role="img" aria-label="' + (ok ? t('plan.done') : t('plan.todo')) + '">' + (ok ? '✓' : '') + '</span><div>' + (i === 0 ? '<div class="when">' + U.esc(r.day ? Dates.short(r.day) : t('plan.asap')) + '</div>' : '') + U.esc(tk.t) + '</div></li>'; }).join('');
     }).join('') + '</ul>';
   }
 };
@@ -134,17 +134,18 @@ Views.accueil = {
     var nxt = nx ? (function () { var id = nx.ids.filter(function (x) { return !Prog.ficheDone(x); })[0] || (nx.quiz ? 'quiz' : nx.cases ? 'cas' : 'reviser'); return '<a class="next-step" href="#' + id + '"><span class="eyebrow">' + t('home.next') + '</span><b>' + U.esc(nx.t) + '</b><span class="small">' + U.esc(t('home.open', { t: D.title(id) || t('nav.review') })) + '</span></a>'; })() : '<div class="next-step"><span class="eyebrow">' + t('home.plan') + '</span><b>' + t('home.plandone') + '</b></div>';
     var levels = [1, 2, 3].map(function (k) { return '<button type="button" class="level-card' + (d === k ? ' on' : '') + '" data-act="depth" data-v="' + k + '" aria-pressed="' + (d === k) + '"><span class="lvl-n">' + k + '</span><b>' + DEPTHS[k].t + '</b><span class="xs muted">' + DEPTHS[k].en + '</span><span class="small">' + U.esc(DEPTHS[k].d) + '</span></button>'; }).join('');
     var mods = [['A', 'module-a', L.modules.A, t('home.modA.d')]].concat(Mods.shown().map(function (m) { var n = D.ordered(m).length || (window.Lazy ? Lazy.n(m) : 0), dt = Dates.forMod(m); return [m, 'module-' + m.toLowerCase(), L.modules[m], Dates.custom() && dt ? t('home.mod.d', { n: n, d: Dates.fmt(dt) }) : t('home.mod.d0', { n: n })]; })).map(function (x) {
-      var st = Prog.stat(x[0]), unl = Prog.unlocked(x[0]);
-      return '<a class="mod-card' + (COVER[x[0]] ? '' : ' nocover') + '" href="#' + x[1] + '">' + (COVER[x[0]] ? '<span class="mod-img" style="' + coverStyle(x[0]) + '"></span>' : '') + '<span class="stack mod-body"><span class="eyebrow">Module ' + x[0] + (unl ? '' : t('home.tounlock')) + '</span><b class="mod-t">' + x[2] + '</b><span class="small muted">' + x[3] + '</span><span class="pbar"><i style="width:' + (100 * st.mastery).toFixed(0) + '%"></i></span><span class="xs mono">' + t('learn.mastered', { a: st.mastered, b: st.total }) + '</span></span></a>';
+      var st = Prog.stat(x[0], d), unl = Prog.unlocked(x[0]); // bar and count at the learner's level (Essentiel: level-1 QCM; Expert: all)
+      return '<a class="mod-card' + (COVER[x[0]] ? '' : ' nocover') + '" href="#' + x[1] + '">' + (COVER[x[0]] ? '<span class="mod-img" style="' + coverStyle(x[0]) + '"></span>' : '') + '<span class="stack mod-body"><span class="eyebrow">Module ' + x[0] + (unl ? '' : t('home.tounlock')) + '</span><b class="mod-t">' + x[2] + '</b><span class="small muted">' + x[3] + '</span><span class="pbar"><i style="width:' + (100 * st.mastery).toFixed(0) + '%"></i></span><span class="xs mono">' + Later.lvlTxt(st.mastered, st.total, d) + '</span></span></a>';
     }).join('');
     return '<div class="hero2"><div class="hero2-in"><div class="stack hero-text"><div class="eyebrow">' + t('home.eyebrow') + '</div><h1>' + t('home.h1') + '</h1><p class="hero-lead">' + t('home.lead') + '</p>' + cd +
       '<div class="row">' + last + '<a class="btn hero-btn ghost" href="#reviser">' + t('home.today', { n: q.length }) + '</a></div></div><div class="hero-eye">' + eyeSvg() + '</div></div></div>' +
       '<div class="page">' +
       // level choice lives in Progression and the « Niveau » chip (home ≤ 2.5 screens)
-      '<div class="today-grid">' + Daily.card() + nxt + (Views.investigations ? '<a class="next-step alt2" href="#investigations"><span class="eyebrow">' + t('brand.method') + '</span><b>' + t('nav.inv') + '</b><span class="small">' + t('home.inv.d', { n: ((window.OPH && OPH.invPractice) || []).length }) + '</span></a>' : '<a class="next-step alt2" href="#jeu-images"><span class="eyebrow">' + t('home.game') + '</span><b>' + t('game.img') + '</b><span class="small">' + t('home.game.d', { n: ImgGame.pool('').length }) + '</span></a>') + '</div>' +
+      '<div class="today-grid">' + Later.card('home') + Daily.card() + nxt + (Views.investigations ? '<a class="next-step alt2" href="#investigations"><span class="eyebrow">' + t('brand.method') + '</span><b>' + t('nav.inv') + '</b><span class="small">' + t('home.inv.d', { n: ((window.OPH && OPH.invPractice) || []).length }) + '</span></a>' : '<a class="next-step alt2" href="#jeu-images"><span class="eyebrow">' + t('home.game') + '</span><b>' + t('game.img') + '</b><span class="small">' + t('home.game.d', { n: ImgGame.pool('').length }) + '</span></a>') + '</div>' +
       '<div class="sec"><div class="section-h"><span class="k">1</span><h2>' + t('home.mod.h') + '</h2></div><div class="mod-grid">' + mods + '</div></div>' +
       '<p class="xs muted disclaimer">' + t('disclaimer') + ' · <a href="#sources">' + t('nav.sources') + '</a> · <a href="#confidentialite">' + t('nav.privacy') + '</a></p></div>';
-  }
+  },
+  after: function (host) { Later.ensure(host); }
 };
 /* rotations (Progression → « Mes stages »): one row per rotation, module + start date; rows without a date are ignored */
 Actions['save-dates'] = function () {
@@ -354,7 +355,7 @@ function aItemView(page, id) {
     var nextSec = A_SECTIONS[A_SECTIONS.map(function (x) { return x.id; }).indexOf(page) + 1];
     return '<div class="page fiche-page a-item">' + crumbs([[t('nav.home'), 'accueil'], ['Module A', 'module-a'], [sec.n, page], [sec.n + '.' + (i + 1), null]]) +
       '<div class="fiche-bar"><div class="fb-top"><a class="eyebrow" href="#' + page + '">' + sec.n + ' · ' + U.esc(sec.title) + '</a>' + (it.tag || '') + '<span class="xs mono muted">' + (i + 1) + ' / ' + items.length + '</span><button type="button" class="chip lvl-chip" data-act="lvl-open" aria-expanded="false" aria-controls="lvl-pop">' + t('f.level.chip', { l: DEPTHS[dpt].t }) + '</button></div>' +
-      '<h1 class="fb-title">' + U.esc(it.title) + '</h1><div class="lvl-pop" id="lvl-pop" hidden><span class="xs muted">' + t('f.level') + '</span>' + depthSeg(true) + '</div>' +
+      '<div class="fb-title-row"><h1 class="fb-title">' + U.esc(it.title) + '</h1>' + Later.btn(page + '/' + id) + '</div><div class="lvl-pop" id="lvl-pop" hidden><span class="xs muted">' + t('f.level') + '</span>' + depthSeg(true) + '</div>' +
       '<div class="a-dots" aria-hidden="true">' + items.map(function (x, k) { return '<i class="' + (k === i ? 'on' : k < i ? 'done' : '') + '"></i>'; }).join('') + '</div></div>' +
       '<section class="mv fstep-body" data-step-body="' + U.esc(id) + '">' + it.body(scope) + '</section>' +
       '<nav class="row fstep-nav" aria-label="' + U.esc(sec.title) + '"><a class="btn ghost" data-fprev href="#' + (prev ? page + '/' + prev.id : page) + '">← ' + U.esc(prev ? prev.title : t('a.list')) + '</a><a class="btn primary" data-fnext href="#' + (next ? page + '/' + next.id : (nextSec ? nextSec.id : 'module-b')) + '">' + U.esc(next ? next.title : (nextSec ? nextSec.title : t('nav.module', { m: 'B', name: L.modules.B }))) + ' →</a></nav></div>';
@@ -558,6 +559,33 @@ function txBlock(f, scope) {
   }
   return '<div class="stack tx-block"><h2 class="h3">' + t('f.tx') + '</h2><p class="xs muted">' + t('f.tx.d') + '</p>' + txList(f, scope) + '</div>';
 }
+/* ---------- « Sources et révision »: one discreet line under Décider (generic: any list of sources, a module default otherwise) ----------
+   short labels without authors (parentheses, author lists and « et al. » removed; a label that still starts with a name is dropped),
+   2 shown, the rest folded; « checked against sources in <month year> » (f.checked 'YYYY-MM', else the module's last audit, docs/FACTS.md) */
+var SRC_CHECKED = { A: '2026-11', B: '2026-11', C: '2026-11', D: '2026-11', E: '2026-12', F: '2026-12', G: '2026-12', H: '2026-12' };
+var SRC_DEFAULT = { A: 'AAO BCSC', B: 'AAO BCSC, section 8', C: 'AAO Preferred Practice Pattern', D: 'AAO Preferred Practice Pattern', E: 'EyeWiki (AAO)', F: 'AAO BCSC, section 5', G: 'Société canadienne de pédiatrie', H: 'AAO BCSC, section 7' };
+function shortSrc(s) {
+  var x = String(s || '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim(), k;
+  for (k = 0; k < 3; k++) x = x.replace(/\s*\([^()]*\)/g, '');
+  var lab = /^([^:;]{2,40}?) : (.*)$/.exec(x), JR = '(?!(?:Can|Br|Am|Eur|Clin|Arch|Ann|Int|Surv|Prog|Curr|Invest|Trans|Acta|Semin|Jpn|Turk|Indian|Graefes|Paediatr|Pediatr) J\\b)', // journal abbreviations (« Can J Ophthalmol ») are not names
+    name = new RegExp('^' + JR + "(?:(?:de|van|von|da) )?[A-ZÀ-Ý][a-zà-ÿ][\\wÀ-ÿ'’-]* [A-Z]{1,3}(?: Jr)?\\b"); // a surname (capital + lower case) and initials; « AAO PPP » is not a name
+  if (lab && name.test(lab[2])) x = lab[1]; // « PEDIG : Cotter SA et al., … » → « PEDIG »
+  var ea = /\bet al\.[,.]?\s*/.exec(x); if (ea && ea.index < 40) x = x.slice(ea.index + ea[0].length);
+  for (k = 0; k < 8; k++) { var m = new RegExp('^' + JR + "(?:(?:de|van|von|da) )?[A-ZÀ-Ý][a-zà-ÿ][\\wÀ-ÿ'’-]* [A-Z]{1,3}(?: Jr)?(?:,|\\.| :)\\s*").exec(x); if (!m) break; x = x.slice(m[0].length); }
+  x = x.split(' ; ')[0].replace(/[\s,;:.]+$/, '').trim();
+  if (!x || name.test(x) || /\bet [A-ZÀ-Ý][a-zà-ÿ][\wÀ-ÿ'’-]* [A-Z]{1,2}\b/.test(x)) return '';
+  x = x.charAt(0).toUpperCase() + x.slice(1);
+  return x.length > 64 ? x.slice(0, 64).replace(/[\s,;:.(-]+\S*$/, '') + '\u2026' : x;
+}
+function srcLine(sources, m, checked, more) {
+  var seen = {}, l = (sources || []).map(shortSrc).filter(function (x) { var k2 = x.toLowerCase(); if (!x || seen[k2]) return false; seen[k2] = 1; return true; });
+  if (!l.length && SRC_DEFAULT[m]) l = [SRC_DEFAULT[m]];
+  var ym = /^(\d{4})-(\d{2})$/.exec(checked || SRC_CHECKED[m] || ''), when = '';
+  if (ym) { try { when = new Date(+ym[1], +ym[2] - 1, 1).toLocaleDateString(Dates.loc(), { month: 'long', year: 'numeric' }); } catch (e) { when = ym[2] + '/' + ym[1]; } }
+  return '<footer class="src-line" aria-label="' + U.esc(t('srcline.h')) + '"><p><b>' + t('srcline.h') + '</b> · ' + l.slice(0, 2).map(U.esc).join(' · ') + (when ? ' · ' + U.esc(t('srcline.checked', { d: when })) : '') + '</p>' +
+    (l.length > 2 ? '<details class="src-more"><summary>' + U.esc(t('srcline.more', { n: l.length - 2 })) + '</summary><ul>' + l.slice(2).map(function (x) { return '<li>' + U.esc(x) + '</li>'; }).join('') + '</ul></details>' : '') +
+    '<p class="src-edu">' + t('srcline.edu') + (more ? ' <a href="' + U.esc(more) + '">' + t('srcline.all') + '</a>' : '') + '</p></footer>';
+}
 function algoHtml(f, scope) {
   if (window.Tree && typeof Tree.render === 'function') { try { return '<div class="stack"><h2 class="h3">' + t('f.algo') + '</h2><div class="tree-wrap">' + Tree.render(f.cat.algo, { fmt: function (x) { return T(x, scope); }, title: t('f.algo'), vignette: f.cat.vignette }) + '</div></div>'; } catch (e) { console.error('Tree.render', e); } }
   return '<div class="stack"><div class="row"><h2 class="h3" style="margin:0">' + t('f.algo') + '</h2><button class="btn sm" data-walk>' + t('f.walk') + '</button></div><div class="algo" data-algo>' +
@@ -575,10 +603,10 @@ function ficheView(f, step) {
       var pre = (PREREQ[f.id] || []).map(function (p) { return '<a href="#' + p + '">' + U.esc(D.title(p)) + (Prog.ficheDone(p) ? ' ✓' : '') + '</a>'; }).join('');
       var h = [];
       h.push(crumbs([[t('nav.learn'), 'apprendre'], ['Module ' + m + ' · ' + L.modules[m], 'module-' + m.toLowerCase()], [m + (idx + 1), null]]));
-      // compact header (≤ 25 % of a phone screen): module code + one tag + level chip, one-line title, 4 pips
+      // compact header (≤ 25 % of a phone screen): module code (a link back to the module: phones hide the crumbs) + one tag + level chip, title + « Revoir ce soir », 4 pips
       var tag1 = si === 0 ? ((f.tags || []).filter(function (x) { return x === 'urgent'; })[0] || (f.tags || []).filter(function (x) { return x === 'frequent'; })[0] || '') : '';
-      h.push('<div class="fiche-bar"><div class="fb-top"><span class="eyebrow">' + m + (idx + 1) + ' · ' + L.modules[m] + '</span>' + (tag1 ? L.tag(tag1) : '') + '<button type="button" class="chip lvl-chip" data-act="lvl-open" aria-expanded="false" aria-controls="lvl-pop">' + t('f.level.chip', { l: DEPTHS[dpt].t }) + '</button></div>' +
-        '<h1 class="fb-title' + (I18N.title(f).length > 38 ? ' long' : '') + '">' + U.esc(I18N.title(f)) + (window.I18N ? I18N.badge(f) : '') + '</h1>' +
+      h.push('<div class="fiche-bar"><div class="fb-top"><a class="eyebrow fb-mod" href="#module-' + m.toLowerCase() + '" title="' + U.esc(t('f.backmod')) + '">' + m + (idx + 1) + ' · ' + L.modules[m] + '</a>' + (tag1 ? L.tag(tag1) : '') + '<button type="button" class="chip lvl-chip" data-act="lvl-open" aria-expanded="false" aria-controls="lvl-pop">' + t('f.level.chip', { l: DEPTHS[dpt].t }) + '</button></div>' +
+        '<div class="fb-title-row"><h1 class="fb-title' + (I18N.title(f).length > 38 ? ' long' : '') + '">' + U.esc(I18N.title(f)) + (window.I18N ? I18N.badge(f) : '') + '</h1>' + Later.btn(f.id) + '</div>' +
         '<div class="lvl-pop" id="lvl-pop" hidden><span class="xs muted">' + t('f.level') + '</span>' + depthSeg(true) + '</div>' +
         '<nav class="fsteps" aria-label="' + t('f.steps.aria') + '"><ol>' + FSTEPS.map(function (s2, k) { return '<li class="' + (k === si ? 'on' : k < si ? 'done' : '') + '"><a href="#' + f.id + '/' + s2 + '"' + (k === si ? ' aria-current="step"' : '') + '><span class="pip" aria-hidden="true">' + (k + 1) + '</span><span class="lab">' + t(FSTEP_KEY[s2]) + '</span></a></li>'; }).join('') + '</ol></nav></div>');
       var body = '';
@@ -627,11 +655,11 @@ function ficheView(f, step) {
             { lvl: 2, title: t('f.examddx'), html: '<h3 class="h4">' + t('f.signs') + '</h3>' + tbl([t('f.sign'), t('f.signwhy')], f.exam.signs.map(function (x) { return [x.sign, x.why]; })) + '<h3 class="h4">' + t('f.tests') + '</h3>' + tbl([t('f.test'), t('f.when'), t('f.read')], f.exam.tests.map(function (x) { return [x.test, x.when, x.read]; })) + '<h3 class="h4">' + t('f.ddx') + '</h3>' + tbl([t('f.dx'), t('f.clue')], f.ddx.map(function (d) { return [d.dx, d.clue]; })) },
             { lvl: 2, title: t('f.tx.more'), html: (f.treatment || f.txCard) ? txList(f, scope) : '' },
             { lvl: 3, title: t('f.phases.qc'), html: '<div class="phases">' + f.cat.phases.map(function (p) { return '<div class="phase p-' + p.phase + '"><div class="ph"><i></i>' + (L.phases[p.phase] || p.phase) + '</div><ul class="blist">' + p.items.map(function (x) { return '<li>' + T(x, scope) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>' + (f.cat.local ? '<div class="callout violet"><span class="eyebrow">' + t('f.local') + '</span><span>' + T(f.cat.local, scope) + '</span></div>' : '') }
-          ]);
+          ]) + srcLine(f.sources, m, f.checked, '#' + f.id + '/entrainer');
       } else {
         var qids = quizIds(function (q) { return q.topic === f.id; }), pearls = f.pearls || [];
         var pcard = function (p, i) { return '<div class="pearl-card" role="button" tabindex="0" data-pearl="' + i + '" aria-expanded="false"><span class="who">' + t('f.asks') + '</span><span class="q">' + U.md(p.q) + '</span><span class="hint">' + t('f.think') + '</span><span class="a" hidden>' + T(p.a, scope) + '</span></div>'; };
-        var game = qids.length ? miniQuiz(f.id, qids, t('mini.fiche')) : trainBlock(f.id);
+        var game = qids.length ? miniQuiz(f.id, qids, t('mini.fiche')).replace(/<div data-miniquiz=/, Later.bar(Later.stat(f.id, dpt), dpt) + '<div data-miniquiz=') : trainBlock(f.id); // the fiche's own bar, at the learner's level
         var links = (OPH.images && OPH.images[f.id]) || [];
         var simCta = window.Labo ? Labo.ficheCta(f.id) : ''; // « Ouvrir le simulateur » for each simulator that lists this fiche
         body = '<div class="stack"><h2 class="h3">' + t('f.pearls') + '</h2><div class="pearls">' + pearls.slice(0, 3).map(pcard).join('') + '</div></div>' + game + (simCta ? '<div class="stack labo-ctas">' + simCta + '</div>' : '') +
@@ -785,12 +813,18 @@ Views.cas = {
     var R0 = window.OPH_RESTRICTED || {}, ic = (OPH.imageCases || []).length + (OPH.openCases || []).length;
     var media = OPH.imageCasesMedia || {}, pics = Object.keys(media).map(function (k) { return media[k] && media[k].photo; }).filter(function (id) { return id && D.cat(id) && !R0[id]; }).slice(0, 3);
     var imgSec = ic ? '<a class="card link ic-strip" href="#cas-images"><span class="ic-pics">' + pics.map(function (id) { return '<img loading="lazy" src="' + Photo.src(id) + '" alt="">'; }).join('') + '</span><span class="stack" style="gap:2px"><b>' + t('cas.img.h') + '</b><span class="small muted">' + t('cas.img.d', { n: ic }) + '</span></span></a>' : '';
-    var cards = OPH.cases.map(function (c) { var r = Store.p.cases[c.id]; return '<a class="lrow" href="#' + c.id + '"><span class="lthumb">' + caseThumb(c) + '</span><span class="stack" style="gap:2px;min-width:0"><span class="xs mono muted">' + c.module + (r ? ' · ' + t('cas.done', { n: r.score }) : '') + '</span><b>' + U.esc(c.title) + '</b></span></a>'; }).join('');
+    // grouped by module, in the module order (A–H), each group under a quiet heading: 21 cases stay easy to scan on a phone
+    var order = ['A'].concat(CLIN), grp = {};
+    OPH.cases.forEach(function (c) { (grp[c.module] = grp[c.module] || []).push(c); });
+    var row = function (c) { var r = Store.p.cases[c.id]; return '<a class="lrow" href="#' + c.id + '"><span class="lthumb">' + caseThumb(c) + '</span><span class="stack" style="gap:2px;min-width:0"><span class="xs mono muted">' + c.module + (r ? ' · ' + t('cas.done', { n: r.score }) : '') + '</span><b>' + U.esc(c.title) + '</b></span></a>'; };
+    var cards = order.concat(Object.keys(grp).filter(function (m) { return order.indexOf(m) < 0; })).filter(function (m) { return grp[m]; }).map(function (m) {
+      return '<h3 class="eyebrow cas-grp">' + U.esc('Module ' + m + (L.modules[m] ? ' · ' + L.modules[m] : '')) + ' <span class="mono">(' + grp[m].length + ')</span></h3><div class="a-list">' + grp[m].map(row).join('') + '</div>';
+    }).join('');
     return '<div class="page">' + crumbs([[t('nav.home'), 'accueil'], [t('cas.title'), null]]) + '<div class="phead"><h1>' + t('cas.title') + '</h1><p class="muted">' + t('cas.lead2') + '</p></div>' + imgSec +
-      '<div class="sec">' + secH('➜', t('cas.clin')) + '<div class="a-list">' + (cards || missing(t('cas.the'))) + '</div></div></div>';
+      '<div class="sec">' + secH('➜', t('cas.clin')) + (cards || missing(t('cas.the'))) + '</div></div>';
   }
 };
-function caseView(c) { return { title: c.title, render: function () { return '<div class="page read" style="margin:0 auto;width:100%">' + crumbs([[t('cas.title'), 'cas'], [c.title, null]]) + '<div class="phead"><div class="eyebrow">' + t('cas.eyebrow1', { m: c.module }) + '</div><h1>' + U.esc(c.title) + '</h1><div class="row tight">' + (c.tags || []).map(L.tag).join('') + (window.I18N ? I18N.badge(c) : '') + '</div></div><div id="case-host"></div></div>'; }, after: function (host) { Case.mount(U.$('#case-host', host), c); } }; }
+function caseView(c) { return { title: c.title, render: function () { return '<div class="page read" style="margin:0 auto;width:100%">' + crumbs([[t('cas.title'), 'cas'], [c.title, null]]) + '<div class="phead"><div class="eyebrow">' + t('cas.eyebrow1', { m: c.module }) + '</div><h1>' + U.esc(c.title) + '</h1><div class="row tight">' + (c.tags || []).map(L.tag).join('') + (window.I18N ? I18N.badge(c) : '') + Later.btn(c.id) + '</div></div><div id="case-host"></div></div>'; }, after: function (host) { Case.mount(U.$('#case-host', host), c); } }; }
 
 /* ---------- atlas ---------- */
 Views.atlas = {
@@ -886,31 +920,52 @@ function expressView(m) {
 }
 CLIN.forEach(function (m) { Views['express-' + m.toLowerCase()] = expressView(m); }); // express-b … express-h
 
-/* ---------- search ---------- */
+/* ---------- search: « between two patients », a word → the fiche in one tap (title matches first, Enter opens the best one) ---------- */
 Views.recherche = {
   title: t('nav.search'), track: false, render: function () {
+    var q0 = ''; try { q0 = decodeURIComponent((location.hash.split('?')[1] || '').replace(/^q=/, '')); } catch (e) { }
     return '<div class="page read" style="margin:0 auto;width:100%">' + crumbs([[t('nav.home'), 'accueil'], [t('nav.search'), null]]) + '<div class="phead"><h1>' + t('nav.search') + '</h1><p class="muted">' + t('s.lead') + '</p></div>' +
-      '<input type="text" id="srch" placeholder="' + U.esc(t('s.ph')) + '" aria-label="' + U.esc(t('nav.search')) + '" autocomplete="off" style="width:100%;font-size:var(--fs-md)"><div data-sres class="stack"></div></div>';
+      '<form class="srch-form" role="search" data-srch-form><input type="search" id="srch" enterkeyhint="go" value="' + U.esc(q0) + '" placeholder="' + U.esc(t('s.ph')) + '" aria-label="' + U.esc(t('nav.search')) + '" aria-describedby="srch-hint" autocomplete="off" autocapitalize="off" spellcheck="false"></form>' +
+      '<p class="xs muted" id="srch-hint">' + t('s.hint') + '</p><p class="sr-only" aria-live="polite" data-scount></p><div data-sres class="stack"></div></div>';
   },
   after: function (host) {
-    var inp = U.$('#srch', host), out = U.$('[data-sres]', host);
-    function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+    var inp = U.$('#srch', host), out = U.$('[data-sres]', host), best = '';
+    function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function row(href, thumb, code, title, sub) { return '<a class="lrow srch-row" href="#' + U.esc(href) + '"><span class="lthumb">' + thumb + '</span><span class="stack" style="gap:2px;min-width:0"><span class="xs mono muted">' + U.esc(code) + '</span><b>' + U.esc(title) + '</b>' + (sub ? '<span class="xs muted">' + U.esc(sub) + '</span>' : '') + '</span></a>'; }
     function run() {
-      var q = norm(inp.value.trim()); if (q.length < 2) { out.innerHTML = '<div class="empty">' + t('s.min') + '</div>'; return; }
-      var gl = Object.keys(OPH.glossary).filter(function (k) { return norm(k).indexOf(q) >= 0 || norm(OPH.glossary[k]).indexOf(q) >= 0; }).slice(0, 8);
-      var fi = OPH.fiches.filter(function (f) { return Mods.live(f.module) && Mods.inCat(f.id); }).map(function (f) { var txt = norm(JSON.stringify(f)); var n = txt.split(q).length - 1; return [f, n + (norm(f.title).indexOf(q) >= 0 ? 50 : 0)]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 8);
+      var q = norm(inp.value.trim()); best = '';
+      if (q.length < 2) { out.innerHTML = '<div class="empty">' + t('s.min') + '</div>'; return; }
+      // fiches: a title (FR or EN) that starts with / contains the word first, then the number of mentions
+      var fi = OPH.fiches.filter(function (f) { return Mods.live(f.module) && Mods.inCat(f.id); }).map(function (f) {
+        var tt = norm(I18N.title(f) + ' ' + f.title + ' ' + (f.en || '')), n = norm(JSON.stringify(f)).split(q).length - 1;
+        var sc = n + (tt.indexOf(q) === 0 ? 200 : 0) + (tt.indexOf(q) >= 0 ? 100 : 0) + (new RegExp('(^|[^a-z])' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(tt) ? 50 : 0);
+        return [f, sc, n];
+      }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 8);
       var ca = OPH.capsules.filter(function (c) { return norm(JSON.stringify(c)).indexOf(q) >= 0; });
-      var qs = Prog.qs().filter(function (x) { return norm(x.stem + ' ' + x.explain).indexOf(q) >= 0; }).slice(0, 6);
+      var am = []; A_SECTIONS.forEach(function (sec) { var it = []; try { it = aItems(sec.id); } catch (e) { } it.forEach(function (x, i) { if (norm(x.title + ' ' + (x.en || '')).indexOf(q) >= 0) am.push([sec, x, i]); }); });
+      var cs = (OPH.cases || []).filter(function (c) { return norm(c.title + ' ' + c.intro).indexOf(q) >= 0; }).slice(0, 4);
+      var gl = Object.keys(OPH.glossary).filter(function (k) { return norm(k).indexOf(q) >= 0 || norm(OPH.glossary[k]).indexOf(q) >= 0; }).sort(function (a, b) { return (norm(a).indexOf(q) === 0 ? 0 : 1) - (norm(b).indexOf(q) === 0 ? 0 : 1); }).slice(0, 6);
+      var qs = Prog.qs().filter(function (x) { return !x.stub && norm(x.stem + ' ' + x.explain).indexOf(q) >= 0; }).slice(0, 6);
       var ph = OPH.catalog.filter(function (e) { return norm(e.title + ' ' + e.caption).indexOf(q) >= 0; }).slice(0, 6);
+      var code = function (f) { var m = f.module; return m + ((ORDER[m] || []).indexOf(f.id) + 1) + ' · ' + L.modules[m]; };
+      var rows = fi.map(function (x) { return row(x[0].id + '/voir', thumbFor(x[0].id), code(x[0]), I18N.title(x[0]), x[1] >= 100 ? '' : t('s.mentions', { n: x[2] || 1 })); })
+        .concat(am.map(function (x) { return row(x[0].id + '/' + x[1].id, thumbFor(x[0].id), x[0].n + '.' + (x[2] + 1) + ' · Module A', x[1].title, ''); }))
+        .concat(ca.map(function (c) { return row(c.id, thumbFor(c.id), t('nav.foundations'), c.title, ''); }));
+      best = fi.length && fi[0][1] >= 100 ? fi[0][0].id + '/voir' : am.length ? am[0][0].id + '/' + am[0][1].id : fi.length ? fi[0][0].id + '/voir' : '';
       var h = '';
-      if (gl.length) h += '<div class="card stack"><div class="eyebrow">' + t('s.gloss') + '</div>' + gl.map(function (k) { return '<div><b>' + U.esc(k) + '</b> — ' + U.md(OPH.glossary[k]) + '</div>'; }).join('') + '</div>';
-      if (fi.length || ca.length) h += '<div class="card stack"><div class="eyebrow">' + t('s.fiches') + '</div>' + ca.map(function (c) { return '<a href="#' + c.id + '">' + U.esc(c.title) + '</a>'; }).concat(fi.map(function (x) { return '<a href="#' + x[0].id + '">' + U.esc(x[0].title) + '</a> <span class="small muted">' + t('s.mentions', { n: x[1] % 50 || 1 }) + '</span>'; })).join('<br>') + '</div>';
+      if (rows.length) h += '<div class="stack"><div class="eyebrow">' + t('s.fiches') + '</div><div class="a-list">' + rows.join('') + '</div></div>';
+      if (cs.length) h += '<div class="stack"><div class="eyebrow">' + t('cas.title') + '</div><div class="a-list">' + cs.map(function (c) { return row(c.id, caseThumb(c), t('cas.eyebrow1', { m: c.module }), c.title, ''); }).join('') + '</div></div>';
+      if (gl.length) h += '<div class="card stack"><div class="eyebrow">' + t('s.gloss') + '</div>' + gl.map(function (k) { return '<div><b>' + U.esc(k) + '</b> : ' + U.md(OPH.glossary[k]) + '</div>'; }).join('') + '</div>';
       if (qs.length) h += '<div class="card stack"><div class="eyebrow">' + t('s.qs') + '</div><button class="btn sm" data-sq="' + qs.map(function (x) { return x.id; }).join(',') + '">' + t('s.train', { n: qs.length }) + '</button></div>';
       if (ph.length) h += '<div class="stack"><div class="eyebrow">' + t('src.images') + '</div>' + Photo.gallery(ph.map(function (e) { return { id: e.id, caption: e.title, look: t('lb.srccap') + e.caption, reveal: [] }; })) + '</div>';
       out.innerHTML = h || '<div class="empty">' + t('s.none') + '</div>';
+      var sc = U.$('[data-scount]', host); if (sc) sc.textContent = rows.length + cs.length ? t('s.count', { n: rows.length + cs.length }) : t('s.none'); // a short live summary, not the whole list
+      try { history.replaceState(null, '', '#recherche' + (inp.value.trim() ? '?q=' + encodeURIComponent(inp.value.trim()) : '')); } catch (e) { }
     }
-    inp.addEventListener('input', U.debounce(run, 180));
+    inp.addEventListener('input', U.debounce(run, 120));
+    U.$('[data-srch-form]', host).addEventListener('submit', function (ev) { ev.preventDefault(); run(); if (best) location.hash = best; });
     out.addEventListener('click', function (ev) { var b = ev.target.closest('[data-sq]'); if (b) { Quiz.session = { title: t('nav.search') + ' : ' + inp.value, ids: b.getAttribute('data-sq').split(','), back: 'recherche' }; Router.go('quiz-run'); } });
+    if (inp.value) run();
     setTimeout(function () { inp.focus(); }, 30);
   }
 };

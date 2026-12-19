@@ -634,3 +634,98 @@ Sources rouvertes le 16 déc. 2026 (WebFetch), pour l’audit des fiches `u-*`, 
 - `p-cataracte-congenitale` : RAMQ, lunettes avant 18 ans (§ K) ; la couverture des lentilles cornéennes d’aphaque n’est pas affirmée.
 - QCM E-028 : seuil chirurgical de 25 mmHg pendant 24 h chez le drépanocytaire (§ I, AAO YO Info) ; QCM F-024 : apoplexie hypophysaire (EyeWiki, mémoire § J), conduite « imagerie, bilan hormonal, neurochirurgie » sans dose de corticostéroïde.
 - Photos branchées le 16 déc. (licences du catalogue imgsrc3/catalog3.json, images regardées avec Read) : IMG3-135 et IMG3-129 (u-oeil-rouge, remplacent OPH-005 et OPH-341 sous licence NC-ND), IMG3-090 et IMG3-130 (u-corps-etranger ; point chaud 51 ; 44 ; r 5 sur l’éclat, central avec 3 choix), IMG3-113 (n-oedeme-papillaire, remplace OPH-223), IMG3-115 (n-noia, remplace OPH-221), IMG3-120 (n-nevrite), IMG3-080 et IMG3-081 (p-leucocorie). OPH-366 passe de « bonus-E » à `u-corps-etranger`.
+
+## O. Modules E et H, nuit du 19 décembre 2026 (sonnet-h)
+
+Sources ouvertes le 19 déc. 2026 (WebFetch ou PubMed). Aucun nom de médecin dans le contenu des fiches.
+
+### u-fracture-orbite
+- **CMAJ 2021;193(8):E289, « Orbital floor fracture » (Five things to know ; PMC8034345)**, copie lue le 19 déc. :
+  - Soupçonner une fracture du plancher après un traumatisme contondant, même sans atteinte du rebord ; flou ou diplopie, douleur aux mouvements ; **TDM sans contraste = référence** (position des muscles, hémorragie rétrobulbaire, hernie de graisse) ; radiographies simples : 68 à 78 % des fractures ; la plupart guérissent sans complication.
+  - **Référence urgente en ophtalmologie si** : rupture du globe soupçonnée ; **diplopie binoculaire quand le clinicien soulève la paupière supérieure (surtout regard en haut) avec œdème périoculaire** ; **acuité de 20/40 ou moins** ; **incarcération musculaire soupçonnée à la TDM**. Sinon, **consultation externe en ophtalmologie « dans 1 à 2 semaines »** ; la fracture isolée du plancher ne contre-indique pas le voyage par voie terrestre.
+  - Éviter de se moucher fort **4 à 6 semaines** (pneumo-orbite) ; si l'œdème empêche d'ouvrir l'œil : **prednisone 1 mg/kg pendant 7 jours, dégression sur 4 jours**, avec couverture Gram positif (**céphalexine ou clindamycine**).
+  - Reprise dans la fiche : redFlags, arbre (acuité 6/12 = 20/40 ; diplopie paupière soulevée), `refer`, `phases` (prednisone remplace « 0,75 à 1 mg/kg/j 5 à 7 jours » d'EyeWiki), `suivi`, QCM E-015, E-027 (délais « 1 à 2 semaines »), E-029, E-030. Délais chirurgicaux (trappe 24 à 48 h ; adulte au moins 14 jours) : toujours EyeWiki (§ I), l'article n'en parle pas.
+  - Les « 20/40 » sont écrits 6/12 (20/40) (notation du site).
+### u-corps-etranger
+- **CMAJ 2022;194(11):E419, « Clinical evaluation of corneal foreign bodies includes lid eversion and fluorescein staining » (Five things to know ; doi 10.1503/cmaj.211624)**, page lue le 19 déc. (pas d'auteur affiché sur la copie lue) :
+  - Traumatisme oculaire = 8 % des visites à l'urgence, dont **31 %** de corps étrangers cornéens ; dépister une plaie pénétrante du globe.
+  - Histoire : symptômes, type et pénétrance du corps étranger, vitesse, délai, lentilles, antécédents ; acuité, pupilles, motilité, fluorescéine ; rayures verticales = corps étranger sous la paupière supérieure : **éversion complète** ; **lampe de Wood : sensibilité 52 %** pour la fluorescéine comparée à la lampe à fente ; symptômes **24 h** après une lampe de Wood négative : réexaminer.
+  - Plaie pénétrante : TDM si corps étranger intraoculaire soupçonné ; **référence urgente sans déplacer le corps étranger**.
+  - Retrait : irrigation au sérum physiologique, ou anesthésique topique et coton-tige sous visée directe ; fiché : médecin formé, lampe à fente, **aiguille 25 G ou spud**.
+  - Après : tétanos si indiqué, analgésiques oraux ; **antibiotique topique à large spectre** (peut prévenir la surinfection ; couverture Pseudomonas chez le porteur de lentilles) ; **AINS topiques, corticoïdes, cycloplégiques et pansement : aucun bénéfice** pour la douleur ou la guérison. **Réévaluer à 24 h**, référer si les symptômes persistent ou s'aggravent ; consulter pour retrait difficile, corps étranger profond, ulcère, hyphéma, hypopyon, changement important de l'acuité.
+  - Reprise : fiche (histoire, test Lampe de Wood, phases, suivi à 24 h, `refer`, signaux d'alerte, antibiotique), QCM E-031, E-032. Retiré : le cycloplégique « si douleur ou photophobie » et « aucune étude ne prouve… » (contredits par l'article).
+  - **Rôle de l'optométriste : non tranché** (point en attente d'un clinicien, `cat.local` inchangé).
+### o-tumeurs-paupiere
+- **Série canadienne de 1 935 tumeurs palpébrales (2010-2019), comparée à une série sud-américaine de 1 256 tumeurs : Can J Ophthalmol 2025;60(4):e589-e597, doi 10.1016/j.jcjo.2025.01.008 (PubMed 39900113, résumé lu le 19 déc.)** : 78,11 % de tumeurs bénignes dans la série canadienne (79,84 % dans l’autre) ; plus fréquentes : papillome, nævus, kératose séborrhéique ; **2,32 % (série canadienne) et 1,35 % (série sud-américaine) des cas jugés bénins en clinique étaient malins à l'histologie** ; conclusion : l'histopathologie est essentielle. Le résumé dit « of cases » sans préciser le dénominateur : la fiche écrit « 2,32 % de 1 935 tumeurs jugées bénignes en clinique étaient malignes », sans calcul dérivé (pas de « 1 sur 43 »).
+- Cinq signaux de malignité (cils perdus, ulcère, perles et télangiectasies, bord libre déformé, récidive au même endroit) : repris des signes déjà sourcés (§ L, M ; EyeWiki BCC et carcinome sébacé), regroupés en mnémonique ; aucune donnée nouvelle.
+- Délai : les essentiels et le triage ne disent plus « ophtalmologie cette semaine » pour la lésion suspecte (incohérent avec `refer` et AH-745) ; « cette semaine » reste réservé à la diplopie, à l'œil fixé et à la masse du canthus interne.
+- Photo de Voir IMG3-104 (CC BY 2.0) : bande blanche vide (22 % de la largeur) rognée, fichier et dimensions du catalogue mis à jour, point chaud « Voir » recalé. QCM H-034, H-035 (IMG3-104), H-036.
+
+### À valider par un clinicien (19 déc.)
+- u-fracture-orbite : l'article donne « 20/40 ou moins » comme critère urgent ; on ne sait pas s'il vise l'acuité de l'œil atteint seul ; retenu tel quel. Délai « 1 à 2 semaines » (article) remplace « cette semaine » ; contexte : l'article vise l'adulte, la trappe de l'enfant reste urgente (EyeWiki).
+- u-fracture-orbite : prednisone 1 mg/kg 7 jours puis dégression sur 4 jours, uniquement si l'œdème empêche d'ouvrir l'œil (article) ; non retenu : la prednisone systématique.
+- u-corps-etranger : « hyphéma ou hypopyon : ophtalmologiste » sans délai chiffré dans l'article ; la fiche les met dans les signaux d'alerte sans changer `refer`.
+- o-tumeurs-paupiere : dénominateur du 2,32 % (voir ci-dessus) ; formulé sans calcul.
+
+## P. Cas cliniques évolutifs des modules D, E, F, G, H, nuit du 19 décembre 2026 (sonnet-cas)
+
+Cas ajoutés à `data/cases.js` (FR) et `data-en/capsules-cases.js` (EN) : `cas-h1`, `cas-h2`, `cas-e1`, `cas-e2` (corps étranger), `cas-e3` (trappe, enfant), `cas-d1`, `cas-d2`, `cas-f1`, `cas-g1`. Notes d’options ≤ 20 mots, débreffage ≤ 60 mots. Chaque cas reprend les faits de la fiche correspondante (sections G, I, J, K, L, M, N, O) ; seuls les ajouts propres aux cas sont consignés ici. « Lu le 19 déc. » = page ouverte ce jour (WebFetch).
+
+### cas-e1 (fracture du plancher, adulte), cas-e2 (corps étranger, meuleuse) et cas-e3 (trappe, enfant)
+- **CMAJ 2021;193(8):E289, *Orbital floor fracture* (PMC8034345)**, lu le 19 déc. : orbitaire après choc contondant, même sans fracture du rebord ; « monocular blurred vision or binocular diplopia, and pain on extraocular movements » ; examiner globe, acuité et motilité dans toutes les directions ; radiographies (Caldwell, Waters) = 68 à 78 % des fractures, surtout pour un corps étranger ; **TDM sans contraste = examen de référence** (position des muscles, hémorragie rétrobulbaire, graisse herniée) ; **référence urgente** si rupture du globe possible, **diplopie binoculaire en soulevant manuellement la paupière supérieure (surtout regard vers le haut) avec œdème périoculaire**, **acuité ≤ 20/40**, incarcération musculaire possible à la TDM ; sinon ophtalmologie en externe dans **1 à 2 semaines** ; éviter de se moucher fort 4 à 6 semaines ; prednisone **1 mg/kg pendant 7 jours puis dégression sur 4 jours** avec céphalexine ou clindamycine si l'œdème empêche d'ouvrir l'œil. Repris tel quel dans cas-e1 (acuité 6/9, donc critère d'acuité non rempli ; critère décisif = diplopie paupière soulevée).
+- cas-e1 : « chirurgie au plus tôt vers 14 jours chez l'adulte sans incarcération » = EyeWiki Orbital Floor Fracture (§ I) ; hypoesthésie du V2, énophtalmie retardée = § I.
+- cas-e3 : EyeWiki White-Eyed Blowout Fracture (§ I) : œil blanc, enfant, nausées, vomissements, bradycardie (réflexe oculocardiaque, rarement asystolie), TDM parfois presque normale, libération idéale dans 24 à 48 h. Le pouls de 48 à 85 par minute est une valeur de scénario.
+
+### cas-h1 (« chalazion » récidivant, carcinome sébacé)
+- **EyeWiki, Sebaceous Carcinoma** (eyewiki.aao.org/Sebaceous_Carcinoma, lu le 19 déc.) : « one of the great masqueraders » (chalazion, blépharite chronique) ; signaux : chalazion récidivant ou atypique de la paupière supérieure, kératoconjonctivite ou blépharoconjonctivite qui ne répond pas ; biopsie excisionnelle large de pleine épaisseur et **biopsies cartographiques de la conjonctive** (extension pagétoïde) ; Mohs ou analyse complète des marges en première ligne ; cryothérapie ou mitomycine topique pour marges conjonctivales positives ; Muir-Torre (tumeurs digestives, endométriales, urologiques ; immunohistochimie MLH1, MSH2, MSH6).
+- **AAO EyeNet, Ling MS, Silkiss RZ, *Diagnosis and management of sebaceous carcinoma of the eye*** (lu le 19 déc.) : retard diagnostique moyen de **un à trois ans** ; indices : perte des cils, atteinte unilatérale, chalazion ou blépharite qui persiste ou récidive ; palper les ganglions ; imagerie si diffus ou ganglions ; exérèse avec marges (congélation ou Mohs), cryothérapie en adjuvant, mitomycine C pour l'atteinte pagétoïde, **radiothérapie non primaire** (patients qui refusent la chirurgie) ; atteinte ganglionnaire jusqu'à 18 %.
+- Délai : « dans les semaines qui suivent » (fiche o-chalazion et o-tumeurs-paupiere) ; « cette semaine » pour diplopie, œil fixé, masse du canthus interne qui grossit vite. CRDS : « dans les semaines qui suivent », sans mention de priorité dans le cas (AH-745 en attente).
+- Photo IMG3-112 (CC BY 4.0, déjà au catalogue, utilisée dans la fiche et H-025) : réutilisée **après** le diagnostic (étape « Évolution »), jamais comme question.
+
+### cas-h2 (cellulite orbitaire de l'adulte, ethmoïdite)
+- Faits de la fiche o-cellulite (§ L, M) : étapes de Chandler, lame papyracée, signes orbitaires = hospitalisation, antibiotiques IV, TDM, appel direct à l'ophtalmologiste de garde (priorité A, pas de CRDS) ; drainage si vision menacée ou abcès (« ORL et ophtalmologie sans délai »). Aucune posologie IV affichée ; « amoxicilline-clavulanate 875/125 mg 2 f.p.j. » (distracteur, posologie adulte d'usage courant, § L).
+- Mucormycose : retirée du cas (un cas, un message).
+
+### cas-d1 (décollement de rétine) et cas-d2 (OACR avec ACG)
+- cas-d1 : fiche r-decollement (§ G) : délai « immédiatement (le jour même) » pour rideau, baisse de vision ou nuée de corps flottants ; examen dilaté dans les 24 h pour éclairs isolés ; Hollands 2009 ; macula à plat = chirurgie le plus tôt possible (EyeWiki macula-on, § G) ; bulle de gaz : ni avion, ni altitude, ni protoxyde d'azote. Signe de Shafer : fiche. Migraine avec aura de 5 à 60 min : critères classiques (ICHD, mémoire, non relu). PIO plus basse dans le décollement : fiche.
+- cas-d2 : fiche r-oacr (§ G) : AHA 2021, AAO PPP 2020, EULAR 2018 (méthylprednisolone IV 0,25 à 1 g jusqu'à 3 jours, prednisone 40 à 60 mg/j ; l'IV ne retarde jamais la prednisone), biopsie dans les 2 semaines, mesures conservatrices sans bénéfice, thrombolyse discutée si < 4,5 h sans bénéfice visuel prouvé (THEIA 2025, TenCRAOS 2026). Valeurs de laboratoire (VS 98, CRP 87, plaquettes 480) : scénario.
+
+### cas-f1 (paralysie du III, anévrisme)
+- Fiche n-paralysies (§ J) : III avec pupille atteinte ou céphalée = angio-TDM ou angio-IRM immédiatement ; tout III récent = imagerie vasculaire le jour même ; pupille épargnée ne rassure pas (surtout III partiel) ; récupération microvasculaire environ 3 mois ; diplopie stable ≥ 6 mois : prismes, toxine botulinique, chirurgie ; neurochirurgie vasculaire en centre tertiaire. Tamhankar 2013 (§ J). Aucun point en attente (amaurose fugace < 48 h) utilisé.
+
+### cas-g1 (leucocorie, rétinoblastome)
+- Fiche p-leucocorie (§ K) : Gallie BL et al., Canadian Guidelines for Care 2009 (examen dilaté dans les 72 h ; 98 % de guérison ; porteur de RB1 ; TDM évitée), SCP 2009 (reflet rouge). Délai du cas : « appel direct dans les 24 h, examen au plus tard dans les 72 h » comme la fiche. Cataracte dense « dans les premières semaines de vie » : repère classique de la fiche (point en attente § K, non tranché).
+
+### Cas sur images oc-36 à oc-41 (`data/cases-open.js`, sonnet-cas, 19 déc.)
+Images du catalogue `imgsrc3` (licences libres) ; aucune image EyeRounds ; aucun visage ; aucun enfant ; aucune flèche avant la réponse (IMG3-084 : version `clean`).
+- oc-36 (rétine) IMG3-061 (NEI, domaine public) : cicatrices du laser panrétinien ; « détruit la rétine ischémique qui fabrique le VEGF » = fiche r-retinopathie diabétique (§ G).
+- oc-37 (urgences) IMG3-090 (CC BY-SA 3.0) : éclat sombre sur la cornée ; conduite = CMAJ 2022;194(11):E419 et fiche u-corps-etranger (§ O). La rouille n’est pas affirmée (non visible avec certitude).
+- oc-38 (urgences) IMG3-084 (CC BY 4.0, clean) : TDM coronale, fracture du plancher gauche avec hernie ; critères d’urgence CMAJ 2021 (§ O) ; pas de se moucher 4 à 6 semaines.
+- oc-39 (neuro) IMG3-136 (CC BY 4.0) : NOIA artéritique bilatérale ; doses EULAR 2018 identiques à r-oacr et n-noia.
+- oc-40 (pédiatrie) IMG3-080 (CC BY 2.5) : rétinoblastome ; délais de la fiche p-leucocorie (appel direct 24 h, examen dilaté 72 h au plus, pas de TDM).
+- oc-41 (paupières) IMG3-104 (CC BY 2.0) : basocellulaire du bord inférieur ; « dans les semaines qui suivent » (fiche o-tumeurs-paupiere).
+- À valider : la formulation « Biopsie par l’ophtalmologiste dans les semaines qui suivent » (oc-41) reste liée au point AH-745 en attente.
+
+- **SCP ROP 2026, relu le 19 déc. (cps.ca/documents/position/retinopathy-of-prematurity-screening, daté du 23 oct. 2026)** : poids < 1 200 g, ou âge gestationnel < 30+0 semaines ; la page ne mentionne ni 1 250 g ni 30+6 (critère de l'énoncé de 2016). QCM G-009 conservé tel quel.
+
+### À valider par un clinicien (cas, 19 déc.)
+- cas-h1 : délai « dans les semaines qui suivent » pour un carcinome sébacé suspect et priorité D du CRDS : point en attente (AH-745), repris de la fiche sans le trancher.
+- cas-h2 : « les données manquent pour les corticostéroïdes systématiques » transposé de la SCP 2026 (enfant) à l'adulte ; « drainage sans délai si la vision baisse sous antibiotiques IV » (consensus pratique, fiche).
+- cas-e1 : interprétation de « acuité 20/40 ou moins » (voir section O) ; durée « environ 14 jours avant d'opérer » (EyeWiki).
+- cas-e2 : sources = CMAJ 2022;194(11):E419 et EyeWiki Removal of Corneal Foreign Bodies, MSD (voir § O) : éversion si rayures verticales, aiguille de côté à la lampe à fente, antibiotique topique, analgésique oral, réévaluation à 24 h, ni AINS, cycloplégique, corticoïde ni pansement ; pas de goutte anesthésiante à emporter (fiche). Le rôle de l’optométriste n’est pas tranché. Le débreffage « ophtalmologiste dans les 24 h si infiltrat ou symptômes persistants » reprend la fiche ; pommades « érythromycine ou bacitracine-polymyxine B » = MSD. Valeurs du scénario : meulage, rouille à 4 h, infiltrat à 24 h.
+- cas-e3 : « garder l'enfant à jeun en prévision de la chirurgie » et « monitorage du pouls » : conduite de bon sens, non sourcée mot pour mot.
+- cas-d2 : phrase « la biopsie reste positive plusieurs jours après le début des corticostéroïdes » (repère classique ; EULAR 2018 : positive même des semaines après).
+- cas-f1 : « Dès 50 ans, VS et CRP devant une diplopie » (fiche n-paralysies) ; rien de plus.
+- cas-g1 : « atteinte par la mutation RB1 : second cancer (sarcomes) » (fiche) et dépistage de la fratrie « dès la naissance » (fiche p-leucocorie).
+
+### O.bis Plaie de la paupière (u-plaie-paupiere, sonnet-h, 19 déc. 2026)
+- EyeWiki (AAO), *Eyelid Laceration* (consulté le 19 déc. 2026) : examiner d’abord le globe (acuité, pupille, lampe à fente) ; réparation idéalement dans les 12 à 24 h ; plaies complexes (bord libre, canalicule, septum, releveur, tendon canthal interne) réparées au bloc par l’ophtalmologiste ; plaie horizontale superficielle de moins de 25 % de la paupière, bord libre intact : soins locaux possibles sans suture ; retrait des points 4 à 7 jours (bord libre 5 à 10) ; TDM et non IRM si corps étranger possible ; morsure : tétanos et rage ; suspicion de maltraitance chez l’enfant.
+- AAO Editors’ Choice, « Is canalicular laceration repair a true emergency? » (334 patients) : réparation précoce (≤ 48 h) et différée (≤ 14 jours) sans différence significative d’échec (7,6 % vs 9,1 %) ; l’examen de l’œil reste urgent.
+- Gland Surg 2022;11(11):1801-7 (PMC9742051), 338 patients : canalicule inférieur 75,74 %, supérieur 20,12 %, deux 4,14 % ; succès anatomique 95,86 % ; extrusion du tuteur 2,66 %.
+- À valider par un clinicien : exploration par sondage ou irrigation (liquide qui sort par la plaie) comme geste de l’ophtalmologiste (connaissance standard, non tirée d’une des trois sources lues) ; antibiotique oral seulement si plaie souillée ou morsure (morsure : amoxicilline-clavulanate, couverture de Pasteurella, sans posologie dans la fiche) ; délai « dans les 24 h » retenu malgré la série différée (l’article n’autorise le report qu’après examen urgent de l’œil).
+- À valider par un clinicien (o-tumeurs-paupiere, 19 déc.) : (a) « biopsie dans les semaines qui suivent » est un délai flou, alors que le CRDS priorité D dit moins de 3 mois (point AH-745 en attente).
+- À valider par un clinicien (o-tumeurs-paupiere) : (b) « cette semaine » si diplopie, œil fixé ou masse du canthus interne qui grossit vite : délai non sourcé.
+- À valider par un clinicien (o-tumeurs-paupiere) : (c) ganglion sentinelle pour le carcinome sébacé et inhibiteur de la voie Hedgehog pour le basocellulaire avancé : standard (BCSC), non vérifiés le 19 déc.
+- À valider par un clinicien (o-tumeurs-paupiere) : (d) « environ 9 tumeurs malignes sur 10 » pour le basocellulaire : ordre de grandeur courant (85 à 95 %).
+- À valider par un clinicien (o-tumeurs-paupiere) : (e) « Mohs : plus faible taux de récidive » : établi pour le basocellulaire, moins pour le sébacé.
+- À valider par un clinicien (o-tumeurs-paupiere) : (f) triage hy du carcinome sébacé « demande au CRDS, priorité D » : point AH-745 en attente.

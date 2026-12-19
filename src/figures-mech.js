@@ -734,7 +734,7 @@ var Mech = (function () {
     var m = G.OPH.mech[id]; if (!m || !m.steps || !m.steps.length) return '';
     var n = m.steps.length, sub = (opts && opts.sub) || [];
     return '<figure class="fig mech" data-mech="' + esc(id) + '" data-i="0" style="margin:0">' +
-      '<div class="mech-stage" role="button" tabindex="0" data-mech-next aria-label="' + esc(fx0('Mécanisme dessiné, étape {i} sur {n}. Touche pour avancer.').replace('{i}', 1).replace('{n}', n)) + '">' +
+      '<div class="mech-stage" data-mech-next>' + // a tap on the drawing advances; keyboard and screen readers use the « Étape suivante » button (one control, no name mismatch: QA-1 n° 3)
       m.steps.map(function (s, i) { return '<div class="mech-s' + (i ? '' : ' mech-in') + '" data-s="' + i + '"' + (i ? ' hidden' : '') + '>' + s.svg + '</div>'; }).join('') + '</div>' +
       '<figcaption class="mech-cap"><p class="mech-lab" aria-live="polite"><span class="mech-n">1/' + n + '</span> <span data-mech-lab>' + esc(fx0(m.steps[0].label)) + '</span></p>' +
       (sub.length ? m.steps.map(function (_, i) { return sub[i] ? '<p class="mech-sub small" data-sub="' + i + '"' + (i ? ' hidden' : '') + '>' + sub[i] + '</p>' : ''; }).join('') : '') +
@@ -748,7 +748,6 @@ var Mech = (function () {
     Array.prototype.forEach.call(fig.querySelectorAll('.mech-dots li'), function (el, k) { el.className = k === i ? 'on' : k < i ? 'done' : ''; });
     var lab = fig.querySelector('[data-mech-lab]'); if (lab) lab.textContent = fx0(m.steps[i].label);
     var nn = fig.querySelector('.mech-n'); if (nn) nn.textContent = (i + 1) + '/' + n;
-    var st = fig.querySelector('.mech-stage'); if (st) st.setAttribute('aria-label', fx0('Mécanisme dessiné, étape {i} sur {n}. Touche pour avancer.').replace('{i}', i + 1).replace('{n}', n));
     var b = fig.querySelector('button[data-mech-next]'); if (b) b.textContent = (i === n - 1 ? fx0('Recommencer') : fx0('Étape suivante')) + (i === n - 1 ? ' ↺' : ' →');
     Array.prototype.forEach.call(fig.querySelectorAll('[data-sub]'), function (el) { el.hidden = +el.getAttribute('data-sub') !== i; });
     try { fig.dispatchEvent(new CustomEvent('mech:step', { bubbles: true, detail: { i: i, n: n } })); } catch (e) { }

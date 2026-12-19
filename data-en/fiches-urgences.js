@@ -136,7 +136,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  presentation: [
   "Trauma, then pain and often marked vision loss",
   "A peaked pupil pointing to the wound; brown tissue (iris) at the surface",
-  "A flat or abnormally deep anterior chamber, hyphaema",
+  "A flat or abnormally deep anterior chamber, hyphema",
   "Dense, bulging subconjunctival haemorrhage all around the cornea",
   "Sometimes few signs: a small self-sealed wound, a hidden foreign body"
  ],
@@ -145,7 +145,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { sign: "Peaked (irregular) pupil", why: "The iris is drawn toward the wound: highly suggestive of an open globe." },
    { sign: "Positive Seidel test", why: "Leaking aqueous dilutes the fluorescein into a green stream; pointless if the wound is obvious." },
    { sign: "360° haemorrhagic chemosis", why: "Can hide a scleral rupture under the conjunctiva." },
-   { sign: "Abnormal anterior chamber, hyphaema", why: "Flat (anterior leak) or too deep (posterior rupture)." },
+   { sign: "Abnormal anterior chamber, hyphema", why: "Flat (anterior leak) or too deep (posterior rupture)." },
    { sign: "Do not measure the IOP", why: "Tonometry presses on the eye; a normal IOP rules nothing out." }
   ],
   tests: [
@@ -157,7 +157,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  ddx: [
   { dx: "Corneal abrasion", clue: "Fluorescein uptake without a stream, round pupil, normal chamber (Erosion topic)." },
   { dx: "Simple subconjunctival haemorrhage", clue: "Flat, limited, no vision loss; bulging at 360° after a blow, it raises fear of a rupture." },
-  { dx: "Hyphaema after a contusion", clue: "Closed globe: blood in the chamber, round pupil; same precautions until proven otherwise." },
+  { dx: "Hyphema after a contusion", clue: "Closed globe: blood in the chamber, round pupil; same precautions until proven otherwise." },
   { dx: "Superficial corneal foreign body", clue: "Visible at the surface, Seidel negative; high-speed projectile: look for an intraocular foreign body." }
  ],
  redFlags: [
@@ -380,7 +380,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  pearls: [
   { q: "Why not wait for the CT?", a: "The diagnosis is clinical and the optic nerve suffers within hours: act within 2 hours. CT comes after decompression." },
   { q: "What exactly do you cut?", a: "The lateral canthus over 1 to 2 cm, then the inferior crus of the lateral canthal tendon, aiming down toward the rim. The lower lid must become free; if not, the cantholysis is incomplete." },
-  { q: "When is canthotomy contraindicated?", a: "When the globe may be open (irregular pupil, hyphaema, herniated iris, Seidel): the contraindication is absolute. Rigid shield and ophthalmologist immediately." }
+  { q: "When is canthotomy contraindicated?", a: "When the globe may be open (irregular pupil, hyphema, herniated iris, Seidel): the contraindication is absolute. Rigid shield and ophthalmologist immediately." }
  ],
  treatment: {
   first: [
@@ -390,13 +390,18 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   refer: "Refer to ophthalmology: immediately, calling while decompression is being prepared; do not wait for imaging or transfer if vision is falling.",
   pitfall: [
    "**Waiting for the CT** before canthotomy: the optic nerve is lost while waiting.",
-   "**Canthotomy on an open globe**: absolute contraindication; look first for an irregular pupil, hyphaema, Seidel."
+   "**Canthotomy on an open globe**: absolute contraindication; look first for an irregular pupil, hyphema, Seidel."
   ],
   qc: ["Decompress before any transfer if vision is falling.", "On an anticoagulant: management discussed with the team, after the procedure."]
  }
 },
 "u-fracture-orbite": {
  title: "Orbital floor fracture",
+ sources: [
+  "CMAJ, “Orbital floor fracture” (Five things to know), 2021;193(8):E289 (accessed 19 Dec 2026)",
+  "EyeWiki (AAO): Orbital Floor Fracture (accessed 13 Dec 2026)",
+  "EyeWiki (AAO): White-Eyed Blow Out Fracture (accessed 13 Dec 2026)"
+ ],
  oneLiner: "Diplopia on upgaze, numb cheek: CT, no nose blowing; a child with a white eye who vomits: trapdoor, urgent surgery.",
  definition: "A blow to the eye raises the pressure in the orbit and breaks its floor into the maxillary sinus. In a child, the bone snaps shut like a trapdoor on the muscle: a surgical emergency.",
  anatomy: { text: "The orbital floor is the roof of the maxillary sinus: a very thin bone crossed by the infraorbital nerve (V2), which gives sensation to the cheek and upper lip. The inferior rectus lies just above it. In children, the bone is pliable: it bends and springs back." },
@@ -441,7 +446,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { sign: "Nausea, bradycardia on eye movement", why: "Oculocardiac reflex: entrapped muscle, especially in children." }
   ],
   tests: [
-   { test: "Full eye examination", when: "Every orbital fracture", read: "Rule out first an open globe, hyphaema, detachment, retrobulbar haemorrhage." },
+   { test: "Full eye examination", when: "Every orbital fracture", read: "Rule out first an open globe, hyphema, detachment, retrobulbar haemorrhage." },
    { test: "Thin-slice orbital CT with coronal reconstructions", when: "Diplopia, hypoaesthesia, enophthalmos or a major blow", read: "Fracture, herniated fat or muscle; a trapdoor can look almost normal." }
   ]
  },
@@ -452,23 +457,23 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   { dx: "Ocular motor nerve palsy", clue: "Diplopia without a fracture, often after head trauma (neuro module)." }
  ],
  redFlags: [
-  "Child with a white eye, nausea or bradycardia on eye movement: trapdoor, urgent surgery",
-  "Vision loss, RAPD or tense proptosis: look for an open globe or retrobulbar haemorrhage",
-  "Elevation impossible and pain on eye movement: entrapped muscle"
+  "Possible ruptured globe, or acuity of 6/12 (20/40) or worse: urgent referral",
+  "Binocular diplopia when the lid is lifted by hand (upgaze), with oedema: urgent referral",
+  "Entrapped muscle (elevation impossible, pain) or a child with a white eye, nausea, bradycardia: urgent surgery"
  ],
  cat: {
   vignette: "A 12-year-old boy kneed in the face at soccer: white right eye that no longer looks up, nausea, pulse 48.",
   algo: [
-   { q: "Vision loss, RAPD or tense proptosis?", yes: { t: "Open globe or retrobulbar haemorrhage: dedicated topics, immediately.", urgent: true }, no: "", noGo: 1 },
+   { q: "Possible open globe, RAPD or tense proptosis?", yes: { t: "Open globe or retrobulbar haemorrhage: dedicated topics, immediately.", urgent: true }, no: "", noGo: 1 },
    { q: "Child, white eye, nausea or bradycardia?", yes: { t: "Trapdoor: CT, orbital surgeon immediately.", urgent: true }, no: "", noGo: 2 },
-   { q: "Elevation impossible or sharp pain on movement?", yes: { t: "Entrapped muscle: CT, orbital surgeon immediately.", urgent: true }, no: "", noGo: 3 },
-   { q: "Diplopia, numb cheek or enophthalmos?", yes: "CT; no nose blowing; ophthalmologist this week.", no: "Contusion: full eye exam, return advice." }
+   { q: "Acuity 6/12 or worse, lid-up diplopia, or entrapment?", yes: { t: "Urgent ophthalmology referral, immediately.", urgent: true }, no: "", noGo: 3 },
+   { q: "Fracture without these criteria?", yes: "CT, no nose blowing, outpatient ophthalmology in 1 to 2 weeks.", no: "Contusion: full eye exam, return advice." }
   ],
   phases: [
    { phase: "observation", items: ["No nose blowing; avoid forceful sneezing, straining, swimming and diving for 4 to 6 weeks"] },
-   { phase: "medical", items: ["A short prednisone course is sometimes given for swelling (0.75 to 1 mg/kg/day, 5 to 7 days); antibiotic as the team decides"] },
+   { phase: "medical", items: ["Swelling that prevents opening the eye: prednisone 1 mg/kg for 7 days, tapered over 4 days, with cephalexin or clindamycin (Gram-positive cover)"] },
    { phase: "chirurgie", items: ["Trapdoor or severe entrapment: release the muscle ideally within 24 to 48 h", "Adult without entrapment: wait at least 14 days; operate if disabling diplopia persists after 2 to 3 weeks or if enophthalmos is troublesome; decision by 3 to 4 weeks"] },
-   { phase: "suivi", items: ["Review within the week: diplopia, enophthalmos, cheek sensation"] }
+   { phase: "suivi", items: ["Outpatient ophthalmology in 1 to 2 weeks: diplopia, enophthalmos, cheek sensation"] }
   ],
   local: "In Quebec, depending on the centre, orbital fractures are repaired by ophthalmology (oculoplastics), plastic surgery or maxillofacial surgery. A child with a trapdoor is transferred without delay to a paediatric centre."
  },
@@ -487,7 +492,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: acuity, pupils, eye movements, cheek sensation; rule out an open globe and retrobulbar haemorrhage; thin-slice orbital CT.",
    "**Orbital surgeon**: releases a trapdoor without waiting; otherwise decides after about 2 weeks."
   ],
-  refer: "Refer: immediately for a child with a trapdoor (white eye, nausea, bradycardia) or any entrapment; this week for an adult fracture without entrapment.",
+  refer: "Refer: immediately if a ruptured globe is possible, acuity is 6/12 (20/40) or worse, there is binocular diplopia with the lid lifted and oedema, entrapment, or a child's trapdoor; otherwise outpatient in 1 to 2 weeks.",
   pitfall: [
    "**Trusting the white eye and an almost normal CT** in a child: the trapdoor goes unnoticed and the muscle suffers.",
    "**Nose blowing** in the following weeks: sinus air passes into the orbit."
@@ -496,7 +501,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  }
 },
 "u-hyphema": {
- title: "Traumatic hyphaema",
+ title: "Traumatic hyphema",
  oneLiner: "Blood in the anterior chamber after a blow: rule out an open globe, IOP, sickle cell, head up; ophthalmologist immediately.",
  definition: "A blow to the eye tears a vessel of the iris or angle: blood settles at the bottom of the anterior chamber. The dangers: rebleeding in the first days and a rising IOP.",
  anatomy: { text: "The anterior chamber, between the cornea and the iris, holds the aqueous humour, which drains through the trabecular meshwork in the angle. A blow suddenly stretches the iris and angle: a small vessel tears, and red cells can clog the meshwork." },
@@ -512,7 +517,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   levers: [
    { at: 3, label: "Head up, shield, rest", detail: "Blood settles low, away from the visual axis; no aspirin or NSAIDs, which promote rebleeding." },
    { at: 2, label: "Lower the IOP", detail: "Topical beta-blocker first; in sickle cell, no carbonic anhydrase inhibitor and no hyperosmotic agent." },
-   { at: 4, label: "Anterior chamber washout", detail: "Uncontrolled IOP, a total hyphaema that persists, a cornea starting to stain: surgery." }
+   { at: 4, label: "Anterior chamber washout", detail: "Uncontrolled IOP, a total hyphema that persists, a cornea starting to stain: surgery." }
   ]
  },
  risk: [
@@ -522,7 +527,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  ],
  presentation: [
   "Blurred vision after a blow, sometimes markedly reduced",
-  "Blood layered at the bottom of the chamber; sometimes only suspended (microhyphaema)",
+  "Blood layered at the bottom of the chamber; sometimes only suspended (microhyphema)",
   "Pain, photophobia; nausea if the IOP rises"
  ],
  exam: {
@@ -530,7 +535,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { sign: "Blood level in the chamber (grade I to IV)", why: "Under a third, a third to a half, over a half, total: guides follow-up." },
    { sign: "IOP", why: "Can rise over hours or days; measure it unless an open globe is possible." },
    { sign: "Signs of an open globe", why: "Peaked pupil, Seidel, 360° chemosis: they come first (Open globe topic)." },
-   { sign: "Dark total hyphaema", why: "A clot that blocks aqueous flow: very high IOP, cornea at risk." }
+   { sign: "Dark total hyphema", why: "A clot that blocks aqueous flow: very high IOP, cornea at risk." }
   ],
   tests: [
    { test: "Sickle cell screening", when: "At-risk patient (African or Caribbean origin) with unknown status", read: "Positive: lower IOP thresholds, no carbonic anhydrase inhibitor or hyperosmotic agent." },
@@ -540,12 +545,12 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  },
  ddx: [
   { dx: "Open globe", clue: "Peaked pupil, Seidel, 360° chemosis: shield, no IOP." },
-  { dx: "Spontaneous hyphaema", clue: "No trauma: new vessels (diabetes, vein occlusion), lens implant, anticoagulant; look for the cause." },
+  { dx: "Spontaneous hyphema", clue: "No trauma: new vessels (diabetes, vein occlusion), lens implant, anticoagulant; look for the cause." },
   { dx: "Hypopyon", clue: "A white-yellow level of pus, not blood: endophthalmitis, keratitis, uveitis (dedicated topics)." }
  ],
  redFlags: [
   "Peaked pupil or positive Seidel: treat as an open globe first",
-  "Raised IOP, total or dark hyphaema: ophthalmologist immediately",
+  "Raised IOP, total or dark hyphema: ophthalmologist immediately",
   "Sickle cell disease or trait: lower IOP thresholds, no carbonic anhydrase inhibitor"
  ],
  cat: {
@@ -553,21 +558,21 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   algo: [
    { q: "Peaked pupil, Seidel or 360° chemosis?", yes: { t: "Open globe: shield, no IOP, ophthalmologist immediately.", urgent: true }, no: "", noGo: 1 },
    { q: "Sickle cell disease or trait?", yes: { t: "No CAI or hyperosmotic agent; lower IOP thresholds.", urgent: true }, yesGo: 2, no: "", noGo: 2 },
-   { q: "Raised IOP or total hyphaema?", yes: { t: "Topical beta-blocker, ophthalmologist immediately.", urgent: true }, yesGo: 3, no: "Head up, shield, rest; ophthalmologist immediately.", noGo: 3 },
+   { q: "Raised IOP or total hyphema?", yes: { t: "Topical beta-blocker, ophthalmologist immediately.", urgent: true }, yesGo: 3, no: "Head up, shield, rest; ophthalmologist immediately.", noGo: 3 },
    { q: "New bleeding in the following days?", yes: { t: "Review immediately: IOP, possible washout.", urgent: true }, no: "Close reviews over the first 5 days." }
   ],
   phases: [
    { phase: "observation", items: ["Head raised 45° or more, rigid shield, relative rest; analgesia without aspirin or NSAIDs"] },
    { phase: "medical", items: ["Cycloplegic (atropine 1%) and topical corticosteroid (prednisolone acetate 1%) as the ophthalmologist decides", "Raised IOP: topical beta-blocker first; sickle cell: avoid CAIs, hyperosmotics and apraclonidine"] },
-   { phase: "chirurgie", items: ["Chamber washout if IOP is uncontrolled (≥ 50 mmHg for over 5 days; > 25 mmHg for over 24 h in sickle cell), a total hyphaema persists or the cornea starts to stain"] },
+   { phase: "chirurgie", items: ["Chamber washout if IOP is uncontrolled (≥ 50 mmHg for over 5 days; > 25 mmHg for over 24 h in sickle cell), a total hyphema persists or the cornea starts to stain"] },
    { phase: "suivi", items: ["Close reviews over the first 5 days (rebleeding); long term, cataract, angle recession, glaucoma"] }
   ],
-  local: "In Quebec, a traumatic hyphaema is seen without delay by the on-call ophthalmologist; most patients are then followed as outpatients with close visits."
+  local: "In Quebec, a traumatic hyphema is seen without delay by the on-call ophthalmologist; most patients are then followed as outpatients with close visits."
  },
  treatments: [
-  { name: "General measures", how: "Head raised 45° or more, rigid shield, relative rest, acetaminophen rather than aspirin or NSAIDs.", why: "Every traumatic hyphaema.", pros: "Blood settles away from the axis; less rebleeding.", cons: "Restrictive for a few days.", cx: "None." },
+  { name: "General measures", how: "Head raised 45° or more, rigid shield, relative rest, acetaminophen rather than aspirin or NSAIDs.", why: "Every traumatic hyphema.", pros: "Blood settles away from the axis; less rebleeding.", cons: "Restrictive for a few days.", cx: "None." },
   { name: "Topical treatment", how: "Cycloplegic (spasm, photophobia) and corticosteroid as the ophthalmologist decides; beta-blocker if the IOP rises.", why: "Inflammation, raised IOP.", pros: "Simple, outpatient.", cons: "Needs close follow-up.", cx: "Depends on the drug." },
-  { name: "Anterior chamber washout", how: "Removal of the blood in the OR.", why: "Uncontrolled IOP, a persistent total hyphaema, a cornea starting to stain.", pros: "Protects the optic nerve and cornea.", cons: "Rarely needed; surgical risk.", cx: "Rebleeding, lens injury." }
+  { name: "Anterior chamber washout", how: "Removal of the blood in the OR.", why: "Uncontrolled IOP, a persistent total hyphema, a cornea starting to stain.", pros: "Protects the optic nerve and cornea.", cons: "Rarely needed; surgical risk.", cx: "Rebleeding, lens injury." }
  ],
  pearls: [
   { q: "Why ask whether the patient has sickle cell disease or trait?", a: "Sickled red cells clog the meshwork more easily and the optic nerve tolerates IOP less well. Avoid carbonic anhydrase inhibitors and hyperosmotic agents, and operate earlier (IOP > 25 mmHg for over 24 h)." },
@@ -579,7 +584,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: acuity, rule out an open globe, IOP, sickle cell; head up, shield, analgesia without aspirin or NSAIDs.",
    "**Ophthalmologist**: grade, IOP, cycloplegic and corticosteroid; close reviews over the first 5 days."
   ],
-  refer: "Refer to ophthalmology: immediately for any traumatic hyphaema; rebleeding and IOP are watched closely over the first 5 days.",
+  refer: "Refer to ophthalmology: immediately for any traumatic hyphema; rebleeding and IOP are watched closely over the first 5 days.",
   pitfall: [
    "**Carbonic anhydrase inhibitor** (acetazolamide, dorzolamide) in sickle cell disease or trait: it promotes sickling in the eye.",
    "**Aspirin or NSAIDs** for the pain: they promote rebleeding."
@@ -589,6 +594,11 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
 },
 "u-corps-etranger": {
  title: "Corneal foreign body",
+ sources: [
+  "CMAJ, “Clinical evaluation of corneal foreign bodies includes lid eversion and fluorescein staining” (Five things to know), 2022;194(11):E419 (accessed 19 Dec 2026)",
+  "EyeWiki (AAO): Removal of Corneal Foreign Bodies (accessed 16 Dec 2026)",
+  "Merck Manual, Canadian edition: Corneal Abrasions and Corneal Foreign Bodies (accessed 16 Dec 2026)"
+ ],
  oneLiner: "Gritty feeling after grinding: evert the lid, remove with a needle at the slit lamp; high-speed projectile: CT, possible open globe.",
  definition: "A particle of metal, glass or plant matter lodges in the surface of the cornea or under the lid. Usually benign once removed, it sometimes hides a penetrating wound or a foreign body inside the eye.",
  anatomy: { text: "The epithelium, on the surface of the cornea, repairs in 1 to 3 days; the stroma beneath heals slowly and can keep an opacity. An iron fragment oxidises within hours and leaves a rust ring in the superficial stroma. A particle left under the upper lid scratches the cornea with every blink." },
@@ -626,7 +636,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  ],
  exam: {
   signs: [
-   { sign: "Acuity of each eye", why: "Before any procedure; a marked drop calls for a search for axis involvement or a wound." },
+   { sign: "History and acuity of each eye", why: "Type and speed of the projectile, delay, lenses; a marked drop calls for a search for axis involvement or a wound." },
    { sign: "Eversion of the upper lid", why: "A particle under the lid causes vertical scratches; without eversion, it is missed." },
    { sign: "Particle and rust ring at the slit lamp", why: "Depth, position relative to the visual axis; the rust ring is removed too." },
    { sign: "Seidel, pupil, anterior chamber", why: "A stream of fluorescein, an irregular pupil, a flat chamber: open globe, remove nothing." },
@@ -634,7 +644,8 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   ],
   tests: [
    { test: "Fluorescein under cobalt blue", when: "Every eye with a foreign body sensation", read: "Uptake around the particle; vertical scratches = a particle under the lid; a green stream = positive Seidel." },
-   { test: "Thin-slice orbital CT", when: "High-speed projectile (hammer on metal, grinder), Seidel or irregular pupil", read: "Foreign body inside the eye; never MRI while metal is possible." }
+   { test: "Thin-slice orbital CT", when: "High-speed projectile (hammer on metal, grinder), Seidel or irregular pupil", read: "Foreign body inside the eye; never MRI while metal is possible." },
+   { test: "Wood lamp", when: "No slit lamp", read: "52% sensitivity for fluorescein uptake: a negative exam does not reassure; re-examine if symptoms last 24 h." }
   ]
  },
  ddx: [
@@ -646,7 +657,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
  redFlags: [
   "Hammer on metal or grinder: foreign body inside the eye until proven otherwise, CT",
   "Positive Seidel or irregular pupil: open globe, remove nothing",
-  "White infiltrate, central or deep particle: ophthalmologist"
+  "Infiltrate, ulcer, hyphema, hypopyon or a clear drop in acuity: ophthalmologist"
  ],
  cat: {
   vignette: "A 45-year-old man, grinding without glasses: grit in the right eye since yesterday. Brown dot at 4 o’clock, rust halo, Seidel negative.",
@@ -657,16 +668,16 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { q: "Vertical scratches on fluorescein?", yes: "Evert the upper lid, sweep the fornix.", no: "Abrasion alone: Erosion topic." }
   ],
   phases: [
-   { phase: "medical", items: ["After removal: erythromycin or bacitracin-polymyxin B ointment until healed; contact lenses: a fluoroquinolone (antipseudomonal)", "Short-acting cycloplegic for pain or photophobia; oral analgesic; no pressure patch"] },
+   { phase: "medical", items: ["After removal: broad-spectrum topical antibiotic (erythromycin or bacitracin-polymyxin B ointment); contact lenses: a fluoroquinolone (antipseudomonal)", "Oral analgesic; tetanus if indicated; no topical NSAID, steroid, cycloplegic or patch: no proven benefit"] },
    { phase: "chirurgie", items: ["Rust ring: needle or a small low-speed burr, often by the ophthalmologist", "Deep particle or penetrating wound: removal in the OR"] },
-   { phase: "suivi", items: ["Review in 1 to 2 days if there is residual rust, plant matter or a large defect; sooner if the pain increases", "No contact lenses until healed; safety glasses at work"] }
+   { phase: "suivi", items: ["Review at 24 h; refer if symptoms persist or worsen (sooner if the pain increases)", "No contact lenses until healed; safety glasses at work"] }
   ],
   local: "In Quebec, a superficial particle is often removed in the emergency department by a physician trained at the slit lamp; otherwise, the on-call ophthalmologist sees it within 24 h. Work injury: CNESST forms."
  },
  treatments: [
   { name: "Removal at the slit lamp", how: "Anaesthetic drop; a moist cotton bud for a loose particle, a 25 or 27 G needle held sideways, never head-on, for an embedded one.", why: "Superficial particle, once an open globe is ruled out.", pros: "Quick; immediate relief.", cons: "Needs a slit lamp and a trained hand.", cx: "Perforation if the needle comes head-on; scar." },
   { name: "Rust ring removal", how: "Needle or a small low-speed rotary burr.", why: "A rust halo after an iron fragment.", pros: "Relieves and speeds healing.", cons: "Sometimes in two stages; often done by the ophthalmologist.", cx: "A larger epithelial defect, a scar in the axis." },
-  { name: "Topical antibiotic", how: "Erythromycin or bacitracin-polymyxin B ointment until healed; contact lenses: a fluoroquinolone.", why: "Epithelial defect after removal.", pros: "Simple, cheap.", cons: "No study proves that it prevents infection.", cx: "Contact allergy." }
+  { name: "Topical antibiotic", how: "Erythromycin or bacitracin-polymyxin B ointment until healed; contact lenses: a fluoroquinolone.", why: "Epithelial defect after removal.", pros: "May prevent superinfection; simple, cheap.", cons: "Must cover Pseudomonas in a contact lens wearer.", cx: "Contact allergy." }
  ],
  pearls: [
   { q: "Why evert the upper lid?", a: "A particle stuck under the lid scratches the cornea with every blink: fine vertical scratches on fluorescein. Without eversion, it is missed and the pain persists." },
@@ -679,12 +690,111 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: acuity, lid eversion, fluorescein, Seidel; high-speed projectile: shield and CT. Superficial off-axis particle: removal at the slit lamp if you are trained, then a topical antibiotic.",
    "**Ophthalmologist**: central or deep particle, rust ring, infiltrate; removal in the OR if there is a penetrating wound."
   ],
-  refer: "Refer to ophthalmology: within 24 h if the particle is central, deep, surrounded by rust or an infiltrate, or if you cannot remove it; immediately if an open globe or a foreign body inside the eye is possible.",
+  refer: "Refer to ophthalmology: within 24 h if the particle is central, deep, with rust, infiltrate or ulcer, if you cannot remove it or if symptoms persist at 24 h; immediately if an open globe or an intraocular foreign body is possible, without removing the object.",
   pitfall: [
    "**Take-home anaesthetic drops**: they hide keratitis and stop the epithelium from healing.",
    "**MRI**, or removal straight away, after hammering metal: look first for a foreign body inside the eye (CT)."
   ],
   qc: ["Work injury: CNESST forms.", "CSA-certified safety glasses for grinding, welding or cutting."]
+ }
+},
+"u-plaie-paupiere": {
+ title: "Eyelid laceration: lid margin and canaliculus",
+ oneLiner: "Eyelid wound: examine the eye first; lid margin, canaliculus or fat involved: ophthalmologist within 24 h.",
+ definition: "A lid wound looks trivial but can hide an injured globe. Lid margin or canaliculus involved: precise repair, or a notch and tearing remain.",
+ anatomy: { text: "The lid margin carries the lashes in front and a grey line in the middle: that line is the landmark for the suture. The canaliculus runs in the lid, medial to the punctum, and drains tears toward the sac. The orbital septum holds back the fat: visible fat means a breached septum." },
+ compare: {
+  title: "Lid margin: intact or cut?",
+  normal: { figure: { type: "oculo", view: "lid-normal" }, caption: "Lashes and orifices aligned" },
+  patho: { figure: { type: "oculo", view: "lid-lac" }, caption: "Lid margin laceration: notch",
+   reveal: ["The lid margin is interrupted: lashes and orifices are missing at the wound.", "If the grey line is not realigned, a permanent notch remains.", "Wound medial to the punctum: think of the canaliculus."] }
+ },
+ causal: {
+  title: "From a cut to a notch or tearing",
+  steps: [
+   { label: "Blow, glass or bite", detail: "Fist, windshield, glass shard, dog bite: the lid is cut or torn.", kind: "cause" },
+   { label: "Lid margin interrupted", detail: "Lashes and orifices are missing at the wound; badly realigned, it leaves a notch.", kind: "lesion" },
+   { label: "Canaliculus cut", detail: "Wound medial to the punctum, mostly in the lower lid: tear drainage is severed.", kind: "lesion" },
+   { label: "Fat or ptosis", detail: "Visible fat: breached septum; a lid that will not open: levator involved.", kind: "signe" },
+   { label: "Injured globe behind", detail: "An apparently trivial wound can hide an open globe or a foreign body.", kind: "complication" }
+  ],
+  levers: [
+   { at: 4, label: "Examine the eye first", detail: "Acuity, pupil, slit lamp; shield and CT if an open globe is possible." },
+   { at: 2, label: "Look for the canaliculus", detail: "Wound medial to the punctum or displaced punctum: the ophthalmologist probes, then repairs over a stent." },
+   { at: 1, label: "Layered repair", detail: "Grey line of the lid margin first, then tarsus and skin; ideally within 24 h." }
+  ]
+ },
+ risk: ["Road crash, windshield or glass breakage", "Fight, punch or ring", "Bite, especially from a dog", "Fall onto an object, contact sport, nail or fish hook"],
+ presentation: ["Eyelid wound, often with bruising and swelling", "Interrupted lid margin, missing lashes, notch", "Tearing from the first day: canaliculus", "Yellow fat in the wound or a lid that opens poorly: deep wound"],
+ exam: {
+  signs: [
+   { sign: "Acuity, pupils, slit lamp", why: "A lid wound can hide an injury to the globe: examine the eye before suturing." },
+   { sign: "Lid margin: continuity, grey line", why: "Any break in the lid margin is repaired by the ophthalmologist." },
+   { sign: "Displaced punctum, wound medial to the punctum", why: "Canalicular injury until proven otherwise." },
+   { sign: "Visible fat, ptosis", why: "Breached septum; levator possibly involved." },
+   { sign: "Lax inner corner, numb forehead", why: "Torn medial canthal tendon; wound near the supraorbital rim: nerve and orbit." }
+  ],
+  tests: [
+   { test: "Wound exploration, lid everted", when: "Every wound, after the globe exam", read: "Depth, foreign body, fat; plant debris is cultured after removal." },
+   { test: "Canalicular probing or irrigation (ophthalmologist)", when: "Displaced punctum or wound medial to the punctum", read: "Probe visible in the wound, or fluid coming out of the wound: canaliculus cut." },
+   { test: "CT of the orbits and facial bones (never MRI)", when: "Penetrating or severe blunt trauma", read: "Foreign body, fracture, globe." }
+  ]
+ },
+ ddx: [
+  { dx: "Simple superficial wound", clue: "Horizontal, in a skin crease, under a quarter of the lid, margin intact: local care." },
+  { dx: "Open globe", clue: "Reduced vision, teardrop pupil, Seidel: comes before the lid (Open globe topic)." },
+  { dx: "Bruising or swelling with no wound", clue: "Intact skin, normal movements and vision; look for a fracture (Orbital floor fracture topic)." },
+  { dx: "Fracture of the rim or orbit", clue: "Diplopia, numb cheek, emphysema: CT." }
+ ],
+ redFlags: [
+  "Reduced vision, irregular pupil or tissue protruding: open globe, ophthalmologist immediately",
+  "Interrupted lid margin, wound medial to the punctum or displaced punctum: ophthalmologist within 24 h",
+  "Visible fat, ptosis or lax inner corner: deep wound, ophthalmologist within 24 h"
+ ],
+ cat: {
+  vignette: "A 30-year-old man, punched: a 1 cm wound of the right lower lid, medial to the punctum; tearing.",
+  algo: [
+   { q: "Reduced vision, irregular pupil or protruding tissue?", yes: { t: "Open globe: shield, CT, ophthalmologist immediately.", urgent: true }, no: "", noGo: 1 },
+   { q: "Lid margin cut or wound near the punctum?", yes: { t: "Margin or canaliculus: ophthalmologist within 24 h.", urgent: true }, no: "", noGo: 2 },
+   { q: "Visible fat, ptosis or lax inner corner?", yes: { t: "Septum, levator or tendon: ophthalmologist within 24 h.", urgent: true }, no: "", noGo: 3 },
+   { q: "Horizontal, superficial, under a quarter?", yes: "Local care: irrigation, antibiotic ointment or glue.", no: "Simple wound: fine suture, remove stitches at 5 to 7 days." }
+  ],
+  phases: [
+   { phase: "medical", items: ["Saline irrigation, debris removed", "Oral antibiotic only for a contaminated wound or a bite (bite: amoxicillin-clavulanate); tetanus and rabies per local protocol"] },
+   { phase: "chirurgie", items: ["Lid margin, canaliculus, fat, levator or medial canthal tendon: repair in the OR by the ophthalmologist, ideally within 12 to 24 h", "Canaliculus: stent left for several months; in series, repair delayed by a few days gives comparable results if the eye was examined urgently"] },
+   { phase: "suivi", items: ["Lid margin stitches out at 5 to 10 days; notch, tearing and lid closure reviewed at 3 to 6 months"] }
+  ],
+  local: "Depending on the centre, a complex lid wound is repaired by ophthalmology (oculoplastics) or plastic surgery. Bite: tetanus and rabies per local protocol."
+ },
+ treatments: [
+  { name: "Local care", how: "Saline irrigation, debris removed, antibiotic ointment or tissue glue.", why: "Horizontal, superficial wound in a crease, under a quarter of the lid, margin intact.", pros: "No stitches.", cons: "Only for simple wounds.", cx: "Infection, scar." },
+  { name: "Fine suture of a simple wound", how: "6-0 or 7-0 thread; no deep stitches between the tarsus and the orbital rim, which can pierce the septum.", why: "Simple skin wound, margin and canaliculus spared.", pros: "Quick, no OR.", cons: "Stitches out at about 5 to 7 days.", cx: "Infection, hypertrophic scar." },
+  { name: "Lid margin repair", how: "In the OR: landmark stitch in the grey line, then tarsus, margin and skin.", why: "Wound that interrupts the lid margin.", pros: "Avoids a notch.", cons: "OR and ophthalmologist.", cx: "Notch, lagophthalmos, scar." },
+  { name: "Canalicular repair", how: "In the OR: find both ends and suture them over a stent left for several months.", why: "Wound medial to the punctum.", pros: "Restores tear drainage.", cons: "Stent to remove later.", cx: "Residual tearing, ectropion, lost stent." }
+ ],
+ pearls: [
+  { q: "An apparently trivial lid wound: what do you do before suturing it?", a: "You examine the eye: acuity, pupil, slit lamp. A lid wound can hide an open globe or a foreign body; the suture comes after." },
+  { q: "Why look for the canaliculus when the wound is medial to the punctum?", a: "The canaliculus runs there. Left unrepaired, it leaves permanent tearing. A displaced punctum or tearing from day one is a clue; the ophthalmologist probes and places a stent." },
+  { q: "Why does everything rest on the grey line?", a: "It is the landmark of the lid margin: badly realigned, it leaves a permanent notch. The first stitch of the repair goes through it." }
+ ],
+ mnemonic: { title: "Before suturing", text: "**Eye first**, then **margin**, **canaliculus**, **fat**." },
+ sources: [
+  "EyeWiki (AAO): Eyelid Laceration (accessed 19 Dec 2026)",
+  "AAO Editors’ Choice: “Is canalicular laceration repair a true emergency?” (334 patients, accessed 19 Dec 2026)",
+  "Gland Surg 2022;11(11):1801-7: 338 canalicular lacerations repaired over a bicanalicular stent (PMC9742051)"
+ ],
+ treatment: {
+  delai: "24h",
+  first: [
+   "**You**: acuity, pupil, slit lamp; simple wound: irrigation and local care. Open globe possible: shield and CT.",
+   "**Ophthalmologist**: lid margin, canaliculus, septum, levator; repair in the OR."
+  ],
+  refer: "Refer to ophthalmology: immediately if an open globe is possible; within 24 h if the lid margin, canaliculus, fat, levator or medial canthal tendon is involved; simple superficial wound: local care.",
+  pitfall: [
+   "**Suturing without examining the eye**: a trivial-looking wound hides an open globe or a foreign body.",
+   "**Closing a wound medial to the punctum** without looking for the canaliculus: permanent tearing."
+  ],
+  qc: ["Depending on the centre: ophthalmology (oculoplastics) or plastic surgery.", "Bite: tetanus and rabies per local protocol; in a child, think of abuse."]
  }
 }
 });
@@ -781,7 +891,7 @@ G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
  "u-fracture-orbite": {
   essentials: [
    "Floor fracture: **diplopia on upgaze**, **numb cheek** (V2), emphysema, enophthalmos.",
-   "Always rule out first an **open globe** and a **retrobulbar haemorrhage**.",
+   "Rule out an **open globe** and a **retrobulbar haemorrhage** first; **acuity 6/12 or worse** or **diplopia with the lid lifted**: urgent referral.",
    "**Child**, **white eye**, nausea, **bradycardia**: trapdoor, **urgent surgery**.",
    "Thin-slice **CT**; a trapdoor can look normal on CT.",
    "**No nose blowing** for 4 to 6 weeks; adult without entrapment: delayed surgery."
@@ -795,7 +905,7 @@ G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
   ],
   triage: [
    { s: "A 12-year-old boy kneed in the face: white right eye that no longer looks up, nausea, pulse 48.", u: "urgent", why: "Trapdoor fracture with an entrapped muscle: CT and urgent surgery." },
-   { s: "A 35-year-old man punched 2 days ago: numb cheek, slight diplopia on upgaze, normal vision.", u: "rapide", why: "Floor fracture without severe entrapment: CT, no nose blowing, ophthalmologist this week." },
+   { s: "A 35-year-old man punched 2 days ago: numb cheek, no double vision even with the lid lifted, vision 6/6.", u: "rapide", why: "Floor fracture without an urgent criterion: CT, no nose blowing, outpatient ophthalmologist in 1 to 2 weeks." },
    { s: "A 40-year-old woman: lids that crackle after blowing her nose, the day after a blow; normal vision and movements.", u: "rapide", why: "Emphysema from a fracture: CT, no more nose blowing, full eye exam." }
   ],
   cues: ["Child, white eye, vomiting, elevation impossible", "Numb cheek and diplopia on upgaze after a punch"]
@@ -809,16 +919,16 @@ G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
    "**Rebleeding** mostly within the **first 5 days**: ophthalmologist immediately, then close reviews."
   ],
   cloze: [
-   "Blood layered in the anterior chamber: [[hyphaema|hyphema]].",
+   "Blood layered in the anterior chamber: [[hyphema|hyphema]].",
    "Rebleeding happens mostly within the first [[5|five]] days.",
    "In sickle cell disease, avoid [[acetazolamide]], which promotes sickling.",
    "Head raised [[45]]° or more: blood settles away from the visual axis.",
    "Later, [[gonioscopy]] looks for angle recession."
   ],
   triage: [
-   { s: "A 14-year-old boy hit by a hockey puck: blood level in the lower third of the chamber.", u: "urgent", why: "Traumatic hyphaema: rule out an open globe, IOP, head up, shield; ophthalmologist immediately." },
-   { s: "A 22-year-old woman with sickle cell trait: small hyphaema after a blow, IOP 30 mmHg.", u: "urgent", why: "Lower thresholds in sickle cell: topical beta-blocker, no acetazolamide; ophthalmologist immediately." },
-   { s: "A 30-year-old man, hyphaema 3 days ago, followed as an outpatient: vision dropping again tonight.", u: "urgent", why: "Probable rebleed: review immediately, IOP." }
+   { s: "A 14-year-old boy hit by a hockey puck: blood level in the lower third of the chamber.", u: "urgent", why: "Traumatic hyphema: rule out an open globe, IOP, head up, shield; ophthalmologist immediately." },
+   { s: "A 22-year-old woman with sickle cell trait: small hyphema after a blow, IOP 30 mmHg.", u: "urgent", why: "Lower thresholds in sickle cell: topical beta-blocker, no acetazolamide; ophthalmologist immediately." },
+   { s: "A 30-year-old man, hyphema 3 days ago, followed as an outpatient: vision dropping again tonight.", u: "urgent", why: "Probable rebleed: review immediately, IOP." }
   ],
   cues: ["Blood level at the bottom of the chamber", "Sickle cell trait: no acetazolamide"]
  },
@@ -841,6 +951,27 @@ G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
    { s: "A 50-year-old man was striking a cold chisel with a hammer: small impact to the eye, slightly irregular pupil.", u: "urgent", why: "Possible foreign body inside the eye: shield, CT, ophthalmologist immediately." }
   ],
   cues: ["Vertical scratches on fluorescein", "Brown halo around a black dot"]
+ },
+"u-plaie-paupiere": {
+  essentials: [
+   "**Examine the eye first**: an open globe can hide.",
+   "Lid margin cut or wound **medial to the punctum**: **canaliculus**, 24 h.",
+   "Visible **fat** or ptosis: breached septum.",
+   "Simple, horizontal, superficial: local care."
+  ],
+  cloze: [
+   "A wound medial to the punctum threatens the [[canaliculus]].",
+   "The landmark of the lid margin repair is the [[grey]] line.",
+   "Before suturing a lid wound, examine the [[eye|globe]].",
+   "Visible fat in the wound: the orbital [[septum]] is breached.",
+   "Imaging of choice for a possible foreign body: orbital [[CT|computed tomography]], never MRI."
+  ],
+  triage: [
+   { s: "A 30-year-old man, punched: a 1 cm wound of the lower lid, medial to the punctum, tearing.", u: "urgent", why: "Probable canalicular laceration: ophthalmologist within 24 h; examine the eye first." },
+   { s: "A 25-year-old woman: a small horizontal skin wound of the upper lid in a crease, margin intact, vision 6/6.", u: "rapide", why: "Simple superficial wound: irrigation and local care; tetanus per protocol." },
+   { s: "A 60-year-old man, fall onto a branch: lid wound, irregular pupil, vision 6/60.", u: "urgent", why: "Possible open globe: shield, CT, ophthalmologist immediately." }
+  ],
+  cues: ["Lashes interrupted on the margin", "Wound medial to the punctum"]
  }
 });
 
@@ -857,7 +988,7 @@ G.OPH_EN.photos = G.OPH_EN.photos || {};
   "IMG3-029": { caption: "Sudden painless vision loss: central retinal artery occlusion", look: "Look at the colour of the retina, then at the centre of the macula.", reveal: ["Cherry-red spot at the centre: the fovea, with no inner retina, shows the intact choroid.", "Pale retina all around: the inner layers lack oxygen.", "It is a stroke of the eye: stroke centre immediately; from age 50, ESR, CRP and platelets (CRAO topic)."] }
  });
  add("u-hyphema", {
-  "IMG3-060": { caption: "Traumatic hyphaema filling half of the anterior chamber", look: "Look at the lower half of the anterior chamber, behind the cornea.", reveal: ["Dark red blood settled in the lower half of the chamber, with a horizontal level: grade II hyphaema.", "Red conjunctiva: the blow was violent.", "Rule out an open globe, measure the IOP, ask about sickle cell; ophthalmologist immediately."] }
+  "IMG3-060": { caption: "Traumatic hyphema filling half of the anterior chamber", look: "Look at the lower half of the anterior chamber, behind the cornea.", reveal: ["Dark red blood settled in the lower half of the chamber, with a horizontal level: grade II hyphema.", "Red conjunctiva: the blow was violent.", "Rule out an open globe, measure the IOP, ask about sickle cell; ophthalmologist immediately."] }
  });
  add("bonus-E", {
   "OPH-280": { caption: "Commotio retinae after a BB-gun injury (fundus montage)", look: "Compare the colour of the retina on the left of the montage with the macula.", reveal: ["A whitish area of peripheral retina: commotio retinae (Berlin oedema).", "No visible tear here, but a full dilated exam is mandatory.", "Often recovers on its own within a few weeks."] }
@@ -957,11 +1088,11 @@ Object.assign(G.OPH_EN.quiz, {
   why: ["Correct: the lower lid becomes free and the pressure drops.", "The medial tendon is far from the procedure and close to the tear ducts, which would be damaged.", "Cutting a rectus muscle does not open the orbit and damages motility.", "The septum is not what holds the eye; the procedure targets the lateral canthal tendon."]
  },
  "E-012": {
-  stem: "After a fall, a man has tense proptosis of the right eye, a peaked pupil and a hyphaema. IOP not measured. A colleague is preparing a canthotomy. What do you do?",
+  stem: "After a fall, a man has tense proptosis of the right eye, a peaked pupil and a hyphema. IOP not measured. A colleague is preparing a canthotomy. What do you do?",
   options: ["Help: proptosis demands decompression", "Stop it: shield, ophthalmologist", "Measure the IOP first with applanation", "Order an urgent orbital MRI first"],
-  explain: "A peaked pupil and hyphaema after a blow: probable open globe. Canthotomy is then contraindicated; rigid shield, nil by mouth, CT, ophthalmologist immediately.",
+  explain: "A peaked pupil and hyphema after a blow: probable open globe. Canthotomy is then contraindicated; rigid shield, nil by mouth, CT, ophthalmologist immediately.",
   deep: "**The trap:** seeing the proptosis and forgetting to look for an open globe. **Why not:** on an open globe, canthotomy is an absolute contraindication; handling the orbit can push the eye’s contents out. **What to do:** rigid shield without pressure, nil by mouth, antiemetic, orbital CT (never MRI if metal is possible), ophthalmologist immediately.",
-  why: ["A peaked pupil and hyphaema raise fear of an open globe: absolute contraindication.", "Correct: probable open globe; protect, do not decompress.", "Tonometry presses on a possibly open globe.", "MRI is forbidden while a metallic foreign body is possible, and it delays care."]
+  why: ["A peaked pupil and hyphema raise fear of an open globe: absolute contraindication.", "Correct: probable open globe; protect, do not decompress.", "Tonometry presses on a possibly open globe.", "MRI is forbidden while a metallic foreign body is possible, and it delays care."]
  },
  "E-013": {
   stem: "A 12-year-old boy kneed in the face at soccer: the right eye is white, without bruising, but no longer looks up; nausea, vomiting, pulse 48. What do you do?",
@@ -978,28 +1109,28 @@ Object.assign(G.OPH_EN.quiz, {
   why: ["Correct: the infraorbital nerve crosses the floor; the cheek goes numb.", "The facial nerve is motor to the face; it does not give cheek sensation.", "The optic nerve carries vision, not cheek sensation.", "The third nerve is motor to the eye and lid; it does not give cheek sensation."]
  },
  "E-015": {
-  stem: "A 35-year-old man: right orbital floor fracture on CT after a punch. Mild diplopia on upgaze, normal vision and pupils, no bradycardia or sharp pain. What do you advise?",
+  stem: "A 35-year-old man: right orbital floor fracture on CT after a punch. Numb cheek, no double vision even with the lid lifted, acuity 6/6, normal pupils. What do you advise?",
   options: ["Blow his nose often to clear the sinus", "No nose blowing for 4 to 6 weeks", "Surgery within 24 h for every floor fracture", "No follow-up: vision is normal"],
-  explain: "Without severe entrapment, you wait: sinus precautions (no nose blowing for 4 to 6 weeks) and ophthalmologist this week. Surgery only if disabling diplopia persists after 2 to 3 weeks.",
-  deep: "**What it is:** an adult floor fracture without severe entrapment. **Why wait:** the swelling settles and diplopia often improves on its own; operating at once adds nothing. **What to do:** no nose blowing, avoid straining for 4 to 6 weeks; review within the week; surgery if disabling diplopia persists 2 to 3 weeks after the injury.",
-  why: ["Nose blowing pushes sinus air into the orbit.", "Correct: sinus precautions, then reassessment this week.", "Urgent surgery is for a trapdoor and severe entrapment, not every fracture.", "Diplopia and enophthalmos must be reviewed: they decide on surgery."]
+  explain: "No urgent criterion (no diplopia with the lid lifted, acuity better than 6/12, no entrapment): no nose blowing for 4 to 6 weeks, ophthalmology visit in 1 to 2 weeks. Surgery only if disabling diplopia or enophthalmos persists.",
+  deep: "**What it is:** an adult floor fracture without an urgent criterion. **Why wait:** the swelling settles; operating at once adds nothing. **What to do:** no nose blowing, avoid straining for 4 to 6 weeks; outpatient ophthalmology in 1 to 2 weeks; surgery if disabling diplopia or enophthalmos persists 2 to 3 weeks after the injury.",
+  why: ["Nose blowing pushes sinus air into the orbit.", "Correct: sinus precautions, then outpatient ophthalmology in 1 to 2 weeks.", "Urgent surgery is for a trapdoor and severe entrapment, not every fracture.", "Motility and enophthalmos must be reviewed: they decide on surgery."]
  },
  "E-016": {
   stem: "A 14-year-old boy hit in the right eye by a hockey puck 1 h ago: blurred vision, blood level in the lower third of the anterior chamber, round pupil, no Seidel. What do you do?",
   options: ["NSAID for the pain, then a clinic review in a week", "Shield, head up; ophthalmologist immediately", "Pressure patch and bed rest lying flat", "Reassure: the blood always clears on its own"],
-  explain: "Traumatic hyphaema: rigid shield, head up, rest, analgesia without aspirin or NSAIDs, IOP and sickle cell screening; ophthalmologist immediately, then close reviews over the first 5 days.",
-  deep: "**What it is:** a grade I hyphaema, closed globe (round pupil, Seidel negative). **The dangers:** rebleeding, mostly within the first 5 days, and a rising IOP when blood clogs the meshwork. **What to do:** shield, head raised 45° or more, rest, acetaminophen; IOP, sickle cell; ophthalmologist immediately.",
+  explain: "Traumatic hyphema: rigid shield, head up, rest, analgesia without aspirin or NSAIDs, IOP and sickle cell screening; ophthalmologist immediately, then close reviews over the first 5 days.",
+  deep: "**What it is:** a grade I hyphema, closed globe (round pupil, Seidel negative). **The dangers:** rebleeding, mostly within the first 5 days, and a rising IOP when blood clogs the meshwork. **What to do:** shield, head raised 45° or more, rest, acetaminophen; IOP, sickle cell; ophthalmologist immediately.",
   why: ["NSAIDs promote rebleeding, and a week leaves IOP and rebleeding unwatched.", "Correct: protect, let the blood settle, and have the eye seen without delay.", "A pressure patch presses on the eye, and lying flat lets the blood cover the pupil.", "The blood often clears, but rebleeding and IOP can cost the eye."]
  },
  "E-017": {
-  stem: "A 22-year-old woman with sickle cell trait: small hyphaema after an elbow to the eye, IOP 32 mmHg. Which drug must be avoided?",
+  stem: "A 22-year-old woman with sickle cell trait: small hyphema after an elbow to the eye, IOP 32 mmHg. Which drug must be avoided?",
   options: ["Topical timolol", "Acetazolamide", "Oral acetaminophen", "Topical cycloplegic"],
   explain: "In sickle cell disease or trait, carbonic anhydrase inhibitors (acetazolamide, dorzolamide) acidify the aqueous and promote sickling. Topical beta-blocker first; surgery earlier if IOP stays > 25 mmHg for over 24 h.",
   deep: "**The trap:** the reflex “acetazolamide” for a high IOP. **Why not:** it acidifies the aqueous; sickled cells clog the meshwork even more, and the optic nerve tolerates IOP poorly. Hyperosmotic agents are also to be avoided. **What to do:** topical beta-blocker, ophthalmologist immediately; chamber washout if IOP exceeds 25 mmHg for over 24 h.",
   why: ["A topical beta-blocker is the first choice to lower the IOP.", "Correct: acetazolamide promotes sickling in the eye.", "Acetaminophen is the analgesic to prefer (no aspirin or NSAIDs).", "A cycloplegic eases spasm and photophobia; it does not worsen sickling."]
  },
  "E-018": {
-  stem: "After a traumatic hyphaema, when does rebleeding most often happen?",
+  stem: "After a traumatic hyphema, when does rebleeding most often happen?",
   options: ["Within the first 5 days", "Only during the first few hours", "After 3 to 4 weeks, on return to sport", "Once the blood has fully cleared"],
   explain: "Rebleeding happens mostly within the first 5 days and is often worse than the first bleed: rest, head up and close reviews during that period.",
   deep: "**Mechanism:** the clot plugging the torn vessel retracts and dissolves over the following days; the vessel can then bleed again. **What it changes:** relative rest, head up, no aspirin or NSAIDs, and close reviews over the first 5 days; come back immediately if vision drops again.",
@@ -1064,16 +1195,51 @@ Object.assign(G.OPH_EN.quiz, {
  "E-027": {
   stem: "A 29-year-old man punched in the left eye: double vision on upgaze, numb left cheek. Here is his coronal CT. What instruction do you give right away?",
   options: ["Massage the eye to reduce the swelling", "Wear a rigid shield day and night", "Do upgaze exercises several times a day", "No nose blowing for several weeks"],
-  explain: "Left orbital floor fracture: the orbit now communicates with the maxillary sinus. Nose blowing pushes air and germs into it: sinus precautions for 4 to 6 weeks.",
-  deep: "**What the CT shows:** the left orbital floor broken and pushed down toward the maxillary sinus. **Why no nose blowing:** orbital emphysema and risk of infection. **Next:** full eye exam, ophthalmologist this week; surgery if disabling diplopia persists after 2 to 3 weeks or if enophthalmos is troublesome.",
+  explain: "Left orbital floor fracture: the orbit now communicates with the maxillary sinus. Nose blowing pushes air and germs into it: sinus precautions for 4 to 6 weeks. Diplopia on upgaze also calls for urgent ophthalmology referral.",
+  deep: "**What the CT shows:** the left orbital floor broken and pushed down toward the maxillary sinus. **Why no nose blowing:** orbital emphysema and risk of infection. **Next:** full eye exam; diplopia on upgaze calls for urgent ophthalmology referral (without an urgent criterion: a visit in 1 to 2 weeks); surgery if disabling diplopia persists after 2 to 3 weeks or if enophthalmos is troublesome.",
   why: ["Massaging the eye has no role and can be dangerous after trauma.", "The shield is for an open globe, not for a floor fracture.", "Exercises do not free a trapped muscle and have no role here.", "Correct: sinus precautions for 4 to 6 weeks."]
  },
  "E-028": {
-  stem: "A 16-year-old boy, grade I traumatic hyphaema since yesterday, IOP 22 mmHg; parents from Haiti, sickle cell status unknown. What do you do before choosing an IOP treatment?",
+  stem: "A 16-year-old boy, grade I traumatic hyphema since yesterday, IOP 22 mmHg; parents from Haiti, sickle cell status unknown. What do you do before choosing an IOP treatment?",
   options: ["Check the INR and the activated partial thromboplastin time", "Order a sickle cell screen", "Do a B-scan ultrasound of the injured eye", "Do gonioscopy the same day"],
   explain: "African or Caribbean origin and unknown status: screen for sickle cell disease. In sickle cell disease or trait, carbonic anhydrase inhibitors and hyperosmotics are avoided, and IOP thresholds are lower.",
   deep: "**Why:** sickled red cells block the trabecular meshwork faster and the optic nerve tolerates IOP less well. **Consequences:** no acetazolamide or dorzolamide; surgery if the IOP stays above 25 mmHg for more than 24 h. **Why not gonioscopy now:** it presses on the eye and can trigger a rebleed; it comes later.",
   why: ["A coagulation work-up may help, but it does not change the choice of IOP treatment.", "Correct: sickle cell status guides treatment and thresholds.", "A B-scan does not help choose the IOP treatment.", "Gonioscopy comes after the blood clears: it can trigger a rebleed."]
+ },
+ "E-029": {
+  stem: "A 32-year-old man punched in the left eye yesterday. Acuity 6/6. When the swollen lid is lifted, he sees double looking up. Here is the coronal CT. What do you do?",
+  options: ["Urgent ophthalmology referral, without waiting", "No nose blowing and see ophthalmology in 1 to 2 weeks", "Wait 3 weeks before any opinion", "Reassure: the acuity is normal"],
+  explain: "Binocular diplopia when the lid is lifted (upgaze) with periocular oedema: a criterion for urgent referral, even with normal acuity. The CT shows herniation into the maxillary sinus.",
+  deep: "**What the CT shows:** a broken orbital floor, fat and muscle herniated into the sinus. **Why urgent:** binocular diplopia with the lid lifted can signal muscle entrapment. **The other criteria:** possible ruptured globe, acuity of 6/12 (20/40) or worse, entrapment on CT. **In every case:** no nose blowing for 4 to 6 weeks.",
+  why: ["Correct: binocular diplopia with the lid lifted and oedema = urgent referral.", "An outpatient visit in 1 to 2 weeks is for a fracture with no urgent criterion; here there is one.", "Waiting without an opinion risks leaving a muscle entrapped.", "Normal acuity does not rule out entrapment: the diplopia decides."]
+ },
+ "E-030": {
+  stem: "A 28-year-old woman hit in the right eye by a soccer ball yesterday: CT with a floor fracture and no visible herniation, quiet eye, no diplopia. Acuity 6/15 right, 6/6 left. What do you do?",
+  options: ["Outpatient ophthalmology in 1 to 2 weeks", "No nose blowing and review if needed", "Oral prednisone and a check in 4 weeks", "Urgent referral: acuity of 6/12 or worse"],
+  explain: "An acuity of 6/12 (20/40) or worse after a floor fracture is a criterion for urgent referral: rule out an open globe, hyphema, detachment or optic neuropathy.",
+  deep: "**Why urgent:** the fracture alone does not explain reduced acuity; the globe or optic nerve must be examined. **The other criteria:** possible ruptured globe, binocular diplopia with the lid lifted and oedema, entrapment on CT. **Otherwise:** outpatient visit in 1 to 2 weeks, no nose blowing.",
+  why: ["The 1 to 2 week delay applies without an urgent criterion; here the acuity is one.", "Sinus precautions help but do not address the reduced acuity.", "A steroid neither explains nor treats unexplained reduced acuity.", "Correct: acuity of 6/12 or worse = urgent referral."]
+ },
+ "E-031": {
+  stem: "A 40-year-old man: a superficial iron fragment removed from the cornea, off the visual axis, rust ring included; Seidel negative, no contact lenses. Which prescription is most appropriate?",
+  options: ["Pressure patch for 24 h", "Broad-spectrum topical antibiotic, then review at 24 h", "Cycloplegic and topical steroid straight away", "Anaesthetic drops to use as needed"],
+  explain: "After removal: broad-spectrum topical antibiotic, oral analgesic, tetanus if indicated, and reassessment at 24 h. Patching, topical NSAIDs, steroids and cycloplegics improve neither pain nor healing.",
+  deep: "**What helps:** the antibiotic may prevent superinfection (antipseudomonal cover in a contact lens wearer); the 24 h reassessment catches a poor course. **What does not help:** patch, topical NSAID, steroid, cycloplegic. **Trap:** take-home anaesthetic masks pain and slows healing.",
+  why: ["The patch improves neither pain nor healing.", "Correct: topical antibiotic, oral analgesic, recheck at 24 h.", "A steroid and a cycloplegic do not improve healing in this situation.", "Take-home anaesthetic masks keratitis and stops the epithelium healing."]
+ },
+ "E-033": {
+  stem: "A 30-year-old man was punched: a 1 cm wound of the right lower lid, medial to the punctum, with tearing since the blow. Acuity 6/6, round pupil. What is the best plan?",
+  options: ["Suture it now with 6-0 thread and review in 5 days", "Ophthalmologist within 24 h: probable canalicular laceration", "Antibiotic ointment and review in 2 weeks", "Orbital MRI before any decision"],
+  explain: "A wound medial to the punctum with tearing: canalicular laceration until proven otherwise. The ophthalmologist probes it and repairs it over a stent, ideally within 24 h.",
+  deep: "**What it is:** the canaliculus runs in the lid, medial to the punctum; cut and not repaired, it leaves permanent tearing. **Why 24 h:** the repair is precise and done in the OR; the eye itself was examined first (normal here). **Traps:** a skin suture alone closes over the cut canaliculus; if a foreign body is possible, CT, never MRI.",
+  why: ["A skin suture alone leaves the canaliculus cut: permanent tearing.", "Correct: wound medial to the punctum plus tearing = canaliculus; ophthalmologist within 24 h.", "Local care suits only a simple superficial wound with the margin and canaliculus spared.", "MRI is not indicated; if a foreign body is possible, CT is the imaging of choice."]
+ },
+ "E-034": {
+  stem: "A 55-year-old man fell onto a branch: a small lid wound looks minor, but he reports blurred vision and the pupil is slightly oval. What do you do first?",
+  options: ["Suture the lid wound, then examine the eye", "Local care, review in 1 week", "Rigid shield, CT, ophthalmologist immediately: possible open globe", "Antibiotic ointment and a pressure patch"],
+  explain: "A lid wound with reduced vision and an irregular pupil: open globe until proven otherwise. Examine the eye before the lid; shield, CT, ophthalmologist immediately.",
+  deep: "**Why the eye first:** a lid wound can hide a penetrating injury or a foreign body. **What to do:** rigid shield without pressure, nil by mouth, CT of the orbits (never MRI), ophthalmologist immediately. **Trap:** a pressure patch or manipulation of the globe.",
+  why: ["Suturing first delays the diagnosis of an open globe.", "Local care and a week's delay are unsafe with reduced vision and an irregular pupil.", "Correct: examine the eye before the lid; shield, CT, ophthalmologist immediately.", "A pressure patch can push intraocular contents out through the wound."]
  }
 });
 

@@ -340,7 +340,7 @@ Views.reviser = {
     var R0 = window.OPH_RESTRICTED || {}, pic = function (id) { return D.cat(id) && !R0[id] ? '<img src="' + Photo.src(id) + '" alt="" loading="lazy">' : ''; };
     var VIS = { cartes: pic('OPH-001'), 'jeu-images': pic('OPH-057') || pic('OPH-002'), cas: pic('OPH-131') };
     var tile = function (href, k, ttl, d, n) { return '<a class="mode-tile t-' + href + '" href="#' + href + '"><span class="mode-ic' + (VIS[href] ? ' pic' : '') + '" aria-hidden="true">' + (VIS[href] || k) + '</span><span class="stack" style="gap:2px"><b>' + ttl + '</b><span class="small muted">' + d + '</span>' + (n != null ? '<span class="xs mono">' + n + '</span>' : '') + '</span></a>'; };
-    return '<div class="page">' + crumbs([[t('nav.home'), 'accueil'], [t('nav.review'), null]]) + '<div class="phead"><div class="eyebrow">' + t('rev.eyebrow') + '</div><h1>' + t('rev.h1') + '</h1><p class="muted" style="max-width:62ch">' + t('rev.lead') + '</p></div>' + modSeg(mod) +
+    return '<div class="page">' + crumbs([[t('nav.home'), 'accueil'], [t('nav.review'), null]]) + '<div class="phead"><div class="eyebrow">' + t('rev.eyebrow') + '</div><h1>' + t('rev.h1') + '</h1><p class="muted" style="max-width:62ch">' + t('rev.lead') + '</p></div>' + Later.card('rev') + modSeg(mod) +
       '<div class="today card"><div class="stack" style="gap:4px"><div class="eyebrow">' + t('rev.today') + '</div><b class="today-n">' + t('rev.ncards', { n: q.length }) + '</b><span class="small muted">' + t('rev.today.d', { due: c.due, fresh: Math.max(0, q.length - c.due), known: c.known, total: c.total }) + '</span></div><a class="btn primary" href="#cartes">' + t('rev.start') + '</a></div>' +
       '<div class="mode-grid">' + errTile +
       tile('cartes', '▤', t('game.cards'), t('rev.cards.d'), t('rev.ncards2', { n: c.total })) +
@@ -351,6 +351,7 @@ Views.reviser = {
       tile('quiz', '✓', t('rev.mcq'), t('rev.mcq.d'), t('rev.nq', { n: Prog.qs().length })) +
       tile('cas', '➜', t('rev.cases'), t('rev.cases.d'), t('rev.ncases', { n: OPH.cases.length })) +
       tile('cartes-vocab', 'Aa', t('deck.vocab'), t('rev.vocab.d'), t('rev.nterms', { n: Object.keys(OPH.glossary || {}).length })) +
+      (window.Sosies && Views.sosies && Sosies.pool().length ? tile('sosies', 'A|B', t('sos.h'), t('sos.d'), t('sos.n', { n: Sosies.pool().length }) + ' · ' + t('sos.proto')) : '') +
       '</div></div>';
   }
 };
@@ -454,10 +455,10 @@ Views.apprendre = {
     var row = function (id, n, title, sub) { var dot = Prog.ficheDone(id) ? 'done' : (Prog.ficheSeen(id) ? 'seen' : ''); return '<a class="lrow" href="#' + id + '"><span class="lthumb">' + thumbFor(id) + '</span><span class="stack" style="gap:2px;min-width:0"><span class="xs mono muted">' + n + '</span><b>' + U.esc(title) + '</b>' + (sub ? '<span class="xs muted">' + U.esc(sub) + '</span>' : '') + '</span>' + Prog.dot(dot) + '</a>'; };
     var A = A_SECTIONS.map(function (s) { return row(s.id, s.n, s.title, s.blurb); }).join('');
     var mod = function (m) { var cap = CAPS[m]; return (cap ? row(cap, m + '0', t('nav.foundations'), t('learn.first')) : '') + D.ordered(m).map(function (f, i) { return row(f.id, m + (i + 1), I18N.title(f), ''); }).join(''); };
-    var col = function (m, title, html) { var s = Prog.stat(m); return '<section class="lcol"><div class="lcover" style="' + coverStyle(m) + '"><span class="eyebrow">Module ' + m + '</span><b>' + title + '</b><span class="xs">' + t('learn.mastered', { a: s.mastered, b: s.total }) + '</span></div><div class="stack" style="gap:6px">' + html + '</div></section>'; };
+    var dd = Settings.get().depth, col = function (m, title, html) { var s = Prog.stat(m, dd); return '<section class="lcol" id="lcol-' + m + '"><div class="lcover" style="' + coverStyle(m) + '"><span class="eyebrow">Module ' + m + '</span><b>' + title + '</b><span class="xs">' + Later.lvlTxt(s.mastered, s.total, dd) + '</span></div><div class="stack" style="gap:6px">' + html + '</div></section>'; };
     return '<div class="page">' + crumbs([[t('nav.home'), 'accueil'], [t('nav.learn'), null]]) + '<div class="phead"><div class="eyebrow">' + t('learn.eyebrow') + '</div><h1>' + t('learn.h1') + '</h1><p class="muted">' + t('learn.lead') + '</p>' + depthSeg() + '</div>' +
       (Views.investigations ? '<a class="card link inv-banner" href="#investigations"><span class="eyebrow">' + t('brand.method') + '</span><h3>' + t('nav.inv') + '</h3><span class="small muted">' + t('learn.inv.d') + '</span></a>' : '') +
-      (Views['ce-soir'] ? '<a class="labo-all" href="#ce-soir">' + (I18N.lang === 'en' ? 'Tonight or Monday? Topics by referral delay →' : 'Ce soir ou lundi ? Les fiches par délai de référence →') + '</a>' : '') + '<div class="lgrid">' + col('A', L.modules.A, A) + Mods.shown().map(function (m) { return col(m, L.modules[m], mod(m)); }).join('') + '</div></div>';
+      (Views['ce-soir'] ? '<a class="labo-all" href="#ce-soir">' + (I18N.lang === 'en' ? 'Tonight or Monday? Topics by referral delay\u00a0→' : 'Ce soir ou lundi ? Les fiches par délai de référence\u00a0→') + '</a>' : '') + '<nav class="chips mod-jump" aria-label="' + U.esc(t('learn.jump')) + '">' + ['A'].concat(Mods.shown()).map(function (m) { return '<button type="button" class="chip" data-act="goto" data-target="lcol-' + m + '" title="' + U.esc(L.modules[m]) + '" aria-label="' + U.esc('Module ' + m + ' · ' + L.modules[m]) + '">' + m + '</button>'; }).join('') + '</nav>' + '<div class="lgrid">' + col('A', L.modules.A, A) + Mods.shown().map(function (m) { return col(m, L.modules[m], mod(m)); }).join('') + '</div></div>';
   }
 };
 
@@ -570,4 +571,214 @@ Actions['reports-copy'] = function () {
   if (!txt) return;
   var ok = function () { U.toast(t('rep.copied')); }, fallback = function () { var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) { U.toast(t('rep.copyfail')); } ta.remove(); };
   try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback(); } catch (e) { fallback(); }
+};
+
+/* ---------- « À revoir ce soir »: save a fiche, a module A entry or a case in one gesture (Store.p.later, synced like the progress),
+   then an evening session that reuses the « toucher le signe » cards (Photo.voirCard) and the QCM engine (Quiz.mount) ---------- */
+var LATER_ICO = '<svg class="later-ico" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5.6 3h8.8a1.1 1.1 0 0 1 1.1 1.1v12.8L10 13.3l-5.5 3.6V4.1A1.1 1.1 0 0 1 5.6 3z"/></svg>';
+var Later = {
+  map: function () { return Store.p.later || {}; },
+  on: function (id) { var x = Later.map()[id]; return !!(x && x.on); },
+  aItem: function (id) {
+    var m = /^(a-anatomie|a-physiologie|a-examen|a-imagerie|a-retine)\/([^/]+)$/.exec(id || ''); if (!m || typeof aItems !== 'function') return null;
+    Later._a = Later._a || {}; if (!Later._a[m[1]]) { try { Later._a[m[1]] = aItems(m[1]); } catch (e) { Later._a[m[1]] = []; } }
+    var list = Later._a[m[1]], i = list.map(function (x) { return x.id; }).indexOf(m[2]);
+    return i >= 0 ? { page: m[1], id: m[2], title: list[i].title, n: ((A_SECTIONS.filter(function (s) { return s.id === m[1]; })[0] || {}).n || 'A') + '.' + (i + 1) } : null;
+  },
+  kind: function (id) { return D.caseById(id) ? 'cas' : /^a-(anatomie|physiologie|examen|imagerie|retine)\//.test(id) ? 'a' : 'fiche'; },
+  /* still shown to learners (a fiche of a module loading on demand counts from the build's manifest) */
+  ok: function (id) {
+    var k = Later.kind(id); if (k === 'cas') return true; if (k === 'a') return !!Later.aItem(id);
+    var f = D.fiche(id); return f ? Mods.ficheOk(f) : !!(window.Lazy && Lazy.title(id) && Mods.live(Mods.ofId(id)));
+  },
+  list: function () { var l = Later.map(); return Object.keys(l).filter(function (k) { return l[k] && l[k].on && Later.ok(k); }).sort(function (a, b) { return (l[b].t || 0) - (l[a].t || 0); }); },
+  set: function (id, on) {
+    var l = Store.p.later = Store.p.later || {}, now = Date.now();
+    l[id] = { on: on ? 1 : 0, t: now };
+    Object.keys(l).forEach(function (k) { if (!l[k].on && now - (l[k].t || 0) > 90 * 864e5) delete l[k]; }); // removals sync for 90 days, then go
+    Store.touch();
+  },
+  title: function (id) { var c = D.caseById(id); if (c) return c.title; var a = Later.aItem(id); if (a) return a.title; return D.title(id); },
+  href: function (id) { return Later.kind(id) === 'fiche' ? id + '/voir' : id; },
+  code: function (id) {
+    var k = Later.kind(id); if (k === 'cas') return t('cas.eyebrow1', { m: D.caseById(id).module }); if (k === 'a') return Later.aItem(id).n;
+    var m = Mods.ofId(id), i = (ORDER[m] || []).indexOf(id); return m + (i + 1) + ' · ' + (L.modules[m] || '');
+  },
+  thumb: function (id) { var k = Later.kind(id); if (k === 'cas' && typeof caseThumb === 'function') return caseThumb(D.caseById(id)); return thumbFor(k === 'a' ? Later.aItem(id).page : id); },
+  /* QCM of an element: the fiche's own; for a module A entry, the section's QCM that name the entry */
+  qids: function (id) {
+    var k = Later.kind(id); if (k === 'cas') return [];
+    if (k === 'a') {
+      // the entry's own word (its id, e.g. « pupilles » → « pupill ») or its title, in the stem or the explanation
+      var a = Later.aItem(id), n = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }, ws = [n(a.title), n(a.id).replace(/-/g, ' ').slice(0, 6)].filter(function (w) { return w.length >= 5; });
+      return ws.length ? OPH.quiz.filter(function (q) { var x = n(q.stem + ' ' + q.explain); return q.topic === a.page && ws.some(function (w) { return x.indexOf(w) >= 0; }); }).map(function (q) { return q.id; }) : [];
+    }
+    return OPH.quiz.filter(function (q) { return q.topic === id && Mods.qIn(q); }).map(function (q) { return q.id; });
+  },
+  /* the QCM of the learner's level and below (Essentiel = level 1, Approfondi = 1–2, Expert = all); all of them when none is that easy */
+  atLevel: function (ids, d) { if (d >= 3) return ids; var l = ids.filter(function (id) { var q = Quiz.byId(id); return q && Prog.lvl(q) <= d; }); return l.length ? l : ids; },
+  mastered: function (qid) { var a = Store.p.answers[qid]; return !!(a && a.last && a.conf !== 'unsure'); },
+  stat: function (id, d) { var ids = Later.atLevel(Later.qids(id), d); return { n: ids.length, ok: ids.filter(Later.mastered).length }; },
+  sum: function (ids, d) { return ids.reduce(function (a, id) { var s = Later.stat(id, d); a.n += s.n; a.ok += s.ok; return a; }, { n: 0, ok: 0 }); },
+  bar: function (s, d) {
+    if (!s || !s.n) return '';
+    var pct = Math.round(100 * s.ok / s.n), lab = t('later.lvlq', { a: s.ok, b: s.n, n: s.n, l: DEPTHS[d].t });
+    return '<span class="later-bar"><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="' + s.n + '" aria-valuenow="' + s.ok + '" aria-label="' + U.esc(lab) + '"><i style="width:' + pct + '%"></i></span><span class="xs mono">' + U.esc(lab) + '</span></span>';
+  },
+  /* « 3 / 24 · Essentiel » on one line; the full sentence for screen readers */
+  lvlTxt: function (a, b, d) { return '<span aria-hidden="true">' + a + ' / ' + b + ' · ' + U.esc(DEPTHS[d].t) + '</span><span class="sr-only">' + U.esc(t('learn.mastered.lvl', { a: a, b: b, l: DEPTHS[d].t })) + '</span>'; },
+  /* « toucher le signe » images of an element: [{ p, key }] (voir key as on the element's own screen), never the author-marked ones */
+  photos: function (id) {
+    var k = Later.kind(id), R = window.OPH_RESTRICTED || {}, key, list = [];
+    if (k === 'cas') return [];
+    if (k === 'fiche') { key = id; list = photosFor(id); }
+    else { var a = Later.aItem(id); if (a.page === 'a-retine') { key = a.id; list = photosFor('a5-' + a.id); } else if (a.page === 'a-anatomie') { key = 'a-anatomie'; list = a.id === 'photos' ? photosFor('a-anatomie') : []; } else { key = 'a-' + a.id; list = photosFor('a-' + a.id); } }
+    return list.filter(function (p) { return D.cat(p.id) && !R[p.id] && !Photo.marked(p.id); }).map(function (p) { return { p: p, key: key }; });
+  },
+  /* a short session: 1 image and 2 QCM per element, elements taken until ≈ 6 minutes (0.5 min an image, 0.75 min a QCM);
+     the ones already practised during this visit go last, so « Continuer » takes the next ones */
+  MINS: 6, done: {},
+  plan: function () {
+    var d = Settings.get().depth, all = Later.list(), ids = [], imgs = [], qs = [], cases = [], m = 0;
+    all = all.filter(function (id) { return !Later.done[id]; }).concat(all.filter(function (id) { return Later.done[id]; }));
+    all.some(function (id) {
+      if (Later.kind(id) === 'cas') { if (cases.length < 2) { cases.push(id); ids.push(id); } return false; }
+      var im = Later.photos(id).slice(0, 1), q = Later.atLevel(Later.qids(id), d);
+      q = q.filter(function (x) { return !Later.mastered(x); }).concat(q.filter(Later.mastered)).slice(0, 2);
+      var c = im.length * 0.5 + q.length * 0.75; if (ids.length && m + c > Later.MINS) return true;
+      m += c; ids.push(id);
+      im.forEach(function (x) { imgs.push({ id: id, p: x.p, key: x.key }); }); q.forEach(function (x) { qs.push({ id: id, q: x }); });
+      return false;
+    });
+    return { ids: ids, imgs: imgs, qs: qs, cases: cases, mins: Math.max(1, Math.min(Later.MINS, Math.round(m))), left: all.length - ids.length };
+  },
+  /* one-gesture toggle on a fiche, a module A entry or a case (44 px, aria-pressed, filled vs outlined icon: not colour alone) */
+  btn: function (id) { var on = Later.on(id); return '<button type="button" class="later-btn" data-act="later" data-id="' + U.esc(id) + '" aria-pressed="' + on + '" aria-label="' + U.esc(t('later.btn')) + '" title="' + U.esc(t('later.btn.title')) + '">' + LATER_ICO + '<span class="l-long">' + t('later.btn') + '</span><span class="l-short" aria-hidden="true">' + t('later.btn.s') + '</span></button>'; }, // phones: « Ce soir » (the name stays « Revoir ce soir »)
+  /* home and Réviser: only when the list is not empty */
+  card: function (where) {
+    var ids = Later.list(); if (!ids.length) return '';
+    var d = Settings.get().depth, s = Later.sum(ids, d), names = ids.slice(0, 3).map(function (id) { return U.esc(Later.title(id)); }).join(' · ') + (ids.length > 3 ? ' …' : '');
+    if (where === 'home') return '<a class="next-step later-card" href="#revoir"><span class="eyebrow">' + LATER_ICO + t('later.h1') + '</span><b>' + t('later.n', { n: ids.length }) + '</b><span class="small later-names">' + names + '</span>' + Later.bar(s, d) + '</a>';
+    return '<div class="card stack later-card later-rev"><div class="eyebrow">' + LATER_ICO + t('later.h1') + '</div><b>' + t('later.n', { n: ids.length }) + '</b><span class="small later-names">' + names + '</span>' + Later.bar(s, d) +
+      '<div class="row"><a class="btn primary" href="#revoir/seance">' + t('later.start', { m: Later.plan().mins }) + '</a><a class="btn ghost" href="#revoir">' + t('later.list') + '</a></div></div>';
+  },
+  /* home before the modules E–H arrive: their saved fiches count once loaded (the card is patched in place) */
+  ensure: function (host) {
+    if (!window.Lazy) return; var need = {};
+    Later.list().forEach(function (id) { var m = Mods.ofId(id); if (m && Lazy.isLazy(m) && !Lazy.loaded(m)) need[m] = 1; });
+    var ms = Object.keys(need); if (!ms.length) return;
+    Promise.all(ms.map(Lazy.loadMod)).then(function () { var c = host && U.$('.later-card', host); if (c && document.body.contains(c)) c.outerHTML = Later.card('home'); }, function () { });
+  }
+};
+Later.sync = function (id) { var on = Later.on(id); U.$$('[data-act="later"]').forEach(function (b) { if (b.getAttribute('data-id') === id) b.setAttribute('aria-pressed', String(on)); }); };
+/* toast with « Annuler » and « Voir la liste »: polite live region, stays while hovered or focused (6 s otherwise) */
+Later.toast = function (id, on) {
+  var old = U.$('.later-toast'); if (old) old.remove();
+  var el = document.createElement('div'); el.className = 'toast later-toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+  el.innerHTML = '<span>' + (on ? t('later.saved') : t('later.removed')) + '</span><span class="row tight"><button type="button" class="btn sm" data-later-undo>' + t('later.undo') + '</button>' + (on ? '<a class="btn sm" href="#revoir">' + t('later.list') + '</a>' : '') + '</span>';
+  document.body.appendChild(el);
+  var hold = false, tm = null, kill = function () { if (!hold && document.body.contains(el)) el.remove(); };
+  var arm = function () { clearTimeout(tm); tm = setTimeout(kill, 6000); };
+  el.addEventListener('mouseenter', function () { hold = true; }); el.addEventListener('mouseleave', function () { hold = false; arm(); });
+  el.addEventListener('focusin', function () { hold = true; }); el.addEventListener('focusout', function () { hold = false; arm(); });
+  el.addEventListener('click', function (ev) { if (ev.target.closest('[data-later-undo]')) { Later.set(id, !on); Later.sync(id); el.remove(); } else if (ev.target.closest('a')) el.remove(); });
+  var gone = function () { window.removeEventListener('hashchange', gone); if (document.body.contains(el)) el.remove(); }; // a new screen: the toast does not follow
+  window.addEventListener('hashchange', gone);
+  arm();
+};
+Actions.later = function (el) { var id = el.getAttribute('data-id'), on = !Later.on(id); Later.set(id, on); Later.sync(id); Later.toast(id, on); };
+Actions['later-rm'] = function (el) { Later.set(el.getAttribute('data-id'), false); U.toast(t('later.removed')); Router.refresh(); };
+Views.revoir = {
+  title: t('later.h1'), render: function () {
+    var ids = Later.list(), d = Settings.get().depth;
+    var head = crumbs([[t('nav.review'), 'reviser'], [t('later.h1'), null]]) + '<div class="phead"><div class="eyebrow">' + LATER_ICO + t('later.eyebrow') + '</div><h1>' + t('later.h1') + '</h1><p class="muted" style="max-width:62ch">' + t('later.lead') + '</p></div>';
+    if (!ids.length) return '<div class="page">' + head + '<div class="empty later-empty"><b>' + t('later.empty') + '</b><span class="small">' + t('later.empty.d') + '</span><a class="btn primary" href="#apprendre">' + t('later.empty.go') + '</a></div></div>';
+    var P = Later.plan(), s = Later.sum(ids, d);
+    var rows = ids.map(function (id) {
+      var tt = Later.title(id);
+      return '<div class="later-row"><a class="lrow" href="#' + U.esc(Later.href(id)) + '"><span class="lthumb">' + Later.thumb(id) + '</span><span class="stack" style="gap:2px;min-width:0"><span class="xs mono muted">' + U.esc(Later.code(id)) + '</span><b>' + U.esc(tt) + '</b>' + Later.bar(Later.stat(id, d), d) + '</span></a>' +
+        '<button type="button" class="later-rm" data-act="later-rm" data-id="' + U.esc(id) + '" aria-label="' + U.esc(t('later.rm1', { t: tt })) + '" title="' + U.esc(t('later.rm1', { t: tt })) + '"><span aria-hidden="true">×</span></button></div>';
+    }).join('');
+    var any = P.imgs.length + P.qs.length + P.cases.length;
+    return '<div class="page">' + head +
+      '<div class="card stack later-top"><div class="row later-top-r"><b>' + t('later.n', { n: ids.length }) + '</b><span class="row tight"><span class="xs muted">' + t('f.level') + '</span>' + depthSeg(true) + '</span></div>' + Later.bar(s, d) +
+      (any ? '<div class="row"><a class="btn primary" href="#revoir/seance">' + t('later.start', { m: P.mins }) + '</a><span class="xs muted">' + [P.imgs.length ? t('later.nimg', { n: P.imgs.length }) : '', P.qs.length ? t('later.nq', { n: P.qs.length }) : ''].filter(Boolean).join(', ') + (P.left ? ' · ' + t('later.next.n', { n: P.left }) : '') + '</span></div>' : '<span class="small muted">' + t('later.nothing') + '</span>') + '</div>' +
+      '<div class="a-list later-list">' + rows + '</div></div>';
+  }
+};
+Views['revoir/seance'] = {
+  title: t('later.sess.t'), track: false, render: function () {
+    return '<div class="page read" style="margin:0 auto;width:100%">' + crumbs([[t('nav.review'), 'reviser'], [t('later.h1'), 'revoir'], [t('later.sess.t'), null]]) + '<h1 class="sr-only">' + t('later.sess.t') + '</h1><div data-later-sess></div></div>';
+  },
+  after: function (host) {
+    var box = U.$('[data-later-sess]', host), P = Later.plan(), t0 = Date.now(), st = { i: 0, img: {} }, mo = null;
+    if (!P.ids.length) { location.replace('#revoir'); return; }
+    var total = P.imgs.length + (P.qs.length ? 1 : 0);
+    function head(lab, i, n) { return '<div class="run-head"><span class="eyebrow">' + U.esc(lab) + '</span><span class="mono small">' + i + ' / ' + n + '</span></div><div class="pbar"><i style="width:' + (100 * (i - 1) / Math.max(1, n)).toFixed(0) + '%"></i></div>'; }
+    function drawImg() {
+      if (st.i >= P.imgs.length) return drawQ();
+      var x = P.imgs[st.i];
+      box.innerHTML = '<div class="run card later-run">' + head(t('later.part1') + ' · ' + Later.title(x.id), st.i + 1, P.imgs.length) + Photo.card(x.p, { voir: x.key }) +
+        '<div class="row later-nav"><button type="button" class="btn primary" data-lnext hidden>' + t('later.next') + ' →</button><button type="button" class="btn ghost" data-lskip>' + t('later.skip') + '</button></div></div>';
+      try { Figures.hydrate(box); } catch (e) { }
+    }
+    function drawQ() {
+      if (!P.qs.length) return drawEnd();
+      box.innerHTML = '<div class="later-part"><div data-lq></div></div>';
+      Quiz.mount(U.$('[data-lq]', box), P.qs.map(function (x) { return x.q; }), { title: t('later.part2'), onEnd: function () { drawEnd(); } });
+      var bq = U.$('[data-lq]', box); if (bq) { if (bq.scrollIntoView) bq.scrollIntoView({ block: 'nearest' }); try { bq.focus({ preventScroll: true }); } catch (e) { } }
+    }
+    function drawEnd() {
+      var d = Settings.get().depth, ga = 0, gb = 0;
+      var rows = P.ids.map(function (id) {
+        var tt = Later.title(id), saved = (Later.map()[id] || {}).t || 0, res = [], done;
+        if (Later.kind(id) === 'cas') {
+          var cr = Store.p.cases[id]; done = !!(cr && cr.t > saved);
+          res.push(done ? t('later.case.done') + ' · ' + cr.score + ' %' : '<a href="#' + U.esc(id) + '">' + t('later.case') + ' →</a>');
+        } else {
+          var qi = P.qs.filter(function (x) { return x.id === id; }).map(function (x) { return x.q; }), im = P.imgs.filter(function (x) { return x.id === id && st.img[x.p.id] != null; });
+          var qok = qi.filter(function (q) { var a = Store.p.answers[q]; return a && a.t >= t0 && a.last && a.conf !== 'unsure'; }).length, iok = im.filter(function (x) { return st.img[x.p.id] === 1; }).length;
+          ga += qok + iok; gb += qi.length + im.length;
+          if (im.length) res.push(t('later.res.img', { a: iok, b: im.length })); if (qi.length) res.push(t('later.res.q', { a: qok, b: qi.length }));
+          done = qi.length + im.length > 0 && qok === qi.length && iok === im.length;
+        }
+        return '<li class="later-res"><div class="stack" style="gap:4px;min-width:0"><a href="#' + U.esc(Later.href(id)) + '"><b>' + U.esc(tt) + '</b></a><span class="small">' + res.join(' · ') + '</span>' + Later.bar(Later.stat(id, d), d) + '</div>' +
+          '<label class="later-chk"><input type="checkbox" data-lrm="' + U.esc(id) + '"' + (done ? ' checked' : '') + '><span>' + t('later.rm') + '</span></label></li>';
+      }).join('');
+      P.ids.forEach(function (id) { Later.done[id] = 1; });
+      box.innerHTML = '<div class="card stack later-end"><div class="eyebrow">' + t('later.end.h') + '</div>' + (gb ? '<b class="today-n">' + t('later.end.score', { a: ga, b: gb }) + '</b>' : '') + '<p class="small muted">' + t('later.end.d') + '</p><ul class="later-res-list">' + rows + '</ul>' +
+        '<div class="row"><button type="button" class="btn primary" data-lapply>' + t('later.apply') + '</button>' + (P.left ? '<button type="button" class="btn" data-lapply data-more>' + t('later.more', { n: P.left }) + '</button>' : '') + '<a class="btn ghost" href="#revoir">' + t('later.back') + '</a></div></div>';
+      var h1 = U.$('.later-end .eyebrow', box); if (h1) { h1.setAttribute('tabindex', '-1'); try { h1.focus({ preventScroll: true }); } catch (e) { } }
+      window.scrollTo(0, 0);
+    }
+    var onClick = function (ev) {
+      var tg = ev.target;
+      if (tg.closest('[data-lnext]') || tg.closest('[data-lskip]')) { st.i++; drawImg(); window.scrollTo(0, 0); return; }
+      if (tg.closest('[data-lapply]')) {
+        var rm = U.$$('[data-lrm]', box).filter(function (c) { return c.checked; }).map(function (c) { return c.getAttribute('data-lrm'); }), l = Store.p.later = Store.p.later || {}, now = Date.now();
+        rm.forEach(function (id) { l[id] = { on: 0, t: now }; }); Store.touch();
+        U.toast(t('later.applied', { k: Later.list().length, n: Later.list().length }));
+        if (tg.closest('[data-more]') && Later.list().length) Router.refresh(); else location.hash = Later.list().length ? 'revoir' : 'reviser'; // « Continuer »: the next elements
+      }
+    };
+    // the « toucher le signe » card marks itself done (data-done: ok / hint / shown): score it, then offer « Suivant »
+    var onDone = function () {
+      var vc = U.$('[data-voir][data-done]', box), x = P.imgs[st.i]; if (!vc || !x || st.img[x.p.id] != null) return;
+      var countable = vc.hasAttribute('data-key') || !!U.$('[data-act="voir-opt"]', vc), dn = vc.getAttribute('data-done');
+      if (countable) st.img[x.p.id] = dn === 'ok' ? 1 : 0;
+      var nb = U.$('[data-lnext]', box), sk = U.$('[data-lskip]', box); if (sk) sk.hidden = true; if (nb) { nb.hidden = false; try { nb.focus({ preventScroll: true }); } catch (e) { } }
+    };
+    // same keys as the full-page quiz: 1–5 answer, Enter goes on
+    var onKey = function (ev) {
+      if (/input|select|textarea/i.test((ev.target && ev.target.tagName) || '')) return;
+      var qh = U.$('[data-lq]', box); if (!qh) return;
+      if (/^[1-5]$/.test(ev.key) && qh.onkeydown) qh.onkeydown(ev);
+      if (ev.key === 'Enter' && !(ev.target.closest && ev.target.closest('button, a, input, label'))) { var n = U.$('[data-next]', qh); if (n) { ev.preventDefault(); n.click(); } }
+    };
+    document.addEventListener('keydown', onKey);
+    box.addEventListener('click', onClick);
+    if (window.MutationObserver) { mo = new MutationObserver(onDone); mo.observe(box, { subtree: true, attributes: true, attributeFilter: ['data-done'] }); }
+    if (P.imgs.length) drawImg(); else drawQ();
+    return function () { box.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); if (mo) mo.disconnect(); };
+  }
 };

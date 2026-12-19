@@ -1245,6 +1245,142 @@ Object.assign(G.OPH_EN.quiz, {
       "Terrien degeneration (slow, minimally inflammatory marginal thinning) is usually superior, with a lipid line at the leading edge of the thinning."
     ]
   },
+  "B-037": {
+    stem: "A 49-year-old man who works outdoors has a triangular reddish lesion on the nasal conjunctiva that has extended onto the cornea for two years. On slit-lamp examination, a fine probe slipped under the neck of the lesion, near the limbus, does not pass. No pigment and no gelatinous plaque. What is the most likely diagnosis?",
+    options: [
+      "Pseudopterygium after an old burn",
+      "True pterygium, related to UV exposure",
+      "Pinguecula that has crossed the limbus",
+      "Conjunctival melanoma, to biopsy at once"
+    ],
+    explain: "A probe that does not pass under the neck indicates a true pterygium, linked to sun exposure. A pseudopterygium lets the probe through, because it is held only by its head.",
+    deep: "**What it is**: a pterygium is a fibrovascular lesion of the conjunctiva that grows onto the cornea, often on the nasal side. **Why it matters**: the probe test separates a true pterygium, attached along its whole base, from a pseudopterygium, which follows an insult (burn, trauma, peripheral ulcer) and is attached only by its head. **What to do**: anti-UV glasses and tears; excision with an autograft if the visual axis is threatened or the astigmatism is bothersome.",
+    why: [
+      "Under a pseudopterygium the probe passes: it is held only by its head. Here, it does not pass.",
+      "Correct: the probe does not pass under the neck, and a nasal lesion linked to UV exposure is a true pterygium.",
+      "A pinguecula stays on the conjunctiva and does not cross the limbus; here, the lesion grows onto the cornea.",
+      "Conjunctival melanoma shows new or enlarging pigment; this pink lesion without pigment does not suggest it."
+    ]
+  },
+  "B-038": {
+    stem: "A 66-year-old woman had a penetrating keratoplasty (PK) two years ago. She comes in for local redness: a loose suture is surrounded by a small white infiltrate on the graft, with no anterior chamber reaction. What is the most appropriate management?",
+    options: [
+      "Increase the 1% prednisolone to every hour: this is rejection",
+      "Wait for the next routine visit; the suture will settle",
+      "Take a culture, then remove the loose suture and treat according to the result",
+      "Stop all steroids to avoid infection"
+    ],
+    explain: "A loose suture surrounded by infiltrate suggests infection: culture before touching the steroids, then remove the suture. Raising the prednisolone would mask the infection.",
+    deep: "**What it is**: after a graft, a loose, broken or infiltrate-surrounded suture can trigger rejection or an abscess. **Why it matters**: an infiltrate on the graft is an infection until proven otherwise; raising steroids without a culture can mask the infection and let it progress. **What to do**: take a culture, remove the suture at the slit lamp under topical anesthesia, then adjust antibiotics or steroids to the result.",
+    why: [
+      "This is the trap: an infiltrate around a suture can be infectious, and a higher steroid dose would make it worse.",
+      "Waiting for a routine visit lets an infection progress on the graft.",
+      "Correct: culture first, then remove the loose suture, with treatment adapted to the result.",
+      "Stopping steroids without advice risks rejection and does not treat an infection at the suture."
+    ]
+  },
+  "B-039": {
+    stem: "A 74-year-old man has Fuchs endothelial dystrophy with morning corneal edema and is waiting for cataract surgery. His IOP is 25 mmHg and an IOP-lowering drop must be chosen. Which drop is most likely to worsen his corneal edema?",
+    options: [
+      "Latanoprost 0.005% at bedtime",
+      "Brimonidine 0.2% twice a day",
+      "Timolol 0.5% twice a day",
+      "Dorzolamide 2% eye drops"
+    ],
+    explain: "Dorzolamide, a carbonic anhydrase inhibitor, slows the endothelial pump that is already weakened. In Fuchs dystrophy, it can decompensate the cornea.",
+    deep: "**What it is**: Fuchs dystrophy weakens the endothelial cells that pump water out of the stroma; the cornea swells, mostly on waking. **Why it matters**: carbonic anhydrase inhibitors (dorzolamide, brinzolamide) slow the endothelial pump, so they can decompensate a fragile cornea. **What to do**: avoid these drops when the disease is symptomatic, and tell the family doctor; edema is treated with 5% sodium chloride and a hair dryer, then endothelial keratoplasty if needed.",
+    why: [
+      "A prostaglandin analogue does not act on the endothelial pump.",
+      "Brimonidine does not act on the endothelial pump.",
+      "Timolol reduces aqueous production without slowing the endothelial pump.",
+      "Correct: dorzolamide is a carbonic anhydrase inhibitor that slows the endothelial pump."
+    ]
+  },
+  "B-040": {
+    stem: "A 42-year-old man has recurrent erosions for several months despite 5% sodium chloride ointment at bedtime. The area that detaches is paracentral, outside the visual axis. Which procedure does the ophthalmologist propose to create new anchoring points?",
+    options: [
+      "Anterior stromal punctures",
+      "Phototherapeutic keratectomy (PTK) right away",
+      "Bandage contact lens worn continuously",
+      "Limbal stem cell graft"
+    ],
+    explain: "Anterior stromal punctures create small scars that anchor the epithelium; done outside the visual axis, they avoid central opacities.",
+    deep: "**What it is**: recurrent erosion comes from an epithelium that is poorly anchored to its basement membrane. **Why it matters**: after prevention fails, new anchoring points are created: anterior stromal punctures (microscars) or PTK (an excimer laser that vaporizes a few microns of surface) if the lesion is central or if failure persists. Punctures sometimes leave opacities. **What to do**: refer to the ophthalmologist when episodes return despite prevention.",
+    why: [
+      "Correct: the puncture creates small anchoring scars, and it is placed outside the visual axis.",
+      "PTK vaporizes the surface; its place is central lesions or failure, not the first choice here.",
+      "A bandage lens protects during healing, but does not create anchoring.",
+      "A limbal stem cell graft addresses limbal deficiency, not a simple recurrent erosion."
+    ]
+  },
+  "B-041": {
+    stem: "A 58-year-old woman has an old, stable penetrating keratoplasty (PK). A raised line that takes up fluorescein crosses the epithelium of the graft. There are no keratic precipitates and no stromal edema of the graft. Which type of rejection is most likely?",
+    options: [
+      "Endothelial rejection, with a Khodadoust line that advances",
+      "Stromal rejection, with subepithelial infiltrates on the graft",
+      "Epithelial rejection, limited to the graft surface",
+      "Herpetic infection of the graft, without rejection"
+    ],
+    explain: "A raised epithelial line that takes up fluorescein, without precipitates or stromal edema, indicates epithelial rejection. It is the most benign of the three types of rejection.",
+    deep: "**What it is**: graft rejection can involve the epithelium, the stroma or the endothelium of the graft. **Why it matters**: epithelial rejection, raised and taking up fluorescein, is the most benign; stromal rejection shows infiltrates (Krachmer spots); endothelial rejection advances a line of keratic precipitates (Khodadoust line) and leaves an edematous graft behind it. **What to do**: any rejection is treated early, without stopping steroids on your own; the ophthalmologist chooses the dose.",
+    why: [
+      "A Khodadoust line comes with keratic precipitates and an edematous graft behind it; these signs are absent here.",
+      "Krachmer infiltrates, under the epithelium, signal stromal rejection; here the line is raised and superficial.",
+      "Correct: a raised epithelial line that takes up fluorescein is epithelial rejection, the most benign.",
+      "A herpetic keratitis would give a branching dendrite, not a raised line crossing the graft."
+    ]
+  },
+  "B-042": {
+    stem: "A 44-year-old man has an old penetrating keratoplasty (PK) for keratoconus. A branch just struck his eye. He thinks the graft is solid and wants to wait for his next routine visit. What is the most appropriate management?",
+    options: [
+      "Topical antibiotic and a check in one week",
+      "Reassure him: a healed PK is solid and does not reopen",
+      "A steroid drop and home monitoring",
+      "Refer immediately: the PK wound may reopen"
+    ],
+    explain: "A PK stays fragile to trauma for life. A blow can reopen the graft wound, so he must be referred without delay, not left for a routine visit.",
+    deep: "**What it is**: the wound of a penetrating keratoplasty (PK) stays fragile for life; a grafted cornea never regains the strength of a native cornea. **Why it matters**: a blow can reopen the wound, and raised IOP or trauma are emergency signals in a PK. **What to do**: refer immediately to the ophthalmologist, and remind the patient to wear protective glasses for his activities.",
+    why: [
+      "One week is too long: a blow may already have opened the graft wound.",
+      "A healed PK stays fragile to trauma for life: this is not a guarantee of strength.",
+      "A steroid drop does not treat a wound that may reopen, and home monitoring delays the examination.",
+      "Correct: a blow to a PK can reopen the wound; refer immediately."
+    ]
+  },
+  "B-043": {
+    stem: "A 35-year-old man has severe pain and a foreign-body sensation in his right eye. Fluorescein shows vertical streaks that take up dye in the upper half of the cornea. What is the first step?",
+    options: [
+      "Evert the upper eyelid and look for the foreign body",
+      "Occlusive dressing overnight",
+      "Topical anesthetic at home for the pain",
+      "Reassure him: a simple abrasion, no need to examine the eyelid"
+    ],
+    explain: "Vertical streaks in the upper part signal a foreign body under the upper eyelid. Eversion is required to find it and remove it.",
+    deep: "**What it is**: vertical streaks that take up fluorescein in the upper half of the cornea are the trail of a foreign body hidden under the upper eyelid. **Why it matters**: without eversion, the foreign body is missed and the cornea keeps being injured; topical anesthetic at home is dangerous. **What to do**: evert the eyelid, remove the foreign body, then prescribe a topical antibiotic according to local practice.",
+    why: [
+      "Correct: vertical streaks at the top signal a foreign body under the upper eyelid; eversion allows you to find it.",
+      "An occlusive dressing does not address the cause: the foreign body stays under the eyelid and keeps injuring the cornea.",
+      "Topical anesthetic at home must be avoided: it blocks healing and can lead to an ulcer or perforation.",
+      "A simple abrasion does not produce vertical streaks at the top; without eversion, the foreign body is easily missed."
+    ]
+  },
+  "B-044": {
+    stem: "A 63-year-old woman with symptomatic dry eye, well managed with preservative-free artificial tears, asks whether she should take omega-3 routinely to relieve her eyes. Which answer is most accurate?",
+    options: [
+      "Yes, routinely, they correct the dry eye",
+      "No routine use: a large trial showed no difference from placebo",
+      "Yes, they replace artificial tears",
+      "Only if the cornea is affected"
+    ],
+    explain: "For dry eye, omega-3 are not prescribed routinely: the DREAM trial showed no difference from placebo.",
+    deep: "**What it is**: omega-3 are often offered to dry-eye patients, but their effect remains uncertain. **Why it matters**: the DREAM trial (NEJM 2018) showed no difference from placebo (olive oil), so there is no reason to prescribe them routinely. **What to do**: review tear technique, eyelid care (warm compresses, massage) and, when needed, cyclosporine or lifitegrast.",
+    why: [
+      "Omega-3 did not prove a routine benefit in the DREAM trial; this is not a reliable correction.",
+      "Correct: the DREAM trial showed no difference from placebo; no routine use.",
+      "Omega-3 do not replace artificial tears.",
+      "There is no reason to limit omega-3 to an affected cornea; the question is their benefit, which has not been shown."
+    ]
+  },
 
   // ---- data/quiz-c.js ----
   "C-001": {
@@ -1902,7 +2038,108 @@ Object.assign(G.OPH_EN.quiz, {
       "Correct: bleb-related endophthalmitis = intravitreal tap and antibiotic injection without delay."
     ]
   },
-
+  "C-069": {
+    "stem": "A 66-year-old man with early normal-tension glaucoma: IOP 14 mmHg, an inferotemporal notch and a paracentral defect in the matching hemifield. He takes a bedtime antihypertensive, and the optometrist thinks his nighttime pressure drops too much. What is the most appropriate management?",
+    "options": [
+        "Tell him to stop the bedtime antihypertensive tonight",
+        "Add a beta-blocker to stabilize the nighttime pressure",
+        "Leave it unchanged; discuss it with the family physician and screen for sleep apnea",
+        "Reassure him: nocturnal hypotension has no link with glaucoma"
+    ],
+    "explain": "Nocturnal hypotension and sleep apnea are factors to look for in normal-tension glaucoma. Any change to the antihypertensive belongs to the treating physician.",
+    "deep": "**What it is**: normal-tension glaucoma is an optic neuropathy with IOP within normal limits; systemic factors, such as nocturnal hypotension or sleep apnea, can contribute. **Why it matters**: a bedtime antihypertensive is not changed on one's own, either in optometry or in ophthalmology. **What to do**: look for nocturnal hypotension and apnea, then discuss them with the treating physician, who decides; the ophthalmologist follows the neuropathy and the IOP target.",
+    "why": [
+        "Stopping an antihypertensive on one's own is outside the role of the optometrist or the ophthalmologist alone.",
+        "Adding a drug without looking for systemic factors does not treat the possible cause.",
+        "Correct: look for nocturnal hypotension and apnea, then the treating physician decides on any change.",
+        "Nocturnal hypotension is a factor to look for in this glaucoma; it is not ruled out at once."
+    ]
+  },
+  "C-070": {
+    "stem": "A 67-year-old man with primary open-angle glaucoma in the right eye, IOP 24 mmHg on one drop. His ophthalmologist proposes a prostaglandin analogue, one drop at bedtime, and the patient asks whether there is a side effect to know about. What should he be told?",
+    "options": [
+        "The iris can darken irreversibly; mention it before starting, all the more if only one eye is treated",
+        "No risk: the change in color disappears when treatment is stopped",
+        "The risk exists only in patients over 70",
+        "Putting the drop in the morning rather than at night is enough to prevent it"
+    ],
+    "explain": "Latanoprost can darken the iris irreversibly. It must be mentioned before starting, all the more if only one eye is treated: the difference in color remains visible.",
+    "deep": "**What it is**: latanoprost (0.005%, one drop at bedtime) belongs to the prostaglandin analogues, which can darken the iris. **Why it matters**: the change is irreversible; if only one eye is treated, the difference in color can be visible. **What to do**: warn the patient before treatment starts, then review IOP and adherence.",
+    "why": [
+        "Correct: the change is irreversible; it is more visible if only one eye is treated, which is why it must be discussed before starting.",
+        "False: the change in color does not reverse when treatment is stopped.",
+        "False: the risk is not limited to an age; it is discussed with every treated patient.",
+        "The time of the drop does not change its effect on pigment."
+    ]
+  },
+  "C-071": {
+    "stem": "A 48-year-old woman has recurrent unilateral hypertensive uveitis with few cells in the anterior chamber. The keratic precipitates are small and round, \"coin-shaped\". IOP is 36 mmHg. A colleague suggests increasing the prednisolone. What is the most appropriate approach?",
+    "options": [
+        "Increase the steroid: it is uveitis, and the dose will settle it",
+        "Pilocarpine to open the angle and lower IOP",
+        "Diagnose primary glaucoma and propose an iridotomy",
+        "Suspect CMV or herpes: aqueous PCR, then a targeted antiviral"
+    ],
+    "explain": "Coin-shaped precipitates point to CMV. Increasing the steroid alone can leave a viral cause in place: look for it and treat in a targeted way.",
+    "deep": "**What it is**: recurrent unilateral hypertensive uveitis can be viral trabeculitis (HSV, VZV, CMV) or Posner-Schlossman syndrome, often linked to CMV. **Why it matters**: coin-shaped precipitates point to CMV; steroid alone does not treat a viral cause and can raise IOP. **What to do**: aqueous humor PCR, targeted antiviral, drops that reduce aqueous production; no pilocarpine in uveitis.",
+    "why": [
+        "This is the trap: steroid alone does not treat a viral cause and can raise IOP.",
+        "Pilocarpine is to be avoided in uveitis, and nothing here points to angle closure.",
+        "An iridotomy answers angle closure; here the picture is inflammatory and recurrent.",
+        "Correct: aqueous humor PCR, then a targeted antiviral; no pilocarpine."
+    ]
+  },
+  "C-072": {
+    "stem": "A 61-year-old man with IOP of 27 mmHg in both eyes; visual field and OCT normal so far. At a visit, a disc hemorrhage (Drance sign) is found in the right eye. What should be concluded?",
+    "options": [
+        "Nothing: a disc hemorrhage is normal in ocular hypertension",
+        "It predicts conversion: tighten follow-up, or treat",
+        "It is a dilation artifact with no meaning",
+        "Refer for an urgent brain scan"
+    ],
+    "explain": "A disc hemorrhage is not part of simple ocular hypertension: it changes the diagnosis toward glaucoma and predicts conversion. Follow-up is tightened or treatment is started.",
+    "deep": "**What it is**: ocular hypertension is an elevated IOP with a healthy optic disc. **Why it matters**: a disc hemorrhage, a notch or a reproducible defect changes the diagnosis toward glaucoma or predicts conversion. **What to do**: tighten follow-up (OCT, visual field), reassess the risk with the OHTS-EGPS calculator, and treat if the risk is high.",
+    "why": [
+        "False: a healthy disc defines ocular hypertension; a hemorrhage changes the diagnosis.",
+        "Correct: a disc hemorrhage predicts conversion; follow-up is tightened or treatment is started.",
+        "A dilation does not create a disc hemorrhage; it is a sign to interpret.",
+        "This sign calls for closer ophthalmology follow-up; it is not an emergency imaging question."
+    ]
+  },
+  "C-073": {
+    "stem": "A 70-year-old man with treated primary open-angle glaucoma, IOP 13 mmHg at every visit, considered at target. His 24-2 field shows a loss of at least 2 dB per year over several tests, despite adherence reported as good. What is the most appropriate management?",
+    "options": [
+        "Reassure him: IOP is at target, so the field will stabilize",
+        "Continue annual follow-up with no change",
+        "Confirm progression, check adherence, then lower the target",
+        "Stop all treatment to avoid side effects"
+    ],
+    "explain": "A loss of at least 2 dB per year despite IOP at target requires confirming the finding, checking adherence, and then lowering the target.",
+    "deep": "**What it is**: progression is measured on visual fields and OCT; a single field can mislead (learning effect, fluctuation). **Why it matters**: a loss of at least 2 dB per year despite the target signals that the target is no longer low enough for this patient. **What to do**: confirm with grouped fields and OCT, check adherence, then lower the target; surgery (MIGS or trabeculectomy) is discussed if progression continues.",
+    "why": [
+        "Reassurance is the trap: progression despite IOP at target requires re-evaluation.",
+        "Unchanged follow-up leaves active progression without a response.",
+        "Correct: confirm, check adherence, then lower the target.",
+        "Stopping treatment is not justified here: progression calls for tighter IOP control."
+    ]
+  },
+  "C-075": {
+    "stem": "A 63-year-old woman with newly diagnosed primary open-angle glaucoma, IOP 26 mmHg, early visual field loss. She is torn between a drop and selective laser trabeculoplasty (SLT). What is the most appropriate answer?",
+    "options": [
+        "Both are valid first-line options, and the choice depends on the patient",
+        "SLT is reserved for patients who refuse all drops",
+        "Treatment must wait for documented progression",
+        "Laser iridotomy is the first treatment"
+    ],
+    "explain": "SLT and drops are both first-line options for primary open-angle glaucoma. The choice is made with the patient.",
+    "deep": "**What it is**: selective laser trabeculoplasty (SLT) treats the trabecular meshwork over 360 degrees, with about 100 non-overlapping spots, in clinic. **Why it matters**: drops (latanoprost 0.005% at bedtime) and SLT are two first-line options; the effect of SLT fades over time. **What to do**: decide with the patient, then monitor IOP, OCT and the visual field.",
+    "why": [
+        "Correct: SLT and drops are two first-line options; the choice takes the patient into account.",
+        "SLT is not reserved for patients who refuse drops; it is a first-line option.",
+        "Treatment aims to protect the nerve from diagnosis onward; it does not wait for documented progression.",
+        "Iridotomy treats angle closure, not primary open-angle glaucoma."
+    ]
+  },
   // ---- data/quiz-photos.js ----
   "B-101": {
     stem: "Gritty sensation and fluctuating vision at the end of the day. After instilling fluorescein, the patient is asked to keep the eyes open without blinking (cobalt blue light). What do the dark lines that appear on the cornea represent?",
@@ -3254,4 +3491,132 @@ Object.assign(G.OPH_EN.quiz, {
       "False: misdirection gives an anterior chamber flattened centrally as well as peripherally, with normal or elevated IOP; a white web in front of the pupil is not part of it."
     ]
   },
+  "A-037": {
+    stem: "You measure IOP with Goldmann tonometry. You used a lot of fluorescein: the two green semicircles (mires) are thick and their inner edges overlap. The dial reads 1.7. What is the most appropriate action?",
+    options: [
+      "Record 17 mmHg: the dial reading × 10 gives the IOP, with no further check",
+      "Repeat the measurement with thin mires whose inner edges just touch",
+      "Record 12 mmHg, since thick mires always underestimate IOP",
+      "Record 17 mmHg and discuss ocular hypertension without delay"
+    ],
+    explain: "Mires that are too thick (too much fluorescein) overestimate IOP. Repeat the measurement with thin mires whose inner edges just touch, noting the time and the instrument.",
+    why: [
+      "The dial calculation is right, but the measurement is skewed: repeat it before recording a number.",
+      "Correct: thick mires overestimate IOP; repeat the measurement with thin mires that just touch.",
+      "Backwards: thick mires overestimate IOP; they do not underestimate it.",
+      "A wrong number is not enough to diagnose ocular hypertension; a reliable measurement is needed."
+    ]
+  },
+  "A-038": {
+    stem: "A 55-year-old woman with an IOP of 24 mmHg in both eyes, normal discs and fields. Pachymetry gives 530 µm. What does this thin cornea change?",
+    options: [
+      "Nothing: only the measured IOP counts",
+      "Lower risk: the IOP is overestimated",
+      "Higher risk of conversion, and the true IOP is underestimated",
+      "It contraindicates any ocular hypotensive drop"
+    ],
+    explain: "In the OHTS, a central cornea ≤ 555 µm carries about 3 times more conversion to glaucoma than one > 588 µm. A thin cornea also underestimates IOP, which is factored into overall risk.",
+    why: [
+      "Wrong: a thin cornea changes both the risk and the reading of IOP.",
+      "Backwards: a thin cornea underestimates IOP; it does not overestimate it.",
+      "Correct: conversion to glaucoma is about 3 times more frequent than with a cornea > 588 µm, and the IOP reading is underestimated.",
+      "Wrong: this has nothing to do with choosing a drop; the question is about risk and measurement."
+    ]
+  },
+  "A-039": {
+    stem: "A 69-year-old woman whose cornea stays cloudy in the morning. Specular microscopy shows a density still close to normal, but a large variation in cell size (high CV) and few hexagons. Your attending asks what these signs mean. What do you answer?",
+    options: [
+      "A stressed endothelium, which may decompensate before the density falls",
+      "A regenerating epithelium: a sign of healing, without seriousness",
+      "A normal stroma: the cornea is simply a little thicker with age",
+      "Cells multiplying: a sign of youthful endothelium"
+    ],
+    explain: "A high CV (uneven cell sizes) and few hexagons point to a stressed endothelium, sometimes before the density falls. A cloudy cornea on waking calls for a look at edema.",
+    why: [
+      "Correct: a stressed endothelium can decompensate before the density drops markedly.",
+      "Specular microscopy images the endothelium, not the epithelium: this sign says nothing about regeneration.",
+      "A normal stroma does not explain a cornea that is cloudy in the morning: it is the endothelium that is weakening.",
+      "Cells of uneven size are not a sign of healthy endothelium."
+    ]
+  },
+  "A-040": {
+    stem: "A 64-year-old man who reads his newspaper without glasses, although he needed them for reading for several years. His nuclear cataract (a lens that hardens at its center) has worsened. What is the best explanation?",
+    options: [
+      "The hardened central lens bends light more, so the eye becomes more myopic",
+      "Nuclear cataract lowers the power of the cornea, making the eye hyperopic",
+      "The presbyopia healed spontaneously, a sign of low eye pressure",
+      "The cornea flattens, because the cataract pulls on its anterior surface"
+    ],
+    explain: "A nuclear cataract makes the eye more myopic, because the hardened lens bends light more. This is why a presbyope can read without glasses, the so-called second sight.",
+    why: [
+      "Correct: the hardened central lens strengthens refraction, so the eye becomes more myopic.",
+      "A cataract does not act on the cornea; it makes the eye more myopic, not hyperopic.",
+      "Presbyopia does not heal, and pressure is not the cause here.",
+      "A cornea does not flatten because of a cataract; it is the lens that changes."
+    ]
+  },
+  "A-041": {
+    stem: "Your attending asks you to describe the optic disc of a 58-year-old man. The disc is large, and the vertical cup-to-disc ratio (size of the cup relative to the disc) is about 0.7. What comes first before concluding glaucoma?",
+    options: [
+      "A cup-to-disc ratio of 0.7 is always pathological, whatever the disc size",
+      "Measure the disc size first: on a large disc, a ratio of 0.7 can be normal",
+      "Look only at the color of the disc, since the ratio does not matter",
+      "Go straight to OCT without describing the disc, which adds nothing"
+    ],
+    explain: "The cup-to-disc ratio is judged after the disc size: a ratio of 0.7 can be normal on a large disc and pathological on a small one. Next come the rim (ISNT rule, notches) and the hemorrhages.",
+    why: [
+      "Wrong: a ratio alone is not enough; it must be related to the disc size.",
+      "Correct: disc size comes first, then the ratio is read against it.",
+      "Color matters, but it does not replace the ratio or the size: the cupping still has to be described.",
+      "OCT complements the exam; it does not replace describing the disc."
+    ]
+  },
+  "A-042": {
+    stem: "Screening before refractive surgery in a 30-year-old woman. Her topography shows a central K above 47.2 D, a screening threshold (Rabinowitz). Her tomography has not been done yet. What is the most appropriate action?",
+    options: [
+      "Allow LASIK: topography alone is enough to rule out keratoconus",
+      "Suspect keratoconus and confirm on tomography before any decision",
+      "Diagnose keratoconus and propose cross-linking today",
+      "Reassure her: a central K of this value is normal in a young woman"
+    ],
+    explain: "A central K > 47.2 D, or an inferior-superior asymmetry > 1.4 D, raises suspicion of keratoconus. This screening marker must be confirmed on tomography before deciding on surgery.",
+    why: [
+      "Wrong: Placido topography does not see the back surface; it rules nothing out on its own.",
+      "Correct: this is a screening marker; confirm on tomography before concluding.",
+      "Too fast: the diagnosis is confirmed first, and cross-linking follows documented progression.",
+      "Wrong: this threshold should prompt a search for keratoconus; it is not reassuring."
+    ]
+  },
+  "A-043": {
+    stem: "A 47-year-old woman whose visual field shows a bitemporal defect (both temporal hemifields are lost) that stops sharply on the vertical line. Both optic discs are normal. What is the most appropriate next step?",
+    options: [
+      "Advanced glaucoma: ask for filtration surgery",
+      "Neuroimaging: a defect that respects the vertical meridian points to the chiasm",
+      "Reassure: a bitemporal defect is always a fixation artifact",
+      "Look for a cataract, which always produces a bitemporal defect of this type"
+    ],
+    explain: "A defect that respects the vertical meridian is not glaucomatous: bitemporal, it points to the chiasm; homonymous, to the retrochiasmal pathways. Hence neuroimaging.",
+    why: [
+      "A glaucomatous defect respects the horizontal meridian; this vertical defect does not fit.",
+      "Correct: a bitemporal defect points to the chiasm, and a homonymous one to the retrochiasmal pathways.",
+      "A sharp bitemporal defect on the vertical line is not an artifact: it needs imaging.",
+      "A cataract does not produce a bitemporal defect of this form; it lowers vision diffusely."
+    ]
+  },
+  "A-044": {
+    stem: "A 72-year-old man with advanced glaucoma. For two years, his peripapillary retinal nerve fiber layer (RNFL) thickness has stayed around 55 µm on OCT, unchanged, while the 24-2 field keeps worsening. How do you follow his progression?",
+    options: [
+      "Conclude stability, since the RNFL no longer changes and the disease follows",
+      "Follow the visual field and the macular GCIPL, since the RNFL no longer drops below a floor",
+      "Stop the visual field, since OCT gives a more reliable measure",
+      "Compare the RNFL with the other eye only, without a visual field"
+    ],
+    explain: "In advanced disease, the RNFL no longer drops below about 50 to 60 µm (floor effect). Follow the visual field and the macular GCIPL instead, which remain informative.",
+    why: [
+      "A floor hides progression; a stable RNFL does not prove that the disease is stable.",
+      "Correct: the floor effect calls for the visual field and the GCIPL to track progression.",
+      "The visual field remains essential; OCT does not replace it.",
+      "Comparing the two eyes does not track progression; serial exams over time are needed."
+    ]
+  }
 });

@@ -662,5 +662,65 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Le film peut être instable, mais cela n’explique pas une baisse durable de la vision.",
       "Les larmes se drainent par les points lacrymaux, au coin interne."
     ]
+  },
+  {
+    id: "H-034", module: "H", topic: "o-tumeurs-paupiere", type: "cat", level: 1, trap: true,
+    stem: "Un médecin enlève une petite lésion nodulaire de la paupière, d’allure bénigne à l’examen. Que fait-il de la pièce ?",
+    figure: null,
+    options: [
+      "La jeter : elle paraissait bénigne",
+      "L’envoyer en pathologie, comme toute lésion enlevée",
+      "L’envoyer seulement si elle a saigné",
+      "L’envoyer seulement si le patient a plus de 70 ans"
+    ],
+    answer: 1,
+    explain: "Dans une série montréalaise de 1 935 tumeurs palpébrales, 2,32 % des cas avaient été pris pour bénins en clinique alors que l’histologie était maligne. Toute lésion enlevée part en pathologie.",
+    deep: "**Le chiffre :** l’aspect trompe, même pour des cliniciens expérimentés ; seule l’histologie tranche. **Quoi faire :** envoyer chaque pièce en pathologie ; devant un signal de malignité (cils perdus, ulcère, perles, bord déformé, récidive), biopsier d’emblée.",
+    why: [
+      "Certaines lésions prises pour bénignes en clinique sont malignes : on ne jette jamais la pièce.",
+      "Exact : l’histologie seule confirme la bénignité.",
+      "Le saignement n’est pas un critère : une lésion maligne peut ne jamais saigner.",
+      "L’âge n’exclut rien : une lésion maligne s’observe à tout âge adulte."
+    ]
+  },
+  {
+    id: "H-035", module: "H", topic: "o-tumeurs-paupiere", type: "image", level: 2, trap: false,
+    stem: "Homme de 70 ans, agriculteur : nodule indolore de la paupière inférieure qui grossit depuis un an. Que montre la photo et que fais-tu ?",
+    figure: { type: "photo", id: "IMG3-104" },
+    options: [
+      "Chalazion : compresses chaudes, puis revoir",
+      "Orgelet : antibiotique topique",
+      "Nodule perlé à télangiectasies : biopsie, basocellulaire probable",
+      "Kyste bénin : photographier et ne rien faire"
+    ],
+    answer: 2,
+    explain: "Nodule translucide, perlé, parcouru de fins vaisseaux sur le bord de la paupière inférieure, qui grossit chez un agriculteur : carcinome basocellulaire jusqu’à preuve du contraire. Biopsie, puis exérèse à marges contrôlées.",
+    deep: "**Lecture :** les perles et les télangiectasies sont les signes du basocellulaire nodulaire ; cherche aussi des cils perdus et un ulcère. **Pourquoi pas un chalazion :** il est ferme, dans le tarse, et régresse avec la chaleur. **Quoi faire :** biopsie, puis chirurgie de Mohs ou contrôle des marges, puis reconstruction.",
+    why: [
+      "Un chalazion est un nodule ferme du tarse, sans vaisseaux fins en surface ; il régresse avec la chaleur.",
+      "Un orgelet est une pustule rouge et douloureuse centrée sur un cil, qui évolue en jours.",
+      "Exact : perles + télangiectasies + croissance lente = biopsie.",
+      "Une lésion qui grossit ne se présume pas bénigne : l’histologie décide."
+    ]
+  },
+  {
+    id: "H-036", module: "H", topic: "o-tumeurs-paupiere", type: "diagnostic", level: 2, trap: false,
+    stem: "Femme de 45 ans : petite lésion brune, plane, du bord de la paupière inférieure, stable depuis 10 ans ; les cils la traversent et le bord libre est intact. Que fais-tu ?",
+    figure: null,
+    options: [
+      "Biopsie en urgence",
+      "Photographier et revoir si elle change",
+      "Chirurgie de Mohs d’emblée",
+      "Cryothérapie de la lésion"
+    ],
+    answer: 1,
+    explain: "Lésion pigmentée stable, cils conservés, bord libre intact : aucun des cinq signaux de malignité. Nævus probable : photographier, revoir, biopsier si taille, couleur ou bord changent.",
+    deep: "**Pourquoi observer :** cils intacts, absence d’ulcère, de perles et de déformation du bord libre ; la stabilité sur 10 ans rassure. **Piège :** « bénin » ne dispense pas d’un suivi : tout changement mène à la biopsie. **Pièce enlevée :** toujours en pathologie.",
+    why: [
+      "Sans signal de malignité ni changement, une biopsie en urgence n’apporte rien.",
+      "Exact : nævus probable, photo de référence et suivi.",
+      "La chirurgie de Mohs traite un cancer prouvé, pas une lésion stable sans signal.",
+      "Détruire une lésion pigmentée sans histologie peut masquer un mélanome."
+    ]
   }
 ]);

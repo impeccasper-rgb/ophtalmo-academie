@@ -362,5 +362,158 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Les gouttes fortifiées traitent une kératite, pas une infection du vitré.",
       "Exact : perception lumineuse seulement = vitrectomie immédiate."
     ]
+  },
+  // ---------- lot nuit 2 (haiku-ad) ----------
+  {
+    id: "D-019", module: "D", topic: "r-diabete", type: "cat", level: 1, trap: false,
+    stem: "Femme de 27 ans, diabète de type 1 depuis 15 ans, qui planifie une grossesse. Vision normale, aucun examen de la rétine depuis deux ans. Quand doit-elle voir un ophtalmologiste ?",
+    figure: null,
+    options: [
+      "Seulement après l’accouchement, pour ne pas exposer l’enfant aux examens",
+      "Avant la conception, idéalement, puis au 1er trimestre de la grossesse",
+      "Seulement si elle a des symptômes visuels pendant la grossesse",
+      "Une seule fois, à la fin du 3e trimestre"
+    ],
+    answer: 1,
+    explain: "La grossesse peut faire progresser la rétinopathie diabétique. On fait un examen avant la conception idéalement, puis au 1er trimestre, au besoin pendant la grossesse et dans l’année qui suit.",
+    why: [
+      "Faux : l’examen après l’accouchement ne suffit pas ; il faut aussi le faire avant la conception.",
+      "Exact : examen avant la conception idéalement, puis au 1er trimestre.",
+      "Faux : la rétinopathie peut progresser sans symptôme ; on ne dépiste pas seulement les symptômes.",
+      "Faux : le moment prévu est avant la conception et au 1er trimestre, pas en fin de grossesse."
+    ]
+  },
+  {
+    id: "D-020", module: "D", topic: "r-dmla", type: "cat", level: 1, trap: false,
+    stem: "Homme de 66 ans avec quelques petits drusens dans les deux yeux, sans gros drusens, sans atrophie et sans néovaisseaux. Il demande s’il doit prendre un supplément AREDS2. Que réponds-tu ?",
+    figure: null,
+    options: [
+      "Oui, dès maintenant, pour ralentir la progression vers la forme avancée",
+      "Non : pas de bénéfice dans la forme précoce ; suivi et arrêt du tabac",
+      "Oui, la formule d’origine au bêtacarotène, pour apporter de la vitamine A",
+      "Oui, seulement si la lecture de près devient difficile"
+    ],
+    answer: 1,
+    explain: "Les suppléments AREDS2 visent la DMLA intermédiaire ou avancée à un œil. L’AREDS n’a montré aucun bénéfice dans la forme précoce : on fait un suivi, un Amsler et on arrête le tabac.",
+    why: [
+      "Faux : l’AREDS n’a montré aucun bénéfice dans la forme précoce.",
+      "Exact : le supplément vise la forme intermédiaire ou avancée à un œil, pas les petits drusens.",
+      "Faux : le bêtacarotène augmente le risque de cancer du poumon chez le fumeur ; il ne sert pas ici.",
+      "Faux : la lecture de près ne décide pas du supplément ; c’est le stade de la DMLA qui compte."
+    ]
+  },
+  {
+    id: "D-021", module: "D", topic: "r-oacr", type: "cat", level: 2, trap: true,
+    stem: "Homme de 74 ans, OACR depuis 2 h, vu à l’urgence d’un centre de l’AVC. Le neurologue te demande ce que les essais récents ont montré sur la thrombolyse IV dans l’OACR. Que réponds-tu ?",
+    figure: null,
+    options: [
+      "Une récupération visuelle nettement supérieure à l’aspirine",
+      "Aucun risque quand elle est faite avant 4,5 h",
+      "Pas de gain visuel démontré, et plus d’effets indésirables : décision au cas par cas avec l’équipe de l’AVC",
+      "Elle est contre-indiquée dans toute OACR"
+    ],
+    answer: 2,
+    explain: "Dans TenCRAOS, la ténectéplase n’a pas amélioré la vision de façon significative par rapport à l’aspirine, et elle a causé plus d’effets indésirables, dont une hémorragie intracrânienne mortelle.",
+    why: [
+      "Faux : la différence de récupération n’était pas significative (p = 0,69).",
+      "Faux : la thrombolyse comporte un risque d’hémorragie, même tôt.",
+      "Exact : pas de gain visuel significatif, et plus d’effets indésirables, dont une hémorragie fatale.",
+      "Elle n’est pas contre-indiquée : l’équipe de l’AVC la discute avant 4,5 h, sans bénéfice visuel démontré."
+    ]
+  },
+  {
+    id: "D-022", module: "D", topic: "r-decollement", type: "cat", level: 2, trap: false,
+    stem: "Homme de 58 ans, décollement de rétine supérieur bulleux avec une déchirure en haut, macula encore attachée. Tu discutes du traitement avec l’ophtalmologiste. Selon l’essai PIVOT, que faut-il retenir de la rétinopexie pneumatique comparée à la vitrectomie ?",
+    figure: null,
+    options: [
+      "Acuité à 1 an moins bonne, mais succès primaire plus élevé et moins de reprises",
+      "Réservée aux décollements où la macula est détachée, jamais aux bulleux supérieurs",
+      "Meilleure acuité à 1 an, mais succès primaire plus faible et plus de réinterventions",
+      "Aucune différence d’acuité ni de succès, seul le coût change d’un centre à l’autre"
+    ],
+    answer: 2,
+    explain: "Dans PIVOT, la rétinopexie pneumatique a donné une meilleure acuité à 1 an que la vitrectomie, mais un succès primaire plus faible et plus de réinterventions. Le choix se discute avec le chirurgien.",
+    why: [
+      "Faux : c’est l’inverse, avec la pneumatique la meilleure acuité à 1 an va de pair avec un succès primaire plus faible.",
+      "Faux : la rétinopexie pneumatique vise les déchirures supérieures, pas seulement la macula détachée.",
+      "Exact : meilleure acuité à 1 an, mais succès primaire plus faible et plus de réinterventions.",
+      "Faux : l’essai montre des différences d’acuité à 1 an et de succès primaire."
+    ]
+  },
+  {
+    id: "D-023", module: "D", topic: "r-dpv", type: "cat", level: 1, trap: false,
+    stem: "Homme de 61 ans, décollement postérieur du vitré (DPV) il y a une semaine. Ce matin, voile brutal et pluie de corps flottants dans l’œil droit. Le fond d’œil est caché par le sang. Quelle est la conduite ?",
+    figure: null,
+    options: [
+      "Rassurer et revoir dans 6 semaines, car le DPV est bénin",
+      "Échographie B et examen ophtalmologique le jour même : une déchirure est fréquente",
+      "Gouttes antibiotiques, puis contrôle si le voile persiste après une semaine",
+      "Anti-VEGF intravitréen sans examen, puisque le sang vient du vitré"
+    ],
+    answer: 1,
+    explain: "Une hémorragie du vitré avec un DPV signale souvent une déchirure. Le fond d’œil étant caché, on fait une échographie B le jour même ; l’ophtalmologiste traite la déchirure si elle est trouvée.",
+    why: [
+      "Faux : un voile brutal avec du sang n’est pas bénin ; une déchirure doit être exclue le jour même.",
+      "Exact : forte probabilité de déchirure ; fond caché, on fait une échographie B le jour même.",
+      "Faux : des gouttes ne traitent pas une déchirure, et on n’attend pas une semaine.",
+      "Faux : on ne traite pas sans diagnostic ; l’examen vient d’abord."
+    ]
+  },
+  {
+    id: "D-024", module: "D", topic: "r-oacr", type: "cat", level: 1, trap: false,
+    stem: "Femme de 70 ans, OACR d’un œil il y a 6 h, traitée en urgence. Elle demande quel est le pronostic visuel. Quelle réponse est la plus juste ?",
+    figure: null,
+    options: [
+      "Presque toujours une vision normale en quelques jours",
+      "Le pronostic dépend seulement de l’âge, pas du délai de prise en charge",
+      "Moins de 20 % des patients retrouvent une vision fonctionnelle",
+      "Une récupération complète dans la plupart des cas si l’on agit dans les 24 h"
+    ],
+    answer: 2,
+    explain: "Dans l’OACR, moins de 20 % des patients retrouvent une vision fonctionnelle. Ce pronostic réservé ne retarde pas la prise en charge, qui reste une urgence comme pour un AVC.",
+    why: [
+      "Faux : la plupart des patients ne retrouvent pas une vision fonctionnelle.",
+      "Faux : le pronostic ne dépend pas seulement de l’âge ; la prise en charge reste une urgence.",
+      "Exact : moins de 20 % retrouvent une vision fonctionnelle, d’où un pronostic souvent réservé.",
+      "Faux : la récupération complète n’est pas la règle dans l’OACR."
+    ]
+  },
+  {
+    id: "D-025", module: "D", topic: "r-oacr", type: "cat", level: 2, trap: false,
+    stem: "Femme de 77 ans, artérite à cellules géantes suspectée : perte de vision d’un œil depuis 2 jours, céphalée, VS et CRP élevées. Quel traitement corticostéroïde est le plus juste ?",
+    figure: null,
+    options: [
+      "Prednisone 10 mg par jour et attendre le résultat de la biopsie avant d’aller plus haut",
+      "Méthylprednisolone IV 250 à 1000 mg par jour jusqu’à 3 jours, puis prednisone 40 à 60 mg par jour",
+      "Prednisone 150 mg par jour dès le premier jour, car une dose plus haute agit plus vite",
+      "Attendre le résultat de la biopsie avant toute dose, pour ne pas fausser l’histologie"
+    ],
+    answer: 1,
+    explain: "Avec une perte visuelle, on donne de la méthylprednisolone IV 250 à 1000 mg/j jusqu’à 3 jours, puis la prednisone 40 à 60 mg/j, sans attendre la voie orale. Au-delà de 60 mg/j, aucun bénéfice démontré.",
+    why: [
+      "Faux : une dose aussi basse ne suffit pas, et la biopsie ne doit pas retarder le traitement.",
+      "Exact : bolus IV en cas de perte visuelle, puis prednisone 40 à 60 mg/j sans retard.",
+      "Faux : au-delà de 60 mg/j, aucun bénéfice n’est démontré.",
+      "Faux : la biopsie se fait dans les 2 semaines, mais le traitement ne doit pas attendre son résultat."
+    ]
+  },
+  {
+    id: "D-026", module: "D", topic: "r-diabete", type: "cat", level: 1, trap: false,
+    stem: "Homme de 63 ans, diabète de type 2. Rétinopathie non proliférante, avec un œdème maculaire qui touche le centre de la macula : vision 6/12. Quelle option de traitement est la plus adaptée ?",
+    figure: null,
+    options: [
+      "Laser panrétinien d’emblée, pour réduire le VEGF de la rétine périphérique",
+      "Anti-VEGF intravitréen, mensuel au début : meilleure vision que le laser pour l’œdème central",
+      "Observation seule, car l’œdème central régresse en général tout seul avec le temps",
+      "Vitrectomie d’emblée, pour retirer le vitré qui tire sur la macula"
+    ],
+    answer: 1,
+    explain: "Dans l’œdème maculaire diabétique qui touche le centre, les anti-VEGF intravitréens donnent une meilleure vision que le laser ; ils se donnent d’abord chaque mois. Le laser panrétinien vise surtout la forme proliférante.",
+    why: [
+      "Faux : le laser panrétinien traite la périphérie ; il est surtout réservé à la forme proliférante.",
+      "Exact : les anti-VEGF font mieux que le laser pour l’œdème central, avec des injections mensuelles au début.",
+      "Faux : un œdème qui touche le centre fait baisser la vision ; on ne se contente pas de l’observer.",
+      "Faux : la vitrectomie n’est pas le traitement d’emblée de cet œdème maculaire."
+    ]
   }
 ]);

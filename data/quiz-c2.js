@@ -323,5 +323,113 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Des stéroïdes seuls laisseraient les bactéries détruire l’œil : bulle mince + œil rouge et douloureux = infection jusqu’à preuve du contraire.",
       "Une fuite de bulle (test de Seidel positif) peut être la porte d’entrée, mais elle ne cause ni hypopyon ni vitré inflammatoire à elle seule.",
       "Exact : endophtalmie liée à la bulle = ponction et injection intravitréennes d’antibiotiques sans délai."
+    ] },
+  { id: "C-069", module: "C", topic: "g-gpn", type: "cat", level: 2, trap: true,
+    stem: "Homme de 66 ans, glaucome à pression normale débutant : PIO 14 mmHg, encoche inférotemporale et défaut paracentral concordant. Il prend un antihypertenseur au coucher, et l’optométriste pense que la pression nocturne baisse trop. Quelle est la conduite la plus juste ?",
+    figure: null,
+    options: [
+      "Lui dire d’arrêter l’antihypertenseur du coucher dès ce soir",
+      "Ajouter un bêtabloquant pour stabiliser la pression nocturne",
+      "Ne pas modifier l’antihypertenseur : en parler au médecin traitant, et dépister l’apnée du sommeil",
+      "Rassurer : l’hypotension nocturne n’a aucun lien avec le glaucome"
+    ],
+    answer: 2,
+    explain: "L’hypotension nocturne et l’apnée du sommeil sont des facteurs à chercher dans le glaucome à pression normale. Toute modification de l’antihypertenseur revient au médecin traitant.",
+    deep: "**Ce que c’est** : le glaucome à pression normale est une neuropathie optique avec une PIO dans les limites normales ; des facteurs systémiques, comme une hypotension nocturne ou une apnée du sommeil, peuvent y contribuer. **Pourquoi c’est important** : un antihypertenseur pris au coucher ne se modifie pas seul, ni en optométrie ni en ophtalmologie. **Quoi faire** : chercher l’hypotension nocturne et l’apnée, puis en parler au médecin traitant, qui décide ; l’ophtalmologiste suit la neuropathie et la cible de PIO.",
+    why: [
+      "Arrêter soi-même un antihypertenseur ne relève ni de l’optométriste ni de l’ophtalmologiste seul.",
+      "Ajouter un médicament sans chercher les facteurs systémiques ne traite pas la cause possible.",
+      "Exact : on cherche l’hypotension nocturne et l’apnée, puis le médecin traitant décide de toute modification.",
+      "L’hypotension nocturne est un facteur à chercher dans ce glaucome ; elle n’est pas écartée d’emblée."
+    ] },
+  { id: "C-070", module: "C", topic: "g-gpao", type: "cat", level: 1, trap: false,
+    stem: "Homme de 67 ans, glaucome primaire à angle ouvert de l’œil droit, PIO 24 mmHg sous une goutte. Son ophtalmologiste propose un analogue de prostaglandine à une goutte au coucher, et le patient demande s’il y a un effet secondaire à connaître. Quel point faut-il lui expliquer ?",
+    figure: null,
+    options: [
+      "L’iris peut foncer de façon irréversible ; à dire avant de commencer, d’autant qu’un seul œil est traité",
+      "Aucun risque : le changement de couleur disparaît à l’arrêt du traitement",
+      "Le risque n’existe que chez les patients de plus de 70 ans",
+      "Mettre la goutte le matin plutôt que le soir suffit à l’éviter"
+    ],
+    answer: 0,
+    explain: "Le latanoprost peut foncer l’iris de façon irréversible. Il faut le dire avant de commencer, d’autant plus si un seul œil est traité : la différence de couleur reste visible.",
+    deep: "**Ce que c’est** : le latanoprost (0,005 %, une goutte au coucher) appartient aux analogues des prostaglandines, qui peuvent foncer l’iris. **Pourquoi c’est important** : le changement est irréversible ; s’il ne traite qu’un œil, la différence de couleur peut se voir. **Quoi faire** : prévenir le patient avant le début du traitement, puis le revoir pour la PIO et l’observance.",
+    why: [
+      "Exact : le changement est irréversible ; il est plus visible si un seul œil est traité, d’où l’importance de prévenir avant de commencer.",
+      "Faux : le changement de couleur ne se corrige pas en arrêtant le traitement.",
+      "Faux : le risque n’est pas limité à un âge ; il se discute avec chaque patient traité.",
+      "L’heure de la goutte ne change pas l’effet sur le pigment."
+    ] },
+  { id: "C-071", module: "C", topic: "g-secondaires", type: "diagnostic", level: 2, trap: true,
+    stem: "Femme de 48 ans, uvéite hypertensive unilatérale récidivante avec peu de cellules dans la chambre antérieure. Les précipités rétrocornéens sont petits, ronds, en « pièce de monnaie ». La PIO est à 36 mmHg. Un collègue propose d’augmenter la prednisolone. Quelle démarche est la plus juste ?",
+    figure: null,
+    options: [
+      "Augmenter le stéroïde : c’est une uvéite, la dose règle le problème",
+      "Pilocarpine pour ouvrir l’angle et baisser la PIO",
+      "Conclure à un glaucome primaire et proposer une iridotomie",
+      "Penser CMV ou herpès : PCR de l’humeur aqueuse, puis antiviral ciblé"
+    ],
+    answer: 3,
+    explain: "Des précipités en pièce de monnaie orientent vers le CMV. Augmenter seulement le stéroïde peut laisser une cause virale en place : il faut la chercher et traiter de façon ciblée.",
+    deep: "**Ce que c’est** : une uvéite hypertensive unilatérale récidivante peut être une trabéculite virale (HSV, VZV, CMV) ou un syndrome de Posner-Schlossman, souvent lié au CMV. **Pourquoi c’est important** : les précipités en pièce de monnaie orientent vers le CMV ; le stéroïde seul ne traite pas la cause virale et peut faire monter la PIO. **Quoi faire** : PCR de l’humeur aqueuse, antiviral ciblé, gouttes qui réduisent la production d’humeur aqueuse ; pas de pilocarpine en uvéite.",
+    why: [
+      "C’est le piège : le stéroïde seul ne traite pas une cause virale et peut faire monter la PIO.",
+      "La pilocarpine est à éviter en uvéite, et rien ici n’indique une fermeture de l’angle.",
+      "Une iridotomie répond à une fermeture de l’angle ; ici, le tableau est inflammatoire et récidivant.",
+      "Exact : PCR de l’humeur aqueuse, puis antiviral ciblé ; pas de pilocarpine."
+    ] },
+  { id: "C-072", module: "C", topic: "g-hto", type: "diagnostic", level: 2, trap: false,
+    stem: "Homme de 61 ans, PIO à 27 mmHg aux deux yeux, champ visuel et OCT normaux jusqu’ici. Lors d’une visite, on découvre une hémorragie papillaire (signe de Drance) à l’œil droit. Que faut-il en conclure ?",
+    figure: null,
+    options: [
+      "Rien : une hémorragie est normale dans une hypertension oculaire",
+      "C’est un signe qui prédit la conversion : resserrer le suivi, ou traiter",
+      "C’est un artefact de la dilatation, sans signification",
+      "Il faut le référer pour un scanner cérébral d’urgence"
+    ],
+    answer: 1,
+    explain: "Une hémorragie papillaire ne se voit pas dans une hypertension oculaire simple : elle change le diagnostic vers le glaucome et prédit la conversion. On resserre le suivi ou on traite.",
+    deep: "**Ce que c’est** : l’hypertension oculaire est une PIO élevée avec une papille saine. **Pourquoi c’est important** : une hémorragie papillaire, une encoche ou un défaut reproductible changent le diagnostic vers le glaucome ou prédisent la conversion. **Quoi faire** : resserrer le suivi (OCT, champ visuel), revoir le risque avec le calculateur OHTS-EGPS, traiter si le risque est élevé.",
+    why: [
+      "Faux : une papille saine définit l’hypertension oculaire ; une hémorragie change le diagnostic.",
+      "Exact : l’hémorragie papillaire prédit la conversion ; on resserre le suivi ou on traite.",
+      "Une dilatation ne crée pas une hémorragie papillaire ; c’est un signe à interpréter.",
+      "Ce signe appelle un suivi plus serré en ophtalmologie ; il ne relève pas d’un examen d’urgence."
+    ] },
+  { id: "C-073", module: "C", topic: "g-gpao", type: "cat", level: 2, trap: false,
+    stem: "Homme de 70 ans, glaucome primaire à angle ouvert traité, PIO à 13 mmHg à chaque visite, considérée à la cible. Son champ 24-2 montre une perte d’au moins 2 dB par an sur plusieurs examens, malgré une observance rapportée comme bonne. Quelle est la conduite la plus juste ?",
+    figure: null,
+    options: [
+      "Rassurer : la PIO est à la cible, le champ va se stabiliser",
+      "Prolonger le suivi annuel sans aucun changement",
+      "Confirmer la progression (champs groupés, OCT), vérifier l’observance, puis baisser la cible",
+      "Arrêter tout traitement pour éviter les effets secondaires"
+    ],
+    answer: 2,
+    explain: "Une perte d’au moins 2 dB par an malgré une PIO à la cible exige de confirmer le constat, de vérifier l’observance, puis de baisser la cible.",
+    deep: "**Ce que c’est** : la progression se mesure sur les champs visuels et l’OCT ; un seul champ peut tromper (apprentissage, fluctuation). **Pourquoi c’est important** : une perte d’au moins 2 dB par an malgré la cible signale que la cible n’est plus assez basse pour ce patient. **Quoi faire** : confirmer avec des champs groupés et l’OCT, vérifier l’observance, puis baisser la cible ; la chirurgie (MIGS ou trabéculectomie) se discute si la progression continue.",
+    why: [
+      "Rassurer est le piège : une progression malgré une PIO à la cible exige une réévaluation.",
+      "Un suivi inchangé laisse une progression active sans réponse.",
+      "Exact : on confirme, on vérifie l’observance, puis on baisse la cible.",
+      "Arrêter le traitement n’a pas de justification ici : la progression demande plus de contrôle de la PIO."
+    ] },
+  { id: "C-075", module: "C", topic: "g-gpao", type: "cat", level: 1, trap: false,
+    stem: "Femme de 63 ans, glaucome primaire à angle ouvert nouvellement diagnostiqué, PIO 26 mmHg, champ visuel débutant. Elle hésite entre une goutte et une trabéculoplastie sélective au laser (SLT). Quelle est la réponse la plus juste ?",
+    figure: null,
+    options: [
+      "Les deux sont des options valables en première ligne, et le choix dépend de la patiente",
+      "La SLT est réservée aux patients qui refusent toute goutte",
+      "Il faut attendre une progression documentée avant tout traitement",
+      "Une iridotomie au laser est le premier traitement"
+    ],
+    answer: 0,
+    explain: "La SLT et les gouttes sont toutes deux des options de première intention pour le glaucome primaire à angle ouvert. Le choix se fait avec la patiente.",
+    deep: "**Ce que c’est** : la trabéculoplastie sélective au laser (SLT) traite le trabéculum sur 360°, avec environ 100 impacts non chevauchants, en clinique. **Pourquoi c’est important** : les gouttes (latanoprost 0,005 % au coucher) et la SLT sont deux options de première ligne ; l’effet de la SLT s’estompe avec le temps. **Quoi faire** : choisir avec la patiente, puis suivre la PIO, l’OCT et le champ visuel.",
+    why: [
+      "Exact : la SLT et les gouttes sont deux options de première ligne ; le choix tient compte de la patiente.",
+      "La SLT n’est pas réservée aux patients qui refusent les gouttes ; c’est une option de première ligne.",
+      "Le traitement vise à protéger le nerf dès le diagnostic ; il n’attend pas une progression documentée.",
+      "L’iridotomie traite une fermeture de l’angle, pas un glaucome primaire à angle ouvert."
     ] }
 ]);

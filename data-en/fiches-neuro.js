@@ -302,7 +302,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: cover one eye (binocular diplopia?), pupils, lids, eye movements, fundus; from age 50, ESR and CRP. Any recent third nerve palsy: CT angiography the same day, immediately if the pupil is involved.",
    "**Emergency, neurology, ophthalmology**: CT angiography or MRI depending on the picture; patch or prism for the diplopia."
   ],
-  refer: "Refer to the emergency department: immediately for a third nerve palsy with pupil involvement, headache or several nerves (an aneurysm can rupture); any other recent third nerve palsy, the same day. Isolated fourth or sixth palsy in a vascular patient: within 24 h to ophthalmology.",
+  refer: "Refer to the emergency department: immediately for a third nerve palsy with pupil involvement, headache or several nerves; any other recent third nerve palsy, the same day. Isolated fourth or sixth palsy in a vascular patient: ophthalmology within 24 h.",
   pitfall: [
    "**A normal pupil** taken as a guarantee: a pupil-sparing third nerve palsy, especially a partial one, can hide an aneurysm.",
    "**Sixth nerve palsy** without a fundus exam: the papilledema of raised pressure goes unnoticed."

@@ -1053,6 +1053,54 @@ Object.assign(G.OPH_EN.quiz, {
   explain: "In the EVS, when vision is reduced to light perception, immediate vitrectomy tripled the chance of reaching 20/40 (33% vs 11%). IV antibiotics added nothing.",
   deep: "**What the EVS (1995) showed:** 420 patients with endophthalmitis within 6 weeks of cataract surgery. Hand motion or better: tap and inject as good as vitrectomy. Light perception only: vitrectomy clearly better (20/40: 33% vs 11%; severe loss: 20% vs 47%). IV antibiotics: no benefit. **The trap:** thinking the IV route is enough.",
   why: ["Trap: in the EVS, IV antibiotics added nothing; they do not replace injections.", "That is the approach for hand motion or better, not light perception.", "Fortified drops treat keratitis, not a vitreous infection.", "Correct: light perception only = immediate vitrectomy."]
+ },
+ "D-019": {
+  stem: "A 27-year-old woman with type 1 diabetes for 15 years who is planning a pregnancy. Normal vision, no retinal exam for two years. When should she see an ophthalmologist?",
+  options: ["Only after delivery, to spare the baby the exams", "Before conception, ideally, then in the first trimester", "Only if she has visual symptoms during pregnancy", "Once, at the end of the third trimester"],
+  explain: "Pregnancy can worsen diabetic retinopathy. Ideally an exam before conception, then in the first trimester, as needed during pregnancy and in the year after delivery.",
+  why: ["Wrong: an exam after delivery is not enough; one is needed before conception too.", "Correct: an exam before conception ideally, then in the first trimester.", "Wrong: retinopathy can progress without symptoms; screening is not only for symptoms.", "Wrong: the planned timing is before conception and in the first trimester, not at the end of pregnancy."]
+ },
+ "D-020": {
+  stem: "A 66-year-old man with a few small drusen in both eyes, no large drusen, no atrophy and no neovascularization. He asks whether he should take an AREDS2 supplement. What do you answer?",
+  options: ["Yes, now, to slow progression to advanced disease", "No: no benefit in early disease; follow-up and stopping smoking", "Yes, the original beta-carotene formula, for its vitamin A", "Yes, only if reading up close becomes difficult"],
+  explain: "AREDS2 supplements target intermediate AMD or advanced AMD in one eye. AREDS showed no benefit in early disease: follow-up, an Amsler grid and stopping smoking.",
+  why: ["Wrong: AREDS showed no benefit in early disease.", "Correct: the supplement targets intermediate or advanced AMD in one eye, not small drusen.", "Wrong: beta-carotene raises lung cancer risk in smokers; it does not fit here.", "Wrong: near reading does not decide the supplement; the AMD stage does."]
+ },
+ "D-021": {
+  stem: "A 74-year-old man with a CRAO for 2 hours, seen at a stroke center emergency department. The neurologist asks what recent trials have shown about IV thrombolysis in CRAO. What do you answer?",
+  options: ["Visual recovery clearly better than with aspirin", "No risk when it is given within 4.5 h", "No proven visual gain and more adverse effects: a case-by-case decision with the stroke team", "It is contraindicated in every CRAO"],
+  explain: "In TenCRAOS, tenecteplase did not significantly improve vision compared with aspirin, and it caused more adverse effects, including a fatal intracranial hemorrhage.",
+  why: ["Wrong: the difference in recovery was not significant (p = 0.69).", "Wrong: thrombolysis carries a bleeding risk, even early.", "Correct: no significant visual gain, and more adverse effects, including a fatal hemorrhage.", "It is not contraindicated: the stroke team discusses it before 4.5 h, with no proven visual benefit."]
+ },
+ "D-022": {
+  stem: "A 58-year-old man with a superior bullous retinal detachment and a superior break, macula still attached. You discuss treatment with the ophthalmologist. According to the PIVOT trial, what should you remember about pneumatic retinopexy compared with vitrectomy?",
+  options: ["Worse acuity at 1 year, but higher primary success and fewer re-operations", "Reserved for detachments with macular involvement, never for superior bullous ones", "Better acuity at 1 year, but lower primary success and more re-operations", "No difference in acuity or success; only the cost changes from one center to another"],
+  explain: "In PIVOT, pneumatic retinopexy gave better acuity at 1 year than vitrectomy, but a lower primary success rate and more re-operations. The choice is discussed with the surgeon.",
+  why: ["Wrong: it is the reverse; pneumatic retinopexy gave better 1-year acuity with lower primary success.", "Wrong: pneumatic retinopexy targets superior breaks, not only detachments with macular involvement.", "Correct: better acuity at 1 year, but lower primary success and more re-operations.", "Wrong: the trial showed differences in 1-year acuity and in primary success."]
+ },
+ "D-023": {
+  stem: "A 61-year-old man with a posterior vitreous detachment (PVD) one week ago. This morning: a sudden veil and a shower of floaters in the right eye. The fundus is hidden by blood. What do you do?",
+  options: ["Reassure and review in 6 weeks, since PVD is benign", "B-scan ultrasound and ophthalmologic exam the same day: a tear is common", "Antibiotic eye drops, then review if the veil persists after a week", "Anti-VEGF injection without examination, since the blood comes from the vitreous"],
+  explain: "Vitreous hemorrhage with a PVD often signals a tear. Because the fundus is hidden, do a B-scan ultrasound the same day; the ophthalmologist treats the tear if one is found.",
+  why: ["Wrong: a sudden veil with blood is not benign; a tear must be ruled out the same day.", "Correct: high probability of a tear; with the fundus hidden, a B-scan the same day.", "Wrong: drops do not treat a tear, and this should not wait a week.", "Wrong: we do not treat without a diagnosis; the exam comes first."]
+ },
+ "D-024": {
+  stem: "A 70-year-old woman with a CRAO in one eye 6 hours ago, treated urgently. She asks what the visual prognosis is. Which answer is most accurate?",
+  options: ["Almost always normal vision within a few days", "The prognosis depends only on age, not on the time to treatment", "Fewer than 20% of patients regain functional vision", "Full recovery in most cases if treated within 24 hours"],
+  explain: "In CRAO, fewer than 20% of patients regain functional vision. This guarded prognosis does not delay care, which remains an emergency like a stroke.",
+  why: ["Wrong: most patients do not regain functional vision.", "Wrong: the prognosis does not depend only on age; care remains an emergency.", "Correct: fewer than 20% regain functional vision, so the prognosis is often guarded.", "Wrong: full recovery is not the rule in CRAO."]
+ },
+ "D-025": {
+  stem: "A 77-year-old woman with suspected giant cell arteritis: vision loss in one eye for 2 days, headache, high ESR and CRP. Which corticosteroid treatment is most appropriate?",
+  options: ["Prednisone 10 mg daily and wait for the biopsy result before going higher", "IV methylprednisolone 250 to 1000 mg daily for up to 3 days, then prednisone 40 to 60 mg daily", "Prednisone 150 mg daily from day one, since a higher dose acts faster", "Wait for the biopsy result before any dose, so the histology is not altered"],
+  explain: "With vision loss, give IV methylprednisolone 250 to 1000 mg/day for up to 3 days, then prednisone 40 to 60 mg/day, without waiting for the oral route. Above 60 mg/day, no proven benefit.",
+  why: ["Wrong: a dose this low is not enough, and the biopsy must not delay treatment.", "Correct: IV bolus for vision loss, then prednisone 40 to 60 mg/day without delay.", "Wrong: above 60 mg/day, no proven benefit.", "Wrong: the biopsy is done within 2 weeks, but treatment must not wait for its result."]
+ },
+ "D-026": {
+  stem: "A 63-year-old man with type 2 diabetes. Non-proliferative retinopathy, with macular edema involving the center of the macula: vision 6/12. Which treatment is most appropriate?",
+  options: ["Panretinal laser straight away, to reduce VEGF in the peripheral retina", "Intravitreal anti-VEGF, monthly at first: better vision than laser for central edema", "Observation alone, since central edema usually resolves on its own over time", "Vitrectomy straight away, to remove the vitreous pulling on the macula"],
+  explain: "In diabetic macular edema involving the center, intravitreal anti-VEGF gives better vision than laser; they are given monthly at first. Panretinal laser is aimed mainly at proliferative disease.",
+  why: ["Wrong: panretinal laser treats the periphery; it is mainly reserved for proliferative disease.", "Correct: anti-VEGF does better than laser for central edema, with monthly injections at first.", "Wrong: edema involving the center lowers vision; it is not simply observed.", "Wrong: vitrectomy is not the first treatment for this macular edema."]
  }
 });
 

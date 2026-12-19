@@ -1824,6 +1824,318 @@ G.OPH.openCases = [
    "en": "Loculated vitreous debris + sub-Tenon fluid + orbital abscess: endophthalmitis with orbital abscess."
   },
   "open": true
+ },
+ {
+  "id": "oc-36",
+  "topic": "retine",
+  "media": "mo-36",
+  "level": 2,
+  "q": {
+   "fr": "Fond d’œil d’un homme de 55 ans, diabétique depuis 20 ans. Observe la périphérie : que représentent ces taches rondes et pâles ?",
+   "en": "Fundus of a 55-year-old man, diabetic for 20 years. Look at the periphery: what are these round, pale spots?"
+  },
+  "options": [
+   {
+    "fr": "Exsudats durs d’un œdème maculaire diabétique",
+    "en": "Hard exudates of diabetic macular edema"
+   },
+   {
+    "fr": "Cicatrices d’un laser panrétinien",
+    "en": "Scars from panretinal laser"
+   },
+   {
+    "fr": "Foyers d’une rétinite infectieuse active",
+    "en": "Foci of an active infectious retinitis"
+   },
+   {
+    "fr": "Drusen de la dégénérescence maculaire",
+    "en": "Drusen of macular degeneration"
+   }
+  ],
+  "answer": 1,
+  "why": [
+   {
+    "fr": "Les exsudats durs sont des dépôts jaunes irréguliers, en amas près de la macula ; ici, les taches sont alignées sur toute la périphérie.",
+    "en": "Hard exudates are irregular yellow deposits in clusters near the macula; here the spots line up across the whole periphery."
+   },
+   {
+    "fr": "Juste : cicatrices rondes et régulières, en mosaïque jusqu’en périphérie. Le laser détruit la rétine ischémique qui fabrique le VEGF, et les néovaisseaux régressent.",
+    "en": "Correct: round, regular scars in a mosaic out to the periphery. The laser destroys the ischemic retina that makes VEGF, and the new vessels regress."
+   },
+   {
+    "fr": "Une rétinite active donne des plages blanches floues avec hémorragies, pas des cicatrices régulières.",
+    "en": "An active retinitis gives fuzzy white patches with hemorrhages, not regular scars."
+   },
+   {
+    "fr": "Les drusen sont des dépôts jaunes situés surtout autour de la macula, pas une mosaïque régulière jusqu’en périphérie.",
+    "en": "Drusen are yellow deposits mostly around the macula, not a regular mosaic out to the periphery."
+   }
+  ],
+  "reveal": {
+   "fr": "Laser panrétinien : cicatrices en mosaïque dans toute la périphérie. Il traite la rétine ischémique d’une rétinopathie diabétique proliférante.",
+   "en": "Panretinal laser: mosaic scars across the whole periphery. It treats the ischemic retina of proliferative diabetic retinopathy."
+  },
+  "open": true
+ },
+ {
+  "id": "oc-37",
+  "topic": "urgences",
+  "media": "mo-37",
+  "level": 2,
+  "q": {
+   "fr": "Un meuleur de 45 ans, sans lunettes, sent un grain dans l’œil depuis hier. Voici l’œil. Quelle est la suite la plus appropriée ?",
+   "en": "A 45-year-old grinder, without goggles, has felt a grain in his eye since yesterday. Here is the eye. What is the most appropriate next step?"
+  },
+  "options": [
+   {
+    "fr": "Rincer à l’eau du robinet et poser un pansement compressif pendant 48 heures",
+    "en": "Rinse with tap water and apply a pressure patch for 48 hours"
+   },
+   {
+    "fr": "Poser une coque et demander une TDM, sans examen à la lampe à fente",
+    "en": "Apply a shield and order a CT, without a slit-lamp exam"
+   },
+   {
+    "fr": "Exclure une plaie pénétrante, éverser, puis retirer à la lampe à fente",
+    "en": "Rule out a penetrating wound, evert, then remove at the slit lamp"
+   },
+   {
+    "fr": "Remettre des gouttes anesthésiantes à utiliser à la maison, et revoir dans 1 semaine",
+    "en": "Hand over anesthetic drops to use at home, and recheck in 1 week"
+   }
+  ],
+  "answer": 2,
+  "why": [
+   {
+    "fr": "Aucun bénéfice démontré pour le pansement, et un éclat enchâssé ne se rince pas.",
+    "en": "No demonstrated benefit for the patch, and an embedded fragment cannot be rinsed away."
+   },
+   {
+    "fr": "La TDM vaut si un corps étranger intraoculaire est soupçonné ; elle ne remplace pas l’examen à la lampe à fente.",
+    "en": "CT is for a suspected intraocular foreign body; it does not replace the slit-lamp exam."
+   },
+   {
+    "fr": "Juste : Seidel, pupille et chambre d’abord, puis éversion pour une deuxième particule ; retrait à la lampe à fente, aiguille de côté ; antibiotique topique, contrôle à 24 h.",
+    "en": "Correct: Seidel, pupil and chamber first, then eversion for a second particle; removal at the slit lamp, needle from the side; topical antibiotic, recheck at 24 h."
+   },
+   {
+    "fr": "Les gouttes anesthésiantes à emporter masquent une kératite et empêchent l’épithélium de guérir.",
+    "en": "Anesthetic drops taken home mask keratitis and prevent the epithelium from healing."
+   }
+  ],
+  "reveal": {
+   "fr": "Éclat sombre à la surface de l’œil, près du limbe, œil encore calme : retrait à la lampe à fente après avoir écarté un globe ouvert ; antibiotique topique et contrôle à 24 h.",
+   "en": "Dark fragment on the surface of the eye, near the limbus, eye still quiet: removal at the slit lamp after ruling out an open globe; topical antibiotic and recheck at 24 h."
+  },
+  "open": true
+ },
+ {
+  "id": "oc-38",
+  "topic": "urgences",
+  "media": "mo-38",
+  "level": 3,
+  "q": {
+   "fr": "Après un choc à l’œil gauche : diplopie en regard vers le haut, joue engourdie. Voici une TDM coronale. Quelle est la lésion ?",
+   "en": "After a blow to the left eye: diplopia in upgaze, numb cheek. Here is a coronal CT. What is the lesion?"
+  },
+  "options": [
+   {
+    "fr": "Rupture du globe avec corps étranger intraoculaire",
+    "en": "Ruptured globe with an intraocular foreign body"
+   },
+   {
+    "fr": "Hématome rétrobulbaire, avec globe en « tente »",
+    "en": "Retrobulbar hematoma, with a “tented” globe"
+   },
+   {
+    "fr": "Sinusite maxillaire gauche simple, sans fracture",
+    "en": "Simple left maxillary sinusitis, without a fracture"
+   },
+   {
+    "fr": "Fracture du plancher gauche, contenu orbitaire dans le sinus",
+    "en": "Left floor fracture, orbital contents in the sinus"
+   }
+  ],
+  "answer": 3,
+  "why": [
+   {
+    "fr": "La rupture du globe se juge sur un globe déformé ou raccourci ; ici, le désordre est au plancher de l’orbite.",
+    "en": "A ruptured globe is judged by a deformed or shortened globe; here, the disorder is at the orbital floor."
+   },
+   {
+    "fr": "L’hématome rétrobulbaire pousse le globe vers l’avant, qu’il tend en « tente » ; ici, le contenu orbitaire descend vers le sinus.",
+    "en": "A retrobulbar hematoma pushes the globe forward and tents it; here, the orbital contents drop toward the sinus."
+   },
+   {
+    "fr": "Une sinusite simple opacifie le sinus sans modifier le plancher de l’orbite.",
+    "en": "Simple sinusitis opacifies the sinus without changing the orbital floor."
+   },
+   {
+    "fr": "Juste : le plancher cède et la graisse, avec le muscle droit inférieur, passe dans le sinus. Diplopie avec œdème, ou incarcération à la TDM : référence urgente, immédiatement.",
+    "en": "Correct: the floor gives way and the fat, with the inferior rectus, passes into the sinus. Diplopia with edema, or entrapment on CT: urgent referral, immediately."
+   }
+  ],
+  "reveal": {
+   "fr": "TDM coronale : fracture du plancher gauche, graisse et muscle dans le sinus maxillaire. Conseil : ne pas se moucher pendant 4 à 6 semaines.",
+   "en": "Coronal CT: left floor fracture, fat and muscle in the maxillary sinus. Advice: no nose blowing for 4 to 6 weeks."
+  },
+  "open": true
+ },
+ {
+  "id": "oc-39",
+  "topic": "neuro",
+  "media": "mo-39",
+  "level": 3,
+  "q": {
+   "fr": "Homme de 77 ans : perte de vision brutale aux deux yeux en quelques jours, céphalée temporale, douleur à la mâchoire en mastiquant. Voici ses papilles. Quelle est la suite ?",
+   "en": "A 77-year-old man: sudden loss of vision in both eyes over a few days, temporal headache, jaw pain when chewing. Here are his optic discs. What is the next step?"
+  },
+  "options": [
+   {
+    "fr": "IRM cérébrale dans quelques semaines, puis revoir avec les résultats",
+    "en": "Brain MRI in a few weeks, then review with the results"
+   },
+   {
+    "fr": "Nouvelles lunettes, puis suivi chez l’optométriste dans 3 semaines, avec revérification de la tension",
+    "en": "New glasses, then optometrist follow-up in 3 weeks, with a blood pressure recheck"
+   },
+   {
+    "fr": "Prednisone 10 mg par jour, puis biopsie temporale dans 2 mois",
+    "en": "Prednisone 10 mg a day, then a temporal biopsy in 2 months"
+   },
+   {
+    "fr": "Urgence immédiate : VS et CRP, et corticostéroïdes à forte dose sans attendre la biopsie",
+    "en": "Immediate emergency care: ESR and CRP, and high-dose corticosteroids without waiting for the biopsy"
+   }
+  ],
+  "answer": 3,
+  "why": [
+   {
+    "fr": "Quelques semaines sans traitement suffisent pour perdre la vision restante.",
+    "en": "A few weeks without treatment are enough to lose the remaining vision."
+   },
+   {
+    "fr": "Une perte brutale avec papilles gonflées n’est pas un problème de lunettes : c’est une urgence.",
+    "en": "Sudden loss with swollen discs is not a glasses problem: it is an emergency."
+   },
+   {
+    "fr": "Dose trop faible et délai dangereux : la vision restante est menacée.",
+    "en": "Too low a dose and a dangerous delay: the remaining vision is at risk."
+   },
+   {
+    "fr": "Juste : papilles gonflées, pâles, « blanc crayeux » avec ces symptômes : artérite à cellules géantes. Méthylprednisolone IV puis prednisone 40 à 60 mg par jour ; biopsie dans les 2 semaines.",
+    "en": "Correct: swollen, pale, “chalky white” discs with these symptoms: giant cell arteritis. IV methylprednisolone then prednisone 40 to 60 mg a day; biopsy within 2 weeks."
+   }
+  ],
+  "reveal": {
+   "fr": "NOIA artéritique bilatérale par artérite à cellules géantes (biopsie positive dans l’article source) : papilles gonflées, pâles, crayeuses. Corticostéroïdes sans attendre la biopsie.",
+   "en": "Bilateral arteritic AION from giant cell arteritis (positive biopsy in the source article): swollen, pale, chalky discs. Corticosteroids without waiting for the biopsy."
+  },
+  "open": true
+ },
+ {
+  "id": "oc-40",
+  "topic": "pedia",
+  "media": "mo-40",
+  "level": 2,
+  "q": {
+   "fr": "Un nourrisson dont l’œil gauche brille en blanc sur les photos au flash. Voici un fond d’œil dilaté. Quelle est la suite ?",
+   "en": "An infant whose left eye shines white in flash photos. Here is a dilated fundus. What is the next step?"
+  },
+  "options": [
+   {
+    "fr": "Rassurer et revoir dans 3 mois : simple reflet du flash",
+    "en": "Reassure and recheck in 3 months: a simple flash reflection"
+   },
+   {
+    "fr": "Appel direct en ophtalmologie pédiatrique (24 h) : rétinoblastome probable",
+    "en": "Direct call to pediatric ophthalmology (24 h): probable retinoblastoma"
+   },
+   {
+    "fr": "Demande ordinaire au CRDS, avec priorité pédiatrique",
+    "en": "Ordinary CRDS request, with pediatric priority"
+   },
+   {
+    "fr": "TDM des orbites d’urgence, puis suivi en clinique ordinaire",
+    "en": "Emergency orbital CT, then ordinary clinic follow-up"
+   }
+  ],
+  "answer": 1,
+  "why": [
+   {
+    "fr": "Un reflet blanc ne se rassure pas : l’enfant voit bien parce que l’autre œil compense.",
+    "en": "A white reflex is not reassuring: the child sees well because the other eye compensates."
+   },
+   {
+    "fr": "Juste : masse blanc crème surélevée. Examen dilaté au plus tard dans les 72 h ; pas de TDM ; test RB1 et dépistage de la fratrie.",
+    "en": "Correct: a raised cream-white mass. Dilated exam within 72 h at most; no CT; RB1 testing and sibling screening."
+   },
+   {
+    "fr": "Une demande planifiée est trop lente : l’appel est direct.",
+    "en": "A planned request is too slow: the call is direct."
+   },
+   {
+    "fr": "Éviter les rayons X chez un possible porteur de RB1 ; l’échographie B et l’IRM remplacent la TDM.",
+    "en": "Avoid X-rays in a possible RB1 carrier; B-scan and MRI replace CT."
+   }
+  ],
+  "reveal": {
+   "fr": "Rétinoblastome : masse surélevée blanc crème dans la rétine supérieure. Appel direct dans les 24 h, examen dilaté en 72 h au plus, pas de TDM.",
+   "en": "Retinoblastoma: a raised cream-white mass in the upper retina. Direct call within 24 h, dilated exam within 72 h at most, no CT."
+  },
+  "open": true
+ },
+ {
+  "id": "oc-41",
+  "topic": "oculo",
+  "media": "mo-41",
+  "level": 2,
+  "q": {
+   "fr": "Un homme de 70 ans a un nodule indolore au bord de la paupière inférieure, qui grossit depuis un an. Observe sa surface. Quelle est ton hypothèse principale ?",
+   "en": "A 70-year-old man has a painless nodule at the edge of the lower eyelid, growing for a year. Look at its surface. What is your main hypothesis?"
+  },
+  "options": [
+   {
+    "fr": "Papillome bénin, sans suite à donner",
+    "en": "Benign papilloma, no follow-up needed"
+   },
+   {
+    "fr": "Orgelet externe, à traiter par un antibiotique topique",
+    "en": "External stye, to treat with a topical antibiotic"
+   },
+   {
+    "fr": "Basocellulaire : nodule perlé et translucide, à fins vaisseaux",
+    "en": "Basal cell: a pearly, translucent nodule with fine vessels"
+   },
+   {
+    "fr": "Chalazion banal, à traiter par des compresses chaudes",
+    "en": "Ordinary chalazion, to treat with warm compresses"
+   }
+  ],
+  "answer": 2,
+  "why": [
+   {
+    "fr": "Une lésion d’allure maligne ne se présume pas bénigne : elle se biopsie.",
+    "en": "A lesion that looks malignant is not presumed benign: it is biopsied."
+   },
+   {
+    "fr": "L’orgelet est une pustule rouge et douloureuse à la base d’un cil ; ici, nodule indolore.",
+    "en": "A stye is a red, painful pustule at the base of a lash; here, a painless nodule."
+   },
+   {
+    "fr": "Juste : nodule perlé et translucide à fins vaisseaux, paupière inférieure. Biopsie par l’ophtalmologiste dans les semaines qui suivent ; exérèse à marges contrôlées.",
+    "en": "Correct: a pearly, translucent nodule with fine vessels, lower lid. Biopsy by the ophthalmologist within the next few weeks; margin-controlled excision."
+   },
+   {
+    "fr": "Le chalazion est un bloc ferme sous la paupière, sans surface perlée ni vaisseaux fins.",
+    "en": "A chalazion is a firm lump under the lid, with no pearly surface or fine vessels."
+   }
+  ],
+  "reveal": {
+   "fr": "Basocellulaire : la tumeur maligne de paupière la plus fréquente, au bord de la paupière inférieure. Biopsie et exérèse par l’ophtalmologiste.",
+   "en": "Basal cell carcinoma: the most common malignant eyelid tumor, at the lower lid margin. Biopsy and excision by the ophthalmologist."
+  },
+  "open": true
  }
 ];
 G.OPH.invMedia = Object.assign(G.OPH.invMedia || {}, {
@@ -3126,6 +3438,222 @@ G.OPH.invMedia = Object.assign(G.OPH.invMedia || {}, {
   },
   "license": "CC BY 4.0",
   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10855287/"
+ },
+ "mo-36": {
+  "kind": "photo",
+  "photo": "IMG3-061",
+  "alt": {
+   "fr": "Fond d’œil gauche, cicatrices en périphérie.",
+   "en": "Left fundus, scars in the periphery."
+  },
+  "hotspots": [
+   {
+    "x": 11,
+    "y": 61,
+    "r": 9,
+    "decisive": true,
+    "label": {
+     "fr": "Cicatrices rondes de laser, en mosaïque",
+     "en": "Round laser scars in a mosaic"
+    }
+   },
+   {
+    "x": 89,
+    "y": 68,
+    "r": 9,
+    "decisive": true,
+    "label": {
+     "fr": "Même mosaïque du côté opposé",
+     "en": "The same mosaic on the opposite side"
+    }
+   },
+   {
+    "x": 30,
+    "y": 50,
+    "r": 6,
+    "decisive": false,
+    "label": {
+     "fr": "Papille",
+     "en": "Optic disc"
+    }
+   }
+  ],
+  "credit": {
+   "fr": "Image : National Eye Institute, NIH (série EDA09) — domaine public (Wikimedia Commons). Redimensionnée ; annotations : Ocelle.",
+   "en": "Image: National Eye Institute, NIH (series EDA09) — public domain (Wikimedia Commons). Resized; annotations: Ocelle."
+  },
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Fundus_photo_showing_scatter_laser_surgery_for_diabetic_retinopathy_EDA09.JPG"
+ },
+ "mo-37": {
+  "kind": "photo",
+  "photo": "IMG3-090",
+  "alt": {
+   "fr": "Gros plan d’un œil avec une particule sombre.",
+   "en": "Close-up of an eye with a dark particle."
+  },
+  "hotspots": [
+   {
+    "x": 51,
+    "y": 44,
+    "r": 5,
+    "decisive": true,
+    "label": {
+     "fr": "Éclat sombre de moins de 1 mm, près du limbe",
+     "en": "Dark fragment under 1 mm, near the limbus"
+    }
+   },
+   {
+    "x": 27,
+    "y": 48,
+    "r": 10,
+    "decisive": false,
+    "label": {
+     "fr": "Injection conjonctivale",
+     "en": "Conjunctival injection"
+    }
+   }
+  ],
+  "credit": {
+   "fr": "Image : E van Herk — CC BY-SA 3.0 (Wikimedia Commons). Redimensionnée ; annotations : Ocelle.",
+   "en": "Image: E van Herk — CC BY-SA 3.0 (Wikimedia Commons). Resized; annotations: Ocelle."
+  },
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Foreign_body_in_eye.jpg"
+ },
+ "mo-38": {
+  "kind": "photo",
+  "photo": "IMG3-084",
+  "alt": {
+   "fr": "TDM coronale des orbites et des sinus.",
+   "en": "Coronal CT of the orbits and sinuses."
+  },
+  "hotspots": [
+   {
+    "x": 70,
+    "y": 47,
+    "r": 11,
+    "decisive": true,
+    "label": {
+     "fr": "Contenu orbitaire hernié sous le plancher, dans le sinus maxillaire gauche (à droite de l’image)",
+     "en": "Orbital contents herniated below the floor into the left maxillary sinus (on the right of the image)"
+    }
+   },
+   {
+    "x": 33,
+    "y": 64,
+    "r": 9,
+    "decisive": false,
+    "label": {
+     "fr": "Sinus maxillaire droit aéré (à gauche de l’image)",
+     "en": "Aerated right maxillary sinus (on the left of the image)"
+    }
+   }
+  ],
+  "credit": {
+   "fr": "Image : Mohebbi et al. — Clin Pract Cases Emerg Med 2017;1(1) — CC BY 4.0 (Orbital Blowout Fracture From Nose Blowing). Redimensionnée ; annotations d’origine retirées de la version affichée avant la réponse ; annotations : Ocelle.",
+   "en": "Image: Mohebbi et al. — Clin Pract Cases Emerg Med 2017;1(1) — CC BY 4.0 (Orbital Blowout Fracture From Nose Blowing). Resized; original annotations removed from the version shown before the answer; annotations: Ocelle."
+  },
+  "license": "CC BY 4.0",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5965452/"
+ },
+ "mo-39": {
+  "kind": "photo",
+  "photo": "IMG3-136",
+  "alt": {
+   "fr": "Deux fonds d’œil côte à côte.",
+   "en": "Two fundus photographs side by side."
+  },
+  "hotspots": [
+   {
+    "x": 27,
+    "y": 50,
+    "r": 14,
+    "decisive": true,
+    "label": {
+     "fr": "Papille gonflée, pâle et crayeuse (image de gauche)",
+     "en": "Swollen, pale, chalky disc (left image)"
+    }
+   },
+   {
+    "x": 72,
+    "y": 50,
+    "r": 14,
+    "decisive": true,
+    "label": {
+     "fr": "Même aspect de l’autre côté (image de droite)",
+     "en": "Same appearance on the other side (right image)"
+    }
+   }
+  ],
+  "credit": {
+   "fr": "Image : Tian, Chen, Chen et al. — BMC Ophthalmol 2018;18:282 — CC BY 4.0 (Giant cell arteritis presenting as bilateral anterior ischemic optic neuropathy). Redimensionnée ; annotations : Ocelle.",
+   "en": "Image: Tian, Chen, Chen et al. — BMC Ophthalmol 2018;18:282 — CC BY 4.0 (Giant cell arteritis presenting as bilateral anterior ischemic optic neuropathy). Resized; annotations: Ocelle."
+  },
+  "license": "CC BY 4.0",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6208180/"
+ },
+ "mo-40": {
+  "kind": "photo",
+  "photo": "IMG3-080",
+  "alt": {
+   "fr": "Fond d’œil avec une masse claire en haut.",
+   "en": "Fundus with a pale mass at the top."
+  },
+  "hotspots": [
+   {
+    "x": 39,
+    "y": 18,
+    "r": 12,
+    "decisive": true,
+    "label": {
+     "fr": "Masse blanc crème surélevée",
+     "en": "Raised cream-white mass"
+    }
+   },
+   {
+    "x": 55,
+    "y": 61,
+    "r": 5,
+    "decisive": false,
+    "label": {
+     "fr": "Papille",
+     "en": "Optic disc"
+    }
+   }
+  ],
+  "credit": {
+   "fr": "Image : Tero Kivelä — CC BY 2.5 (Wikimedia Commons). Redimensionnée ; annotations : Ocelle.",
+   "en": "Image: Tero Kivelä — CC BY 2.5 (Wikimedia Commons). Resized; annotations: Ocelle."
+  },
+  "license": "CC BY 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Retinoblastooma.jpg"
+ },
+ "mo-41": {
+  "kind": "photo",
+  "photo": "IMG3-104",
+  "alt": {
+   "fr": "Gros plan d’un nodule du bord de la paupière inférieure.",
+   "en": "Close-up of a nodule on the lower eyelid margin."
+  },
+  "hotspots": [
+   {
+    "x": 39,
+    "y": 73,
+    "r": 9,
+    "decisive": true,
+    "label": {
+     "fr": "Nodule perlé, fins vaisseaux",
+     "en": "Pearly nodule, fine vessels"
+    }
+   }
+  ],
+  "credit": {
+   "fr": "Image : Totir, Alexandrescu, Pirvulescu et al. — Journal of Medicine and Life 2014 — CC BY 2.0 (Inferior eyelid basal cell carcinomas). Redimensionnée ; annotations : Ocelle.",
+   "en": "Image: Totir, Alexandrescu, Pirvulescu et al. — Journal of Medicine and Life 2014 — CC BY 2.0 (Inferior eyelid basal cell carcinomas). Resized; annotations: Ocelle."
+  },
+  "license": "CC BY 2.0",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4813613/"
  }
 });
 /* Affichage dans #cas-images : ajout aux cas existants (sans doublon). */

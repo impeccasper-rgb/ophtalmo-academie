@@ -60,7 +60,7 @@ with open(os.path.join(DATA, 'catalog.js'), 'w', encoding='utf-8') as f:
 
 data_order = ['catalog', 'module-a', 'capsules', 'fiches-cornee', 'fiches-cornee-2', 'fiches-glaucome', 'fiches-retine', 'quiz-a', 'quiz-b', 'quiz-c', 'quiz-c2', 'quiz-d', 'quiz-photos', 'cases', 'photos', 'images',
               'ext-a5-a', 'ext-a5-b', 'ext-cornee-a', 'ext-cornee-b', 'ext-glaucome-a', 'ext-glaucome-b', 'ext-photos', 'ext-retine', 'ext-links', 'hy-module-a', 'hy-cornee', 'hy-glaucome', 'hy-retine', 'investigations', 'inv-media', 'cases-images', 'cases-open', 'voir-hotspots']
-src_order = ['core', 'i18n', 'fig-style', 'figures-a', 'figures-b', 'sims', 'quiz', 'learn', 'investigations', 'motion', 'tree', 'figures-mech', 'figures-retine', 'privacy', 'views']
+src_order = ['core', 'i18n', 'fig-style', 'figures-a', 'figures-b', 'sims', 'quiz', 'learn', 'sosies', 'investigations', 'motion', 'tree', 'figures-mech', 'figures-retine', 'privacy', 'views']
 
 # Clinical modules after B–D (E–H…, docs/nuit/BRIEF-NUIT.md): file names derived from MODS / CLIN in src/core.js, the single source of truth.
 # Agents create these files during the night: an absent file is skipped silently. tools/build_web.py reads the same block.
@@ -71,7 +71,9 @@ def core_literal(name):
 MODS, CLIN = core_literal('MODS'), core_literal('CLIN')
 NEW_MODULES = [m for m in CLIN if m not in ('B', 'C', 'D')]
 def module_data(m): return ['fiches-' + MODS[m]['file'], 'quiz-' + m.lower(), 'hy-' + MODS[m]['file'], 'ext-' + MODS[m]['file']]
-def module_src(m): return ['figures-' + MODS[m]['file']]
+# a module may also need another module's figure file (E: the eyelid-laceration fiche draws with Figures.oculo, src/figures-oculo.js)
+SRC_EXTRA = {'E': ['figures-oculo']}
+def module_src(m): return ['figures-' + MODS[m]['file']] + [x for x in SRC_EXTRA.get(m, []) if x != 'figures-' + MODS[m]['file']]
 # Exam simulators (docs/nuit/CONTRAT-SIMS.md): every src/sim-*.js / .css, sorted, after investigations and before views
 SIMS_JS = sorted(os.path.basename(p)[:-3] for p in glob.glob(os.path.join(SRC, 'sim-*.js')))
 # a file that uses the « yeux » engine (OPH.simYeux) comes after src/sim-yeux.js
@@ -79,7 +81,7 @@ _SIMS_ALL = list(SIMS_JS)  # list.sort() hides the list from its own key functio
 SIMS_JS.sort(key=lambda n: (1 if n != 'sim-yeux' and 'sim-yeux' in _SIMS_ALL and re.search(r'\bsimYeux\b', open(os.path.join(SRC, n + '.js'), encoding='utf-8').read()) else 0, n))
 SIMS_CSS = sorted(os.path.basename(p) for p in glob.glob(os.path.join(SRC, 'sim-*.css')))
 src_order = src_order[:src_order.index('investigations') + 1] + SIMS_JS + src_order[src_order.index('investigations') + 1:]
-src_order = src_order[:src_order.index('figures-retine') + 1] + [x for m in NEW_MODULES for x in module_src(m)] + src_order[src_order.index('figures-retine') + 1:]
+src_order = src_order[:src_order.index('figures-retine') + 1] + list(dict.fromkeys(x for m in NEW_MODULES for x in module_src(m))) + src_order[src_order.index('figures-retine') + 1:]
 src_order = src_order[:src_order.index('views')] + ['labo'] + src_order[src_order.index('views'):]  # Le Labo (single-file build: everything inline, no js/lazy.js)
 
 def js(path):

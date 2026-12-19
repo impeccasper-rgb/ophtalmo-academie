@@ -549,6 +549,7 @@ select, input[type="date"], input[type="number"], input[type="text"] { font: inh
 .opt.wrong { border-color: var(--bad); background: var(--bad-wash); }
 .opt.wrong .key { background: var(--bad); color: #fff; }
 .opt .why { grid-column: 2; font-size: var(--fs-sm); color: var(--ink-2); margin-top: 4px; }
+.case-step .opt .why { display: block; } /* case player: the note sits inside the label span, on its own line */
 .feedback { border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; }
 .feedback.ok { background: var(--ok-wash); }
 .feedback.bad { background: var(--bad-wash); }
@@ -1032,3 +1033,120 @@ a { text-underline-offset: .18em; }
 @keyframes fs-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
 @keyframes fs-up { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 .mech-fo { font: 600 10.5px/1.2 var(--font-body); color: var(--ink); } .mech-pre { margin-bottom: 10px; }
+
+/* ---------- « À revoir ce soir » (Later, src/learn.js) ---------- */
+.later-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-xs, .78rem); font-weight: 700; cursor: pointer; }
+.later-btn:hover { border-color: var(--cobalt); }
+.later-btn[aria-pressed="true"] { background: var(--fluo-wash); border-color: var(--fluo-ink); color: var(--ink); }
+.later-ico { flex: none; pointer-events: none; } /* a swipe that starts on the button still turns the page (views.js ignores touches on svg) */
+.later-ico path { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.later-btn[aria-pressed="true"] .later-ico path { fill: currentColor; } /* filled vs outlined: the state is never colour alone */
+.eyebrow .later-ico { width: 14px; height: 14px; vertical-align: -2px; margin-right: 5px; }
+.fb-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fb-title-row .fb-title { flex: 1 1 auto; min-width: 0; }
+.fb-title-row .later-btn { flex: none; }
+.later-btn .l-short { display: none; }
+@media (max-width: 479px) { .later-btn .l-long { display: none; } .later-btn .l-short { display: inline; } .later-btn { padding: 4px 10px; } }
+.later-card .later-names { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.next-step.later-card { background: var(--fluo-wash); border: 2px solid var(--fluo-ink); }
+.later-rev { border: 2px solid var(--fluo-ink); background: var(--fluo-wash); margin-bottom: 4px; }
+.later-bar { display: grid; gap: 3px; margin-top: 4px; }
+.later-bar .pbar { height: 6px; }
+.later-bar .xs { color: var(--ink-2); font-family: var(--font-body); letter-spacing: 0; }
+.later-run .run-head .mono { white-space: nowrap; }
+.later-top-r { justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.later-list { display: grid; gap: 8px; }
+.later-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 6px; align-items: center; }
+.later-row .lrow { grid-template-columns: 52px minmax(0, 1fr); }
+.later-rm { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.later-rm:hover { border-color: var(--bad); color: var(--bad); }
+.later-empty { display: grid; gap: 8px; justify-items: start; padding: 18px; }
+.later-empty b { color: var(--ink); font-size: var(--fs-md); }
+.later-run .ph-card, .later-run .voir-card { margin-top: 10px !important; }
+.later-nav { margin-top: 10px; }
+.later-res-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.later-res { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.later-res a { color: var(--ink); }
+.later-chk { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--fs-sm); cursor: pointer; }
+.later-chk input { width: 22px; height: 22px; accent-color: var(--cobalt); flex: none; }
+@media (min-width: 700px) { .later-res { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+
+/* ---------- search from every screen: topbar magnifier (phones), rail entry (desktop) ---------- */
+.top-search { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; color: var(--chrome-ink); border: 1px solid var(--chrome-line); flex: none; }
+.top-search:hover { background: var(--chrome-hover, rgba(255, 255, 255, .08)); }
+.top-search svg, .nav .ic svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.theme-one { display: none; }
+@media (max-width: 400px) { .topbar .themesw { display: none; } .topbar .theme-one { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--chrome-line); background: transparent; color: var(--chrome-ink); cursor: pointer; flex: none; } } /* narrow phones: one 44 px button that names its action */
+.rail .theme-one, .drawer .theme-one { display: none !important; }
+.depth-seg button { min-height: 36px; } /* level buttons: ≥ 24 px everywhere (44 px on touch screens, web.css) */
+.srch-form input { width: 100%; font-size: var(--fs-md); min-height: 48px; }
+.srch-row b { font-size: var(--fs-md); }
+
+/* ---------- « Sources et révision » line under Décider (srcLine, src/views.js): discreet, not a card ---------- */
+.src-line { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: var(--fs-xs, .78rem); line-height: 1.45; display: grid; gap: 4px; }
+.src-line p { margin: 0; }
+.src-line b { color: var(--ink-2); font-weight: 700; }
+.src-line a { color: var(--cobalt-ink); }
+.src-more summary { cursor: pointer; color: var(--cobalt-ink); min-height: 24px; display: inline-flex; align-items: center; list-style: none; }
+.src-more summary::-webkit-details-marker { display: none; }
+.src-more ul { margin: 4px 0 0; padding-left: 18px; }
+
+/* ---------- WCAG quick wins (night 2): right / wrong never by colour alone, a readable « pas ici », small inline links ≥ 24 px on touch ---------- */
+.opt.correct .key, .opt.wrong .key { font-size: 0; }
+.opt.correct .key::before { content: "\2713"; font-size: .95rem; }
+.opt.wrong .key::before { content: "\2717"; font-size: .95rem; }
+.chip.correct::before, .triage-btns .btn.correct::before, .mcard.matched::before { content: "\2713\00a0"; font-weight: 800; }
+.chip.wrong::before, .triage-btns .btn.wrong::before { content: "\2717\00a0"; font-weight: 800; }
+.blank.ok { text-decoration: underline 2px; text-underline-offset: 3px; }
+.blank.bad { text-decoration: line-through 2px; }
+.voir-miss { font-size: .9rem !important; padding: 5px 11px !important; border: 2px solid #fff; border-radius: 999px !important; box-shadow: 0 2px 10px rgba(0, 0, 0, .5); white-space: nowrap; }
+.voir-miss::before { content: "\2717\00a0"; }
+.voir-miss.below { transform: translate(-50%, 30%); } /* a tap near the top edge: the bubble sits under the finger, inside the photo */
+@media (pointer: coarse) { .credit a, .src-line a, .cap a, .lb-bot a { display: inline-block; padding-block: 5px; margin-block: -5px; } .src-more summary { min-height: 44px; } }
+
+.later-toast { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: min(92vw, 520px); }
+.later-toast .btn { background: transparent; color: inherit; border-color: currentColor; min-height: 36px; }
+.crumbs a { display: inline-block; padding-block: 3px; margin-block: -3px; } /* ≥ 24 px target (WCAG 2.5.8), same layout */
+.tx-grid details.tx-card[open] > summary { min-height: 28px; } /* open card: the « − » row stays a ≥ 24 px target */
+
+/* Apprendre: one tap to a module (the hub is long on a phone, QA-1 n° 5) */
+.mod-jump { gap: 4px; flex-wrap: wrap; margin: 4px 0 2px; }
+.mod-jump .chip { min-width: 38px; min-height: 44px; padding: 4px 8px; font-weight: 800; font-family: var(--font-display); display: inline-flex; align-items: center; justify-content: center; }
+.lcol { scroll-margin-top: 72px; }
+
+a.fb-mod { text-decoration: none; color: var(--ink-3); display: inline-block; padding-block: 3px; margin-block: -3px; } /* ≥ 24 px target, same layout */
+a.fb-mod:hover { color: var(--cobalt-ink); text-decoration: underline; }
+/* evening session: a tall photo never pushes « Je ne trouve pas » under the tab bar (the box shrinks with the image: hotspots stay exact) */
+.later-run .voir-media { width: fit-content; max-width: 100%; margin-inline: auto; }
+.later-run .voir-media img { max-height: 44vh; width: auto; max-width: 100%; }
+
+/* ---------- Sosies (src/sosies.js): two images side by side, stacked on phones; A / B badges; ✓ / ✗ marks, never colour alone ---------- */
+.sos-q { margin: 4px 0 10px; }
+.sos-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 599px) { .sos-pair { grid-template-columns: minmax(0, 1fr); gap: 8px; } .sos-pair .sos-pick { aspect-ratio: auto; height: 24vh; min-height: 150px; } } /* phones: both images in one screen */
+.sos-cred { display: grid; gap: 2px; margin-top: 6px; font-size: .68rem; color: var(--ink-3); line-height: 1.35; }
+.sos-cred a { color: var(--ink-3); }
+.sos-fb { margin-top: 10px; gap: 8px; }
+.sos-why p { margin: 0 0 6px; }
+.sos-side { display: grid; gap: 6px; align-content: start; }
+.sos-pick { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 3px solid var(--line); border-radius: 14px; background: #05081f; overflow: hidden; cursor: pointer; } /* the two boxes of a pair are identical: same size, same framing (QA-2 n° 6) */
+.sos-pick:hover:not(:disabled) { border-color: var(--cobalt); }
+.sos-pick img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sos-n { position: absolute; z-index: 1; top: 8px; left: 8px; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; background: var(--fluo); color: var(--on-fluo); font: 800 1rem/32px var(--font-display); box-shadow: 0 0 0 2px #0a0f40; }
+.sos-mark { position: absolute; z-index: 1; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; display: none; place-items: center; font: 800 1.15rem/1 var(--font-display); color: #fff; box-shadow: 0 0 0 2px #0a0f40; }
+.sos-side.correct .sos-pick { border-color: var(--ok); border-style: solid; }
+.sos-side.correct .sos-mark { display: grid; background: var(--ok); }
+.sos-side.wrong .sos-pick { border-color: var(--bad); border-style: dashed; }
+.sos-side.wrong .sos-mark { display: grid; background: var(--bad); }
+.sos-side.other:not(.wrong) .sos-pick { opacity: .9; }
+.sos-pick:disabled { cursor: default; }
+.sos-lab { font-size: var(--fs-sm); }
+.mode-tile.t-sosies .mode-ic { font-family: var(--font-display); font-weight: 800; letter-spacing: -.02em; }
+
+.cas-grp { margin: 14px 0 6px; }
+.cas-grp:first-of-type { margin-top: 4px; }
+.sos-pick img.sos-crop { width: 200%; max-width: none; } /* a two-panel figure: twice as wide as the box, so only its left panel (the photograph) shows */
+.run-end .btn { min-height: 44px; } /* end of a series (Sosies and the other games): « Rejouer » / « Retour » at 44 px */
+/* QA-2 n° 5: main actions at 44 px drawn (not only by their touch hit area): « Je ne trouve pas », the top bar controls */
+.voir-ask [data-act="voir-idk"] { min-height: 44px; }
+.topbar .btn, .topbar .langsw button, .topbar .themesw button { min-height: 44px; }

@@ -75,7 +75,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { phase: "chirurgie", items: ["Large abscess, vision at risk or no improvement on IV therapy: drainage (ENT, ophthalmology); many small subperiosteal abscesses in children settle on IV antibiotics"] },
    { phase: "suivi", items: ["In hospital: acuity, pupils and eye movements several times a day", "Preseptal at home: come back at once for pain on eye movement, a forward-pushed eye or falling vision"] }
   ],
-  local: "In children, the Canadian Paediatric Society (2026) suggests cephalexin after a wound, amoxicillin when preseptal cellulitis comes from sinusitis, and admission for any orbital cellulitis. In Quebec, orbital cellulitis does not go through the CRDS: call the on-call ophthalmologist directly (priority A on the provincial form) or send to the emergency department."
+  local: "In children, the Canadian Paediatric Society (2026) suggests cephalexin after a wound, amoxicillin when preseptal cellulitis comes from sinusitis, and admission for any orbital cellulitis. In Quebec, orbital cellulitis does not go through the CRDS (Quebec's specialist referral centre): call the on-call ophthalmologist directly (priority A on the provincial form) or send to the emergency department."
  },
  treatments: [
   { name: "Oral antibiotic (preseptal)", how: "Covers staphylococci and streptococci. Adults: amoxicillin-clavulanate 875/125 mg twice daily after sinusitis or with no entry point; cephalexin 500 mg four times daily after a wound or an insect bite.", why: "Preseptal cellulitis in a well patient who can be reviewed in 24 to 48 h.", pros: "At home.", cons: "MRSA possible: add trimethoprim-sulfamethoxazole for a purulent wound or known colonisation.", cx: "Failure: the cellulitis becomes orbital." },
@@ -97,7 +97,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**Oral antibiotic** for a “preseptal” cellulitis with pain on eye movement or proptosis: it is orbital.",
    "**Preseptal cellulitis not improving within 24 to 48 h** kept on oral therapy: switch to IV and get the CT."
   ],
-  qc: ["Any orbital sign: call the on-call ophthalmologist directly, no CRDS request.", "Children: Canadian Paediatric Society guidance (2026); check Haemophilus influenzae type b vaccination."]
+  qc: ["Any orbital sign: call the on-call ophthalmologist directly, no CRDS referral needed.", "Children: Canadian Paediatric Society guidance (2026); check Haemophilus influenzae type b vaccination."]
  }
 },
 "o-chalazion": {
@@ -152,7 +152,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   { dx: "Cyst of Moll or inclusion cyst", clue: "Small translucent blister or smooth white nodule at the lid margin." }
  ],
  redFlags: [
-  "Chalazion recurring in the same place in an older adult: biopsy within the following weeks, rule out sebaceous carcinoma",
+  "Chalazion recurring in the same place in an older adult: biopsy in the coming weeks, rule out sebaceous carcinoma",
   "Lost lashes, ulceration or a distorted margin: malignant-looking lesion, biopsy (Malignant tumours fiche)",
   "Whole lid red and swollen, fever: cellulitis, see the Cellulitis fiche"
  ],
@@ -160,7 +160,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   vignette: "A 34-year-old woman: a firm, barely tender lump in the middle of the upper lid for 3 weeks; normal vision.",
   algo: [
    { q: "Whole lid red, warm, with fever?", yes: "Cellulitis: see the Cellulitis fiche (preseptal or orbital).", no: "", noGo: 1 },
-   { q: "Recurring in the same place, or lashes lost?", yes: "Biopsy: ophthalmology within the following weeks.", no: "", noGo: 2 },
+   { q: "Recurring in the same place, or lashes lost?", yes: "Biopsy: ophthalmology in the coming weeks.", no: "", noGo: 2 },
    { q: "Painful pustule at the lid margin?", yes: "Stye: heat 2 to 4 times a day, heals on its own.", no: "", noGo: 3 },
    { q: "Chalazion persisting despite treatment?", yes: "Ophthalmology request: incision and curettage, or triamcinolone.", no: "Heat, massage, lid hygiene; review in 4 weeks." }
   ],
@@ -169,7 +169,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { phase: "medical", items: ["Oral antibiotics are useless without cellulitis", "Repeated recurrences with rosacea: long-term low-dose oral doxycycline for its anti-inflammatory effect"] },
    { phase: "chirurgie", items: ["Persistent chalazion: incision and curettage through the conjunctiva, or triamcinolone injection", "Any tissue from a recurrent or atypical chalazion goes to pathology"] }
   ],
-  local: "In Quebec, the request goes through the CRDS (ophthalmology form): a chalazion persisting after 3 months of treatment is priority E (within 12 months); a malignant-looking lesion is priority D (within 3 months). Incision is done in the office under local anaesthesia; in children, sometimes under general anaesthesia."
+  local: "In Quebec, the request goes through the CRDS (Quebec's specialist referral centre) (ophthalmology form): a chalazion persisting after 3 months of treatment is priority E (within 12 months); a malignant-looking lesion is priority D (within 3 months). Incision is done in the office under local anaesthesia; in children, sometimes under general anaesthesia."
  },
  treatments: [
   { name: "Warm compresses and massage", how: "Heat thins the secretion; massage towards the lid margin helps it out through the opening.", why: "First treatment of every chalazion and every stye.", pros: "Simple, no risk; many chalazia resolve within weeks to months.", cons: "Needs persistence.", cx: "Burn if the compress is too hot." },
@@ -187,7 +187,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: warm compresses for 10 to 15 min, 2 to 4 times a day, massage, lid hygiene. No oral antibiotic without cellulitis.",
    "**Ophthalmologist**: incision and curettage or triamcinolone if the chalazion persists; biopsy if it recurs."
   ],
-  refer: "Refer to ophthalmology: regular follow-up, through the CRDS, for a chalazion persisting despite treatment; within the following weeks (biopsy) if it recurs in the same place, lashes are missing or the lid margin is distorted.",
+  refer: "Refer to ophthalmology: regular follow-up, through the CRDS, for a chalazion persisting despite treatment; in the coming weeks (biopsy) if it recurs in the same place, lashes are missing or the lid margin is distorted.",
   pitfall: [
    "**Repeated curettage without pathology** of a recurring “chalazion” in an older adult: missed sebaceous carcinoma.",
    "**Oral antibiotic** for a stye or a chalazion without cellulitis: useless."
@@ -269,7 +269,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { phase: "chirurgie", items: ["Aponeurotic: advancement of the levator aponeurosis, or Müller muscle resection if phenylephrine lifts the lid", "Poor levator function (congenital, CN III): frontalis sling"] },
    { phase: "suivi", items: ["Children: refraction and amblyopia screening until surgery, and after"] }
   ],
-  local: "In Quebec, diplopia with pupil involvement is priority A on the provincial form: call the on-call ophthalmologist directly or send to the emergency department, no CRDS request. Ptosis surgery is done in oculoplastics; a visual field documents the functional impairment."
+  local: "In Quebec, diplopia with pupil involvement is priority A on the provincial form: call the on-call ophthalmologist directly or send to the emergency department, no request to the CRDS (Quebec's specialist referral centre). Ptosis surgery is done in oculoplastics; a visual field documents the functional impairment."
  },
  treatments: [
   { name: "Levator aponeurosis advancement", how: "Through an incision in the crease, the aponeurosis is reattached and advanced onto the tarsus.", why: "Aponeurotic ptosis with good levator function.", pros: "Precise adjustment, crease rebuilt.", cons: "Possible asymmetry, sometimes a revision.", cx: "Under- or overcorrection, incomplete closure." },
@@ -395,7 +395,14 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
 },
 "o-tumeurs-paupiere": {
  title: "Malignant eyelid tumours",
- oneLiner: "Lost lashes, ulceration, a pearly edge or a distorted lid margin: malignant until proven otherwise. Biopsy, then excision with controlled margins.",
+ sources: [
+  "EyeWiki: Basal Cell Carcinoma (revised September 2026); Squamous Cell Carcinoma of the Eyelid; Sebaceous Gland Carcinoma",
+  "Canadian Journal of Ophthalmology 2025;60(4):e589-e597 (doi 10.1016/j.jcjo.2025.01.008)",
+  "StatPearls: Basal Cell Carcinoma; Sebaceous Carcinoma",
+  "AAO, Basic and Clinical Science Course, section 7: Oculofacial Plastic and Orbital Surgery",
+  "MSSS, form AH-745 “Consultation en ophtalmologie” (prioritised access to specialist services)"
+ ],
+ oneLiner: "Lost lashes, ulceration, a pearly or distorted edge, a “chalazion” that recurs: malignant until proven otherwise. Biopsy, then controlled margins.",
  definition: "Eyelid skin is heavily exposed to the sun: basal cell carcinoma is by far the commonest tumour there. A lesion that destroys the lid margin gets a biopsy, because squamous cell carcinoma, sebaceous carcinoma and melanoma can spread.",
  anatomy: { text: "The lid margin carries the lashes in front, the grey line in the middle and the meibomian gland openings behind. A malignant tumour destroys this architecture: lost lashes (madarosis), effaced openings, a notch. At the medial canthus, a tumour can follow deep planes towards the orbit and the tear ducts." },
  causal: {
@@ -448,17 +455,17 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   { dx: "Naevus", clue: "Pigmented, stable, lashes grow through it; any change leads to a biopsy." }
  ],
  redFlags: [
-  "Lost lashes, ulceration, a pearly edge or a distorted margin: probable malignancy, biopsy within the following weeks",
+  "Lost lashes, ulceration, a pearly edge or a distorted margin: probable malignancy, biopsy in the coming weeks",
   "A “chalazion” that recurs in the same place: rule out sebaceous carcinoma, biopsy",
   "Diplopia, a tethered eye or a growing medial canthal mass: possible spread into the orbit, ophthalmology this week"
  ],
  cat: {
   vignette: "A 70-year-old farmer: a pearly nodule on the left lower lid for a year, a central crust, no lashes over it.",
   algo: [
-   { q: "Lost lashes, ulcer, pearly or distorted margin?", yes: "Suspicious lesion: biopsy; CRDS request, priority D.", yesGo: 2, no: "", noGo: 1 },
+   { q: "Lost lashes, ulcer, pearly edge, telangiectasias, distorted margin?", yes: "Suspicious lesion: biopsy; CRDS (Quebec's specialist referral centre) request, priority D.", yesGo: 2, no: "", noGo: 1 },
    { q: "A “chalazion” recurring in the same place?", yes: "Possible sebaceous carcinoma: biopsy, same request.", yesGo: 2, no: "Probably benign: photograph it, review if it changes." },
    { q: "Diplopia, tethered eye or invaded medial canthus?", yes: "Possible spread: ophthalmology this week, orbital imaging.", yesGo: 3, no: "", noGo: 3 },
-   { q: "Biopsy: carcinoma confirmed?", yes: "Excision with controlled margins (Mohs), then reconstruction.", no: "Simple excision or observation depending on the look." }
+   { q: "Biopsy: carcinoma confirmed?", yes: "Excision with controlled margins (Mohs), then reconstruction.", no: "Simple excision or observation, depending on appearance." }
   ],
   phases: [
    { phase: "chirurgie", items: ["Basal cell and squamous cell carcinoma: excision with controlled margins (Mohs surgery or frozen sections), then reconstruction", "Sebaceous carcinoma: wide excision, conjunctival biopsies, sometimes sentinel node biopsy"] },
@@ -477,14 +484,16 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   { q: "Why is the medial canthus worrying?", a: "There the tumour follows deep planes towards the orbit and the tear ducts; it is harder to remove completely." },
   { q: "Why Mohs surgery?", a: "All the margins are examined during the procedure: the whole tumour is removed while keeping as much eyelid as possible, with the lowest recurrence rate." }
  ],
+ mnemonic: { title: "Five malignancy signs: one is enough", text: "**Lost lashes**, **ulcer**, **pearly edge** with telangiectasias, **distorted margin**, **recurrence** in the same place (a “chalazion”): biopsy." },
  compare: { title: "Normal lid margin vs basal cell carcinoma", normal: { caption: "Lashes in line, openings in a row" }, patho: { caption: "Ulcerated pearly nodule, lost lashes", reveal: ["Pearly nodule with telangiectasias: basal cell carcinoma.", "Central ulcer and missing lashes: the tumour destroys the lid margin.", "Biopsy, then excision with controlled margins."] } },
  treatment: {
   first: [
    "**You**: look for madarosis, ulceration, a pearly edge, telangiectasias, a distorted margin; take a photo, feel the lymph nodes.",
    "**Ophthalmologist**: biopsy, then excision with controlled margins (Mohs) and reconstruction."
   ],
-  refer: "Refer to ophthalmology: regular follow-up, within the following weeks, for any malignant-looking lesion (biopsy; CRDS, priority D); this week for diplopia, a tethered eye or a fast-growing medial canthal mass.",
+  refer: "Refer to ophthalmology: regular follow-up, in the coming weeks, for any malignant-looking lesion (biopsy; CRDS, priority D); this week for diplopia, a tethered eye or a fast-growing medial canthal mass.",
   pitfall: [
+   "**Trusting the appearance**: in a Montreal series of 1,935 tumours, 2.32% of cases had been wrongly taken for benign in clinic: histology was malignant.",
    "**Cream or antibiotic** for a one-sided “blepharitis” that does not heal: missed sebaceous carcinoma.",
    "**Excision without margin control** at the medial canthus: deep recurrence towards the orbit."
   ],
@@ -560,7 +569,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    { phase: "chirurgie", items: ["Sac abscess: incision and drainage", "Duct obstruction or recurrent dacryocystitis: dacryocystorhinostomy once the infection has settled", "Ectropion: lid tightening"] },
    { phase: "suivi", items: ["Dacryocystitis treated orally: review in 48 h"] }
   ],
-  local: "In Quebec, chronic tearing in adults is priority E on the CRDS ophthalmology form (within 12 months). Dacryocystorhinostomy is done by the oculoplastic surgeon or by ENT. Congenital obstruction in infants is covered in the Paediatrics module."
+  local: "In Quebec, chronic tearing in adults is priority E on the CRDS (Quebec's specialist referral centre) ophthalmology form (within 12 months). Dacryocystorhinostomy is done by the oculoplastic surgeon or by ENT. Congenital obstruction in infants is covered in the Paediatrics module."
  },
  treatments: [
   { name: "Artificial tears and lid hygiene", how: "Stabilise the tear film and calm the irritation that triggers the reflex.", why: "Reflex tearing from dry eye or blepharitis.", pros: "Simple, no risk.", cons: "Does not fix an obstruction.", cx: "None." },
@@ -878,9 +887,9 @@ G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
  "o-tumeurs-paupiere": {
   essentials: [
    "**Basal cell carcinoma**: about 9 eyelid cancers in 10, mostly the **lower lid** and the **medial canthus**.",
-   "Signs of malignancy: **madarosis**, **ulceration**, a **pearly** edge, telangiectasias, a **distorted margin**.",
-   "A “chalazion” recurring in the same place: **sebaceous carcinoma**, biopsy.",
-   "Suspicious lesion: **biopsy**, ophthalmology **this week**.",
+   "Five signs: **lost lashes**, **ulcer**, **pearly edge** with telangiectasias, **distorted margin**, **recurrence** (a “chalazion” in the same place).",
+   "One sign is enough: **biopsy**, even if the lesion looks benign.",
+   "**Sebaceous carcinoma**: upper lid, older person, a false chalazion or one-sided “conjunctivitis”.",
    "Treatment: excision with **controlled margins** (Mohs), then reconstruction."
   ],
   cloze: [
@@ -891,9 +900,9 @@ G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
    "The commonest site of basal cell carcinoma: the [[lower]] lid."
   ],
   triage: [
-   { s: "A 72-year-old man: a pearly lower-lid nodule with a central crust and no lashes, for a year.", u: "rapide", why: "Probable basal cell carcinoma: ophthalmology this week for a biopsy, then excision with controlled margins." },
+   { s: "A 72-year-old man: a pearly lower-lid nodule with a central crust and no lashes, for a year.", u: "rapide", why: "Probable basal cell carcinoma: biopsy (CRDS request, priority D), then excision with controlled margins." },
    { s: "A 45-year-old woman: a small, flat brown lesion, stable for 10 years, lashes intact through it.", u: "routine", why: "Probable naevus: photograph it, review if it changes (size, colour, edge)." },
-   { s: "A 78-year-old woman: thickened, red upper lid, lashes lost, one-sided “conjunctivitis” for 6 months.", u: "rapide", why: "Rule out sebaceous carcinoma: biopsy, ophthalmology this week." }
+   { s: "A 78-year-old woman: thickened, red upper lid, lashes lost, one-sided “conjunctivitis” for 6 months.", u: "rapide", why: "Rule out sebaceous carcinoma: full-thickness biopsy, CRDS request, priority D." }
   ],
   cues: ["Pearly nodule, telangiectasias, lost lashes", "A false chalazion of the upper lid"]
  },
@@ -1223,6 +1232,27 @@ Object.assign(G.OPH_EN.quiz, {
   explain: "A large upper-lid chalazion presses on the cornea and distorts it: astigmatism. Vision returns when the lump goes (heat, incision or triamcinolone).",
   deep: "**Mechanism:** a mass effect on the cornea, which becomes steeper along one axis. **In children:** this astigmatism can cause amblyopia; treat earlier. **What to do:** warm compresses; incision and curettage or triamcinolone if it persists.",
   why: ["A chalazion stays within the tarsus; it does not reach the optic nerve.", "Correct: mass effect on the cornea = astigmatism.", "The tear film may be unstable, but that does not explain a lasting drop in vision.", "Tears drain through the puncta at the inner corner."]
+ },
+ "H-034": {
+  stem: "A doctor removes a small nodular eyelid lesion that looked benign on examination. What should be done with the specimen?",
+  options: ["Discard it: it looked benign", "Send it to pathology, like every excised lesion", "Send it only if it bled", "Send it only if the patient is over 70"],
+  explain: "In a Montreal series of 1,935 eyelid tumours, 2.32% of cases had been taken for benign in clinic although histology was malignant. Every excised lesion goes to pathology.",
+  deep: "**The figure:** appearances deceive, even experienced clinicians; only histology decides. **What to do:** send every specimen to pathology; with a malignancy sign (lost lashes, ulcer, pearls, distorted margin, recurrence), biopsy up front.",
+  why: ["Some lesions taken for benign in clinic prove malignant: never discard the specimen.", "Correct: only histology confirms benignity.", "Bleeding is not a criterion: a malignant lesion may never bleed.", "Age excludes nothing: a malignant lesion can occur at any adult age."]
+ },
+ "H-035": {
+  stem: "A 70-year-old farmer: a painless lower-lid nodule that has been growing for a year. What does the photo show and what do you do?",
+  options: ["Chalazion: warm compresses, then review", "Stye: topical antibiotic", "Pearly nodule with telangiectasias: biopsy, probable basal cell carcinoma", "Benign cyst: photograph it and do nothing"],
+  explain: "A translucent, pearly nodule crossed by fine vessels on the lower lid margin, growing in a farmer: basal cell carcinoma until proven otherwise. Biopsy, then excision with controlled margins.",
+  deep: "**Reading:** a pearly edge and telangiectasias are the signs of nodular basal cell carcinoma; also look for lost lashes and an ulcer. **Why not a chalazion:** it is firm, within the tarsus, and shrinks with heat. **What to do:** biopsy, then Mohs surgery or margin control, then reconstruction.",
+  why: ["A chalazion is a firm nodule of the tarsus without fine surface vessels; it shrinks with heat.", "A stye is a red, painful pustule centred on a lash, evolving over days.", "Correct: pearls + telangiectasias + slow growth = biopsy.", "A growing lesion is never presumed benign: histology decides."]
+ },
+ "H-036": {
+  stem: "A 45-year-old woman: a small, flat brown lesion on the lower lid margin, stable for 10 years; the lashes pass through it and the lid margin is intact. What do you do?",
+  options: ["Urgent biopsy", "Photograph it and review if it changes", "Mohs surgery straight away", "Cryotherapy of the lesion"],
+  explain: "A stable pigmented lesion, lashes preserved, lid margin intact: none of the five malignancy signs. Probable naevus: photograph, review, biopsy if size, colour or edge change.",
+  deep: "**Why observe:** intact lashes, no ulcer, no pearls, no distortion of the margin; stability over 10 years reassures. **Trap:** “benign” does not excuse follow-up: any change leads to biopsy. **Excised specimen:** always to pathology.",
+  why: ["With no malignancy sign and no change, an urgent biopsy adds nothing.", "Correct: probable naevus, reference photo and follow-up.", "Mohs surgery treats a proven cancer, not a stable lesion without signs.", "Destroying a pigmented lesion without histology can mask a melanoma."]
  }
 });
 

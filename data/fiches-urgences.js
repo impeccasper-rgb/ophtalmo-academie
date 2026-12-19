@@ -514,23 +514,23 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { dx: "Paralysie d’un nerf oculomoteur", clue: "Diplopie sans fracture, souvent après un trauma crânien (module neuro)." }
   ],
   redFlags: [
-    "Enfant à l’œil blanc, nausées ou bradycardie aux mouvements des yeux : trappe, chirurgie urgente",
-    "Baisse de vision, DPAR ou proptose tendue : chercher globe ouvert ou hématome rétrobulbaire",
-    "Élévation impossible et douleur aux mouvements des yeux : muscle incarcéré"
+    "Rupture du globe possible, ou acuité de 6/12 (20/40) ou moins : référence urgente",
+    "Diplopie binoculaire en soulevant la paupière (regard en haut), avec œdème : référence urgente",
+    "Muscle incarcéré (élévation impossible, douleur) ou enfant à l’œil blanc, nausées, bradycardie : chirurgie urgente"
   ],
   cat: {
     vignette: "Garçon de 12 ans, coup de genou au soccer : œil droit blanc, ne monte plus, nausées, pouls à 48.",
     algo: [
-      { q: "Baisse de vision, DPAR ou proptose tendue ?", yes: { t: "Globe ouvert ou hématome rétrobulbaire : fiches dédiées, immédiatement.", urgent: true }, no: "", noGo: 1 },
+      { q: "Globe ouvert possible, DPAR ou proptose tendue ?", yes: { t: "Globe ouvert ou hématome rétrobulbaire : fiches dédiées, immédiatement.", urgent: true }, no: "", noGo: 1 },
       { q: "Enfant, œil blanc, nausées ou bradycardie ?", yes: { t: "Trappe : TDM, chirurgien de l’orbite immédiatement.", urgent: true }, no: "", noGo: 2 },
-      { q: "Élévation impossible ou douleur vive aux mouvements ?", yes: { t: "Muscle incarcéré : TDM, chirurgien de l’orbite immédiatement.", urgent: true }, no: "", noGo: 3 },
-      { q: "Diplopie, joue engourdie ou énophtalmie ?", yes: "TDM ; ne pas se moucher ; ophtalmologiste cette semaine.", no: "Contusion : examen complet de l’œil, consignes de retour." }
+      { q: "Acuité ≤ 6/12, diplopie paupière soulevée ou muscle incarcéré ?", yes: { t: "Référence urgente en ophtalmologie, immédiatement.", urgent: true }, no: "", noGo: 3 },
+      { q: "Fracture sans ces critères ?", yes: "TDM, pas de mouchage, ophtalmologiste en consultation dans 1 à 2 semaines.", no: "Contusion : examen complet de l’œil, consignes de retour." }
     ],
     phases: [
       { phase: "observation", items: ["Ne pas se moucher ; éviter éternuements forcés, efforts, natation et plongée pendant 4 à 6 semaines"] },
-      { phase: "medical", items: ["Prednisone courte parfois prescrite pour l’œdème (0,75 à 1 mg/kg/j, 5 à 7 jours) ; antibiotique selon l’équipe"] },
+      { phase: "medical", items: ["Œdème qui empêche d’ouvrir l’œil : prednisone 1 mg/kg pendant 7 jours, puis dégression sur 4 jours, avec céphalexine ou clindamycine (Gram positif)"] },
       { phase: "chirurgie", items: ["Trappe ou incarcération sévère : libérer le muscle idéalement dans les 24 à 48 h", "Adulte sans incarcération : attendre au moins 14 jours ; opérer si une diplopie gênante persiste après 2 à 3 semaines ou si l’énophtalmie gêne ; décision vers 3 à 4 semaines"] },
-      { phase: "suivi", items: ["Revoir dans la semaine : diplopie, énophtalmie, sensibilité de la joue"] }
+      { phase: "suivi", items: ["Ophtalmologiste en consultation dans 1 à 2 semaines : diplopie, énophtalmie, sensibilité de la joue"] }
     ],
     local: "Au Québec, selon le centre, la fracture de l’orbite est opérée par l’ophtalmologiste (oculoplastie), la chirurgie plastique ou la chirurgie maxillo-faciale. Un enfant avec une trappe est transféré sans délai vers un centre pédiatrique."
   },
@@ -545,6 +545,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { q: "Pourquoi interdire de se moucher ?", a: "La fracture ouvre l’orbite sur le sinus : se moucher y pousse de l’air et des germes ; les paupières gonflent et crépitent, et l’orbite peut s’infecter." }
   ],
   sources: [
+    "CMAJ, « Orbital floor fracture » (Five things to know), 2021;193(8):E289 (consulté le 19 déc. 2026)",
     "EyeWiki (AAO) : Orbital Floor Fracture (consulté le 13 déc. 2026)",
     "EyeWiki (AAO) : White-Eyed Blow Out Fracture (consulté le 13 déc. 2026)"
   ],
@@ -554,7 +555,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : acuité, pupilles, mouvements des yeux, sensibilité de la joue ; écarter globe ouvert et hématome rétrobulbaire ; TDM des orbites en coupes fines.",
       "**Chirurgien de l’orbite** : libère une trappe sans attendre ; sinon décide après environ 2 semaines."
     ],
-    refer: "Référer : immédiatement pour un enfant avec une trappe (œil blanc, nausées, bradycardie) ou une incarcération ; cette semaine pour une fracture de l’adulte sans incarcération.",
+    refer: "Référer : immédiatement si rupture du globe possible, acuité de 6/12 (20/40) ou moins, diplopie binoculaire paupière soulevée avec œdème, incarcération ou trappe de l’enfant ; sinon en consultation dans 1 à 2 semaines.",
     pitfall: [
       "**Se fier à l’œil blanc et à une TDM presque normale** chez l’enfant : la trappe passe inaperçue et le muscle souffre.",
       "**Se moucher** dans les semaines qui suivent : l’air du sinus passe dans l’orbite."
@@ -714,7 +715,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   ],
   exam: {
     signs: [
-      { sign: "Acuité de chaque œil", why: "Avant tout geste ; une baisse marquée fait chercher une atteinte de l’axe ou une plaie." },
+      { sign: "Histoire et acuité de chaque œil", why: "Type et vitesse du projectile, délai, lentilles ; une baisse marquée fait chercher une atteinte de l’axe ou une plaie." },
       { sign: "Éversion de la paupière supérieure", why: "Une particule sous la paupière donne des rayures verticales ; sans éversion, elle passe inaperçue." },
       { sign: "Particule et anneau de rouille à la lampe à fente", why: "Profondeur, position par rapport à l’axe visuel ; l’anneau de rouille se retire aussi." },
       { sign: "Seidel, pupille, chambre antérieure", why: "Ruisseau de fluorescéine, pupille irrégulière, chambre plate : globe ouvert, ne rien retirer." },
@@ -722,7 +723,8 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ],
     tests: [
       { test: "Fluorescéine au bleu cobalt", when: "Tout œil avec sensation de corps étranger", read: "Prise autour de la particule ; rayures verticales = particule sous la paupière ; ruisseau vert = Seidel positif." },
-      { test: "TDM des orbites en coupes fines", when: "Projectile à haute vitesse (marteau sur métal, meuleuse), Seidel ou pupille irrégulière", read: "Corps étranger dans l’œil ; jamais d’IRM tant qu’un métal est possible." }
+      { test: "TDM des orbites en coupes fines", when: "Projectile à haute vitesse (marteau sur métal, meuleuse), Seidel ou pupille irrégulière", read: "Corps étranger dans l’œil ; jamais d’IRM tant qu’un métal est possible." },
+      { test: "Lampe de Wood", when: "Pas de lampe à fente", read: "Sensibilité de 52 % pour la fluorescéine : un examen négatif ne rassure pas ; revoir si les symptômes durent 24 h." }
     ]
   },
   ddx: [
@@ -734,7 +736,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   redFlags: [
     "Marteau sur métal ou meuleuse : corps étranger dans l’œil jusqu’à preuve du contraire, TDM",
     "Seidel positif ou pupille irrégulière : globe ouvert, ne rien retirer",
-    "Infiltrat blanc, particule centrale ou profonde : ophtalmologiste"
+    "Infiltrat, ulcère, hyphéma, hypopyon ou baisse nette d’acuité : ophtalmologiste"
   ],
   cat: {
     vignette: "Homme de 45 ans, meulait sans lunettes : grain dans l’œil droit depuis hier. Point brun à 4 h, halo de rouille, Seidel négatif.",
@@ -745,16 +747,16 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { q: "Rayures verticales à la fluorescéine ?", yes: "Éverser la paupière supérieure, balayer le cul-de-sac.", no: "Abrasion seule : fiche Érosion." }
     ],
     phases: [
-      { phase: "medical", items: ["Après le retrait : onguent d’érythromycine ou de bacitracine-polymyxine B jusqu’à la guérison ; lentilles : fluoroquinolone (antipseudomonas)", "Cycloplégique court si douleur ou photophobie ; analgésique par la bouche ; pas de pansement compressif"] },
+      { phase: "medical", items: ["Après le retrait : antibiotique topique à large spectre (onguent d’érythromycine ou de bacitracine-polymyxine B) ; lentilles : fluoroquinolone (antipseudomonas)", "Analgésique par la bouche ; tétanos si indiqué ; ni AINS topique, ni corticoïde, ni cycloplégique, ni pansement : aucun bénéfice démontré"] },
       { phase: "chirurgie", items: ["Anneau de rouille : aiguille ou petite fraise à basse vitesse, souvent par l’ophtalmologiste", "Particule profonde ou plaie pénétrante : retrait au bloc"] },
-      { phase: "suivi", items: ["Revoir dans 1 à 2 jours si rouille résiduelle, débris végétal ou grand défaut ; plus tôt si la douleur augmente", "Pas de lentilles jusqu’à la guérison ; lunettes de protection au travail"] }
+      { phase: "suivi", items: ["Revoir à 24 h ; référer si les symptômes persistent ou s’aggravent (plus tôt si la douleur augmente)", "Pas de lentilles jusqu’à la guérison ; lunettes de protection au travail"] }
     ],
     local: "Au Québec, la particule superficielle est souvent retirée à l’urgence par un médecin formé à la lampe à fente ; sinon, l’ophtalmologiste de garde la voit dans les 24 h. Accident de travail : formulaires de la CNESST."
   },
   treatments: [
     { name: "Retrait sous lampe à fente", how: "Goutte anesthésiante ; coton-tige humide pour une particule libre, aiguille 25 ou 27 G tenue de côté, jamais de face, pour une particule fichée.", why: "Particule superficielle, une fois un globe ouvert écarté.", pros: "Rapide ; soulage aussitôt.", cons: "Demande une lampe à fente et un geste formé.", cx: "Perforation si l’aiguille arrive de face ; cicatrice." },
     { name: "Retrait de l’anneau de rouille", how: "Aiguille ou petite fraise rotative à basse vitesse.", why: "Halo de rouille après un éclat de fer.", pros: "Soulage et accélère la guérison.", cons: "Parfois en deux temps ; souvent fait par l’ophtalmologiste.", cx: "Défaut épithélial plus large, cicatrice dans l’axe." },
-    { name: "Antibiotique topique", how: "Onguent d’érythromycine ou de bacitracine-polymyxine B jusqu’à la guérison ; lentilles : fluoroquinolone.", why: "Défaut épithélial après le retrait.", pros: "Simple, peu coûteux.", cons: "Aucune étude ne prouve qu’il prévient l’infection.", cx: "Allergie de contact." }
+    { name: "Antibiotique topique", how: "Onguent d’érythromycine ou de bacitracine-polymyxine B jusqu’à la guérison ; lentilles : fluoroquinolone.", why: "Défaut épithélial après le retrait.", pros: "Peut prévenir la surinfection ; simple, peu coûteux.", cons: "Doit couvrir Pseudomonas chez le porteur de lentilles.", cx: "Allergie de contact." }
   ],
   pearls: [
     { q: "Pourquoi éverser la paupière supérieure ?", a: "Une particule collée sous la paupière raye la cornée à chaque clignement : fines rayures verticales à la fluorescéine. Sans éversion, elle passe inaperçue et la douleur persiste." },
@@ -763,6 +765,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   ],
   mnemonic: { title: "Corps étranger : « Éverse, Seidel, Scanne »", text: "**Éverse** la paupière, cherche un **Seidel**, **scanne** (TDM) si le projectile était rapide." },
   sources: [
+    "CMAJ, « Clinical evaluation of corneal foreign bodies includes lid eversion and fluorescein staining » (Five things to know), 2022;194(11):E419 (consulté le 19 déc. 2026)",
     "EyeWiki (AAO) : Removal of Corneal Foreign Bodies (consulté le 16 déc. 2026)",
     "Manuel Merck (MSD), édition canadienne : Corneal Abrasions and Corneal Foreign Bodies (consulté le 16 déc. 2026)"
   ],
@@ -772,12 +775,128 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : acuité, éversion de la paupière, fluorescéine, Seidel ; projectile rapide : coque et TDM. Particule superficielle hors de l’axe : retrait à la lampe à fente si tu es formé, puis antibiotique topique.",
       "**Ophtalmologiste** : particule centrale ou profonde, anneau de rouille, infiltrat ; retrait au bloc si plaie pénétrante."
     ],
-    refer: "Référer en ophtalmologie : dans les 24 h si la particule est centrale, profonde, entourée de rouille ou d’un infiltrat, ou si tu ne peux pas la retirer ; immédiatement si un globe ouvert ou un corps étranger dans l’œil est possible.",
+    refer: "Référer en ophtalmologie : dans les 24 h si la particule est centrale, profonde, avec rouille, infiltrat ou ulcère, si tu ne peux pas la retirer ou si les symptômes persistent à 24 h ; immédiatement si un globe ouvert ou un corps étranger intraoculaire est possible, sans retirer l’objet.",
     pitfall: [
       "**Goutte anesthésiante à emporter** : elle masque une kératite et empêche l’épithélium de guérir.",
       "**IRM**, ou retrait d’emblée, après un marteau sur métal : chercher d’abord un corps étranger dans l’œil (TDM)."
     ],
     qc: ["Accident de travail : formulaires de la CNESST.", "Lunettes de protection certifiées CSA pour meuler, souder ou couper."]
+  }
+},
+{
+  id: "u-plaie-paupiere",
+  module: "E",
+  order: 8,
+  title: "Plaie de la paupière : bord libre et canalicule",
+  en: "Eyelid laceration: lid margin and canaliculus",
+  tags: ["frequent", "piege"],
+  oneLiner: "Plaie de la paupière : examiner l’œil d’abord ; bord libre, canalicule ou graisse touchés : ophtalmologiste dans les 24 h.",
+  definition: "Une plaie de paupière paraît banale, mais peut cacher un globe blessé. Bord libre ou canalicule touché : réparation précise, sinon encoche ou larmoiement.",
+  anatomy: {
+    text: "Le bord libre porte les cils en avant et une ligne grise au milieu : c’est le repère de la suture. Le canalicule, dans la paupière en dedans du point lacrymal, draine les larmes vers le sac. Le septum orbitaire retient la graisse : graisse visible, c’est un septum percé."
+  },
+  compare: {
+    title: "Bord libre : intact ou coupé ?",
+    normal: { figure: { type: "oculo", view: "lid-normal" }, caption: "Cils et orifices alignés" },
+    patho: { figure: { type: "oculo", view: "lid-lac" }, caption: "Plaie du bord libre : encoche",
+      reveal: ["Le bord libre est interrompu : cils et orifices manquent sur la plaie.", "Mal réalignée, la ligne grise laisse une encoche permanente.", "Plaie en dedans du point lacrymal : penser au canalicule."] }
+  },
+  causal: {
+    title: "De la coupure à l’encoche ou au larmoiement",
+    steps: [
+      { label: "Coup, verre ou morsure", detail: "Poing, pare-brise, éclat de verre, morsure de chien : la paupière est coupée ou arrachée.", kind: "cause" },
+      { label: "Bord libre interrompu", detail: "Cils et orifices manquent sur la plaie ; mal réalignée, elle laisse une encoche.", kind: "lesion" },
+      { label: "Canalicule sectionné", detail: "Plaie en dedans du point lacrymal, surtout à la paupière inférieure : le drainage des larmes est coupé.", kind: "lesion" },
+      { label: "Graisse ou ptosis", detail: "Graisse visible : septum percé ; paupière qui ne s’ouvre plus : releveur atteint.", kind: "signe" },
+      { label: "Globe blessé derrière", detail: "Une plaie en apparence banale peut cacher un globe ouvert ou un corps étranger.", kind: "complication" }
+    ],
+    levers: [
+      { at: 4, label: "Examiner l’œil d’abord", detail: "Acuité, pupille, lampe à fente ; coque et TDM si un globe ouvert est possible." },
+      { at: 2, label: "Rechercher le canalicule", detail: "Plaie en dedans du point ou point déplacé : l’ophtalmologiste sonde, puis répare sur un tuteur." },
+      { at: 1, label: "Réparation par plans", detail: "Ligne grise du bord libre d’abord, puis tarse et peau ; idéalement dans les 24 h." }
+    ]
+  },
+  risk: [
+    "Accident de la route, bris de pare-brise ou de verre",
+    "Bagarre, coup de poing ou de bague",
+    "Morsure, surtout de chien",
+    "Chute sur un objet, sport de contact, clou ou hameçon"
+  ],
+  presentation: [
+    "Plaie de la paupière, souvent avec ecchymose et œdème",
+    "Bord libre interrompu, cils manquants, encoche",
+    "Larmoiement dès le premier jour : canalicule",
+    "Graisse jaune dans la plaie ou paupière qui s’ouvre mal : plaie profonde"
+  ],
+  exam: {
+    signs: [
+      { sign: "Acuité, pupilles, lampe à fente", why: "Une plaie palpébrale peut cacher une blessure du globe : l’examen de l’œil passe avant la suture." },
+      { sign: "Bord libre : continuité, ligne grise", why: "Toute interruption du bord libre se répare par l’ophtalmologiste." },
+      { sign: "Point lacrymal déplacé, plaie en dedans du point", why: "Atteinte du canalicule jusqu’à preuve du contraire." },
+      { sign: "Graisse visible, ptosis", why: "Septum perforé ; releveur possiblement atteint." },
+      { sign: "Angle interne lâche, front insensible", why: "Tendon canthal interne rompu ; plaie près du rebord supraorbitaire : nerf et orbite." }
+    ],
+    tests: [
+      { test: "Exploration de la plaie, paupière éversée", when: "Toute plaie, après l’examen du globe", read: "Profondeur, corps étranger, graisse ; un débris végétal se cultive après son retrait." },
+      { test: "Sondage ou irrigation du canalicule (ophtalmologiste)", when: "Point lacrymal déplacé ou plaie en dedans du point", read: "Sonde visible dans la plaie, ou liquide qui sort par la plaie : canalicule coupé." },
+      { test: "TDM des orbites et du massif facial (jamais d’IRM)", when: "Trauma pénétrant ou contondant sévère", read: "Corps étranger, fracture, globe." }
+    ]
+  },
+  ddx: [
+    { dx: "Plaie superficielle simple", clue: "Horizontale, dans un pli, moins du quart de la paupière, bord libre intact : soins locaux." },
+    { dx: "Globe ouvert", clue: "Baisse de vision, pupille en goutte, Seidel : passe avant la paupière (fiche Globe ouvert)." },
+    { dx: "Ecchymose ou œdème sans plaie", clue: "Peau intacte, mouvements et vision normaux ; fracture à chercher (fiche Fracture du plancher)." },
+    { dx: "Fracture du rebord ou de l’orbite", clue: "Diplopie, joue engourdie, emphysème : TDM." }
+  ],
+  redFlags: [
+    "Baisse de vision, pupille irrégulière ou tissu qui sort : globe ouvert, ophtalmologiste immédiatement",
+    "Bord libre interrompu, plaie en dedans du point ou point déplacé : ophtalmologiste dans les 24 h",
+    "Graisse visible, ptosis ou angle interne lâche : plaie profonde, ophtalmologiste dans les 24 h"
+  ],
+  cat: {
+    vignette: "Homme de 30 ans, coup de poing : plaie de 1 cm de la paupière inférieure droite, en dedans du point lacrymal ; larmoiement.",
+    algo: [
+      { q: "Baisse de vision, pupille irrégulière, tissu qui sort ?", yes: { t: "Globe ouvert : coque, TDM, ophtalmologiste immédiatement.", urgent: true }, no: "", noGo: 1 },
+      { q: "Bord libre interrompu ou plaie près du point ?", yes: { t: "Bord libre ou canalicule : ophtalmologiste dans les 24 h.", urgent: true }, no: "", noGo: 2 },
+      { q: "Graisse visible, ptosis ou angle interne lâche ?", yes: { t: "Septum, releveur ou tendon : ophtalmologiste dans les 24 h.", urgent: true }, no: "", noGo: 3 },
+      { q: "Plaie horizontale, superficielle, moins du quart ?", yes: "Soins locaux : irrigation, pommade antibiotique ou colle.", no: "Plaie simple : suture fine, points retirés à 5 à 7 jours." }
+    ],
+    phases: [
+      { phase: "medical", items: ["Irrigation au sérum physiologique, retrait des débris", "Antibiotique oral seulement si plaie souillée ou morsure (morsure : amoxicilline-clavulanate) ; tétanos et rage selon le protocole local"] },
+      { phase: "chirurgie", items: ["Bord libre, canalicule, graisse, releveur ou tendon canthal interne : réparation au bloc par l’ophtalmologiste, idéalement dans les 12 à 24 h", "Canalicule : tuteur laissé plusieurs mois ; dans les séries, la réparation différée de quelques jours donne des résultats comparables si l’œil a été examiné d’urgence"] },
+      { phase: "suivi", items: ["Points du bord libre retirés à 5 à 10 jours ; encoche, larmoiement et fermeture de la paupière revus à 3 à 6 mois"] }
+    ],
+    local: "Selon le centre, la plaie complexe de la paupière est réparée par l’ophtalmologie (oculoplastie) ou la chirurgie plastique. Morsure : tétanos et rage selon le protocole local."
+  },
+  treatments: [
+    { name: "Soins locaux", how: "Irrigation au sérum physiologique, retrait des débris, pommade antibiotique ou colle tissulaire.", why: "Plaie horizontale, superficielle, dans un pli, moins du quart de la paupière, bord libre intact.", pros: "Aucune suture.", cons: "Réservé aux plaies simples.", cx: "Infection, cicatrice." },
+    { name: "Suture fine d’une plaie simple", how: "Fil 6-0 ou 7-0 ; pas de points profonds entre le tarse et le rebord orbitaire, qui peuvent percer le septum.", why: "Plaie cutanée simple, sans atteinte du bord libre ni du canalicule.", pros: "Rapide, sans bloc.", cons: "Points à retirer vers 5 à 7 jours.", cx: "Infection, cicatrice hypertrophique." },
+    { name: "Réparation du bord libre", how: "Au bloc : point de repère dans la ligne grise, puis tarse, bord libre et peau.", why: "Plaie qui interrompt le bord libre.", pros: "Évite l’encoche.", cons: "Bloc et ophtalmologiste.", cx: "Encoche, lagophtalmie, cicatrice." },
+    { name: "Réparation du canalicule", how: "Au bloc : retrouver les deux bouts, les suturer sur un tuteur laissé plusieurs mois.", why: "Plaie en dedans du point lacrymal.", pros: "Rétablit le drainage des larmes.", cons: "Tuteur à retirer plus tard.", cx: "Larmoiement résiduel, ectropion, perte du tuteur." }
+  ],
+  pearls: [
+    { q: "Une plaie de paupière en apparence banale : que fais-tu avant de la suturer ?", a: "Tu examines l’œil : acuité, pupille, lampe à fente. Une plaie palpébrale peut cacher un globe ouvert ou un corps étranger ; la suture vient après." },
+    { q: "Pourquoi chercher le canalicule quand la plaie est en dedans du point lacrymal ?", a: "Le canalicule passe là. Non réparé, il laisse un larmoiement permanent. Un point déplacé ou un larmoiement dès le premier jour est un indice ; l’ophtalmologiste sonde et pose un tuteur." },
+    { q: "Pourquoi tout repose-t-il sur la ligne grise ?", a: "C’est le repère du bord libre : mal réalignée, elle laisse une encoche permanente. Le premier point de la réparation passe par elle." }
+  ],
+  mnemonic: { title: "Avant de suturer", text: "**Œil d’abord**, puis **bord libre**, **canalicule**, **graisse**." },
+  sources: [
+    "EyeWiki (AAO) : Eyelid Laceration (consulté le 19 déc. 2026)",
+    "AAO Editors’ Choice : « Is canalicular laceration repair a true emergency? » (série de 334 patients, consulté le 19 déc. 2026)",
+    "Gland Surg 2022;11(11):1801-7 : 338 lacérations canaliculaires réparées sur tuteur bicanaliculaire (PMC9742051)"
+  ],
+  treatment: {
+    delai: "24h",
+    first: [
+      "**Toi** : acuité, pupille, lampe à fente ; plaie simple : irrigation et soins locaux. Globe ouvert possible : coque et TDM.",
+      "**Ophtalmologiste** : bord libre, canalicule, septum, releveur ; réparation au bloc."
+    ],
+    refer: "Référer en ophtalmologie : immédiatement si un globe ouvert est possible ; dans les 24 h si le bord libre, le canalicule, la graisse, le releveur ou le tendon canthal interne sont touchés ; plaie simple et superficielle : soins locaux.",
+    pitfall: [
+      "**Suturer sans examiner l’œil** : une plaie banale cache un globe ouvert ou un corps étranger.",
+      "**Fermer une plaie en dedans du point** sans chercher le canalicule : larmoiement permanent."
+    ],
+    qc: ["Selon le centre : ophtalmologie (oculoplastie) ou chirurgie plastique.", "Morsure : tétanos et rage selon le protocole local ; chez l’enfant, penser à la maltraitance."]
   }
 }
 ]);

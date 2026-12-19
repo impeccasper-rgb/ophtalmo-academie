@@ -654,5 +654,142 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Les néovaisseaux de l’angle (vaisseaux anormaux qui poussent quand la rétine manque d’oxygène, ex. diabète) franchissent l’éperon ; le schéma n’en montre pas.",
       "La récession de l’angle (déchirure du corps ciliaire après un coup) élargit la bande ciliaire ; ici le signe est un dépôt de pigment en avant de Schwalbe.",
       "Des synéchies cacheraient les structures de l’angle ; ici l’angle est ouvert et ses structures sont visibles."
+    ] },
+  // ---------- lot nuit 2 (haiku-ad) ----------
+  { id: "A-037", module: "A", topic: "a-examen", type: "diagnostic", level: 1, trap: true,
+    stem: "Tu mesures la PIO au tonomètre de Goldmann. Tu as mis beaucoup de fluorescéine : les deux demi-cercles verts (mires) sont épais et leurs bords internes se chevauchent. Le cadran indique 1,7. Quelle est la conduite la plus juste ?",
+    figure: null,
+    options: [
+      "Noter 17 mmHg : le cadran lu × 10 donne la PIO, sans autre contrôle",
+      "Refaire la mesure avec des mires fines dont les bords internes se touchent",
+      "Noter 12 mmHg, car des mires épaisses sous-estiment toujours la PIO",
+      "Noter 17 mmHg et discuter une hypertension oculaire sans attendre"
+    ],
+    answer: 1,
+    explain: "Des mires trop épaisses (trop de fluorescéine) surestiment la PIO. On refait la mesure avec des mires fines, dont les bords internes se touchent, en notant l’heure et l’appareil.",
+    why: [
+      "Le calcul du cadran est juste, mais la mesure est faussée : il faut la reprendre avant de noter un chiffre.",
+      "Exact : des mires épaisses surestiment la PIO ; on refait la mesure avec des mires fines qui se touchent.",
+      "Sens inverse : des mires trop épaisses surestiment la PIO, elles ne la sous-estiment pas.",
+      "Un chiffre faussé ne suffit pas à conclure à une hypertension oculaire ; il faut une mesure fiable."
+    ] },
+  { id: "A-038", module: "A", topic: "a-examen", type: "diagnostic", level: 2, trap: false,
+    stem: "Femme de 55 ans, PIO à 24 mmHg aux deux yeux, papilles et champs normaux. La pachymétrie donne 530 µm. Qu’est-ce que cette cornée mince change ?",
+    figure: null,
+    options: [
+      "Rien : seule la PIO mesurée compte",
+      "Le risque est moindre : la PIO est surestimée",
+      "Le risque de conversion est plus élevé, et la PIO réelle est sous-estimée",
+      "Elle contre-indique tout collyre hypotenseur"
+    ],
+    answer: 2,
+    explain: "Dans l’OHTS, une cornée centrale ≤ 555 µm donne environ 3 fois plus de conversion en glaucome qu’une cornée > 588 µm. Une cornée mince sous-estime aussi la PIO ; on intègre cela au risque global.",
+    why: [
+      "Faux : la cornée mince change à la fois le risque et la lecture de la PIO.",
+      "Sens inverse : une cornée mince sous-estime la PIO, elle ne la surestime pas.",
+      "Exact : la conversion en glaucome est environ 3 fois plus fréquente qu’avec une cornée > 588 µm, et la PIO lue est sous-estimée.",
+      "Faux : cela ne concerne pas le choix d’un collyre ; la question porte sur le risque et la mesure."
+    ] },
+  { id: "A-039", module: "A", topic: "a-examen", type: "diagnostic", level: 2, trap: false,
+    stem: "Femme de 69 ans dont la cornée reste trouble le matin. La microscopie spéculaire montre une densité encore proche de la norme, mais une grande variation de la taille des cellules (CV élevé) et peu d’hexagones. Ton patron te demande ce que ces signes veulent dire. Que réponds-tu ?",
+    figure: null,
+    options: [
+      "Un endothélium stressé, qui peut décompenser avant que la densité ne chute",
+      "Un épithélium qui se régénère : signe de guérison, sans gravité",
+      "Un stroma normal, la cornée est simplement un peu épaissie avec l’âge",
+      "Des cellules qui se multiplient : signe de jeunesse de l’endothélium"
+    ],
+    answer: 0,
+    explain: "Un CV élevé (tailles inégales) et peu d’hexagones signalent un endothélium stressé, parfois avant la chute de densité. Une cornée trouble le matin fait chercher un œdème.",
+    why: [
+      "Exact : un endothélium stressé peut décompenser avant que la densité ne baisse nettement.",
+      "Le microscope spéculaire regarde l’endothélium, pas l’épithélium : ce signe ne parle pas de régénération.",
+      "Un stroma normal n’explique pas une cornée trouble le matin : c’est l’endothélium qui faiblit.",
+      "Des cellules de tailles inégales ne sont pas un signe de bonne santé de l’endothélium."
+    ] },
+  { id: "A-040", module: "A", topic: "a-physiologie", type: "physiopathologie", level: 1, trap: false,
+    stem: "Homme de 64 ans qui lit son journal sans lunettes, alors qu’il les mettait pour lire depuis plusieurs années. Sa cataracte nucléaire (cristallin qui durcit au centre) s’est aggravée. Quelle explication est la plus juste ?",
+    figure: null,
+    options: [
+      "Le cristallin durci au centre dévie davantage la lumière : l’œil devient plus myope",
+      "La cataracte nucléaire baisse la puissance de la cornée, ce qui rend l’œil hypermétrope",
+      "La presbytie a guéri spontanément, signe d’une pression oculaire basse",
+      "La cornée s’aplatit, car la cataracte tire sur sa face antérieure"
+    ],
+    answer: 0,
+    explain: "Une cataracte nucléaire rend l’œil plus myope, car le cristallin durci dévie davantage la lumière. C’est pourquoi un presbyte peut relire sans lunettes, la « seconde vue ».",
+    why: [
+      "Exact : le cristallin durci au centre renforce la réfraction, donc l’œil devient plus myope.",
+      "La cataracte n’agit pas sur la cornée ; elle rend l’œil plus myope, pas hypermétrope.",
+      "La presbytie ne guérit pas, et la pression n’est pas en cause ici.",
+      "La cornée ne s’aplatit pas à cause d’une cataracte ; c’est le cristallin qui change."
+    ] },
+  { id: "A-041", module: "A", topic: "a-examen", type: "diagnostic", level: 2, trap: true,
+    stem: "Ton patron te demande de décrire la papille d’un homme de 58 ans. Le disque est grand, et le rapport C/D vertical (taille de l’excavation par rapport au disque) est d’environ 0,7. Qu’est-ce qui vient en premier avant de conclure à un glaucome ?",
+    figure: null,
+    options: [
+      "Un C/D de 0,7 est toujours pathologique, quelle que soit la taille du disque",
+      "Mesurer d’abord la taille du disque : sur un grand disque, un C/D de 0,7 peut être normal",
+      "Regarder seulement la couleur de la papille, car le C/D n’a pas d’importance",
+      "Passer directement à l’OCT sans décrire la papille, qui n’apporte rien"
+    ],
+    answer: 1,
+    explain: "Le C/D se juge après la taille du disque : un C/D de 0,7 peut être normal sur un grand disque et pathologique sur un petit. Viennent ensuite l’anneau (règle ISNT, encoches) et les hémorragies.",
+    why: [
+      "Faux : un C/D seul ne suffit pas ; il faut le rapporter à la taille du disque.",
+      "Exact : la taille du disque vient en premier, puis le C/D se lit par rapport à elle.",
+      "La couleur compte, mais elle ne remplace ni le C/D ni la taille : l’excavation reste à décrire.",
+      "L’OCT complète l’examen ; il ne remplace pas la description de la papille."
+    ] },
+  { id: "A-042", module: "A", topic: "a-imagerie", type: "diagnostic", level: 2, trap: false,
+    stem: "Dépistage avant chirurgie réfractive chez une femme de 30 ans. Sa topographie montre un K central supérieur à 47,2 D, un seuil de dépistage (Rabinowitz). Sa tomographie n’a pas encore été faite. Quelle est la conduite la plus juste ?",
+    figure: null,
+    options: [
+      "Autoriser le LASIK : une topographie seule suffit à exclure un kératocône",
+      "Suspecter un kératocône et confirmer en tomographie avant toute décision",
+      "Poser le diagnostic de kératocône et proposer le cross-linking aujourd’hui",
+      "Rassurer : un K central de cette valeur est normal chez la femme jeune"
+    ],
+    answer: 1,
+    explain: "Un K central > 47,2 D ou une asymétrie inférieur-supérieur > 1,4 D fait suspecter un kératocône. Ce repère doit être confirmé en tomographie avant de décider d’une chirurgie.",
+    why: [
+      "Faux : la topographie de Placido ne voit pas la face postérieure ; elle n’exclut rien à elle seule.",
+      "Exact : c’est un repère de dépistage ; on confirme par tomographie avant de conclure.",
+      "Trop vite : le diagnostic se confirme d’abord, et le cross-linking suit une progression documentée.",
+      "Faux : ce seuil doit faire chercher un kératocône ; il ne rassure pas."
+    ] },
+  { id: "A-043", module: "A", topic: "a-examen", type: "diagnostic", level: 2, trap: true,
+    stem: "Femme de 47 ans dont le champ visuel montre un défaut bitemporal (les deux demi-champs temporaux sont perdus) qui s’arrête net sur la ligne verticale. Les deux papilles sont normales. Quelle est la suite la plus juste ?",
+    figure: null,
+    options: [
+      "Glaucome avancé : demander une chirurgie de filtration",
+      "Neuro-imagerie : un défaut qui respecte le méridien vertical oriente vers le chiasma",
+      "Rassurer : un défaut bitemporal est toujours un artefact de fixation",
+      "Chercher une cataracte, qui donne toujours un défaut bitemporal de ce type"
+    ],
+    answer: 1,
+    explain: "Un défaut qui respecte le méridien vertical n’est pas glaucomateux : bitemporal, il oriente vers le chiasma, et homonyme vers les voies rétrochiasmatiques. D’où une neuro-imagerie.",
+    why: [
+      "Un glaucome respecte le méridien horizontal ; ce défaut vertical ne va pas dans ce sens.",
+      "Exact : un défaut bitemporal oriente vers le chiasma, et un défaut homonyme vers les voies rétrochiasmatiques.",
+      "Un défaut bitemporal net sur la ligne verticale n’est pas un artefact : il faut une imagerie.",
+      "La cataracte ne donne pas un défaut bitemporal de cette forme ; elle baisse la vision de façon diffuse."
+    ] },
+  { id: "A-044", module: "A", topic: "a-imagerie", type: "physiopathologie", level: 2, trap: false,
+    stem: "Homme de 72 ans, glaucome avancé. Depuis deux ans, l’épaisseur de la couche des fibres nerveuses péripapillaires (RNFL) reste autour de 55 µm à l’OCT, sans changer, alors que le champ 24-2 se dégrade. Comment suis-tu sa progression ?",
+    figure: null,
+    options: [
+      "Conclure à une stabilité, car la RNFL ne change plus et la maladie suit",
+      "Suivre le champ visuel et le GCIPL maculaire, car la RNFL ne descend plus sous un plancher",
+      "Arrêter le champ visuel, puisque l’OCT donne une mesure plus fiable",
+      "Comparer la RNFL avec l’autre œil seulement, sans champ visuel"
+    ],
+    answer: 1,
+    explain: "Au stade avancé, la RNFL ne descend plus sous environ 50 à 60 µm (effet plancher). On suit alors le champ visuel et le GCIPL maculaire, qui restent informatifs.",
+    why: [
+      "Un plancher masque la progression ; une RNFL stable ne prouve pas une maladie stable.",
+      "Exact : l’effet plancher impose le champ visuel et le GCIPL pour suivre la progression.",
+      "Le champ visuel reste indispensable ; l’OCT ne le remplace pas.",
+      "Comparer les deux yeux ne suit pas la progression ; il faut les examens dans le temps."
     ] }
 ]);

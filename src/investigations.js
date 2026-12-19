@@ -1181,7 +1181,7 @@
      CAS EN IMAGES — #cas-images (hub, filters, series of 10) and #cas-images/<id> (one case, full screen)
      Data: G.OPH.imageCases (same item schema as invPractice + topic, featured); media in imageCasesMedia or invMedia.
      ====================================================================== */
-  var IC_TOPICS = [['', { fr: 'Tous', en: 'All' }], ['cornee', { fr: 'Cornée', en: 'Cornea' }], ['glaucome', { fr: 'Glaucome', en: 'Glaucoma' }], ['general', { fr: 'Général', en: 'General' }]];
+  var IC_TOPICS = [['', { fr: 'Tous', en: 'All' }], ['cornee', { fr: 'Cornée', en: 'Cornea' }], ['glaucome', { fr: 'Glaucome', en: 'Glaucoma' }], ['general', { fr: 'Général', en: 'General' }], ['retine', { fr: 'Rétine', en: 'Retina' }], ['urgences', { fr: 'Urgences', en: 'Emergencies' }], ['neuro', { fr: 'Neuro', en: 'Neuro' }], ['pedia', { fr: 'Pédiatrie', en: 'Pediatrics' }], ['oculo', { fr: 'Paupières', en: 'Eyelids' }]];
   var IC_PAGE = 12, icState = { topic: '', level: 0, run: null, shown: IC_PAGE };
   function icList() { return ((W.OPH.imageCases) || []).filter(function (c) { return c && c.options && c.options.length && resolveMedia(c.media) && !markedMedia(c.media); }); }
   function icById(id) { return icList().filter(function (c) { return c.id === id; })[0] || null; }

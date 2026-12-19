@@ -2725,7 +2725,7 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
  "steps": [
   {
    "kind": "exams",
-   "prompt": "Which tests do you do now? (choose 3)",
+   "prompt": "Which tests do you order now? (choose 3)",
    "pick": 3,
    "options": [
     {
@@ -2916,7 +2916,7 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
  "steps": [
   {
    "kind": "exams",
-   "prompt": "Which tests do you do now? (choose 3)",
+   "prompt": "Which tests do you order now? (choose 3)",
    "pick": 3,
    "options": [
     {
@@ -3089,4 +3089,1347 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
   "Associated scleritis (nocturnal pain, violaceous hue, no blanching with phenylephrine): worse prognosis, immunosuppression all the more indicated."
  ]
 }
+});
+
+/* ===== NUIT 2 : nouveaux cas (modules D, E, F, G, H) ===== */
+G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
+ "cas-h1": {
+  "title": "A “chalazion” that keeps coming back on the upper eyelid",
+  "intro": "A 71-year-old woman comes in with a “bump” on her right upper eyelid, present for 4 months. A chalazion (a firm, painless lump from a blocked meibomian gland) was incised at the same spot a year ago and the tissue was not sent to pathology; it came back. The eye has also been a little red and irritated for months. No pain. VA (visual acuity) 6/6 (20/20) in both eyes.",
+  "steps": [
+   {
+    "kind": "exams",
+    "prompt": "Which tests do you order now? (choose 3)",
+    "pick": 3,
+    "options": [
+     {
+      "label": "Eversion of the lid and examination of the lid margin",
+      "result": "Firm, yellowish thickening in the center of the lid, yellow nodule on the conjunctival side, lashes missing over 5 mm, meibomian orifices effaced. No ulcer.",
+      "value": 2,
+      "note": "A simple chalazion leaves lashes and orifices intact; losing them signals a lid-margin tumor."
+     },
+     {
+      "label": "Palpation of the preauricular and submandibular nodes",
+      "result": "No palpable node.",
+      "value": 1,
+      "note": "Some eyelid tumors reach the nodes: you palpate them before the biopsy."
+     },
+     {
+      "label": "Acuity, pupils, motility and globe position",
+      "result": "VA 6/6 (20/20) in both eyes, normal pupils, full movements, no proptosis or diplopia.",
+      "value": 1,
+      "note": "Looks for spread to the orbit; normal here, which does not reassure about the lesion."
+     },
+     {
+      "label": "Photograph of the lesion with a ruler",
+      "result": "Yellowish nodule of about 6 by 4 mm, notched lid margin.",
+      "value": 1,
+      "note": "Documents size and look before the biopsy; it does not replace pathology."
+     },
+     {
+      "label": "Culture of the lid margin",
+      "result": "Ordinary skin flora.",
+      "value": 0,
+      "note": "A culture says nothing about a tumor and wastes time."
+     },
+     {
+      "label": "Warm compresses and antibiotic ointment, then recheck in 6 weeks",
+      "result": "At 6 weeks the lesion is thicker and more lashes have fallen out.",
+      "value": -1,
+      "note": "Heat treats a chalazion, not a cancer: the wait lets the tumor progress."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is your main hypothesis?",
+    "options": [
+     {
+      "label": "Ordinary recurrent chalazion, to treat again with heat",
+      "correct": false,
+      "note": "A chalazion leaves the lid margin intact; recurrence at the same spot and lost lashes do not fit."
+     },
+     {
+      "label": "Chronic staphylococcal blepharitis, to treat with lid hygiene",
+      "correct": false,
+      "note": "Blepharitis usually affects both eyes, without patchy lash loss or a firm nodule."
+     },
+     {
+      "label": "Sebaceous carcinoma of the eyelid until proven otherwise",
+      "correct": true,
+      "note": "It mimics a chalazion or one-sided blepharitis, mostly on the upper lid of older people; pathology settles it."
+     },
+     {
+      "label": "Typical nodular basal cell carcinoma, with a pearly edge and telangiectasias",
+      "correct": false,
+      "note": "It sits mostly on the lower lid, as a pearly, often ulcerated nodule: not this picture."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What do you do today?",
+    "options": [
+     {
+      "label": "Repeat a curettage in the office and discard the tissue, as last time",
+      "correct": false,
+      "note": "**Pitfall**: the tissue of a chalazion that returns in an older adult always goes to pathology."
+     },
+     {
+      "label": "Oral doxycycline for 3 months, then see her again",
+      "correct": false,
+      "note": "It treats rosacea, not lost lashes: it delays the biopsy."
+     },
+     {
+      "label": "CT of the orbits before anything else, to see the extent",
+      "correct": false,
+      "note": "Reserved for signs of spread (diplopia, fixed eye) or the medial canthus: it does not replace the biopsy."
+     },
+     {
+      "label": "Refer to ophthalmology for a biopsy, within the next few weeks",
+      "correct": true,
+      "note": "Full-thickness biopsy and conjunctival biopsies. In Quebec: through the CRDS, within the next few weeks."
+     }
+    ]
+   },
+   {
+    "kind": "info",
+    "text": "Outcome: the oculoplastic surgeon takes a full-thickness biopsy and map biopsies of the conjunctiva. Result: **sebaceous carcinoma**, with pagetoid spread along the conjunctiva. The nodes are normal. The photo shows, in another patient, a yellowish nodule on the inner surface of the lid.",
+    "figure": {
+     "type": "photo",
+     "id": "IMG3-112"
+    }
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is the treatment of choice?",
+    "options": [
+     {
+      "label": "Radiotherapy alone from the start, to avoid eyelid surgery",
+      "correct": false,
+      "note": "Reserved for patients who decline or cannot have surgery."
+     },
+     {
+      "label": "Cryotherapy of the lesion in the office, in one or two sessions",
+      "correct": false,
+      "note": "Only an adjunct; alone, it leaves the tumor in place."
+     },
+     {
+      "label": "Excision with controlled margins, then reconstruction",
+      "correct": true,
+      "note": "Mohs surgery or full margin control removes the whole tumor while sparing the lid."
+     },
+     {
+      "label": "Clinical surveillance every 3 months as long as the lesion does not grow",
+      "correct": false,
+      "note": "A confirmed malignant tumor is not watched."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What long-term follow-up do you propose?",
+    "options": [
+     {
+      "label": "No particular follow-up, since the tumor is entirely removed",
+      "correct": false,
+      "note": "It can recur and reach the nodes."
+     },
+     {
+      "label": "A prolonged antibiotic to prevent local recurrence",
+      "correct": false,
+      "note": "An antibiotic does not prevent a cancer from recurring."
+     },
+     {
+      "label": "Regular examination of the lids and nodes, and a search for Muir-Torre syndrome",
+      "correct": true,
+      "note": "Muir-Torre: an inherited predisposition combining sebaceous tumors with digestive, gynecologic or urologic cancers."
+     },
+     {
+      "label": "Back to usual follow-up in family practice, with no further link to ophthalmology",
+      "correct": false,
+      "note": "The team that treated the tumor follows the lids and nodes regularly."
+     }
+    ]
+   }
+  ],
+  "debrief": [
+   "A “chalazion” that returns, lost lashes, one eye: sebaceous carcinoma until proven otherwise; any curetted tissue goes to pathology.",
+   "Ophthalmology within the next few weeks (biopsy; through the CRDS); this week if diplopia, a fixed eye or a fast-growing medial canthus mass.",
+   "Margin-controlled excision; follow-up, and a search for Muir-Torre syndrome."
+  ]
+ },
+ "cas-h2": {
+  "title": "A swollen eyelid after a sinus infection: preseptal or orbital?",
+  "intro": "A 49-year-old man has had a sinus infection for 5 days. He arrives in the emergency department with a red, very swollen left eyelid for 24 hours, a fever of 38.7 °C, a headache and eye pain. The eye can hardly be seen. He says he sees “the same” on both sides.",
+  "steps": [
+   {
+    "kind": "exams",
+    "prompt": "Which tests do you order now? (choose 3)",
+    "pick": 3,
+    "options": [
+     {
+      "label": "Open the lids: acuity, pupils (RAPD), color vision",
+      "result": "VA 6/9 (20/30) OS, 6/6 (20/20) OD; no RAPD; normal colors.",
+      "value": 2,
+      "note": "A swollen lid does not prevent the exam; if impossible, treat as orbital."
+     },
+     {
+      "label": "Motility, pain on movement, globe position, chemosis",
+      "result": "Chemosis, about 3 mm of proptosis, movements limited mostly in adduction and very painful.",
+      "value": 2,
+      "note": "White, mobile, painless eye: preseptal. Proptosis, chemosis, painful motility: orbital."
+     },
+     {
+      "label": "CT of the orbits and sinuses with contrast",
+      "result": "Left ethmoiditis and a medial subperiosteal collection pushing the globe; no intracranial involvement.",
+      "value": 1,
+      "note": "Indicated with an orbital sign; it does not delay antibiotics."
+     },
+     {
+      "label": "Blood count, CRP and blood cultures",
+      "result": "White cells 17 × 10⁹/L, CRP elevated.",
+      "value": 1,
+      "note": "They measure severity but do not locate the infection."
+     },
+     {
+      "label": "Culture of a nasal discharge",
+      "result": "Nothing accessible; result at 48 h.",
+      "value": 0,
+      "note": "Rarely decisive: management rests on the clinical picture."
+     },
+     {
+      "label": "Wait 48 h on an oral antibiotic before examining the orbit",
+      "result": "The pain increases and the eye becomes more prominent.",
+      "value": -1,
+      "note": "This wait does not protect the optic nerve: the orbit is judged today."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is the diagnosis?",
+    "options": [
+     {
+      "label": "Preseptal cellulitis, with simple swelling of the eyelid",
+      "correct": false,
+      "note": "It leaves the eye mobile, with no proptosis or pain on movement; here, limited motility and chemosis."
+     },
+     {
+      "label": "Acute dacryocystitis (lacrimal sac infection) of the medial canthus",
+      "correct": false,
+      "note": "A painful redness at the lacrimal sac, without proptosis; the sinusitis does not explain it."
+     },
+     {
+      "label": "Orbital cellulitis of ethmoid origin, with a subperiosteal abscess",
+      "correct": true,
+      "note": "Ethmoiditis is the leading cause: the infection crosses the lamina papyracea, the medial wall of the orbit."
+     },
+     {
+      "label": "Idiopathic orbital inflammation, with no infectious cause",
+      "correct": false,
+      "note": "Non-infectious, without fever or acute sinusitis."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "Which management do you choose?",
+    "options": [
+     {
+      "label": "Amoxicillin-clavulanate 875/125 mg by mouth, twice a day, and recheck at 48 h",
+      "correct": false,
+      "note": "**Pitfall**: an oral antibiotic for an orbital cellulitis mistaken for a preseptal one."
+     },
+     {
+      "label": "Oral prednisone and oral antibiotic, then home",
+      "correct": false,
+      "note": "Corticosteroids never replace the IV antibiotics of an orbital cellulitis."
+     },
+     {
+      "label": "Admit, IV antibiotics, immediate call to the on-call ophthalmologist and ENT",
+      "correct": true,
+      "note": "Immediately, antibiotics per local protocol. In Quebec: direct call (priority A), no CRDS."
+     },
+     {
+      "label": "CRDS consultation request for next week",
+      "correct": false,
+      "note": "The CRDS is for planned requests; an orbital cellulitis is reached directly."
+     }
+    ]
+   },
+   {
+    "kind": "info",
+    "text": "Twist: 12 hours later, on IV antibiotics, OS acuity falls to 6/30 (20/100), an RAPD appears and the proptosis progresses."
+   },
+   {
+    "kind": "choice",
+    "prompt": "What do you do now?",
+    "options": [
+     {
+      "label": "Continue IV antibiotics 24 more hours before reassessing vision",
+      "correct": false,
+      "note": "Vision loss with an RAPD: the optic nerve is suffering; waiting risks permanent loss."
+     },
+     {
+      "label": "Add oral prednisone and recheck tomorrow morning",
+      "correct": false,
+      "note": "Corticosteroids do not drain the abscess."
+     },
+     {
+      "label": "Urgent drainage by ENT and ophthalmology, without delay",
+      "correct": true,
+      "note": "Threatened vision or an abscess that does not respond: drainage comes first."
+     },
+     {
+      "label": "Repeat the CT tomorrow to see whether the abscess has changed",
+      "correct": false,
+      "note": "The clinical sign calls for action, not for waiting on imaging."
+     }
+    ]
+   }
+  ],
+  "debrief": [
+   "White, mobile eye, normal vision: preseptal. Proptosis, pain on movement or loss of vision: orbital.",
+   "Orbital: immediately; admission, IV antibiotics, CT, direct call to ophthalmology and ENT (no CRDS).",
+   "Vision dropping or an abscess: drainage without delay."
+  ]
+ },
+ "cas-e1": {
+  "title": "Baseball to the eye: the swollen lid hides the double vision",
+  "intro": "A 31-year-old man is hit in the right eye by a baseball 2 hours ago. In the emergency department: a very swollen right eyelid, almost shut, and a sore cheek. He says: “I don’t see double, but I can’t open the eye.” No nausea.",
+  "steps": [
+   {
+    "kind": "exams",
+    "prompt": "Which tests do you order now? (choose 3)",
+    "pick": 3,
+    "options": [
+     {
+      "label": "Acuity and globe integrity (pupil, anterior chamber), without pressing",
+      "result": "VA 6/9 (20/30) OD, 6/6 (20/20) OS; round, reactive pupil, no RAPD or hyphema; nothing suggests a ruptured globe.",
+      "value": 2,
+      "note": "You first rule out an open globe, without pressing on the eye."
+     },
+     {
+      "label": "Motility in all directions, **upper lid lifted by hand**",
+      "result": "Lid lifted: binocular diplopia in upgaze; elevation of the OD limited and painful.",
+      "value": 2,
+      "note": "The swelling hides the diplopia: you must lift the lid to find it."
+     },
+     {
+      "label": "Cheek sensation (V2) and palpation of the orbital rim",
+      "result": "Right cheek and side of the nose numb; lower rim tender.",
+      "value": 1,
+      "note": "The infraorbital nerve runs in the floor: a useful sign, which does not set the timing."
+     },
+     {
+      "label": "CT of the orbits without contrast, thin slices",
+      "result": "Right floor fracture, fat herniated into the maxillary sinus; no retrobulbar bleeding; muscle in place.",
+      "value": 2,
+      "note": "Reference test: fracture, herniated fat, muscle position, bleeding."
+     },
+     {
+      "label": "Plain orbital X-rays",
+      "result": "Opacified right maxillary sinus; neither muscle nor fat visible.",
+      "value": 0,
+      "note": "They mainly look for a foreign body; they do not show muscles."
+     },
+     {
+      "label": "Ask the patient to blow his nose to see whether air passes",
+      "result": "The lids swell further and crackle.",
+      "value": -1,
+      "note": "Blowing the nose pushes air and germs from the sinus into the orbit."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is the situation?",
+    "options": [
+     {
+      "label": "Ruptured globe",
+      "correct": false,
+      "note": "Very low vision, deformed pupil or extruded tissue; here 6/9 and a round pupil."
+     },
+     {
+      "label": "Retrobulbar hemorrhage, with compression of the optic nerve",
+      "correct": false,
+      "note": "Tense proptosis, severe pain, loss of vision; here, CT shows no bleeding."
+     },
+     {
+      "label": "Traumatic oculomotor (III) nerve palsy",
+      "correct": false,
+      "note": "It would give ptosis and a dilated pupil; here, a normal pupil and a visible fracture."
+     },
+     {
+      "label": "Orbital floor fracture",
+      "correct": true,
+      "note": "The floor gives way toward the maxillary sinus: diplopia in upgaze, numb cheek, herniated fat."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "How soon should he be referred to ophthalmology?",
+    "options": [
+     {
+      "label": "Ophthalmology consultation within 1 to 2 weeks, with written instructions",
+      "correct": false,
+      "note": "The route for fractures without an urgent criterion; here, diplopia with the lid lifted and edema: urgent."
+     },
+     {
+      "label": "Urgent referral: immediately",
+      "correct": true,
+      "note": "Possible rupture, diplopia with edema, acuity 6/12 (20/40) or worse, or entrapment on CT: one criterion is enough."
+     },
+     {
+      "label": "Maxillofacial surgeon only, after the swelling subsides",
+      "correct": false,
+      "note": "Ophthalmology must rule out an open globe or optic nerve injury without waiting."
+     },
+     {
+      "label": "Follow-up with the family doctor in 4 weeks",
+      "correct": false,
+      "note": "Four weeks is the length of the sinus precautions, not the referral timing."
+     }
+    ]
+   },
+   {
+    "kind": "info",
+    "text": "Outcome: the on-call ophthalmologist sees him the same evening. Globe intact, optic nerve unharmed, muscle free: no immediate surgery. Diplopia and enophthalmos are reassessed when the swelling goes down; surgery, if needed, is discussed no earlier than about 14 days."
+   },
+   {
+    "kind": "choice",
+    "prompt": "What advice do you give before he leaves?",
+    "options": [
+     {
+      "label": "Blow the nose gently to clear the sinus, since it feels “full”",
+      "correct": false,
+      "note": "Blowing the nose pushes sinus air into the orbit."
+     },
+     {
+      "label": "No nose blowing for 4 to 6 weeks; come back if vision drops",
+      "correct": true,
+      "note": "Avoids air in the orbit (pneumo-orbit); also avoid straining, swimming and diving."
+     },
+     {
+      "label": "Apply a pressure patch on the eye for 48 h to limit the swelling",
+      "correct": false,
+      "note": "You do not press on a traumatized eye."
+     },
+     {
+      "label": "Go back to baseball tomorrow if the pain allows, with a helmet",
+      "correct": false,
+      "note": "A new blow can worsen the fracture."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "The swelling prevents him from opening the eye. What do you suggest?",
+    "options": [
+     {
+      "label": "Topical corticosteroid drops, 4 times a day, for a week",
+      "correct": false,
+      "note": "The swelling is in the lid and orbit: drops change nothing."
+     },
+     {
+      "label": "No medication unless an infection is proven by a culture",
+      "correct": false,
+      "note": "If swelling prevents opening the eye, a short treatment can be discussed."
+     },
+     {
+      "label": "Oral prednisone for 7 days with a taper, and cephalexin or clindamycin, after discussing it with ophthalmology",
+      "correct": true,
+      "note": "About 1 mg/kg; only if swelling prevents opening the eye, no contraindication; covers gram-positives."
+     }
+    ]
+   }
+  ],
+  "debrief": [
+   "Swollen lid: lift it by hand to find the diplopia.",
+   "Urgent referral: possible rupture, diplopia with the lid lifted and edema, acuity 6/12 (20/40) or worse, entrapment; otherwise 1 to 2 weeks.",
+   "No nose blowing for 4 to 6 weeks; noncontrast CT."
+  ]
+ },
+ "cas-e2": {
+  "title": "Grinder without glasses: a grain in the eye",
+  "intro": "A 45-year-old man was grinding metal without glasses. Since yesterday he has felt a grain in the right eye, with tearing and pain on blinking. He comes to the emergency department, where a slit lamp is available. No treatment taken.",
+  "steps": [
+   {
+    "kind": "exams",
+    "prompt": "Which tests do you order now? (choose 3)",
+    "pick": 3,
+    "options": [
+     {
+      "label": "Acuity of each eye",
+      "result": "VA 6/9 (20/30) OD, 6/6 (20/20) OS.",
+      "value": 1,
+      "note": "A marked drop would suggest axis involvement or a wound."
+     },
+     {
+      "label": "Seidel, pupil and anterior chamber, without pressing on the eye",
+      "result": "Negative Seidel, round pupil, deep and quiet chamber.",
+      "value": 2,
+      "note": "A positive Seidel or an irregular pupil means an open globe: you remove nothing."
+     },
+     {
+      "label": "Fluorescein at the slit lamp (cobalt blue)",
+      "result": "Brown particle at 4 o’clock, off the visual axis, with a rust ring; no infiltrate.",
+      "value": 2,
+      "note": "Gives depth and position relative to the visual axis."
+     },
+     {
+      "label": "Eversion of the upper eyelid",
+      "result": "Vertical streaks with fluorescein and a second particle under the lid.",
+      "value": 2,
+      "note": "Vertical streaks betray a particle under the lid; without eversion it goes unnoticed."
+     },
+     {
+      "label": "CT of the orbits, thin slices",
+      "result": "No foreign body in the eye.",
+      "value": 1,
+      "note": "Useful after a fast projectile; never MRI while metal is possible."
+     },
+     {
+      "label": "Hand over a bottle of anesthetic drops for the pain",
+      "result": "The next day the eye is worse: the cornea does not heal.",
+      "value": -1,
+      "note": "An anesthetic drop taken home masks keratitis and prevents the epithelium from healing."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What do you conclude?",
+    "options": [
+     {
+      "label": "Open globe: shield, CT and ophthalmologist immediately",
+      "correct": false,
+      "note": "Negative Seidel, round pupil, deep chamber: nothing suggests it."
+     },
+     {
+      "label": "Superficial corneal foreign body and a second one under the lid",
+      "correct": true,
+      "note": "You remove them, then topical antibiotic; recheck at 24 h."
+     },
+     {
+      "label": "Bacterial keratitis already established",
+      "correct": false,
+      "note": "No infiltrate: infection is looked for at the 24 h recheck."
+     },
+     {
+      "label": "Ultraviolet keratitis",
+      "correct": false,
+      "note": "It affects both eyes, with no particle."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "How do you remove the corneal particle?",
+    "options": [
+     {
+      "label": "Needle approached from the front, patient looking away",
+      "correct": false,
+      "note": "From the front, the needle can perforate the cornea if the patient moves."
+     },
+     {
+      "label": "Needle from the side, at the slit lamp, head rested, patient fixating a target",
+      "correct": true,
+      "note": "The bevel lifts the particle; the rust ring is removed too."
+     },
+     {
+      "label": "Irrigate with saline for 20 minutes, with no other step",
+      "correct": false,
+      "note": "An embedded particle is not irrigated away."
+     },
+     {
+      "label": "Leave the particle in place and recheck in a week",
+      "correct": false,
+      "note": "A retained particle keeps up pain and infection."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "Which care do you prescribe after removal?",
+    "options": [
+     {
+      "label": "Cycloplegic, topical NSAID and a pressure patch for 24 h",
+      "correct": false,
+      "note": "No demonstrated benefit for pain or healing."
+     },
+     {
+      "label": "Topical antibiotic, oral analgesic, recheck at 24 h",
+      "correct": true,
+      "note": "Erythromycin or bacitracin-polymyxin B ointment; tetanus if indicated."
+     },
+     {
+      "label": "Anesthetic drops to take home for the night",
+      "correct": false,
+      "note": "They mask keratitis and prevent the epithelium from healing."
+     },
+     {
+      "label": "Topical corticosteroid, to calm the inflammation",
+      "correct": false,
+      "note": "No demonstrated benefit for healing."
+     }
+    ]
+   },
+   {
+    "kind": "info",
+    "text": "The next day, pain persists: at the slit lamp, a small white infiltrate surrounds the particle site, and acuity is 6/12 (20/40)."
+   },
+   {
+    "kind": "choice",
+    "prompt": "How soon should he be referred?",
+    "options": [
+     {
+      "label": "Regular follow-up with the family doctor in 2 weeks",
+      "correct": false,
+      "note": "An infiltrate with decreased acuity does not wait two weeks."
+     },
+     {
+      "label": "Ophthalmologist within 24 hours",
+      "correct": true,
+      "note": "Infiltrate, ulcer or symptoms persisting at 24 h: ophthalmology within 24 h."
+     },
+     {
+      "label": "This week, through a CRDS request",
+      "correct": false,
+      "note": "The CRDS is for planned requests, not a fresh infiltrate."
+     }
+    ]
+   }
+  ],
+  "debrief": [
+   "Grinding: rule out an intraocular foreign body (Seidel, pupil, CT if fast projectile).",
+   "Evert the lid: vertical streaks; removal at the slit lamp, needle from the side.",
+   "Topical antibiotic, recheck at 24 h; no NSAID, cycloplegic, corticosteroid or patch; no anesthetic drops to take home.",
+   "Ophthalmologist within 24 h if infiltrate or persistent symptoms."
+  ]
+ },
+ "cas-e3": {
+  "title": "Elbow to the eye in basketball: the eye is white, but he is vomiting",
+  "intro": "An 11-year-old boy is hit by an elbow on the right eye in basketball. In the emergency department an hour later: two vomiting episodes, a headache, pain when he moves the eye. The eye is white, with no bruising. Pulse 48 per minute. His mother says: “It’s just a concussion.”",
+  "steps": [
+   {
+    "kind": "exams",
+    "prompt": "Which tests do you order now? (choose 3)",
+    "pick": 3,
+    "options": [
+     {
+      "label": "Vertical motility: look up and down",
+      "result": "Elevation of the OD almost nil, with sharp pain and nausea; white eye.",
+      "value": 2,
+      "note": "In children a trapdoor leaves no mark on the skin: only limited motility alerts you."
+     },
+     {
+      "label": "Pulse and general condition during eye movements",
+      "result": "Pulse 48 per minute, slower when he strains upward; pale, nauseated, conscious.",
+      "value": 2,
+      "note": "A pinched muscle triggers the oculocardiac reflex: bradycardia, nausea, rarely cardiac arrest."
+     },
+     {
+      "label": "Acuity, pupils and globe integrity, without pressing",
+      "result": "VA 6/7.5 (20/25) OD, 6/6 OS; round, reactive pupils, no RAPD.",
+      "value": 1,
+      "note": "You first rule out an open globe or optic nerve injury."
+     },
+     {
+      "label": "CT of the orbits, thin slices with coronal reconstructions",
+      "result": "Almost normal: a fine closed fracture line, slight fat herniation.",
+      "value": 1,
+      "note": "In a trapdoor the bone snaps back: CT alone never allows reassurance."
+     },
+     {
+      "label": "Plain orbital X-ray",
+      "result": "No visible fracture.",
+      "value": 0,
+      "note": "It misses a trapdoor and does not show the muscle."
+     },
+     {
+      "label": "Reassure, antiemetic and recheck in a week, since the eye is white",
+      "result": "The next day he still vomits and the eye still does not move up.",
+      "value": -1,
+      "note": "**Pitfall**: the white eye and almost normal CT do not reassure; the muscle suffers."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is the most likely diagnosis?",
+    "options": [
+     {
+      "label": "Concussion with nausea, with no involvement of the eye itself",
+      "correct": false,
+      "note": "It explains neither the blocked elevation of one eye nor the slow pulse with movements."
+     },
+     {
+      "label": "Simple orbital contusion, with vagal nausea",
+      "correct": false,
+      "note": "A simple contusion does not block a muscle."
+     },
+     {
+      "label": "Retrobulbar hemorrhage with compression of the optic nerve",
+      "correct": false,
+      "note": "It causes tense proptosis and loss of vision; here, neither."
+     },
+     {
+      "label": "Trapdoor fracture of the orbital floor, entrapped muscle",
+      "correct": true,
+      "note": "The flexible bone opens like a hinge, then snaps shut over the muscle or fat."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "How soon should he be referred?",
+    "options": [
+     {
+      "label": "Ophthalmology in 1 to 2 weeks, with written return instructions",
+      "correct": false,
+      "note": "The adult route without entrapment; here, a child with bradycardia and impossible elevation."
+     },
+     {
+      "label": "Oral prednisone and reassessment at 48 hours",
+      "correct": false,
+      "note": "Corticosteroids do not free a pinched muscle; 48 more hours damage it."
+     },
+     {
+      "label": "Immediately: orbital surgeon, pediatric center",
+      "correct": true,
+      "note": "The tissue is ideally freed within 24 to 48 h. In Quebec: transfer without delay."
+     },
+     {
+      "label": "Surgery in 2 weeks, after the swelling goes down",
+      "correct": false,
+      "note": "Waiting 14 days applies to an adult without entrapment, not to a trapdoor."
+     }
+    ]
+   },
+   {
+    "kind": "info",
+    "text": "Outcome: at the pediatric center, a review of the images describes the inferior rectus entrapped in a fine fracture line. It is freed within hours, and the pulse rises to 85 per minute as soon as it is released."
+   },
+   {
+    "kind": "choice",
+    "prompt": "While waiting for the transfer, what do you do?",
+    "options": [
+     {
+      "label": "Send the child home with an antiemetic and instructions",
+      "correct": false,
+      "note": "As long as the muscle is pinched, the oculocardiac reflex can return."
+     },
+     {
+      "label": "Have him look up to “unstick” the muscle",
+      "correct": false,
+      "note": "Forcing an entrapped muscle worsens the damage and the bradycardia."
+     },
+     {
+      "label": "Monitor the pulse, treat the nausea, keep him fasting",
+      "correct": true,
+      "note": "The bradycardia can worsen; the antiemetic relieves; fasting in anticipation of surgery."
+     },
+     {
+      "label": "Apply a pressure patch on the eye",
+      "correct": false,
+      "note": "You do not press on a traumatized eye, and it changes nothing about the entrapment."
+     }
+    ]
+   }
+  ],
+  "debrief": [
+   "Child after a blow to the eye: white eye, nausea, bradycardia or blocked elevation: trapdoor until proven otherwise.",
+   "An almost normal CT does not reassure; surgery immediately, ideally within 24 to 48 h; transfer without delay.",
+   "Adult without entrapment: 1 to 2 weeks (earlier case)."
+  ]
+ },
+ "cas-d1": {
+  "title": "Flashes, floaters and a shadow that rises",
+  "intro": "A 58-year-old myopic man, who had cataract surgery two years ago, comes to the emergency department. For 3 days: flashes in the right eye and a shower of “black dots”. This morning a shadow appeared in the lower field and seems to rise. No pain, white eye. He planned to wait for his optometrist appointment in 3 weeks.",
+  "steps": [
+   {
+    "kind": "exams",
+    "prompt": "Which tests do you order now? (choose 3)",
+    "pick": 3,
+    "options": [
+     {
+      "label": "Acuity and visual field by confrontation",
+      "result": "VA 6/9 (20/30) OD, 6/6 (20/20) OS; finger not seen in the lower quadrant of the OD.",
+      "value": 2,
+      "note": "A field defect on top of flashes means the retina is already lifted."
+     },
+     {
+      "label": "Slit lamp: pigment in the anterior vitreous (Shafer sign)",
+      "result": "Pigmented “tobacco dust” cells in the vitreous of the OD; quiet chamber.",
+      "value": 2,
+      "note": "Tobacco dust strongly suggests a retinal tear."
+     },
+     {
+      "label": "Pupils: look for an RAPD",
+      "result": "Equal pupils; mild RAPD on the right.",
+      "value": 1,
+      "note": "An RAPD accompanies an extensive detachment; its absence excludes nothing."
+     },
+     {
+      "label": "Intraocular pressure",
+      "result": "IOP 9 mmHg OD, 14 mmHg OS.",
+      "value": 0,
+      "note": "Often a little low in a detachment, but it does not decide management."
+     },
+     {
+      "label": "Undilated fundus with the direct ophthalmoscope",
+      "result": "Red reflex present, normal disc and macula; the periphery remains invisible.",
+      "value": -1,
+      "note": "**Pitfall**: the tear is peripheral. A normal undilated fundus does not reassure."
+     },
+     {
+      "label": "Bedside B-scan ultrasound",
+      "result": "Image hard to interpret without experience.",
+      "value": 0,
+      "note": "Useful if the fundus is hidden; here the dilated exam remains the reference."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is your main hypothesis?",
+    "options": [
+     {
+      "label": "Rhegmatogenous retinal detachment, with a probable tear",
+      "correct": true,
+      "note": "Flashes, floaters, a progressing shadow, pigment: fluid passes under the retina."
+     },
+     {
+      "label": "Simple posterior vitreous detachment, without a tear or detachment",
+      "correct": false,
+      "note": "Flashes and floaters, but no progressing shadow or field defect."
+     },
+     {
+      "label": "Migraine with visual aura",
+      "correct": false,
+      "note": "Zigzag lasting 5 to 60 minutes, often binocular; here, a persistent monocular shadow."
+     },
+     {
+      "label": "Anterior ischemic optic neuropathy",
+      "correct": false,
+      "note": "Vision loss or field defect without flashes, with a swollen disc."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "How soon should he be referred?",
+    "options": [
+     {
+      "label": "Dilated exam within 24 hours, by his optometrist",
+      "correct": false,
+      "note": "The timing for isolated flashes; a shadow or curtain needs the same day."
+     },
+     {
+      "label": "CRDS request, since the eye is white and painless",
+      "correct": false,
+      "note": "The CRDS is for planned requests; a retinal emergency is reached directly."
+     },
+     {
+      "label": "Immediately, the same day: on-call ophthalmologist",
+      "correct": true,
+      "note": "A shadow or loss of vision: not next week’s clinic."
+     },
+     {
+      "label": "In 2 weeks, if symptoms persist",
+      "correct": false,
+      "note": "Each extra day raises the risk that the macula lifts."
+     }
+    ]
+   },
+   {
+    "kind": "info",
+    "text": "Outcome: the ophthalmologist finds a horseshoe tear at 11 o’clock, with the upper retina lifted. The macula is still flat. He operates within hours, with a gas bubble in the eye."
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is the priority for surgery?",
+    "options": [
+     {
+      "label": "Wait for the macula to detach, because surgery would be easier",
+      "correct": false,
+      "note": "Detached macula: central vision is often incomplete after surgery."
+     },
+     {
+      "label": "Watch for a week, then operate if the shadow grows",
+      "correct": false,
+      "note": "A detachment is not watched: the fluid quickly reaches the macula."
+     },
+     {
+      "label": "Operate as early as possible, since the macula is still flat",
+      "correct": true,
+      "note": "The state of the macula before surgery determines final vision."
+     },
+     {
+      "label": "Rest and mydriatic drops at home",
+      "correct": false,
+      "note": "No medical treatment reattaches the retina."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What advice do you give for the gas bubble?",
+    "options": [
+     {
+      "label": "Resume his air travel the next day, staying well hydrated",
+      "correct": false,
+      "note": "Altitude expands the bubble: pressure rises and damages the optic nerve."
+     },
+     {
+      "label": "Nothing: the bubble goes away in a few hours",
+      "correct": false,
+      "note": "It stays for days to weeks depending on the gas."
+     },
+     {
+      "label": "Avoid reading and television, to rest the retina",
+      "correct": false,
+      "note": "Reading does not harm the retina; head position matters."
+     },
+     {
+      "label": "Prescribed position; no flying, altitude or nitrous oxide; warn any anesthetist",
+      "correct": true,
+      "note": "Nitrous oxide diffuses into the bubble and drives up the pressure."
+     }
+    ]
+   }
+  ],
+  "debrief": [
+   "Flashes and floaters: dilated exam within 24 h; curtain, shadow or loss of vision: immediately, on-call ophthalmologist.",
+   "A normal undilated fundus is no guarantee. Flat macula: operate as early as possible.",
+   "Gas bubble: no flying, altitude or nitrous oxide."
+  ]
+ },
+ "cas-d2": {
+  "title": "Sudden loss of vision in one eye: a stroke of the eye",
+  "intro": "A 74-year-old woman wakes up with the right eye “black”, painless. She comes to the walk-in clinic 2 hours later. For 3 weeks: right temporal headache, fatigue, jaw pain when chewing, 4 kg weight loss. Hypertensive, ex-smoker. The eye is white and quiet.",
+  "steps": [
+   {
+    "kind": "exams",
+    "prompt": "Which tests do you order now? (choose 3)",
+    "pick": 3,
+    "options": [
+     {
+      "label": "Acuity, pupils (RAPD) and exact time of onset",
+      "result": "OD: counts fingers at 30 cm; OS 6/7.5 (20/25). Marked RAPD on the right. Onset on waking, 2 hours ago.",
+      "value": 2,
+      "note": "The RAPD is seen without instruments; the onset time matters for management."
+     },
+     {
+      "label": "Fundus of the right eye, dilated if possible",
+      "result": "Whitened retina around the macula with a cherry-red spot; very thin arteries.",
+      "value": 2,
+      "note": "In the fovea the choroid stays visible, red on white retina."
+     },
+     {
+      "label": "ESR, CRP and platelets",
+      "result": "ESR 98 mm/h, CRP 87 mg/L, platelets 480 × 10⁹/L.",
+      "value": 2,
+      "note": "From age 50, look for giant cell arteritis: GCA is likely here."
+     },
+     {
+      "label": "Palpation of the temporal arteries",
+      "result": "Right temporal artery thickened and tender, pulse reduced.",
+      "value": 1,
+      "note": "Supports GCA; a normal exam does not exclude it."
+     },
+     {
+      "label": "Tonometry",
+      "result": "IOP 15 mmHg OD, 14 mmHg OS.",
+      "value": 0,
+      "note": "Does not change management for sudden painless loss in a white eye."
+     },
+     {
+      "label": "Massage the eye and recheck vision in 30 minutes before calling",
+      "result": "Nothing changed, and half an hour is lost.",
+      "value": -1,
+      "note": "No proven benefit; never delays transfer."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is the most likely diagnosis?",
+    "options": [
+     {
+      "label": "Rhegmatogenous retinal detachment, with a peripheral tear",
+      "correct": false,
+      "note": "Flashes, floaters and a curtain; the retina is lifted, not whitened."
+     },
+     {
+      "label": "Central retinal artery occlusion (CRAO)",
+      "correct": true,
+      "note": "Sudden painless loss, RAPD, white retina with a cherry-red spot: a stroke of the eye, here from GCA."
+     },
+     {
+      "label": "Central retinal vein occlusion",
+      "correct": false,
+      "note": "Hemorrhages in four quadrants and dilated veins; less abrupt loss."
+     },
+     {
+      "label": "Vitreous hemorrhage",
+      "correct": false,
+      "note": "It hides the fundus; here a white retina is seen."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is the referral plan?",
+    "options": [
+     {
+      "label": "Ophthalmology through the CRDS, top priority, next week",
+      "correct": false,
+      "note": "**Pitfall**: a CRAO is not a planned request; stroke risk is highest in the following days."
+     },
+     {
+      "label": "Wait for ESR and CRP before choosing where to send her",
+      "correct": false,
+      "note": "Tests run in parallel, in the emergency department; they do not delay transfer."
+     },
+     {
+      "label": "On-call ophthalmologist within 24 hours, outpatient neurology",
+      "correct": false,
+      "note": "A CRAO is handled like a stroke: brain, carotid and heart workup, not 24 h later."
+     },
+     {
+      "label": "Immediately, like a stroke: stroke center, after a call",
+      "correct": true,
+      "note": "Diffusion MRI, carotids, ECG, cardiac echo; ambulance if onset is recent."
+     }
+    ]
+   },
+   {
+    "kind": "info",
+    "text": "Outcome: in the emergency department, diffusion MRI shows small ischemic brain lesions; normal ECG, no tight carotid stenosis. The team diagnoses a CRAO caused by giant cell arteritis. The left eye still sees 6/7.5 (20/25)."
+   },
+   {
+    "kind": "choice",
+    "prompt": "Which treatment do you start for the arteritis?",
+    "options": [
+     {
+      "label": "Wait for the temporal artery biopsy before any corticosteroid",
+      "correct": false,
+      "note": "**Pitfall**: the other eye can be lost. The biopsy stays positive for days after starting treatment."
+     },
+     {
+      "label": "Oral prednisone 10 mg a day, to limit side effects",
+      "correct": false,
+      "note": "Too low: active GCA is treated at 40 to 60 mg a day from the start."
+     },
+     {
+      "label": "Antiplatelet and statin only, since the stroke is the priority",
+      "correct": false,
+      "note": "Stroke prevention, but no effect on the inflammation: the other eye stays at risk."
+     },
+     {
+      "label": "IV methylprednisolone, then prednisone 40 to 60 mg a day",
+      "correct": true,
+      "note": "IV never delays oral prednisone. Temporal biopsy within 2 weeks."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "She asks for eye massage or a paracentesis to lower the pressure. What do you answer?",
+    "options": [
+     {
+      "label": "They have a proven benefit: do them before transfer",
+      "correct": false,
+      "note": "Studies have not shown that they restore vision."
+     },
+     {
+      "label": "They replace the stroke workup if vision returns within hours",
+      "correct": false,
+      "note": "Even if vision returns, the workup remains necessary."
+     },
+     {
+      "label": "No proven benefit: never at the price of a transfer delay",
+      "correct": true,
+      "note": "Paracentesis carries risks; IV thrombolysis is discussed with the stroke team."
+     }
+    ]
+   }
+  ],
+  "debrief": [
+   "Sudden painless loss in a white eye with RAPD: CRAO. Immediately, like a stroke.",
+   "From 50: ESR, CRP, platelets; if GCA suspected, corticosteroids without waiting, biopsy within 2 weeks.",
+   "Massage and paracentesis: no proven benefit."
+  ]
+ },
+ "cas-f1": {
+  "title": "Double vision, a drooping eyelid and a dilated pupil",
+  "intro": "A 52-year-old woman comes to the emergency department: since yesterday, a severe right headache, a drooping right eyelid and double vision. Smoker, hypertensive. No trauma or fever. Her family doctor suggested “an MRI in a few weeks”.",
+  "steps": [
+   {
+    "kind": "exams",
+    "prompt": "Which tests do you order now? (choose 3)",
+    "pick": 3,
+    "options": [
+     {
+      "label": "Pupils, eyelids and eye movements",
+      "result": "Complete right ptosis; right eye down and out; adduction, elevation and depression limited. Right pupil 7 mm, poorly reactive; left 3 mm.",
+      "value": 2,
+      "note": "Ptosis, eye down and out and a dilated pupil: third nerve involvement."
+     },
+     {
+      "label": "Cover each eye in turn",
+      "result": "The diplopia disappears when either eye is covered.",
+      "value": 1,
+      "note": "Binocular diplopia: nerve, muscle or orbit; monocular: optical cause."
+     },
+     {
+      "label": "CT or MR angiography of the circle of Willis",
+      "result": "Aneurysm of the right posterior communicating artery, against the third nerve.",
+      "value": 2,
+      "note": "A growing aneurysm compresses the pupillary fibers on the nerve surface."
+     },
+     {
+      "label": "Dilated fundus",
+      "result": "Normal discs, no swelling.",
+      "value": 1,
+      "note": "Rules out papilledema; does not find the cause of the third nerve palsy."
+     },
+     {
+      "label": "Glucose, HbA1c and blood pressure",
+      "result": "Normal glucose, HbA1c 5.4%, BP 158/92 mmHg.",
+      "value": 0,
+      "note": "Workup of a microvascular third nerve palsy; it does not come before imaging here."
+     },
+     {
+      "label": "Patch and reassess in 2 weeks",
+      "result": "At 3 days the headache becomes explosive, with neck stiffness and vomiting.",
+      "value": -1,
+      "note": "**Pitfall**: an aneurysm compressing the nerve can rupture."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is your main hypothesis?",
+    "options": [
+     {
+      "label": "Microvascular third nerve palsy, from hypertension and smoking",
+      "correct": false,
+      "note": "It often spares the pupil; here the pupil is dilated and the headache severe."
+     },
+     {
+      "label": "Ocular myasthenia, with ptosis varying through the day",
+      "correct": false,
+      "note": "Ptosis and diplopia vary through the day, with a normal pupil."
+     },
+     {
+      "label": "Sixth nerve palsy with associated ptosis, from brainstem involvement",
+      "correct": false,
+      "note": "It limits abduction; it causes neither ptosis nor mydriasis."
+     },
+     {
+      "label": "Third nerve palsy from compression (aneurysm) until proven otherwise",
+      "correct": true,
+      "note": "Pupil involved and severe headache: the aneurysm is the diagnosis not to miss."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "Which imaging, and how soon?",
+    "options": [
+     {
+      "label": "Noncontrast MRI in a few weeks, by the family doctor",
+      "correct": false,
+      "note": "Too late, and without angiography it does not exclude an aneurysm."
+     },
+     {
+      "label": "CT or MR angiography immediately, with neurosurgical advice",
+      "correct": true,
+      "note": "Pupil involved, headache or several nerves: immediately; call before transfer."
+     },
+     {
+      "label": "Noncontrast CT only; reassure if normal",
+      "correct": false,
+      "note": "It does not show an unruptured aneurysm."
+     },
+     {
+      "label": "Ophthalmologist within 24 hours, with a patch",
+      "correct": false,
+      "note": "The patch relieves diplopia without replacing imaging."
+     }
+    ]
+   },
+   {
+    "kind": "info",
+    "text": "Outcome: CT angiography confirms the right posterior communicating aneurysm. She is transferred to a tertiary center and the aneurysm is treated. The next day, a 68-year-old diabetic man presents with complete ptosis and a deviated eye, with a normal pupil."
+   },
+   {
+    "kind": "choice",
+    "prompt": "For this patient with a normal pupil, what do you do?",
+    "options": [
+     {
+      "label": "Control the diabetes and recheck in 3 months: normal pupil, so microvascular",
+      "correct": false,
+      "note": "**Pitfall**: a normal pupil guarantees nothing, especially if the palsy is partial."
+     },
+     {
+      "label": "CT or MR angiography the same day; if normal, treat the risk factors and follow",
+      "correct": true,
+      "note": "Any recent third nerve palsy is judged by vascular imaging; recovery takes about 3 months."
+     },
+     {
+      "label": "Oral corticosteroids right away, for nerve inflammation",
+      "correct": false,
+      "note": "No indication; from 50, ESR and CRP for giant cell arteritis."
+     },
+     {
+      "label": "Strabismus surgery as soon as possible",
+      "correct": false,
+      "note": "Surgery only if the diplopia has been stable for about 6 months."
+     }
+    ]
+   }
+  ],
+  "debrief": [
+   "Ptosis, eye down and out, dilated pupil: compressive third nerve palsy until proven otherwise. CT or MR angiography immediately.",
+   "A normal pupil: no guarantee.",
+   "Patch meanwhile; prisms or surgery if stable after about 6 months."
+  ]
+ },
+ "cas-g1": {
+  "title": "A white pupil in the family photo",
+  "intro": "A mother brings her 14-month-old son for a cold. She adds: “In flash photos, his left eye shines white, not red like the other.” He plays normally and follows toys. Born at term. No eye cancer in the family.",
+  "steps": [
+   {
+    "kind": "exams",
+    "prompt": "Which tests do you order now? (choose 3)",
+    "pick": 3,
+    "options": [
+     {
+      "label": "Red reflex of both eyes (Bruckner), at about 1 m, in dim light",
+      "result": "Normal red reflex on the right; dull yellowish-white on the left.",
+      "value": 2,
+      "note": "You compare both reflexes: a white or asymmetric reflex is abnormal."
+     },
+     {
+      "label": "Eye alignment: light reflexes on the cornea",
+      "result": "Slight inward drift of the left eye when fixating on a toy.",
+      "value": 1,
+      "note": "Strabismus is the second way retinoblastoma is discovered."
+     },
+     {
+      "label": "Look at the flash photos",
+      "result": "Left pupil white on several photos, right one red.",
+      "value": 1,
+      "note": "A repeated white reflex is taken seriously, even if the exam is normal."
+     },
+     {
+      "label": "Family history and birth",
+      "result": "Born at term, no oxygen; no eye cancer; no puppies.",
+      "value": 1,
+      "note": "Affected relative, prematurity, puppies: nothing obvious, but it excludes nothing."
+     },
+     {
+      "label": "Emergency CT of the orbits, to see the tumor",
+      "result": "Calcifications in the left eye.",
+      "value": -1,
+      "note": "**Avoid**: X-rays in a possible RB1 carrier; B-scan and MRI replace it."
+     },
+     {
+      "label": "Reassure: he sees well, recheck in 3 months",
+      "result": "At 3 months the left eye deviates constantly and the pupil is frankly white.",
+      "value": -1,
+      "note": "**Pitfall**: the other eye sees well; leukocoria and strabismus alert, not vision."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is your main hypothesis?",
+    "options": [
+     {
+      "label": "Simple flash reflection, common in children",
+      "correct": false,
+      "note": "The flash gives a symmetric red reflex; a white or asymmetric one is abnormal."
+     },
+     {
+      "label": "Congenital cataract",
+      "correct": false,
+      "note": "It too is referred without delay; a tumor is excluded first."
+     },
+     {
+      "label": "Retinoblastoma until proven otherwise",
+      "correct": true,
+      "note": "Leukocoria and strabismus in a child under 5; life depends on it."
+     },
+     {
+      "label": "Retinopathy of prematurity",
+      "correct": false,
+      "note": "It affects very premature infants; here, born at term."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "How soon should he be referred?",
+    "options": [
+     {
+      "label": "Ordinary CRDS request, with the highest pediatric priority",
+      "correct": false,
+      "note": "A white reflex does not go through a planned request."
+     },
+     {
+      "label": "Ophthalmologist in 3 months, if the reflex persists",
+      "correct": false,
+      "note": "A growing tumor can leave the eye; three months is too long."
+     },
+     {
+      "label": "Direct call to pediatric ophthalmology (24 h); dilated exam within 72 h",
+      "correct": true,
+      "note": "Specialist team at a tertiary center; not an ordinary CRDS request."
+     },
+     {
+      "label": "Monitor with flash photography for a month",
+      "correct": false,
+      "note": "A photo does not replace a dilated exam."
+     }
+    ]
+   },
+   {
+    "kind": "info",
+    "text": "Outcome: the exam under anesthesia confirms a unilateral retinoblastoma, treated by the oncology team. RB1 genetic testing is offered, and siblings are screened."
+   },
+   {
+    "kind": "choice",
+    "prompt": "What do you explain to the parents for what follows?",
+    "options": [
+     {
+      "label": "Genetic testing is useful only if a parent has an eye cancer",
+      "correct": false,
+      "note": "A unilateral form can also be hereditary; the child is tested."
+     },
+     {
+      "label": "Screen siblings with a fundus exam; the child will be closely followed",
+      "correct": true,
+      "note": "An RB1 carrier risks further tumors; screening starts early."
+     },
+     {
+      "label": "Avoid imaging and follow-up: they are no longer needed",
+      "correct": false,
+      "note": "Follow-up watches the other eye and recurrences."
+     }
+    ]
+   }
+  ],
+  "debrief": [
+   "Leukocoria or strabismus in a child: retinoblastoma until proven otherwise. Direct call within 24 h, dilated exam within 72 h at most.",
+   "No CT.",
+   "RB1 testing and sibling screening."
+  ]
+ }
 });

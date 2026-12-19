@@ -94,9 +94,9 @@ Object.assign(G.OPH.hy, {
   "o-tumeurs-paupiere": {
     essentials: [
       "**Basocellulaire** : environ 9 cancers de paupière sur 10, surtout **paupière inférieure** et **canthus interne**.",
-      "Signes de malignité : **madarose**, **ulcère**, bord **perlé**, télangiectasies, **bord libre déformé**.",
-      "« Chalazion » qui récidive au même endroit : **carcinome sébacé**, biopsie.",
-      "Lésion suspecte : **biopsie**, ophtalmologie **cette semaine**.",
+      "Cinq signaux : **C**ils perdus, **U**lcère, **P**erles et télangiectasies, **B**ord libre déformé, **R**écidive (« chalazion » au même endroit).",
+      "Un seul signal suffit : **biopsie**, même si la lésion paraît bénigne.",
+      "**Carcinome sébacé** : paupière supérieure, personne âgée, faux chalazion ou « conjonctivite » d’un seul œil.",
       "Traitement : exérèse à **marges contrôlées** (Mohs), puis reconstruction."
     ],
     cloze: [
@@ -107,9 +107,9 @@ Object.assign(G.OPH.hy, {
       "Localisation la plus fréquente du basocellulaire : la paupière [[inférieure]]."
     ],
     triage: [
-      { s: "Homme de 72 ans : nodule perlé de la paupière inférieure avec croûte centrale et cils absents, depuis 1 an.", u: "rapide", why: "Basocellulaire probable : ophtalmologie cette semaine pour biopsie, puis exérèse à marges contrôlées." },
+      { s: "Homme de 72 ans : nodule perlé de la paupière inférieure avec croûte centrale et cils absents, depuis 1 an.", u: "rapide", why: "Basocellulaire probable : biopsie (demande au CRDS, priorité D), puis exérèse à marges contrôlées." },
       { s: "Femme de 45 ans : petite lésion brune, plane, stable depuis 10 ans, cils intacts au travers.", u: "routine", why: "Nævus probable : photographier, revoir s’il change (taille, couleur, bord)." },
-      { s: "Femme de 78 ans : paupière supérieure épaissie, rouge, cils tombés, « conjonctivite » d’un seul œil depuis 6 mois.", u: "rapide", why: "Carcinome sébacé à éliminer : biopsie, ophtalmologie cette semaine." }
+      { s: "Femme de 78 ans : paupière supérieure épaissie, rouge, cils tombés, « conjonctivite » d’un seul œil depuis 6 mois.", u: "rapide", why: "Carcinome sébacé à éliminer : biopsie de pleine épaisseur, demande au CRDS, priorité D." }
     ],
     cues: ["Nodule perlé, télangiectasies, cils perdus", "Faux chalazion de la paupière supérieure"]
   },

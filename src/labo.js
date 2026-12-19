@@ -56,7 +56,7 @@ var Lazy = (function () {
   }
   function liveMods() { return Object.keys(mods).filter(function (m) { return !loaded[m] && window.Mods && Mods.live(m); }); }
   /* views that list or count the whole catalogue wait for the live modules */
-  var GLOBAL = ['apprendre', 'recherche', 'quiz', 'quiz-run', 'reviser', 'cartes', 'cartes-vocab', 'mots-troues', 'jeu-images', 'triage', 'associe', 'progression', 'ce-soir'];
+  var GLOBAL = ['apprendre', 'recherche', 'quiz', 'quiz-run', 'reviser', 'cartes', 'cartes-vocab', 'mots-troues', 'jeu-images', 'triage', 'associe', 'progression', 'ce-soir', 'revoir'];
   function needs(name) {
     var base = String(name || '').split('/')[0], out = [];
     var mm = /^(?:module|express)-([a-z])$/.exec(base), m = mm ? mm[1].toUpperCase() : (window.Mods ? Mods.ofId(base) : '');

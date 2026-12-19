@@ -73,7 +73,7 @@ CHAT = chat_endpoint()
 if CHAT and not re.match(r'^https://[A-Za-z0-9.-]+(:\d+)?(/[^\s\'"<>]*)?$|^http://(127\.0\.0\.1|localhost)(:\d+)?(/[^\s\'"<>]*)?$', CHAT):
     raise SystemExit('CHAT_ENDPOINT must be an https:// URL (or http://127.0.0.1 / localhost for local tests): %r' % CHAT)
 CHAT_ORIGIN = re.match(r'^(https?://[^/]+)', CHAT).group(1) if CHAT else ''
-SRC_ORDER = ['core', 'i18n', 'fig-style', 'figures-a', 'figures-b', 'sims', 'quiz', 'learn', 'investigations', 'bscan-sim', 'motion', 'tree', 'figures-mech', 'figures-retine', 'privacy', 'views', 'web']
+SRC_ORDER = ['core', 'i18n', 'fig-style', 'figures-a', 'figures-b', 'sims', 'quiz', 'learn', 'sosies', 'investigations', 'bscan-sim', 'motion', 'tree', 'figures-mech', 'figures-retine', 'privacy', 'views', 'web']
 CSS_ORDER = ['styles', 'investigations', 'bscan-sim', 'tree', 'web']
 # Clinical modules after B–D (E–H…): file names derived from MODS / CLIN in src/core.js (single source of truth, same helper as tools/build.py).
 # Agents create these files during the night: an absent file is skipped silently (not reported as missing).
@@ -83,7 +83,9 @@ def core_literal(name):
 MODS, CLIN = core_literal('MODS'), core_literal('CLIN')
 NEW_MODULES = [m for m in CLIN if m not in ('B', 'C', 'D')]
 def module_data(m): return ['fiches-' + MODS[m]['file'], 'quiz-' + m.lower(), 'hy-' + MODS[m]['file'], 'ext-' + MODS[m]['file']]
-def module_src(m): return ['figures-' + MODS[m]['file']]
+# a module may also need another module's figure file (E: the eyelid-laceration fiche draws with Figures.oculo, src/figures-oculo.js)
+SRC_EXTRA = {'E': ['figures-oculo']}
+def module_src(m): return ['figures-' + MODS[m]['file']] + [x for x in SRC_EXTRA.get(m, []) if x != 'figures-' + MODS[m]['file']]
 # Exam simulators (docs/nuit/CONTRAT-SIMS.md): every src/sim-*.js / .css, sorted, after investigations/bscan-sim and before views
 SIMS_JS = sorted(os.path.basename(p)[:-3] for p in glob.glob(os.path.join(SRC, 'sim-*.js')))
 # without Node (simulators loaded with the page), a file that uses the « yeux » engine (OPH.simYeux) comes after src/sim-yeux.js
@@ -118,7 +120,7 @@ for (const m of Object.keys(job)) {
   for (const f of job[m]) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), sb, { filename: f, timeout: 5000 }); } catch (e) { process.stderr.write(f + ': ' + e.message + '\n'); } }
   const O = sb.OPH || {}, EN = (sb.OPH_EN && sb.OPH_EN.fiches) || {};
   out[m] = { fiches: (O.fiches || []).filter(f => f && f.module === m).map(f => ({ id: f.id, fr: f.title, en: (EN[f.id] && EN[f.id].title) || f.en || f.title })),
-             quiz: (O.quiz || []).filter(q => q && q.module === m).map(q => ({ id: q.id, topic: q.topic })) };
+             quiz: (O.quiz || []).filter(q => q && q.module === m).map(q => ({ id: q.id, topic: q.topic, level: q.level || 1 })) };
 }
 process.stdout.write(JSON.stringify(out));
 '''
@@ -135,7 +137,8 @@ def module_stats(job):
         ids = {f['id'] for f in d['fiches']}
         cat = [i for i in order.get(m, []) if i in ids]
         out[m] = {'n': len(cat), 't': {f['id']: [f['fr'], f['en']] for f in d['fiches'] if f['id'] in cat},
-                  'q': [q['id'] for q in d['quiz'] if q['topic'] in cat or q['topic'] == MODS[m]['bonus']]}
+                  'q': [q['id'] for q in d['quiz'] if q['topic'] in cat or q['topic'] == MODS[m]['bonus']],
+                  'ql': {q['id']: q.get('level', 1) for q in d['quiz'] if (q['topic'] in cat or q['topic'] == MODS[m]['bonus']) and q.get('level', 1) != 1}}  # level ≠ 1 only (Prog.lvl in src/core.js: level-adapted bars)
     return out
 def sim_deps(n):
     """Files a simulator file needs loaded first: a file that uses the « yeux » engine (OPH.simYeux) needs src/sim-yeux.js."""
@@ -395,13 +398,14 @@ def main():
         if os.path.exists(p): emit('d-' + name + '.js', read(p))
         else: missing.append('data/' + name)
     # ---- on demand: modules after B–D (absent files skipped silently) and simulators; listed in js/lazy.js, precached, no script tag ----
-    lazy_urls, lazy_mods, lazy_en, lazy_css, lazy_sims = set(), {}, set(), [], []
+    lazy_urls, lazy_mods, lazy_en, lazy_css, lazy_sims, emitted = set(), {}, set(), [], [], {}
     for m in NEW_MODULES:
         fr, en = [], []
         for d, names, pre in ((DATA, module_data(m), 'd-'), (SRC, module_src(m), '')):
             for n in names:
                 p = os.path.join(d, n + '.js')
-                if os.path.exists(p): emit(pre + n + '.js', read(p)); fr.append(files[-1])
+                if pre + n in emitted: fr.append(emitted[pre + n]); continue  # shared by two modules (SRC_EXTRA): one file, one URL
+                if os.path.exists(p): emit(pre + n + '.js', read(p)); fr.append(files[-1]); emitted[pre + n] = files[-1]
         pe = os.path.join(DATA_EN, 'fiches-' + MODS[m]['file'] + '.js'); lazy_en.add(os.path.basename(pe))
         if os.path.exists(pe) and fr: emit('en-' + os.path.basename(pe), read(pe)); en.append(files[-1])
         if fr: lazy_mods[m] = {'fr': fr, 'en': en}

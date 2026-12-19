@@ -268,8 +268,8 @@ function checkCases(list) {
   for (const c of list) {
     const ctx = `case ${c && c.id}`;
     if (seen.has(c.id)) E(ctx, 'duplicate id'); seen.add(c.id);
-    if (!/^cas-[abc]\d+$/.test(c.id || '')) E(ctx, 'id format cas-b1');
-    if (!['A','B','C'].includes(c.module)) E(ctx, 'module');
+    if (!/^cas-[a-h]\d+$/.test(c.id || '')) E(ctx, 'id format cas-b1');
+    if (!['A','B','C','D','E','F','G','H'].includes(c.module)) E(ctx, 'module');
     for (const k of ['title','intro']) if (!isStr(c[k])) E(ctx, 'missing ' + k);
     if (!Array.isArray(c.tags)) E(ctx, 'tags array'); else if (!c.tags.every(t => TAGS.includes(t))) E(ctx, 'tags invalid');
     if (!Array.isArray(c.steps) || c.steps.length < 4) { E(ctx, 'needs ≥ 4 steps'); continue; }

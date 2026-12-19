@@ -721,7 +721,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Ophtalmologiste** : sondage vers 12 mois si le larmoiement persiste ; dans les 24 h si glaucome congénital, immédiatement si dacryocystite."
     ],
     delai: "suivi",
-    refer: "Référer en ophtalmologie : suivi régulier ; massage et patience, sondage si le larmoiement persiste vers 12 mois ; dans les 24 h, par appel direct à l’ophtalmologiste de garde, si photophobie, grosse cornée ou cornée trouble ; immédiatement si dacryocystite.",
+    refer: "Référer en ophtalmologie : suivi régulier, sondage vers 12 mois ; dans les 24 h, par appel direct, si photophobie ou cornée anormale ; immédiatement si dacryocystite (cellulite orbitaire, sepsis).",
     pitfall: [
       "**Glaucome congénital** pris pour un canal bouché : regarde toujours la taille et la clarté des cornées.",
       "**Gouttes antibiotiques en continu** pour un canal bouché : inutiles sans pus, elles ne débouchent rien."

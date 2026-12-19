@@ -204,7 +204,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { q: "Tu prescris un antibiotique oral pour un orgelet ?", a: "Non. Chaleur et massage suffisent ; il guérit en une à deux semaines. L’antibiotique systémique sert seulement s’il y a une cellulite autour." },
     { q: "Pourquoi biopsier un chalazion qui revient au même endroit ?", a: "Le carcinome sébacé imite le chalazion, surtout à la paupière supérieure de l’adulte âgé. Retarder son diagnostic augmente le risque de métastases." }
   ],
-  mnemonic: { title: "Chalazion qui revient au même endroit", text: "**Même endroit, même âge avancé, même paupière supérieure** : biopsie avant le 3e curetage." },
+  mnemonic: { title: "Chalazion qui revient au même endroit", text: "**Même endroit, âge avancé, paupière supérieure** : biopsie avant le 3e curetage." },
   sources: [
     "EyeWiki : Chalazion (révisé en septembre 2026) ; Hordeolum ; Sebaceous Gland Carcinoma",
     "StatPearls : Chalazion ; Hordeolum",
@@ -454,7 +454,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   title: "Lésions malignes des paupières",
   en: "Malignant eyelid tumours",
   tags: ["highyield", "piege"],
-  oneLiner: "Cils perdus, ulcère, bord perlé ou bord libre déformé : lésion maligne jusqu’à preuve du contraire. Biopsie, puis exérèse à marges contrôlées.",
+  oneLiner: "Cils perdus, ulcère, bord perlé ou déformé, « chalazion » qui récidive : malin jusqu’à preuve du contraire. Biopsie, puis marges contrôlées.",
   definition: "La paupière est une peau très exposée au soleil : le carcinome basocellulaire y est de loin le plus fréquent. Une lésion qui détruit le bord libre se biopsie, car l’épidermoïde, le sébacé et le mélanome peuvent métastaser.",
   anatomy: {
     text: "Le bord libre porte les cils en avant, la ligne grise au milieu et les orifices des glandes de Meibomius en arrière. Une tumeur maligne détruit cette architecture : cils perdus (madarose), orifices effacés, encoche. Au canthus interne, la tumeur peut suivre les plans profonds vers l’orbite et les voies lacrymales."
@@ -516,7 +516,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   cat: {
     vignette: "Homme de 70 ans, agriculteur : nodule perlé de la paupière inférieure gauche depuis un an, croûte centrale, cils absents en regard.",
     algo: [
-      { q: "Cils perdus, ulcère, perles ou bord déformé ?", yes: "Lésion suspecte : biopsie ; demande au CRDS en priorité D.", yesGo: 2, no: "", noGo: 1 },
+      { q: "Cils perdus, ulcère, perles, télangiectasies ou bord déformé ?", yes: "Lésion suspecte : biopsie ; demande au CRDS en priorité D.", yesGo: 2, no: "", noGo: 1 },
       { q: "« Chalazion » qui récidive au même endroit ?", yes: "Carcinome sébacé possible : biopsie, même demande.", yesGo: 2, no: "Lésion bénigne probable : photographier, revoir si elle change." },
       { q: "Diplopie, œil fixé ou canthus interne envahi ?", yes: "Extension possible : ophtalmologie cette semaine, imagerie de l’orbite.", yesGo: 3, no: "", noGo: 3 },
       { q: "Biopsie : carcinome confirmé ?", yes: "Exérèse à marges contrôlées (Mohs), puis reconstruction.", no: "Exérèse simple ou surveillance selon l’aspect." }
@@ -538,9 +538,11 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { q: "Pourquoi le canthus interne inquiète-t-il ?", a: "La tumeur y suit les plans profonds vers l’orbite et les voies lacrymales ; elle est plus difficile à enlever en entier." },
     { q: "Pourquoi la chirurgie de Mohs ?", a: "Toutes les marges sont examinées pendant l’intervention : on enlève toute la tumeur en gardant le plus de paupière possible, avec le plus faible taux de récidive." }
   ],
+  mnemonic: { title: "Cinq signaux de malignité : un seul suffit", text: "**C**ils perdus, **U**lcère, **P**erles et télangiectasies, **B**ord libre déformé, **R**écidive au même endroit (« chalazion ») : biopsie." },
   compare: { title: "Bord libre normal vs basocellulaire", normal: { figure: { type: "oculo", view: "lid-normal" }, caption: "Cils alignés, orifices en rang" }, patho: { figure: { type: "oculo", view: "lid-bcc" }, caption: "Nodule perlé ulcéré, cils perdus", reveal: ["Nodule perlé à télangiectasies : basocellulaire.", "Ulcère central et cils absents : la tumeur détruit le bord libre.", "Biopsie, puis exérèse à marges contrôlées."] } },
   sources: [
     "EyeWiki : Basal Cell Carcinoma (révisé en septembre 2026) ; Squamous Cell Carcinoma of the Eyelid ; Sebaceous Gland Carcinoma",
+    "Canadian Journal of Ophthalmology 2025;60(4):e589-e597 (doi 10.1016/j.jcjo.2025.01.008)",
     "StatPearls : Basal Cell Carcinoma ; Sebaceous Carcinoma",
     "AAO, Basic and Clinical Science Course, section 7 : Oculofacial Plastic and Orbital Surgery",
     "MSSS, formulaire AH-745 « Consultation en ophtalmologie » (accès priorisé aux services spécialisés)"
@@ -552,6 +554,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ],
     refer: "Référer en ophtalmologie : suivi régulier, dans les semaines qui suivent, pour toute lésion d’allure maligne (biopsie ; CRDS, priorité D) ; cette semaine si diplopie, œil fixé ou masse du canthus interne qui grossit vite.",
     pitfall: [
+      "**Se fier à l’aspect** : dans une série montréalaise de 1 935 tumeurs, 2,32 % des cas avaient été pris à tort pour bénins en clinique : l’histologie était maligne.",
       "**Crème ou antibiotique** sur une « blépharite » d’un seul œil qui ne guérit pas : carcinome sébacé manqué.",
       "**Exérèse sans contrôle des marges** au canthus interne : récidive en profondeur vers l’orbite."
     ],

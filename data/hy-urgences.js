@@ -94,7 +94,7 @@ Object.assign(G.OPH.hy, {
   "u-fracture-orbite": {
     essentials: [
       "Plancher fracturé : **diplopie en élévation**, **joue engourdie** (V2), emphysème, énophtalmie.",
-      "Toujours écarter d’abord **globe ouvert** et **hématome rétrobulbaire**.",
+      "Écarter d’abord **globe ouvert** et **hématome rétrobulbaire** ; **acuité ≤ 6/12** ou **diplopie paupière soulevée** : référence urgente.",
       "**Enfant**, **œil blanc**, nausées, **bradycardie** : trappe, **chirurgie urgente**.",
       "**TDM** en coupes fines ; une trappe peut sembler normale à la TDM.",
       "**Ne pas se moucher** 4 à 6 semaines ; adulte sans incarcération : chirurgie différée."
@@ -108,7 +108,7 @@ Object.assign(G.OPH.hy, {
     ],
     triage: [
       { s: "Garçon de 12 ans, coup de genou : œil droit blanc, ne monte plus, nausées, pouls à 48.", u: "urgent", why: "Fracture en trappe avec muscle incarcéré : TDM et chirurgie urgente." },
-      { s: "Homme de 35 ans, coup de poing il y a 2 jours : joue engourdie, légère diplopie en haut, vision normale.", u: "rapide", why: "Fracture du plancher sans incarcération sévère : TDM, ne pas se moucher, ophtalmologiste cette semaine." },
+      { s: "Homme de 35 ans, coup de poing il y a 2 jours : joue engourdie, pas de vision double même paupière soulevée, vision 6/6.", u: "rapide", why: "Fracture du plancher sans critère d’urgence : TDM, ne pas se moucher, ophtalmologiste en consultation dans 1 à 2 semaines." },
       { s: "Femme de 40 ans : paupières qui crépitent après s’être mouchée, au lendemain d’un coup ; vision et mouvements normaux.", u: "rapide", why: "Emphysème sur fracture : TDM, ne plus se moucher, examen complet de l’œil." }
     ],
     cues: ["Enfant, œil blanc, vomissements, élévation impossible", "Joue engourdie, diplopie en haut après un coup"]
@@ -154,5 +154,26 @@ Object.assign(G.OPH.hy, {
       { s: "Homme de 50 ans : il frappait un ciseau à froid au marteau, petit choc à l’œil, pupille un peu irrégulière.", u: "urgent", why: "Corps étranger dans l’œil possible : coque, TDM, ophtalmologiste immédiatement." }
     ],
     cues: ["Rayures verticales à la fluorescéine", "Halo brun autour d’un point noir"]
+  },
+  "u-plaie-paupiere": {
+    essentials: [
+      "**Examiner l’œil d’abord** : un globe ouvert peut se cacher.",
+      "Bord libre coupé ou plaie **en dedans du point** : **canalicule**, 24 h.",
+      "**Graisse** visible ou ptosis : septum percé.",
+      "Simple, horizontale, superficielle : soins locaux."
+    ],
+    cloze: [
+      "Une plaie en dedans du point lacrymal menace le [[canalicule]].",
+      "Le repère de la réparation du bord libre est la ligne [[grise]].",
+      "Avant de suturer une plaie de paupière, examiner l’[[œil|globe]].",
+      "Graisse visible dans la plaie : le [[septum]] orbitaire est percé.",
+      "Imagerie de choix devant un corps étranger possible : [[TDM|tomodensitométrie]] des orbites, jamais d’IRM."
+    ],
+    triage: [
+      { s: "Homme de 30 ans, coup de poing : plaie de 1 cm de la paupière inférieure, en dedans du point, larmoiement.", u: "urgent", why: "Lacération canaliculaire probable : ophtalmologiste dans les 24 h ; examiner l’œil d’abord." },
+      { s: "Femme de 25 ans : petite plaie cutanée horizontale de la paupière supérieure, dans un pli, bord libre intact, vision 6/6.", u: "rapide", why: "Plaie simple et superficielle : irrigation et soins locaux ; tétanos selon le protocole." },
+      { s: "Homme de 60 ans, chute sur une branche : plaie de la paupière, pupille irrégulière, vision 6/60.", u: "urgent", why: "Globe ouvert possible : coque, TDM, ophtalmologiste immédiatement." }
+    ],
+    cues: ["Cils interrompus sur le bord libre", "Plaie en dedans du point lacrymal"]
   }
 });

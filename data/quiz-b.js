@@ -649,5 +649,149 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Un astigmatisme inverse régulier donne un nœud papillon horizontal symétrique, sans amincissement.",
       "Exact : pince de crabe, astigmatisme inverse et amincissement en bande inférieure.",
       "La dégénérescence de Terrien (amincissement marginal lent, peu inflammatoire) est habituellement supérieure, avec une ligne de lipides au front de l’amincissement."
+    ] },
+  { id: "B-037", module: "B", topic: "c-pterygion", type: "diagnostic", level: 1, trap: true,
+    stem: "Homme de 49 ans, travailleur en plein air, avec une lésion triangulaire rougeâtre sur la conjonctive nasale qui s’étend sur la cornée depuis deux ans. À la lampe à fente, une sonde fine glissée sous le col de la lésion, près du limbe, ne passe pas. Aucun pigment, aucune plaque gélatineuse. Quel diagnostic est le plus probable ?",
+    figure: null,
+    options: [
+      "Pseudoptérygion après une brûlure ancienne",
+      "Ptérygion vrai, lié à l’exposition aux UV",
+      "Pinguécula qui a franchi le limbe",
+      "Mélanome conjonctival à biopsier d’emblée"
+    ],
+    answer: 1,
+    explain: "Une sonde qui ne passe pas sous le col signe un vrai ptérygion, lié au soleil. Le pseudoptérygion, lui, laisse passer la sonde, car il ne tient que par sa tête.",
+    deep: "**Ce que c’est** : le ptérygion est une lésion fibrovasculaire de la conjonctive qui avance sur la cornée, souvent du côté nasal. **Pourquoi c’est important** : le test de la sonde distingue le vrai ptérygion, adhérent sur toute sa base, du pseudoptérygion, qui suit une agression (brûlure, trauma, ulcère périphérique) et n’adhère que par sa tête. **Quoi faire** : lunettes anti-UV et larmes ; exérèse avec autogreffe si l’axe visuel est menacé ou si l’astigmatisme gêne.",
+    why: [
+      "Sous un pseudoptérygion, la sonde passe : il ne tient que par sa tête. Ici, elle ne passe pas.",
+      "Exact : la sonde ne passe pas sous le col, et une lésion nasale liée aux UV correspond à un vrai ptérygion.",
+      "Une pinguécula reste sur la conjonctive et ne franchit pas le limbe ; ici, la lésion avance sur la cornée.",
+      "Un mélanome conjonctival se signale par du pigment nouveau ou qui grossit ; cette lésion rosée, sans pigment, ne le suggère pas."
+    ] },
+  { id: "B-038", module: "B", topic: "c-greffe", type: "cat", level: 2, trap: true,
+    stem: "Femme de 66 ans, greffe transfixiante (PK) il y a deux ans. Elle consulte pour une rougeur locale : une suture lâche est entourée d’un petit infiltrat blanc sur le greffon, sans réaction de chambre antérieure. Quelle est la conduite la plus juste ?",
+    figure: null,
+    options: [
+      "Monter la prednisolone à 1 % aux heures : c’est un rejet",
+      "Attendre la prochaine visite de routine, la suture va se fixer",
+      "Prélever pour culture, puis retirer la suture lâche et traiter selon le résultat",
+      "Arrêter tous les stéroïdes pour éviter une infection"
+    ],
+    answer: 2,
+    explain: "Une suture lâche entourée d’infiltrat fait penser à une infection : on cultive avant de toucher aux stéroïdes, puis on retire la suture. Monter la prednisolone masquerait l’infection.",
+    deep: "**Ce que c’est** : après une greffe, une suture lâche, cassée ou entourée d’infiltrat peut déclencher un rejet ou un abcès. **Pourquoi c’est important** : un infiltrat sur le greffon est une infection jusqu’à preuve du contraire ; monter les stéroïdes sans culture peut masquer l’infection et la laisser progresser. **Quoi faire** : prélever pour culture, retirer la suture à la lampe à fente sous anesthésie topique, puis adapter les antibiotiques ou les stéroïdes au résultat.",
+    why: [
+      "C’est le piège : un infiltrat autour d’une suture peut être infectieux, et une dose plus forte de stéroïde l’aggraverait.",
+      "Attendre une visite de routine laisse une infection évoluer sur le greffon.",
+      "Exact : culture d’abord, puis retrait de la suture lâche, avec un traitement adapté au résultat.",
+      "Arrêter les stéroïdes sans avis risque le rejet et ne règle pas l’infection de la suture."
+    ] },
+  { id: "B-039", module: "B", topic: "c-fuchs", type: "physiopathologie", level: 2, trap: true,
+    stem: "Homme de 74 ans, dystrophie de Fuchs avec œdème cornéen au réveil, qui attend une chirurgie de cataracte. Sa PIO est à 25 mmHg et il faut choisir un collyre hypotenseur. Lequel risque le plus d’aggraver son œdème cornéen ?",
+    figure: null,
+    options: [
+      "Latanoprost 0,005 % au coucher",
+      "Brimonidine 0,2 % deux fois par jour",
+      "Timolol 0,5 % deux fois par jour",
+      "Dorzolamide 2 % en gouttes"
+    ],
+    answer: 3,
+    explain: "La dorzolamide, un inhibiteur de l’anhydrase carbonique, freine la pompe endothéliale déjà affaiblie. Chez un patient avec Fuchs, elle peut décompenser la cornée.",
+    deep: "**Ce que c’est** : la dystrophie de Fuchs affaiblit les cellules endothéliales qui pompent l’eau hors du stroma ; la cornée gonfle, surtout au réveil. **Pourquoi c’est important** : les inhibiteurs de l’anhydrase carbonique (dorzolamide, brinzolamide) freinent la pompe endothéliale ; ils peuvent donc décompenser une cornée fragile. **Quoi faire** : éviter ces gouttes si la maladie est symptomatique, et l’annoncer au médecin de famille ; l’œdème se traite par NaCl 5 % et séchoir, puis par greffe endothéliale si nécessaire.",
+    why: [
+      "Un analogue des prostaglandines n’agit pas sur la pompe endothéliale.",
+      "La brimonidine n’agit pas sur la pompe endothéliale.",
+      "Le timolol réduit la production d’humeur aqueuse sans freiner la pompe endothéliale.",
+      "Exact : la dorzolamide est un inhibiteur de l’anhydrase carbonique qui freine la pompe endothéliale."
+    ] },
+  { id: "B-040", module: "B", topic: "c-erosion", type: "cat", level: 3, trap: false,
+    stem: "Homme de 42 ans, érosions récidivantes depuis des mois malgré un onguent de NaCl 5 % au coucher. La zone qui se décolle est paracentrale, hors de l’axe visuel. Quel geste propose l’ophtalmologiste pour créer de nouveaux ancrages ?",
+    figure: null,
+    options: [
+      "Ponctions stromales antérieures",
+      "Photokératectomie thérapeutique (PTK) d’emblée",
+      "Lentille de contact de pansement portée en continu",
+      "Greffe de cellules souches limbiques"
+    ],
+    answer: 0,
+    explain: "Les ponctions stromales antérieures créent de petites microcicatrices qui ancrent l’épithélium ; faites hors de l’axe visuel, elles évitent les opacités au centre.",
+    deep: "**Ce que c’est** : l’érosion récidivante vient d’un épithélium mal ancré à sa membrane basale. **Pourquoi c’est important** : après l’échec de la prévention, on crée des ancrages nouveaux : ponctions stromales antérieures (microcicatrices) ou PTK (laser excimer qui vaporise quelques microns de surface) si l’atteinte est centrale ou si l’échec persiste. Les ponctions laissent parfois des opacités. **Quoi faire** : référer à l’ophtalmologiste quand les crises reviennent malgré la prévention.",
+    why: [
+      "Exact : la ponction crée de petites cicatrices d’ancrage, et on la place hors de l’axe visuel.",
+      "La PTK vaporise la surface ; sa place est l’atteinte centrale ou l’échec, pas le geste de choix ici.",
+      "La lentille de pansement protège pendant la guérison, mais ne crée pas d’ancrage.",
+      "La greffe de cellules souches limbiques vise un déficit limbique, pas une érosion récidivante simple."
+    ] },
+  { id: "B-041", module: "B", topic: "c-greffe", type: "diagnostic", level: 2, trap: false,
+    stem: "Femme de 58 ans, greffe transfixiante (PK) ancienne et stable. Une ligne surélevée, qui prend la fluorescéine, traverse l’épithélium du greffon. Il n’y a ni précipités rétrocornéens, ni œdème du stroma greffé. Quel type de rejet est le plus probable ?",
+    figure: null,
+    options: [
+      "Rejet endothélial, avec une ligne de Khodadoust qui avance",
+      "Rejet stromal, avec infiltrats sous-épithéliaux sur le greffon",
+      "Rejet épithélial, limité à la surface du greffon",
+      "Infection herpétique du greffon, sans rejet"
+    ],
+    answer: 2,
+    explain: "Une ligne épithéliale surélevée qui prend la fluorescéine, sans précipités ni œdème du stroma, signe un rejet épithélial. C’est le plus bénin des trois types de rejet.",
+    deep: "**Ce que c’est** : le rejet de greffe peut toucher l’épithélium, le stroma ou l’endothélium du greffon. **Pourquoi c’est important** : le rejet épithélial, surélevé et qui prend la fluorescéine, est le plus bénin ; le rejet stromal montre des infiltrats (taches de Krachmer) ; le rejet endothélial fait avancer une ligne de précipités rétrocornéens (ligne de Khodadoust) et laisse un greffon œdémateux derrière elle. **Quoi faire** : tout rejet se traite tôt, sans arrêter les stéroïdes seul ; l’ophtalmologiste choisit la dose.",
+    why: [
+      "Une ligne de Khodadoust s’accompagne de précipités rétrocornéens et d’un greffon œdémateux derrière elle ; ces signes manquent ici.",
+      "Les infiltrats de Krachmer, sous l’épithélium, signent un rejet stromal ; ici, la ligne est surélevée et superficielle.",
+      "Exact : une ligne épithéliale surélevée qui prend la fluorescéine est un rejet épithélial, le plus bénin.",
+      "Une kératite herpétique donnerait une dendrite ramifiée, pas une ligne surélevée qui traverse le greffon."
+    ] },
+  { id: "B-042", module: "B", topic: "c-greffe", type: "cat", level: 2, trap: true,
+    stem: "Homme de 44 ans, greffe transfixiante (PK) ancienne pour kératocône. Il vient d’être frappé à l’œil par une branche. Il pense que la greffe est solide et veut attendre la prochaine visite de routine. Quelle est la conduite la plus juste ?",
+    figure: null,
+    options: [
+      "Antibiotique topique et contrôle dans une semaine",
+      "Rassurer : une PK guérie est solide et ne se rouvre pas",
+      "Une goutte de stéroïde et surveillance à la maison",
+      "Référer immédiatement : la plaie de la PK peut s’ouvrir"
+    ],
+    answer: 3,
+    explain: "Une PK reste fragile au traumatisme toute la vie. Un coup peut ouvrir la plaie du greffon : il faut référer sans délai, et non attendre une visite de routine.",
+    deep: "**Ce que c’est** : la plaie d’une greffe transfixiante (PK) reste fragile toute la vie ; une cornée greffée ne retrouve jamais la solidité d’une cornée native. **Pourquoi c’est important** : un coup peut ouvrir la plaie, et la PIO élevée ou un trauma sont des signaux d’urgence pour une PK. **Quoi faire** : référer immédiatement à l’ophtalmologiste, et rappeler au patient de porter des lunettes de protection pour ses activités.",
+    why: [
+      "Une semaine est trop longue : un coup peut avoir ouvert la plaie du greffon.",
+      "Une PK guérie reste fragile au traumatisme toute la vie : ce n’est pas une garantie de solidité.",
+      "Une goutte de stéroïde ne traite pas une plaie qui peut s’ouvrir, et la surveillance à la maison retarde l’examen.",
+      "Exact : un coup sur une PK peut ouvrir la plaie ; il faut référer immédiatement."
+    ] },
+  { id: "B-043", module: "B", topic: "c-erosion", type: "image", level: 1, trap: true,
+    stem: "Homme de 35 ans, douleur vive et sensation de corps étranger à l’œil droit. À la fluorescéine, on voit des stries verticales qui prennent le colorant dans la moitié supérieure de la cornée. Quelle est la première étape ?",
+    figure: { type: "fluo", pattern: "fb-tracking" },
+    options: [
+      "Éverser la paupière supérieure et chercher le corps étranger",
+      "Pansement occlusif pour la nuit",
+      "Anesthésique topique à la maison pour la douleur",
+      "Rassurer : une simple abrasion, pas besoin d’examiner la paupière"
+    ],
+    answer: 0,
+    explain: "Des stries verticales en haut signent un corps étranger sous la paupière supérieure. L’éversion est obligatoire pour le trouver et l’enlever.",
+    deep: "**Ce que c’est** : les stries verticales qui prennent la fluorescéine dans la moitié supérieure de la cornée sont la trace d’un corps étranger caché sous la paupière supérieure. **Pourquoi c’est important** : sans éversion, on rate le corps étranger, et la cornée continue à s’abîmer ; l’anesthésique à la maison est dangereux. **Quoi faire** : éverser la paupière, retirer le corps étranger, puis prescrire un antibiotique topique selon les pratiques locales.",
+    why: [
+      "Exact : les stries verticales en haut signent un corps étranger sous la paupière supérieure ; l’éversion permet de le trouver.",
+      "Un pansement occlusif ne règle pas la cause : le corps étranger reste sous la paupière et blesse la cornée.",
+      "L’anesthésique topique à la maison est à proscrire : il bloque la guérison et peut mener à un ulcère ou une perforation.",
+      "Une abrasion simple ne donne pas des stries verticales en haut ; sans éversion, on risque de passer à côté du corps étranger."
+    ] },
+  { id: "B-044", module: "B", topic: "c-secheresse", type: "cat", level: 2, trap: false,
+    stem: "Femme de 63 ans avec sécheresse oculaire symptomatique, bien suivie avec larmes artificielles sans conservateur. Elle demande si elle doit prendre des oméga-3 en routine pour soulager ses yeux. Quelle réponse est la plus juste ?",
+    figure: null,
+    options: [
+      "Oui, en routine, ils corrigent la sécheresse",
+      "Pas en routine : un grand essai n’a montré aucune différence avec le placebo",
+      "Oui, ils remplacent les larmes artificielles",
+      "Seulement si la cornée est atteinte"
+    ],
+    answer: 1,
+    explain: "Pour la sécheresse oculaire, les oméga-3 ne se prescrivent pas en routine : l’essai DREAM n’a montré aucune différence avec le placebo.",
+    deep: "**Ce que c’est** : les oméga-3 sont souvent proposés aux patients secs, mais leur effet reste incertain. **Pourquoi c’est important** : l’essai DREAM (NEJM 2018) n’a pas montré de différence avec un placebo (huile d’olive) ; il n’y a donc pas de raison de les prescrire en routine. **Quoi faire** : revoir la technique de larmes, les soins des paupières (compresses chaudes, massage) et, au besoin, une cyclosporine ou un lifitégrast.",
+    why: [
+      "Les oméga-3 n’ont pas fait la preuve d’un bénéfice en routine dans l’essai DREAM ; ce n’est pas une correction certaine.",
+      "Exact : l’essai DREAM n’a montré aucune différence avec le placebo ; pas de routine.",
+      "Les oméga-3 ne remplacent pas les larmes artificielles.",
+      "Il n’y a pas de raison de limiter les oméga-3 à une cornée atteinte ; la question est leur bénéfice, qui n’est pas démontré."
     ] }
 ]);

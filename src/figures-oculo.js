@@ -141,7 +141,11 @@
     // puncta, canaliculi, sac, nasolacrimal duct
     var lp = ect ? [184, 152] : [178, 120];
     var sacW = o.sac ? 34 : 24, sacC = o.infect ? (hl === 'sac' ? ACC : INF) : hl === 'sac' ? ACC : PK;
-    s += line('M176,100 C160,96 146,98 132,104', PK, 7) + line('M' + lp[0] + ',' + lp[1] + ' C' + (lp[0] - 18) + ',' + (lp[1] + 4) + ' 148,118 132,110', PK, 7);
+    s += line('M176,100 C160,96 146,98 132,104', PK, 7);
+    if (o.cut) { // torn lower canaliculus: a stump at the punctum, a gap, a stump at the sac (accent on the gap)
+      s += line('M' + lp[0] + ',' + lp[1] + ' C' + (lp[0] - 8) + ',' + (lp[1] + 2) + ' 160,122 156,122', PK, 7) + line('M146,118 C142,114 138,112 132,110', PK, 7);
+      s += line('M151,111 L151,130', hl === 'cut' ? ACC : DK, 4) + (hl === 'cut' ? ring(151, 120, 15) : '');
+    } else s += line('M' + lp[0] + ',' + lp[1] + ' C' + (lp[0] - 18) + ',' + (lp[1] + 4) + ' 148,118 132,110', PK, 7);
     s += R(118 - sacW / 2, 62, sacW, 70, sacC, null, 0, sacW / 2);
     if (o.infect) s += '<ellipse cx="118" cy="112" rx="40" ry="38" fill="' + INF + '" opacity=".28"/>';
     s += R(110, 128, 16, 66, o.block ? MID : PK, null, 0, 8);
@@ -152,7 +156,7 @@
     // tears
     if (hl === 'flow') s += curved('M292,66 C270,96 220,104 188,108', 190, 108, 185, ACC, 4) + arrow(118, 140, 118, 186, ACC, 4);
     else if (!o.block && !ect && !o.more) s += curved('M292,66 C270,96 220,104 190,108', 192, 108, 185, LIN, 2.6);
-    if (o.more || o.block || ect) [[214, 150], [226, 166], [208, 180]].forEach(function (q) { s += drop(q[0], q[1], hl === 'over' ? ACC : CR); });
+    if (o.more || o.block || ect || o.cut) [[214, 150], [226, 166], [208, 180]].forEach(function (q) { s += drop(q[0], q[1], hl === 'over' ? ACC : CR); });
     return s;
   }
 
@@ -165,13 +169,21 @@
     s += blob('M0,0 H360 V60 Q180,74 0,60 Z', SO) + blob('M110,0 Q180,64 250,0 Z', IR) + blob('M152,0 Q180,24 208,0 Z', DK); // globe, iris, pupil
     if (o.seb) s += blob('M60,66 Q180,92 300,66 L300,140 Q180,170 60,140 Z', FAT) + (hl === 'seb' ? oval(180, 108, 132, 52) : '');
     s += line('M0,62 Q180,78 360,62', PK, 7); // lid margin
-    for (var x = 14; x <= 346; x += 16) { if (gap && x > 108 && x < 252) continue; s += dot(x, 70 - Math.abs(x - 180) * 0.045 + 1, 3.6, DK); } // Meibomian orifices
-    for (x = 10; x <= 350; x += 13) { if (gap && x > 100 && x < 260) continue; var y0 = 78 - Math.abs(x - 180) * 0.045; s += line('M' + x + ',' + n1(y0) + ' q' + (x < 180 ? -4 : 4) + ',10 ' + (x < 180 ? -7 : 7) + ',20', DK, 4); } // lashes
+    var lac = o.lac, nlac = function (x) { return lac && x > 164 && x < 196; };
+    for (var x = 14; x <= 346; x += 16) { if (nlac(x)) continue; if (gap && x > 108 && x < 252) continue; s += dot(x, 70 - Math.abs(x - 180) * 0.045 + 1, 3.6, DK); } // Meibomian orifices
+    for (x = 10; x <= 350; x += 13) { if (nlac(x)) continue; if (gap && x > 100 && x < 260) continue; var y0 = 78 - Math.abs(x - 180) * 0.045; s += line('M' + x + ',' + n1(y0) + ' q' + (x < 180 ? -4 : 4) + ',10 ' + (x < 180 ? -7 : 7) + ',20', DK, 4); } // lashes
     if (o.bcc) {
       s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="56" ry="38" fill="' + PK + '"/><ellipse cx="' + cx + '" cy="' + cy + '" rx="46" ry="29" fill="' + SO + '"/>'; // rolled pearly border
       s += line('M' + (cx - 44) + ',' + (cy - 8) + ' q8,-8 16,0 t14,2 M' + (cx + 20) + ',' + (cy - 22) + ' q6,6 14,2 t10,6', INF, 2.6); // telangiectasias
       if (o.ulcer !== false) s += '<ellipse cx="' + cx + '" cy="' + (cy + 2) + '" rx="18" ry="11" fill="' + DK + '"/>';
       if (hl === 'bcc') s += oval(cx, cy, 70, 50);
+    }
+    if (lac) { // laceration through the lid margin: a dark wedge, fat in the wound (fat), sutures across it (suture)
+      if (o.suture) s += line('M180,60 L180,150', DK, 3) + line('M162,78 H198 M160,102 H200 M162,126 H198', ACC, 4.5);
+      else s += blob('M166,60 L194,60 L185,152 L175,152 Z', DK);
+      if (o.fat) s += '<ellipse cx="180" cy="128" rx="17" ry="13" fill="' + (hl === 'fat' ? ACC : FAT) + '"/>';
+      if (hl === 'lac') s += oval(180, 106, 40, 58);
+      if (hl === 'globe') s += oval(180, 22, 112, 40);
     }
     if (o.margin) s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="84" ry="60" fill="none" stroke="' + ACC + '" stroke-width="4" stroke-dasharray="10 8"/>';
     s += '</g>';
@@ -338,18 +350,35 @@
     'Sans protection : ulcère, infection, perforation': 'Unprotected: ulcer, infection, perforation'
   });
 
+  /* ===== E8 · Plaie de la paupière (module E, figures tirées des kits M et A) ===== */
+  reg('u-plaie-paupiere', function () { return [
+    [margin({ hl: 'margin' }) + T(44, 128, 'Cils', 'middle') + T(320, 48, 'Orifices des glandes', 'middle'), 'Bord libre intact : cils, orifices et ligne grise alignés'],
+    [margin({ lac: true, hl: 'lac' }) + T(300, 130, 'Plaie', 'middle') + T(72, 48, 'Encoche', 'middle'), 'Plaie du bord libre : mal réalignée, elle laisse une encoche'],
+    [lacri({ cut: true, hl: 'cut' }) + T(150, 176, 'Canalicule coupé', 'middle'), 'Plaie en dedans du point : canalicule coupé, les larmes débordent'],
+    [margin({ lac: true, fat: true, hl: 'fat' }) + T(300, 130, 'Graisse visible', 'middle'), 'Graisse dans la plaie : septum percé, releveur à vérifier'],
+    [margin({ lac: true, hl: 'globe' }) + T(300, 26, 'Globe', 'middle') + T(300, 130, 'Plaie', 'middle'), 'Derrière une plaie banale : le globe, à examiner avant de suturer']
+  ]; }, {
+    'Plaie': 'Wound', 'Encoche': 'Notch', 'Canalicule coupé': 'Torn canaliculus', 'Graisse visible': 'Visible fat', 'Globe': 'Globe',
+    'Bord libre intact : cils, orifices et ligne grise alignés': 'Intact lid margin: lashes, openings and grey line aligned',
+    'Plaie du bord libre : mal réalignée, elle laisse une encoche': 'Lid-margin laceration: badly aligned, it leaves a notch',
+    'Plaie en dedans du point : canalicule coupé, les larmes débordent': 'Wound medial to the punctum: torn canaliculus, tears overflow',
+    'Graisse dans la plaie : septum percé, releveur à vérifier': 'Fat in the wound: septum breached, check the levator',
+    'Derrière une plaie banale : le globe, à examiner avant de suturer': 'Behind an ordinary wound: the globe, to examine before suturing'
+  });
+
   /* ---------- « Voir » schematics without a photo: Figures.oculo({ type: 'oculo', view }) for the compare blocks (normal vs pathological) ---------- */
   var VIEWS = {
     'ptosis-normal': ['f', { mrdLine: true }, 'Paupière normale : MRD1 de 4 à 5 mm'],
-    'ptosis-apo': ['f', { mrd: 1.5, crease: 11, mrdLine: true, hl: 'mrd' }, 'Ptosis aponévrotique : MRD1 réduit, pli haut'],
+    'ptosis-apo': ['f', { mrd: 1.5, crease: 11, mrdLine: true }, 'Ptosis aponévrotique : MRD1 réduit, pli haut'],
     'ted-normal': ['f', {}, 'La paupière couvre le haut du limbe'],
-    'ted-retraction': ['f', { mrd: 8, hl: 'sclera', crease: 6 }, 'Rétraction : sclère visible au-dessus du limbe'],
+    'ted-retraction': ['f', { mrd: 8, crease: 6 }, 'Rétraction : sclère visible au-dessus du limbe'],
     'lid-normal': ['m', {}, 'Bord libre normal'],
-    'lid-bcc': ['m', { bcc: true, hl: 'bcc' }, 'Basocellulaire : nodule perlé ulcéré, cils perdus'],
+    'lid-bcc': ['m', { bcc: true }, 'Basocellulaire : nodule perlé ulcéré, cils perdus'],
+    'lid-lac': ['m', { lac: true }, 'Plaie du bord libre : cils interrompus, encoche'],
     'lacri-normal': ['l', {}, 'Drainage normal vers le nez'],
     'lacri-dacryo': ['l', { block: true, sac: true, infect: true }, 'Dacryocystite : sac bouché, infecté']
   };
-  addEN({ 'Paupière normale : MRD1 de 4 à 5 mm': 'Normal lid: MRD1 of 4 to 5 mm', 'Ptosis aponévrotique : MRD1 réduit, pli haut': 'Aponeurotic ptosis: low MRD1, high crease',
+  addEN({ 'Plaie du bord libre : cils interrompus, encoche': 'Lid-margin laceration: lashes interrupted, a notch', 'Paupière normale : MRD1 de 4 à 5 mm': 'Normal lid: MRD1 of 4 to 5 mm', 'Ptosis aponévrotique : MRD1 réduit, pli haut': 'Aponeurotic ptosis: low MRD1, high crease',
     'La paupière couvre le haut du limbe': 'The lid covers the top of the limbus', 'Rétraction : sclère visible au-dessus du limbe': 'Retraction: sclera visible above the limbus',
     'Bord libre normal': 'Normal lid margin', 'Basocellulaire : nodule perlé ulcéré, cils perdus': 'Basal cell carcinoma: ulcerated pearly nodule, lost lashes',
     'Drainage normal vers le nez': 'Normal drainage into the nose', 'Dacryocystite : sac bouché, infecté': 'Dacryocystitis: blocked, infected sac' });

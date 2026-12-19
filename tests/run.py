@@ -272,6 +272,60 @@ try:
                             if not page.query_selector('[data-miniquiz] .feedback'): raise Exception('no feedback')
                         step('mini quiz', mini)
                     step('mark read via next', lambda: (page.click('[data-markread]'), page.wait_for_timeout(200), None if page.evaluate("f => Prog.ficheDone(f)", first) else (_ for _ in ()).throw(Exception('not marked read'))))
+                # « À revoir ce soir »: save in one gesture on a fiche and a case, home card, list, evening session (touch the sign + QCM), removal
+                def later():
+                    fid = page.evaluate("() => (D.fiche('o-ptosis') && Mods.ficheOk(D.fiche('o-ptosis'))) ? 'o-ptosis' : ORDER.B[2]")
+                    cid2 = page.evaluate("() => (OPH.cases[0]||{}).id")
+                    page.evaluate("() => { Store.p.later = {}; Store.touch(); }")
+                    page.evaluate("h => { location.hash = h }", 'accueil'); page.wait_for_timeout(250)
+                    if page.query_selector('.later-card'): raise Exception('home card shown while the list is empty')
+                    page.evaluate("h => { location.hash = h }", fid + '/voir'); page.wait_for_timeout(350)
+                    b = page.query_selector('.fiche-bar [data-act="later"]')
+                    if not b: raise Exception('no save button on the fiche')
+                    try: page.wait_for_function("() => document.getAnimations().every(a => a.playState !== 'running')", timeout=2000)  # the screen's entrance animation scales it while it runs
+                    except Exception: pass
+                    if b.bounding_box()['height'] < 43.5: raise Exception('save button smaller than 44 px')
+                    b.click(); page.wait_for_timeout(100)
+                    if page.get_attribute('.fiche-bar [data-act="later"]', 'aria-pressed') != 'true': raise Exception('aria-pressed not set')
+                    page.evaluate("h => { location.hash = h }", fid + '/decider'); page.wait_for_timeout(300)
+                    if page.get_attribute('.fiche-bar [data-act="later"]', 'aria-pressed') != 'true': raise Exception('saved state lost on the next screen')
+                    if cid2:
+                        page.evaluate("h => { location.hash = h }", cid2); page.wait_for_timeout(300); page.click('.phead [data-act="later"]')
+                    if not page.evaluate("() => (Store.p.later['" + fid + "']||{}).on === 1 && !!JSON.parse(localStorage.getItem(Store.key)).later"): raise Exception('not persisted in the progress store')
+                    page.evaluate("h => { location.hash = h }", 'accueil'); page.wait_for_timeout(300)
+                    if not page.query_selector('.later-card'): raise Exception('no « À revoir » card on the home page')
+                    page.evaluate("h => { location.hash = h }", 'reviser'); page.wait_for_timeout(400)
+                    if not page.query_selector('.later-rev'): raise Exception('no « À revoir » card in Réviser')
+                    page.evaluate("h => { location.hash = h }", 'revoir'); page.wait_for_timeout(400)
+                    if page.locator('.later-row').count() != (2 if cid2 else 1): raise Exception('list size %d' % page.locator('.later-row').count())
+                    # level-adapted bar: Essentiel counts level-1 QCM only, Expert counts all
+                    n1, n3 = page.evaluate("f => [Later.stat(f, 1).n, Later.stat(f, 3).n]", fid)
+                    if n1 > n3 or n3 == 0: raise Exception('level-adapted count wrong (%s, %s)' % (n1, n3))
+                    page.evaluate("h => { location.hash = h }", 'revoir/seance'); page.wait_for_timeout(500)
+                    for k in range(6):
+                        if not page.query_selector('[data-later-sess] [data-voir]'): break
+                        page.click('[data-later-sess] [data-act="voir-idk"] >> nth=0'); page.wait_for_selector('[data-lnext]:visible', timeout=1500); page.click('[data-lnext]'); page.wait_for_timeout(150)
+                    for k in range(12):
+                        if not page.query_selector('[data-later-sess] .opt'): break
+                        page.click('[data-later-sess] .opt >> nth=0'); page.click('[data-later-sess] [data-next]'); page.wait_for_timeout(80)
+                    if not page.query_selector('[data-lapply]'): raise Exception('no session summary')
+                    page.evaluate("() => document.querySelectorAll('[data-later-sess] [data-lrm]').forEach((c, i) => { c.checked = i === 0; })")  # remove the first only
+                    page.click('[data-lapply]'); page.wait_for_timeout(400)
+                    if page.evaluate("() => Later.list().length") != (1 if cid2 else 0): raise Exception('removal not applied')
+                    page.evaluate("() => { Store.p.later = {}; Store.touch(); }")
+                step('later (review tonight)', later)
+                # « Sosies »: two images named « Image A / B », one tap, the criterion, the next pair; never an image with author arrows before the answer
+                def sosies():
+                    if not page.evaluate("() => !!(window.Sosies && Sosies.pool().length)"): return
+                    page.evaluate("h => { location.hash = h }", 'sosies'); page.wait_for_timeout(400)
+                    names = page.evaluate("() => [...document.querySelectorAll('.sos-pick')].map(b => b.getAttribute('aria-label'))")
+                    if len(names) != 2 or any(n not in ('Image A', 'Image B') for n in names): raise Exception('pick buttons not named Image A / Image B: %s' % names)
+                    if page.evaluate("() => [...document.querySelectorAll('.sos-pick img')].some(i => { const id = (i.getAttribute('src').match(/IMG3-\\d+|OPH-\\d+/) || [''])[0]; const e = D.cat(id); return e && e.pre && !/img\\/q\\//.test(i.getAttribute('src')); })"): raise Exception('arrowed original shown before the answer')
+                    page.click('.sos-pick >> nth=0'); page.wait_for_timeout(150)
+                    if not page.query_selector('.sos-fb .sos-why') or len(page.inner_text('.sos-why')) < 40: raise Exception('no criterion after the answer')
+                    page.click('[data-sosies] [data-next]'); page.wait_for_timeout(150)
+                    if not page.query_selector('.sos-pick:not([disabled])'): raise Exception('no next pair')
+                step('sosies', sosies)
                 # quiz run
                 page.evaluate("h => { location.hash = h }", 'quiz'); page.wait_for_timeout(300)
                 def qrun():

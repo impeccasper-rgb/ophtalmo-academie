@@ -2161,6 +2161,8 @@
     "pmcid": "PMC4813613",
     "fig": "Fig. 3"
    },
+   "crop": [0, 0, 0.7776, 0.9824],
+   "crop_note": "blank white band on the right removed",
    "page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4813613/",
    "doi": null,
    "article": "Clinical, Histopathological and Therapeutical Analysis of Inferior Eyelid Basal Cell Carcinomas",

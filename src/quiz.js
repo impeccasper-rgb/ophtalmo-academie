@@ -41,7 +41,7 @@ var Quiz = {
     function orderFor(qq) { if (!st.order[qq.id]) st.order[qq.id] = U.shuffle(qq.options.map(function (_, k) { return k; })); return st.order[qq.id]; }
     function head() {
       var done = st.res.length, ok = st.res.filter(Boolean).length;
-      return '<div class="qhead"><div class="small muted">' + (opts.title ? U.esc(opts.title) + ' · ' : '') + t('quiz.qn', { i: st.i + 1, n: ids.length }) + '</div><div class="small mono">' + t('quiz.okn', { ok: ok, n: done }) + '</div></div><div class="pbar"><i style="width:' + (100 * st.i / ids.length).toFixed(1) + '%"></i></div>';
+      return '<div class="qhead"><div class="small muted">' + (opts.title ? U.esc(opts.title) + ' · ' : '') + t('quiz.qn', { i: st.i + 1, n: ids.length }) + '</div><div class="small mono">' + (done ? t('quiz.okn', { ok: ok, n: done }) : '') + '</div></div><div class="pbar"><i style="width:' + (100 * st.i / ids.length).toFixed(1) + '%"></i></div>';
     }
     function render() {
       if (st.i >= ids.length) return end();

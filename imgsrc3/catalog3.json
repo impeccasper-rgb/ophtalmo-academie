@@ -2486,10 +2486,10 @@
   "topics": [
    "o-tumeurs-paupiere"
   ],
-  "w": 751,
-  "h": 398,
-  "bytes": 24725,
-  "modified": "resized/re-encoded only (max 1200 px, no crop)",
+  "w": 584,
+  "h": 391,
+  "bytes": 20000,
+  "modified": "resized/re-encoded; cropped: blank white band on the right removed",
   "share_alike": false,
   "caption_basis": "figure legend (PMC full text)",
   "source_description": "Clinical aspect of cystic BCC",
@@ -2850,7 +2850,7 @@
   },
   "license": "Public domain",
   "license_url": null,
-  "author": "myself",
+  "author": "auteur non nommé (Wikimedia Commons)",
   "page_url": "https://commons.wikimedia.org/wiki/File:Subconjunctival_hemorrhage08.JPG",
   "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Subconjunctival_hemorrhage08.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "source": "commons",

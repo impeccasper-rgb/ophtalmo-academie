@@ -745,5 +745,1402 @@ G.OPH.cases = (G.OPH.cases || []).concat([
       "Bulle haute en dôme à paroi épaisse = encapsulation → gouttes, puis needling ± antimétabolite.",
       "Bulle mince ou qui fuit = risque d’infection à vie : œil rouge, collant ou douloureux = consultation le jour même. Blébite → antibiotiques topiques intensifs ; vitré atteint, hypopyon ou baisse de l’AV = endophtalmie → vancomycine 1 mg/0,1 mL + ceftazidime 2,25 mg/0,1 mL intravitréennes en urgence."
     ]
+  },
+  /* ===== NUIT 2 : nouveaux cas (modules D, E, F, G, H) ===== */
+  {
+    "id": "cas-h1",
+    "module": "H",
+    "title": "Un « chalazion » qui revient sur la paupière supérieure",
+    "tags": [
+      "piege",
+      "highyield"
+    ],
+    "intro": "Une femme de 71 ans consulte pour une « bosse » de la paupière supérieure droite, depuis 4 mois. Un chalazion (bosse ferme et indolore d’une glande de Meibomius bouchée) a été incisé au même endroit il y a un an, sans pathologie ; il est revenu. L’œil est un peu rouge et irrité depuis des mois. Pas de douleur. AV (acuité visuelle) 6/6 (20/20) aux deux yeux.",
+    "steps": [
+      {
+        "kind": "exams",
+        "prompt": "Quels examens fais-tu maintenant ? (choisis-en 3)",
+        "pick": 3,
+        "options": [
+          {
+            "label": "Éversion de la paupière et examen du bord libre",
+            "result": "Épaississement ferme et jaunâtre au centre de la paupière, nodule jaune côté conjonctive, cils absents sur 5 mm, orifices meibomiens effacés. Pas d’ulcère.",
+            "value": 2,
+            "note": "Un chalazion simple laisse cils et orifices intacts ; les perdre signe une tumeur du bord libre."
+          },
+          {
+            "label": "Palpation des ganglions préauriculaires et sous-mandibulaires",
+            "result": "Aucun ganglion palpable.",
+            "value": 1,
+            "note": "Certaines tumeurs de paupière gagnent les ganglions : on les palpe avant la biopsie."
+          },
+          {
+            "label": "Acuité, pupilles, motilité et position du globe",
+            "result": "AV 6/6 (20/20) aux deux yeux, pupilles normales, mouvements complets, ni proptose ni diplopie.",
+            "value": 1,
+            "note": "Cherche une extension vers l’orbite ; normal ici, sans rassurer sur la lésion."
+          },
+          {
+            "label": "Photographie de la lésion avec une règle",
+            "result": "Nodule jaunâtre d’environ 6 mm sur 4 mm, bord libre encoché.",
+            "value": 1,
+            "note": "Documente la taille et l’aspect avant la biopsie ; elle ne remplace pas la pathologie."
+          },
+          {
+            "label": "Culture du bord libre",
+            "result": "Flore cutanée banale.",
+            "value": 0,
+            "note": "Une culture ne dit rien d’une tumeur et fait perdre du temps."
+          },
+          {
+            "label": "Compresses chaudes et pommade antibiotique, puis revoir dans 6 semaines",
+            "result": "À 6 semaines, la lésion est plus épaisse et d’autres cils sont tombés.",
+            "value": -1,
+            "note": "La chaleur traite un chalazion, pas un cancer : le délai laisse la tumeur progresser."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle est ton hypothèse principale ?",
+        "options": [
+          {
+            "label": "Chalazion récidivant banal, à retraiter par la chaleur",
+            "correct": false,
+            "note": "Le chalazion laisse le bord libre intact ; récidive au même endroit et cils perdus ne cadrent pas."
+          },
+          {
+            "label": "Blépharite staphylococcique chronique, à traiter par l’hygiène des paupières",
+            "correct": false,
+            "note": "La blépharite touche d’ordinaire les deux yeux, sans perte de cils en plaque ni nodule ferme."
+          },
+          {
+            "label": "Carcinome sébacé de la paupière jusqu’à preuve du contraire",
+            "correct": true,
+            "note": "Il imite un chalazion ou une blépharite unilatérale, surtout à la paupière supérieure des aînés ; la pathologie tranche."
+          },
+          {
+            "label": "Carcinome basocellulaire nodulaire typique, avec perle et télangiectasies",
+            "correct": false,
+            "note": "Il siège surtout à la paupière inférieure, en nodule perlé souvent ulcéré : pas le tableau ici."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Que fais-tu aujourd’hui ?",
+        "options": [
+          {
+            "label": "Refaire un curetage au cabinet et jeter le tissu, comme la dernière fois",
+            "correct": false,
+            "note": "**Piège** : le tissu d’un chalazion qui revient chez l’adulte âgé part toujours en pathologie."
+          },
+          {
+            "label": "Doxycycline orale pendant 3 mois, puis la revoir",
+            "correct": false,
+            "note": "Elle traite un terrain de rosacée, pas des cils perdus : elle retarde la biopsie."
+          },
+          {
+            "label": "TDM des orbites avant tout autre geste, pour voir l’étendue",
+            "correct": false,
+            "note": "Réservée aux signes d’extension (diplopie, œil fixé) ou au canthus interne : elle ne remplace pas la biopsie."
+          },
+          {
+            "label": "Référer en ophtalmologie pour une biopsie, dans les semaines qui suivent",
+            "correct": true,
+            "note": "Biopsie de pleine épaisseur et biopsies de la conjonctive. Au Québec : par le CRDS, dans les semaines qui suivent."
+          }
+        ]
+      },
+      {
+        "kind": "info",
+        "text": "Évolution : l’oculoplasticien fait une biopsie de pleine épaisseur et des biopsies cartographiques de la conjonctive. Résultat : **carcinome sébacé**, avec extension pagétoïde le long de la conjonctive. Les ganglions sont normaux. La photo montre, chez un autre patient, un nodule jaunâtre de la face interne de la paupière.",
+        "figure": {
+          "type": "photo",
+          "id": "IMG3-112"
+        }
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quel traitement est visé ?",
+        "options": [
+          {
+            "label": "Radiothérapie seule d’emblée, pour éviter la chirurgie de la paupière",
+            "correct": false,
+            "note": "Réservée aux patients qui refusent ou ne peuvent subir la chirurgie."
+          },
+          {
+            "label": "Cryothérapie de la lésion au cabinet, en une ou deux séances",
+            "correct": false,
+            "note": "Seulement un complément ; seule, elle laisse la tumeur en place."
+          },
+          {
+            "label": "Exérèse à marges contrôlées, puis reconstruction",
+            "correct": true,
+            "note": "La chirurgie de Mohs ou le contrôle complet des marges enlève toute la tumeur en épargnant la paupière."
+          },
+          {
+            "label": "Surveillance clinique tous les 3 mois, tant que la lésion ne grossit pas",
+            "correct": false,
+            "note": "Une tumeur maligne confirmée ne se surveille pas."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quel suivi proposes-tu à long terme ?",
+        "options": [
+          {
+            "label": "Aucun suivi particulier, puisque la tumeur est entièrement retirée",
+            "correct": false,
+            "note": "Elle peut récidiver et gagner les ganglions."
+          },
+          {
+            "label": "Un antibiotique prolongé pour éviter une récidive locale",
+            "correct": false,
+            "note": "Un antibiotique ne prévient pas la récidive d’un cancer."
+          },
+          {
+            "label": "Examen régulier des paupières et des ganglions, et recherche d’un syndrome de Muir-Torre",
+            "correct": true,
+            "note": "Muir-Torre : prédisposition héréditaire associant tumeurs sébacées et cancers digestifs, gynécologiques ou urologiques."
+          },
+          {
+            "label": "Retour au suivi habituel en médecine familiale, sans autre lien avec l’ophtalmologie",
+            "correct": false,
+            "note": "L’équipe qui a traité la tumeur suit régulièrement les paupières et les ganglions."
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "« Chalazion » qui revient, cils perdus, un seul œil : carcinome sébacé jusqu’à preuve du contraire ; tout tissu curetté part en pathologie.",
+      "Ophtalmologie dans les semaines qui suivent (biopsie ; par le CRDS) ; cette semaine si diplopie, œil fixé ou masse du canthus interne.",
+      "Exérèse à marges contrôlées ; suivi, et syndrome de Muir-Torre à rechercher."
+    ]
+  },
+  {
+    "id": "cas-h2",
+    "module": "H",
+    "title": "Paupière gonflée après une sinusite : préseptale ou orbitaire ?",
+    "tags": [
+      "urgent",
+      "highyield"
+    ],
+    "intro": "Un homme de 49 ans a une sinusite depuis 5 jours. Il arrive à l’urgence avec une paupière gauche rouge et très gonflée depuis 24 h, une fièvre à 38,7 °C, une céphalée et une douleur de l’œil. On voit à peine l’œil. Il dit voir « pareil » des deux côtés.",
+    "steps": [
+      {
+        "kind": "exams",
+        "prompt": "Quels examens fais-tu maintenant ? (choisis-en 3)",
+        "pick": 3,
+        "options": [
+          {
+            "label": "Écarter les paupières : acuité, pupilles (DPAR), couleurs",
+            "result": "AV 6/9 (20/30) OG, 6/6 (20/20) OD ; pas de DPAR ; couleurs normales.",
+            "value": 2,
+            "note": "Une paupière gonflée n’empêche pas d’examiner ; si c’est impossible, on traite comme une orbitaire."
+          },
+          {
+            "label": "Motilité, douleur aux mouvements, position du globe, chémosis",
+            "result": "Chémosis, proptose d’environ 3 mm, mouvements limités surtout en adduction et très douloureux.",
+            "value": 2,
+            "note": "Œil blanc, mobile, indolore : préseptale. Proptose, chémosis, motilité douloureuse : orbitaire."
+          },
+          {
+            "label": "TDM des orbites et des sinus avec contraste",
+            "result": "Ethmoïdite gauche et collection sous-périostée médiale qui repousse le globe ; pas d’atteinte intracrânienne.",
+            "value": 1,
+            "note": "Indiquée devant un signe orbitaire ; elle ne retarde pas les antibiotiques."
+          },
+          {
+            "label": "Formule sanguine, CRP et hémocultures",
+            "result": "Leucocytes 17 × 10⁹/L, CRP élevée.",
+            "value": 1,
+            "note": "Mesurent la gravité, mais ne situent pas l’infection."
+          },
+          {
+            "label": "Culture d’un écoulement nasal",
+            "result": "Rien d’accessible ; résultat à 48 h.",
+            "value": 0,
+            "note": "Rarement décisive : la conduite repose sur la clinique."
+          },
+          {
+            "label": "Attendre 48 h sous antibiotique oral avant d’examiner l’orbite",
+            "result": "La douleur augmente et l’œil devient plus saillant.",
+            "value": -1,
+            "note": "Ce délai ne protège pas le nerf optique : l’orbite se juge aujourd’hui."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quel est le diagnostic ?",
+        "options": [
+          {
+            "label": "Cellulite préseptale, avec simple œdème de la paupière",
+            "correct": false,
+            "note": "Elle laisse l’œil mobile, sans proptose ni douleur aux mouvements ; ici, motilité limitée et chémosis."
+          },
+          {
+            "label": "Dacryocystite aiguë (infection du sac lacrymal) du canthus interne",
+            "correct": false,
+            "note": "Rougeur douloureuse au sac lacrymal, sans proptose ; la sinusite ne l’explique pas."
+          },
+          {
+            "label": "Cellulite orbitaire d’origine ethmoïdale, avec abcès sous-périosté",
+            "correct": true,
+            "note": "L’ethmoïdite est la première cause : l’infection traverse la lame papyracée, paroi médiale de l’orbite."
+          },
+          {
+            "label": "Pseudotumeur inflammatoire de l’orbite, sans cause infectieuse",
+            "correct": false,
+            "note": "Non infectieuse, sans fièvre ni sinusite aiguë."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle conduite retiens-tu ?",
+        "options": [
+          {
+            "label": "Amoxicilline-clavulanate 875/125 mg par la bouche, 2 fois par jour, et revoir à 48 h",
+            "correct": false,
+            "note": "**Piège** : un antibiotique oral pour une orbitaire prise pour une préseptale."
+          },
+          {
+            "label": "Prednisone orale et antibiotique oral, puis retour à la maison",
+            "correct": false,
+            "note": "Les corticostéroïdes ne remplacent jamais les antibiotiques IV d’une orbitaire."
+          },
+          {
+            "label": "Hospitaliser, antibiotiques IV, appel immédiat à l’ophtalmologiste de garde et à l’ORL",
+            "correct": true,
+            "note": "Immédiatement, antibiotiques selon le protocole local. Au Québec : appel direct (priorité A), pas de CRDS."
+          },
+          {
+            "label": "Demande de consultation au CRDS pour la semaine prochaine",
+            "correct": false,
+            "note": "Le CRDS sert aux demandes planifiées ; une orbitaire se joint directement."
+          }
+        ]
+      },
+      {
+        "kind": "info",
+        "text": "Rebondissement : 12 h plus tard, sous antibiotiques IV, l’acuité de l’OG tombe à 6/30 (20/100), un DPAR apparaît et la proptose progresse."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Que fais-tu maintenant ?",
+        "options": [
+          {
+            "label": "Poursuivre les IV 24 h de plus avant de réévaluer la vision",
+            "correct": false,
+            "note": "Baisse de vision avec DPAR : le nerf optique souffre ; attendre expose à une perte permanente."
+          },
+          {
+            "label": "Ajouter de la prednisone orale et revoir demain matin",
+            "correct": false,
+            "note": "Les corticostéroïdes ne drainent pas l’abcès."
+          },
+          {
+            "label": "Drainage urgent par l’ORL et l’ophtalmologie, sans délai",
+            "correct": true,
+            "note": "Vision menacée ou abcès qui ne répond pas : le drainage passe avant tout."
+          },
+          {
+            "label": "Refaire une TDM demain pour voir si l’abcès a changé",
+            "correct": false,
+            "note": "Le signe clinique commande d’agir, pas d’attendre l’imagerie."
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Œil blanc, mobile, vision normale : préseptale. Proptose, douleur aux mouvements ou baisse de vision : orbitaire.",
+      "Orbitaire : immédiatement ; hospitalisation, antibiotiques IV, TDM, appel direct à l’ophtalmologiste et à l’ORL (pas de CRDS).",
+      "Vision qui baisse ou abcès : drainage sans délai."
+    ]
+  },
+  {
+    "id": "cas-e1",
+    "module": "E",
+    "title": "Balle de baseball à l’œil : la paupière enflée cache la diplopie",
+    "tags": [
+      "urgent",
+      "highyield"
+    ],
+    "intro": "Un homme de 31 ans reçoit une balle de baseball sur l’œil droit, il y a 2 heures. À l’urgence : paupière droite très enflée, presque fermée, joue douloureuse. Il dit : « Je ne vois pas double, mais je n’arrive pas à ouvrir l’œil. » Pas de nausées.",
+    "steps": [
+      {
+        "kind": "exams",
+        "prompt": "Quels examens fais-tu maintenant ? (choisis-en 3)",
+        "pick": 3,
+        "options": [
+          {
+            "label": "Acuité et intégrité du globe (pupille, chambre antérieure), sans appuyer",
+            "result": "AV 6/9 (20/30) OD, 6/6 (20/20) OG ; pupille ronde et réactive, pas de DPAR ni d’hyphéma ; rien n’évoque une rupture du globe.",
+            "value": 2,
+            "note": "On écarte d’abord un globe ouvert, sans appuyer sur l’œil."
+          },
+          {
+            "label": "Motilité dans toutes les directions, **paupière supérieure soulevée à la main**",
+            "result": "Paupière soulevée : diplopie binoculaire en regard vers le haut ; élévation de l’OD limitée et douloureuse.",
+            "value": 2,
+            "note": "L’œdème masque la diplopie : il faut soulever la paupière pour la trouver."
+          },
+          {
+            "label": "Sensibilité de la joue (V2) et palpation du rebord orbitaire",
+            "result": "Joue et aile du nez droites engourdies ; rebord inférieur douloureux.",
+            "value": 1,
+            "note": "Le nerf infraorbitaire passe dans le plancher : signe utile, qui ne fixe pas le délai."
+          },
+          {
+            "label": "TDM des orbites sans contraste, coupes fines",
+            "result": "Fracture du plancher droit, graisse herniée dans le sinus maxillaire ; pas de saignement rétrobulbaire ; muscle en place.",
+            "value": 2,
+            "note": "Examen de référence : fracture, graisse herniée, position des muscles, saignement."
+          },
+          {
+            "label": "Radiographies simples de l’orbite",
+            "result": "Voile du sinus maxillaire droit ; ni muscle ni graisse visibles.",
+            "value": 0,
+            "note": "Elles servent surtout à chercher un corps étranger ; elles ne montrent pas les muscles."
+          },
+          {
+            "label": "Demander au patient de se moucher pour voir si l’air passe",
+            "result": "Les paupières gonflent davantage et crépitent.",
+            "value": -1,
+            "note": "Se moucher pousse l’air et les germes du sinus dans l’orbite."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle est la situation ?",
+        "options": [
+          {
+            "label": "Rupture du globe oculaire",
+            "correct": false,
+            "note": "Vision très basse, pupille déformée ou tissu qui sort ; ici 6/9 et pupille ronde."
+          },
+          {
+            "label": "Hématome rétrobulbaire, avec compression du nerf optique",
+            "correct": false,
+            "note": "Proptose tendue, douleur sévère, baisse de vision ; ici, la TDM ne montre aucun saignement."
+          },
+          {
+            "label": "Paralysie traumatique du nerf oculomoteur (III)",
+            "correct": false,
+            "note": "Elle donnerait ptosis et pupille dilatée ; ici, pupille normale et fracture visible."
+          },
+          {
+            "label": "Fracture du plancher de l’orbite",
+            "correct": true,
+            "note": "Le plancher cède vers le sinus maxillaire : diplopie en élévation, joue engourdie, graisse herniée."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quel est le délai de référence en ophtalmologie ?",
+        "options": [
+          {
+            "label": "Consultation en ophtalmologie dans 1 à 2 semaines, avec consignes écrites",
+            "correct": false,
+            "note": "Voie des fractures sans critère d’urgence ; ici, diplopie paupière soulevée avec œdème : urgence."
+          },
+          {
+            "label": "Référence urgente : immédiatement",
+            "correct": true,
+            "note": "Rupture possible, diplopie avec œdème, acuité de 6/12 (20/40) ou moins, ou incarcération à la TDM : un critère suffit."
+          },
+          {
+            "label": "Chirurgien maxillo-facial seulement, après le retour de l’enflure",
+            "correct": false,
+            "note": "L’ophtalmologie doit exclure sans attendre un globe ouvert ou une atteinte du nerf optique."
+          },
+          {
+            "label": "Revoir en médecine familiale dans 4 semaines",
+            "correct": false,
+            "note": "Quatre semaines, c’est la durée des précautions sinusiennes, pas le délai de référence."
+          }
+        ]
+      },
+      {
+        "kind": "info",
+        "text": "Évolution : l’ophtalmologiste de garde le voit le soir même. Globe intact, nerf optique indemne, muscle libre : pas de chirurgie immédiate. On réévalue la diplopie et l’énophtalmie quand l’enflure baisse ; l’opération, si elle est nécessaire, se discute au plus tôt vers 14 jours."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quels conseils donnes-tu avant son départ ?",
+        "options": [
+          {
+            "label": "Se moucher doucement pour dégager le sinus, puisqu’il est « plein »",
+            "correct": false,
+            "note": "Se moucher pousse l’air du sinus dans l’orbite."
+          },
+          {
+            "label": "Ne pas se moucher pendant 4 à 6 semaines ; revenir si la vision baisse",
+            "correct": true,
+            "note": "Évite l’air dans l’orbite (pneumo-orbite) ; éviter aussi efforts, natation et plongée."
+          },
+          {
+            "label": "Poser un pansement compressif sur l’œil pendant 48 h pour limiter l’enflure",
+            "correct": false,
+            "note": "On n’appuie pas sur un œil traumatisé."
+          },
+          {
+            "label": "Reprendre le baseball demain si la douleur le permet, avec un casque",
+            "correct": false,
+            "note": "Un nouveau choc peut aggraver la fracture."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "L’œdème l’empêche d’ouvrir l’œil. Que proposes-tu ?",
+        "options": [
+          {
+            "label": "Corticostéroïde topique en gouttes, 4 fois par jour, pendant une semaine",
+            "correct": false,
+            "note": "L’œdème est dans la paupière et l’orbite : des gouttes n’y changent rien."
+          },
+          {
+            "label": "Aucun médicament, sauf si une infection est prouvée par une culture",
+            "correct": false,
+            "note": "Si l’œdème empêche d’ouvrir l’œil, un traitement court se discute."
+          },
+          {
+            "label": "Prednisone orale 7 jours avec dégression, et céphalexine ou clindamycine, après avis",
+            "correct": true,
+            "note": "Environ 1 mg/kg ; seulement si l’œdème empêche d’ouvrir l’œil, sans contre-indication ; couvre les Gram positifs."
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Paupière enflée : la soulever à la main pour trouver la diplopie.",
+      "Référence urgente : rupture possible, diplopie paupière soulevée avec œdème, acuité de 6/12 (20/40) ou moins, incarcération ; sinon 1 à 2 semaines.",
+      "Ne pas se moucher pendant 4 à 6 semaines ; TDM sans contraste."
+    ]
+  },
+  {
+    "id": "cas-e2",
+    "module": "E",
+    "title": "Meuleuse sans lunettes : un grain dans l’œil",
+    "tags": [
+      "frequent",
+      "highyield"
+    ],
+    "intro": "Un homme de 45 ans meulait du métal sans lunettes. Depuis hier, il sent un grain dans l’œil droit, avec larmoiement et douleur au clignement. Il consulte à l’urgence, où une lampe à fente est disponible. Aucun traitement pris.",
+    "steps": [
+      {
+        "kind": "exams",
+        "prompt": "Quels examens fais-tu maintenant ? (choisis-en 3)",
+        "pick": 3,
+        "options": [
+          {
+            "label": "Acuité de chaque œil",
+            "result": "AV 6/9 (20/30) OD, 6/6 (20/20) OG.",
+            "value": 1,
+            "note": "Une baisse marquée ferait chercher une atteinte de l’axe ou une plaie."
+          },
+          {
+            "label": "Seidel, pupille et chambre antérieure, sans appuyer sur l’œil",
+            "result": "Seidel négatif, pupille ronde, chambre profonde et calme.",
+            "value": 2,
+            "note": "Un Seidel positif ou une pupille irrégulière signe un globe ouvert : on ne retire rien."
+          },
+          {
+            "label": "Fluorescéine à la lampe à fente (bleu cobalt)",
+            "result": "Particule brune à 4 h, hors de l’axe, avec halo de rouille ; pas d’infiltrat.",
+            "value": 2,
+            "note": "Donne la profondeur et la position par rapport à l’axe visuel."
+          },
+          {
+            "label": "Éversion de la paupière supérieure",
+            "result": "Rayures verticales à la fluorescéine et une deuxième particule sous la paupière.",
+            "value": 2,
+            "note": "Les rayures verticales trahissent une particule sous la paupière ; sans éversion, elle passe inaperçue."
+          },
+          {
+            "label": "TDM des orbites en coupes fines",
+            "result": "Aucun corps étranger dans l’œil.",
+            "value": 1,
+            "note": "Utile après un projectile rapide ; jamais d’IRM tant qu’un métal est possible."
+          },
+          {
+            "label": "Remettre un flacon de gouttes anesthésiantes pour la douleur",
+            "result": "Le lendemain, l’œil est pire : la cornée ne guérit pas.",
+            "value": -1,
+            "note": "Une goutte anesthésiante à emporter masque une kératite et empêche l’épithélium de guérir."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Que conclus-tu ?",
+        "options": [
+          {
+            "label": "Globe ouvert : coque, TDM et ophtalmologiste immédiatement",
+            "correct": false,
+            "note": "Seidel négatif, pupille ronde, chambre profonde : rien ne l’évoque."
+          },
+          {
+            "label": "Corps étranger cornéen superficiel et un autre sous la paupière",
+            "correct": true,
+            "note": "On les retire, puis antibiotique topique ; revoir à 24 h."
+          },
+          {
+            "label": "Kératite bactérienne déjà installée",
+            "correct": false,
+            "note": "Pas d’infiltrat : l’infection se cherche au contrôle de 24 h."
+          },
+          {
+            "label": "Kératite par ultraviolets",
+            "correct": false,
+            "note": "Elle touche les deux yeux, sans particule."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Comment retires-tu la particule cornéenne ?",
+        "options": [
+          {
+            "label": "Aiguille approchée de face, patient qui regarde ailleurs",
+            "correct": false,
+            "note": "De face, l’aiguille peut perforer la cornée si le patient bouge."
+          },
+          {
+            "label": "Aiguille de côté, à la lampe à fente, tête appuyée, patient fixant une cible",
+            "correct": true,
+            "note": "Le biseau soulève la particule ; l’anneau de rouille se retire aussi."
+          },
+          {
+            "label": "Rincer au sérum physiologique pendant 20 minutes, sans autre geste",
+            "correct": false,
+            "note": "Une particule enchâssée ne s’irrigue pas."
+          },
+          {
+            "label": "Laisser la particule en place et revoir dans une semaine",
+            "correct": false,
+            "note": "Une particule retenue entretient la douleur et l’infection."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quels soins prescris-tu après le retrait ?",
+        "options": [
+          {
+            "label": "Cycloplégique, AINS topique et pansement compressif pendant 24 h",
+            "correct": false,
+            "note": "Aucun bénéfice démontré pour la douleur ni la guérison."
+          },
+          {
+            "label": "Antibiotique topique, analgésique oral, contrôle à 24 h",
+            "correct": true,
+            "note": "Onguent d’érythromycine ou de bacitracine-polymyxine B ; tétanos si indiqué."
+          },
+          {
+            "label": "Gouttes anesthésiantes à emporter pour la nuit",
+            "correct": false,
+            "note": "Elles masquent une kératite et empêchent l’épithélium de guérir."
+          },
+          {
+            "label": "Corticoïde topique, pour calmer l’inflammation",
+            "correct": false,
+            "note": "Aucun bénéfice démontré pour la guérison."
+          }
+        ]
+      },
+      {
+        "kind": "info",
+        "text": "Le lendemain, la douleur persiste : à la lampe à fente, un petit infiltrat blanc entoure le site de la particule, et l’acuité est à 6/12 (20/40)."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quel est le délai de référence ?",
+        "options": [
+          {
+            "label": "Suivi régulier chez le médecin de famille, dans 2 semaines",
+            "correct": false,
+            "note": "Un infiltrat avec baisse d’acuité n’attend pas deux semaines."
+          },
+          {
+            "label": "Ophtalmologiste dans les 24 h",
+            "correct": true,
+            "note": "Infiltrat, ulcère ou symptômes persistants à 24 h : ophtalmologie dans les 24 h."
+          },
+          {
+            "label": "Cette semaine, par une demande au CRDS",
+            "correct": false,
+            "note": "Le CRDS sert aux demandes planifiées, pas à un infiltrat récent."
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Meulage : écarter un corps étranger intraoculaire (Seidel, pupille, TDM si projectile rapide).",
+      "Éverser la paupière : rayures verticales ; retrait à la lampe à fente, aiguille de côté.",
+      "Antibiotique topique, revoir à 24 h ; ni AINS, cycloplégique, corticoïde ou pansement ; aucune goutte anesthésiante à emporter.",
+      "Ophtalmologiste dans les 24 h si infiltrat ou symptômes persistants."
+    ]
+  },
+  {
+    "id": "cas-e3",
+    "module": "E",
+    "title": "Coup de coude au basket : l’œil est blanc, mais il vomit",
+    "tags": [
+      "urgent",
+      "piege",
+      "highyield"
+    ],
+    "intro": "Un garçon de 11 ans reçoit un coup de coude à l’œil droit au basket. À l’urgence, une heure plus tard : deux vomissements, mal de tête, douleur quand il bouge l’œil. L’œil est blanc, sans ecchymose. Pouls à 48 par minute. Sa mère dit : « C’est juste une commotion. »",
+    "steps": [
+      {
+        "kind": "exams",
+        "prompt": "Quels examens fais-tu maintenant ? (choisis-en 3)",
+        "pick": 3,
+        "options": [
+          {
+            "label": "Motilité verticale : regarder en haut et en bas",
+            "result": "Élévation de l’OD quasi absente, avec douleur vive et nausée ; œil blanc.",
+            "value": 2,
+            "note": "Chez l’enfant, la trappe ne marque pas la peau : seule la motilité limitée alerte."
+          },
+          {
+            "label": "Pouls et état général pendant les mouvements des yeux",
+            "result": "Pouls à 48 par minute, plus lent quand il force pour regarder en haut ; pâle, nauséeux, conscient.",
+            "value": 2,
+            "note": "Un muscle pincé déclenche le réflexe oculocardiaque : bradycardie, nausées, rarement arrêt cardiaque."
+          },
+          {
+            "label": "Acuité, pupilles et intégrité du globe, sans appuyer",
+            "result": "AV 6/7,5 (20/25) OD, 6/6 OG ; pupilles rondes et réactives, pas de DPAR.",
+            "value": 1,
+            "note": "On écarte d’abord un globe ouvert ou une atteinte du nerf optique."
+          },
+          {
+            "label": "TDM des orbites en coupes fines avec reconstructions coronales",
+            "result": "Presque normale : fin trait de fracture refermé, discrète hernie de graisse.",
+            "value": 1,
+            "note": "Dans une trappe, l’os revient en place : la TDM ne permet jamais de rassurer seule."
+          },
+          {
+            "label": "Radiographie simple de l’orbite",
+            "result": "Pas de fracture visible.",
+            "value": 0,
+            "note": "Elle rate une trappe et ne montre pas le muscle."
+          },
+          {
+            "label": "Rassurer, antiémétique et revoir dans une semaine, puisque l’œil est blanc",
+            "result": "Le lendemain, il vomit encore et l’œil ne monte toujours pas.",
+            "value": -1,
+            "note": "**Piège** : l’œil blanc et la TDM presque normale ne rassurent pas ; le muscle souffre."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quel est le diagnostic le plus probable ?",
+        "options": [
+          {
+            "label": "Commotion cérébrale avec nausées, sans atteinte propre de l’œil",
+            "correct": false,
+            "note": "Elle n’explique ni l’élévation bloquée d’un seul œil ni le pouls lent aux mouvements."
+          },
+          {
+            "label": "Simple contusion de l’orbite, avec nausées vagales",
+            "correct": false,
+            "note": "Une contusion simple ne bloque pas un muscle."
+          },
+          {
+            "label": "Hématome rétrobulbaire avec compression du nerf optique",
+            "correct": false,
+            "note": "Il donne proptose tendue et baisse de vision ; ici, ni l’une ni l’autre."
+          },
+          {
+            "label": "Fracture en trappe du plancher de l’orbite, muscle incarcéré",
+            "correct": true,
+            "note": "L’os souple s’ouvre comme une charnière puis se referme sur le muscle ou la graisse."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quel est le délai de référence ?",
+        "options": [
+          {
+            "label": "Ophtalmologie dans 1 à 2 semaines, avec consignes écrites de retour",
+            "correct": false,
+            "note": "Voie de l’adulte sans incarcération ; ici, un enfant avec bradycardie et élévation impossible."
+          },
+          {
+            "label": "Prednisone orale et réévaluation à 48 heures",
+            "correct": false,
+            "note": "Les corticostéroïdes ne libèrent pas un muscle pincé ; 48 heures de plus l’abîment."
+          },
+          {
+            "label": "Immédiatement : chirurgien de l’orbite, centre pédiatrique",
+            "correct": true,
+            "note": "On libère idéalement le tissu dans les 24 à 48 h. Au Québec : transfert sans délai."
+          },
+          {
+            "label": "Chirurgie dans 2 semaines, après la baisse de l’enflure",
+            "correct": false,
+            "note": "Attendre 14 jours vaut pour l’adulte sans incarcération, pas pour une trappe."
+          }
+        ]
+      },
+      {
+        "kind": "info",
+        "text": "Évolution : au centre pédiatrique, la relecture des images décrit le muscle droit inférieur incarcéré dans un fin trait de fracture. Il est libéré dans les heures qui suivent, et le pouls remonte à 85 par minute dès la libération."
+      },
+      {
+        "kind": "choice",
+        "prompt": "En attendant le transfert, que fais-tu ?",
+        "options": [
+          {
+            "label": "Renvoyer l’enfant à la maison avec un antiémétique et des consignes",
+            "correct": false,
+            "note": "Tant que le muscle est pincé, le réflexe oculocardiaque peut resurgir."
+          },
+          {
+            "label": "Lui faire regarder en haut pour « décoincer » le muscle",
+            "correct": false,
+            "note": "Forcer un muscle incarcéré aggrave la souffrance et la bradycardie."
+          },
+          {
+            "label": "Surveiller le pouls, traiter les nausées, le garder à jeun",
+            "correct": true,
+            "note": "La bradycardie peut s’aggraver ; l’antiémétique soulage ; à jeun en prévision de la chirurgie."
+          },
+          {
+            "label": "Appliquer un pansement compressif sur l’œil",
+            "correct": false,
+            "note": "On n’appuie pas sur un œil traumatisé, et cela ne change rien à l’incarcération."
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Enfant après un coup à l’œil : œil blanc, nausées, bradycardie ou élévation bloquée : trappe jusqu’à preuve du contraire.",
+      "TDM presque normale ne rassure pas ; chirurgie immédiatement, idéalement dans les 24 à 48 h ; transfert sans délai.",
+      "Adulte sans incarcération : 1 à 2 semaines (cas précédent)."
+    ]
+  },
+  {
+    "id": "cas-d1",
+    "module": "D",
+    "title": "Éclairs, corps flottants et une ombre qui monte",
+    "tags": [
+      "urgent",
+      "highyield"
+    ],
+    "intro": "Un myope de 58 ans, opéré de la cataracte il y a deux ans, consulte à l’urgence. Depuis 3 jours : éclairs dans l’œil droit et pluie de « points noirs ». Ce matin, une ombre est apparue dans le bas du champ et semble monter. Pas de douleur, œil blanc. Il comptait attendre son rendez-vous chez l’optométriste, dans 3 semaines.",
+    "steps": [
+      {
+        "kind": "exams",
+        "prompt": "Quels examens fais-tu maintenant ? (choisis-en 3)",
+        "pick": 3,
+        "options": [
+          {
+            "label": "Acuité et champ visuel par confrontation",
+            "result": "AV 6/9 (20/30) OD, 6/6 (20/20) OG ; doigt non vu dans le quadrant inférieur de l’OD.",
+            "value": 2,
+            "note": "Un défaut de champ en plus des éclairs signe que la rétine est déjà soulevée."
+          },
+          {
+            "label": "Lampe à fente : pigments dans le vitré antérieur (signe de Shafer)",
+            "result": "Cellules pigmentées « en poussière de tabac » dans le vitré de l’OD ; chambre calme.",
+            "value": 2,
+            "note": "La poussière de tabac évoque fortement une déchirure rétinienne."
+          },
+          {
+            "label": "Pupilles : recherche d’un DPAR",
+            "result": "Pupilles égales ; DPAR léger à droite.",
+            "value": 1,
+            "note": "Un DPAR accompagne un décollement étendu ; son absence n’exclut rien."
+          },
+          {
+            "label": "Pression intraoculaire",
+            "result": "PIO 9 mmHg OD, 14 mmHg OG.",
+            "value": 0,
+            "note": "Souvent un peu basse dans un décollement, mais elle ne décide pas de la conduite."
+          },
+          {
+            "label": "Fond d’œil non dilaté à l’ophtalmoscope direct",
+            "result": "Reflet rouge présent, papille et macula normales ; la périphérie reste invisible.",
+            "value": -1,
+            "note": "**Piège** : la déchirure est en périphérie. Un fond d’œil non dilaté normal ne rassure pas."
+          },
+          {
+            "label": "Échographie B au chevet",
+            "result": "Image difficile à interpréter sans expérience.",
+            "value": 0,
+            "note": "Utile si le fond est caché ; ici l’examen dilaté reste la référence."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle est ton hypothèse principale ?",
+        "options": [
+          {
+            "label": "Décollement de rétine rhegmatogène, avec déchirure probable",
+            "correct": true,
+            "note": "Éclairs, nuée de corps flottants, ombre progressive, pigments : du liquide passe sous la rétine."
+          },
+          {
+            "label": "Décollement postérieur du vitré simple, sans déchirure ni décollement",
+            "correct": false,
+            "note": "Éclairs et corps flottants, mais ni ombre progressive ni défaut de champ."
+          },
+          {
+            "label": "Migraine avec aura visuelle",
+            "correct": false,
+            "note": "Zigzag de 5 à 60 minutes, souvent binoculaire ; ici, ombre monoculaire persistante."
+          },
+          {
+            "label": "Neuropathie optique ischémique antérieure",
+            "correct": false,
+            "note": "Baisse de vision ou défaut de champ sans éclairs, avec papille œdémateuse."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quel est le délai de référence ?",
+        "options": [
+          {
+            "label": "Examen dilaté dans les 24 heures, par son optométriste",
+            "correct": false,
+            "note": "Délai de l’éclair isolé ; une ombre ou un rideau demandent le jour même."
+          },
+          {
+            "label": "Demande au CRDS, puisque l’œil est blanc et sans douleur",
+            "correct": false,
+            "note": "Le CRDS sert aux demandes planifiées ; l’urgence rétinienne se joint directement."
+          },
+          {
+            "label": "Immédiatement, le jour même : ophtalmologiste de garde",
+            "correct": true,
+            "note": "Ombre ou baisse de vision : pas la clinique de la semaine suivante."
+          },
+          {
+            "label": "Dans 2 semaines, si les symptômes persistent",
+            "correct": false,
+            "note": "Chaque jour de plus augmente le risque que la macula se soulève."
+          }
+        ]
+      },
+      {
+        "kind": "info",
+        "text": "Évolution : l’ophtalmologiste voit une déchirure en fer à cheval à 11 h, avec la rétine supérieure soulevée. La macula est encore à plat. Il opère dans les heures qui suivent, avec une bulle de gaz dans l’œil."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle est la priorité pour la chirurgie ?",
+        "options": [
+          {
+            "label": "Attendre le décollement de la macula, car l’opération serait plus facile",
+            "correct": false,
+            "note": "Macula décollée : vision centrale souvent incomplète après l’opération."
+          },
+          {
+            "label": "Surveiller une semaine, puis opérer si l’ombre grandit",
+            "correct": false,
+            "note": "Un décollement ne se surveille pas : le liquide gagne vite la macula."
+          },
+          {
+            "label": "Opérer le plus tôt possible, puisque la macula est encore à plat",
+            "correct": true,
+            "note": "L’état de la macula avant l’opération détermine la vision finale."
+          },
+          {
+            "label": "Repos et gouttes mydriatiques à la maison",
+            "correct": false,
+            "note": "Aucun traitement médical ne recolle la rétine."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quels conseils donnes-tu pour la bulle de gaz ?",
+        "options": [
+          {
+            "label": "Reprendre son voyage en avion le lendemain, en s’hydratant bien",
+            "correct": false,
+            "note": "L’altitude gonfle la bulle : la pression monte et abîme le nerf optique."
+          },
+          {
+            "label": "Rien : la bulle disparaît seule en quelques heures",
+            "correct": false,
+            "note": "Elle reste de quelques jours à quelques semaines selon le gaz."
+          },
+          {
+            "label": "Éviter la lecture et la télévision, pour reposer la rétine",
+            "correct": false,
+            "note": "Lire ne nuit pas à la rétine ; la position de la tête compte."
+          },
+          {
+            "label": "Position prescrite ; ni avion, ni altitude, ni protoxyde d’azote ; prévenir tout anesthésiste",
+            "correct": true,
+            "note": "Le protoxyde d’azote diffuse dans la bulle et fait grimper la pression."
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Éclairs et corps flottants : examen dilaté dans les 24 h ; rideau, ombre ou baisse de vision : immédiatement, ophtalmologiste de garde.",
+      "Fond d’œil non dilaté normal : aucune garantie. Macula à plat : opérer le plus tôt possible.",
+      "Bulle de gaz : ni avion, ni altitude, ni protoxyde d’azote."
+    ]
+  },
+  {
+    "id": "cas-d2",
+    "module": "D",
+    "title": "Perte de vision brutale d’un œil : un AVC de l’œil",
+    "tags": [
+      "urgent",
+      "highyield"
+    ],
+    "intro": "Une femme de 74 ans se réveille avec l’œil droit « noir », sans douleur. Elle consulte à la clinique sans rendez-vous 2 heures plus tard. Depuis 3 semaines : céphalée temporale droite, fatigue, douleur à la mâchoire en mastiquant, perte de 4 kg. Hypertendue, ex-fumeuse. L’œil est blanc et calme.",
+    "steps": [
+      {
+        "kind": "exams",
+        "prompt": "Quels examens fais-tu maintenant ? (choisis-en 3)",
+        "pick": 3,
+        "options": [
+          {
+            "label": "Acuité, pupilles (DPAR) et heure précise du début",
+            "result": "OD : compte les doigts à 30 cm ; OG 6/7,5 (20/25). DPAR marqué à droite. Début au réveil, il y a 2 heures.",
+            "value": 2,
+            "note": "Le DPAR se voit sans instrument ; l’heure de début compte pour la prise en charge."
+          },
+          {
+            "label": "Fond d’œil de l’œil droit, dilaté si possible",
+            "result": "Rétine blanchie autour de la macula avec tache rouge cerise ; artères très fines.",
+            "value": 2,
+            "note": "Dans la fovéa, la choroïde reste visible, rouge sur la rétine blanche."
+          },
+          {
+            "label": "VS, CRP et plaquettes",
+            "result": "VS 98 mm/h, CRP 87 mg/L, plaquettes 480 × 10⁹/L.",
+            "value": 2,
+            "note": "À 50 ans et plus, on cherche l’artérite à cellules géantes : l’ACG est probable ici."
+          },
+          {
+            "label": "Palpation des artères temporales",
+            "result": "Artère temporale droite épaissie et sensible, pouls diminué.",
+            "value": 1,
+            "note": "Étaye l’ACG ; un examen normal ne l’exclut pas."
+          },
+          {
+            "label": "Tonométrie",
+            "result": "PIO 15 mmHg OD, 14 mmHg OG.",
+            "value": 0,
+            "note": "Ne change pas la conduite devant une perte brutale indolore d’un œil blanc."
+          },
+          {
+            "label": "Masser l’œil et revérifier la vision dans 30 minutes avant d’appeler",
+            "result": "Rien n’a changé, et une demi-heure est perdue.",
+            "value": -1,
+            "note": "Aucun bénéfice prouvé ; ne retarde jamais le transfert."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quel est le diagnostic le plus probable ?",
+        "options": [
+          {
+            "label": "Décollement de rétine rhegmatogène, avec déchirure en périphérie",
+            "correct": false,
+            "note": "Éclairs, corps flottants et rideau ; la rétine est soulevée, pas blanchie."
+          },
+          {
+            "label": "Occlusion de l’artère centrale de la rétine (OACR)",
+            "correct": true,
+            "note": "Perte brutale indolore, DPAR, rétine blanche à tache rouge cerise : un AVC de l’œil, ici par ACG."
+          },
+          {
+            "label": "Occlusion de la veine centrale de la rétine",
+            "correct": false,
+            "note": "Hémorragies dans les quatre quadrants et veines dilatées ; baisse moins brutale."
+          },
+          {
+            "label": "Hémorragie du vitré",
+            "correct": false,
+            "note": "Elle cache le fond d’œil ; ici on voit une rétine blanche."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle est la conduite pour la référence ?",
+        "options": [
+          {
+            "label": "Ophtalmologie par le CRDS, priorité maximale, la semaine prochaine",
+            "correct": false,
+            "note": "**Piège** : une OACR n’est pas une demande planifiée ; le risque d’AVC est maximal dans les jours qui suivent."
+          },
+          {
+            "label": "Attendre la VS et la CRP avant de choisir où l’envoyer",
+            "correct": false,
+            "note": "Les analyses se font en parallèle, à l’urgence ; elles ne retardent pas le transfert."
+          },
+          {
+            "label": "Ophtalmologiste de garde dans les 24 heures, neurologie en externe",
+            "correct": false,
+            "note": "Une OACR se traite comme un AVC : bilan cérébral, carotides et cœur, sans attendre 24 h."
+          },
+          {
+            "label": "Immédiatement, comme un AVC : centre d’AVC, après appel",
+            "correct": true,
+            "note": "IRM de diffusion, carotides, ECG, écho cardiaque ; ambulance si le début est récent."
+          }
+        ]
+      },
+      {
+        "kind": "info",
+        "text": "Évolution : à l’urgence, l’IRM de diffusion montre de petites lésions ischémiques cérébrales ; ECG normal, pas de sténose carotidienne serrée. L’équipe conclut à une OACR par artérite à cellules géantes. L’œil gauche voit encore 6/7,5 (20/25)."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quel traitement débutes-tu pour l’artérite ?",
+        "options": [
+          {
+            "label": "Attendre la biopsie de l’artère temporale avant tout corticostéroïde",
+            "correct": false,
+            "note": "**Piège** : l’autre œil peut se perdre. La biopsie reste positive des jours après le début du traitement."
+          },
+          {
+            "label": "Prednisone orale 10 mg par jour, pour limiter les effets indésirables",
+            "correct": false,
+            "note": "Trop faible : l’ACG active se traite à 40 à 60 mg par jour d’emblée."
+          },
+          {
+            "label": "Antiplaquettaire et statine seulement, car l’AVC est la priorité",
+            "correct": false,
+            "note": "Prévention de l’AVC, mais sans effet sur l’inflammation : l’autre œil reste menacé."
+          },
+          {
+            "label": "Méthylprednisolone IV, puis prednisone 40 à 60 mg par jour",
+            "correct": true,
+            "note": "L’IV ne retarde jamais la prednisone orale. Biopsie temporale dans les 2 semaines."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Elle demande un massage de l’œil ou une ponction pour baisser la pression. Que réponds-tu ?",
+        "options": [
+          {
+            "label": "Ils ont un bénéfice prouvé : on les fait avant le transfert",
+            "correct": false,
+            "note": "Les études n’ont pas montré qu’ils rendent la vision."
+          },
+          {
+            "label": "Ils remplacent le bilan d’AVC si la vision revient dans les heures qui suivent",
+            "correct": false,
+            "note": "Même si la vision revient, le bilan reste nécessaire."
+          },
+          {
+            "label": "Aucun bénéfice prouvé : jamais au prix d’un retard de transfert",
+            "correct": true,
+            "note": "La paracentèse comporte des risques ; la thrombolyse IV se discute avec l’équipe AVC."
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Perte brutale indolore d’un œil blanc avec DPAR : OACR. Immédiatement, comme un AVC.",
+      "Dès 50 ans : VS, CRP, plaquettes ; si ACG suspectée, corticostéroïdes sans attendre, biopsie dans les 2 semaines.",
+      "Massage et paracentèse : aucun bénéfice prouvé."
+    ]
+  },
+  {
+    "id": "cas-f1",
+    "module": "F",
+    "title": "Vision double, paupière tombante et pupille dilatée",
+    "tags": [
+      "urgent",
+      "piege",
+      "highyield"
+    ],
+    "intro": "Une femme de 52 ans consulte à l’urgence : depuis hier, forte céphalée à droite, paupière droite tombante et vision double. Fumeuse, hypertendue. Ni traumatisme ni fièvre. Son médecin de famille lui a proposé « une IRM dans quelques semaines ».",
+    "steps": [
+      {
+        "kind": "exams",
+        "prompt": "Quels examens fais-tu maintenant ? (choisis-en 3)",
+        "pick": 3,
+        "options": [
+          {
+            "label": "Pupilles, paupières et mouvements des yeux",
+            "result": "Ptosis droit complet ; œil droit en bas et en dehors ; adduction, élévation et abaissement limités. Pupille droite à 7 mm, peu réactive ; gauche à 3 mm.",
+            "value": 2,
+            "note": "Ptosis, œil en bas et en dehors et pupille dilatée : atteinte du nerf III."
+          },
+          {
+            "label": "Cacher un œil à tour de rôle",
+            "result": "La diplopie disparaît en cachant l’un ou l’autre œil.",
+            "value": 1,
+            "note": "Diplopie binoculaire : nerf, muscle ou orbite ; monoculaire : cause optique."
+          },
+          {
+            "label": "Angio-TDM ou angio-IRM du polygone de Willis",
+            "result": "Anévrisme de l’artère communicante postérieure droite, contre le nerf III.",
+            "value": 2,
+            "note": "Un anévrisme qui grossit comprime les fibres pupillaires, en surface du nerf."
+          },
+          {
+            "label": "Fond d’œil dilaté",
+            "result": "Papilles normales, sans œdème.",
+            "value": 1,
+            "note": "Écarte un œdème papillaire ; ne trouve pas la cause du nerf III."
+          },
+          {
+            "label": "Glycémie, HbA1c et tension",
+            "result": "Glycémie normale, HbA1c 5,4 %, TA 158/92 mmHg.",
+            "value": 0,
+            "note": "Bilan d’un III microvasculaire ; il ne précède pas l’imagerie ici."
+          },
+          {
+            "label": "Cache et réévaluation dans 2 semaines",
+            "result": "À 3 jours, la céphalée devient fulgurante, avec raideur de nuque et vomissements.",
+            "value": -1,
+            "note": "**Piège** : un anévrisme qui comprime le nerf peut se rompre."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle est ton hypothèse principale ?",
+        "options": [
+          {
+            "label": "Paralysie du III microvasculaire, liée à l’hypertension et au tabac",
+            "correct": false,
+            "note": "Elle épargne souvent la pupille ; ici la pupille est dilatée et la céphalée intense."
+          },
+          {
+            "label": "Myasthénie oculaire, avec ptosis variable au fil de la journée",
+            "correct": false,
+            "note": "Ptosis et diplopie variables dans la journée, pupille toujours normale."
+          },
+          {
+            "label": "Paralysie du VI avec ptosis associé, par atteinte du tronc cérébral",
+            "correct": false,
+            "note": "Elle limite l’abduction ; elle ne cause ni ptosis ni mydriase."
+          },
+          {
+            "label": "Paralysie du III par compression (anévrisme) jusqu’à preuve du contraire",
+            "correct": true,
+            "note": "Pupille atteinte et céphalée intense : l’anévrisme est le diagnostic à ne pas manquer."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle imagerie, et dans quel délai ?",
+        "options": [
+          {
+            "label": "IRM sans contraste dans quelques semaines, par le médecin de famille",
+            "correct": false,
+            "note": "Trop tard, et sans angiographie elle n’exclut pas un anévrisme."
+          },
+          {
+            "label": "Angio-TDM ou angio-IRM immédiatement, avec avis de neurochirurgie",
+            "correct": true,
+            "note": "Pupille atteinte, céphalée ou plusieurs nerfs : immédiatement ; on appelle avant le transfert."
+          },
+          {
+            "label": "TDM sans contraste seulement ; rassurer si normale",
+            "correct": false,
+            "note": "Elle ne montre pas un anévrisme non rompu."
+          },
+          {
+            "label": "Ophtalmologiste dans les 24 heures, avec un cache",
+            "correct": false,
+            "note": "Le cache soulage la diplopie sans remplacer l’imagerie."
+          }
+        ]
+      },
+      {
+        "kind": "info",
+        "text": "Évolution : l’angio-TDM confirme l’anévrisme de la communicante postérieure droite. Elle est transférée dans un centre tertiaire et l’anévrisme est traité. Le lendemain, un diabétique de 68 ans présente un ptosis complet et un œil dévié, avec une pupille normale."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Pour ce patient à pupille normale, que fais-tu ?",
+        "options": [
+          {
+            "label": "Équilibrer le diabète et revoir dans 3 mois : pupille normale, donc microvasculaire",
+            "correct": false,
+            "note": "**Piège** : une pupille normale ne garantit rien, surtout si le III est partiel."
+          },
+          {
+            "label": "Angio-TDM ou angio-IRM le jour même ; si normale, traiter le terrain et suivre",
+            "correct": true,
+            "note": "Tout III récent se juge par imagerie vasculaire ; la récupération prend environ 3 mois."
+          },
+          {
+            "label": "Corticostéroïdes oraux d’emblée, pour une inflammation du nerf",
+            "correct": false,
+            "note": "Aucune indication ; dès 50 ans, VS et CRP pour l’artérite à cellules géantes."
+          },
+          {
+            "label": "Chirurgie du strabisme dès que possible",
+            "correct": false,
+            "note": "On opère seulement si la diplopie est stable depuis environ 6 mois."
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Ptosis, œil en bas et en dehors, pupille dilatée : III par compression jusqu’à preuve du contraire. Angio-TDM ou angio-IRM immédiatement.",
+      "Pupille normale : aucune garantie.",
+      "Cache en attendant ; prismes ou chirurgie si stable après environ 6 mois."
+    ]
+  },
+  {
+    "id": "cas-g1",
+    "module": "G",
+    "title": "Une pupille blanche sur la photo de famille",
+    "tags": [
+      "urgent",
+      "piege",
+      "highyield"
+    ],
+    "intro": "Une mère amène son fils de 14 mois pour un rhume. Elle ajoute : « Sur les photos au flash, son œil gauche brille en blanc, pas en rouge comme l’autre. » Il joue normalement et suit les jouets. Né à terme. Aucun cancer de l’œil dans la famille.",
+    "steps": [
+      {
+        "kind": "exams",
+        "prompt": "Quels examens fais-tu maintenant ? (choisis-en 3)",
+        "pick": 3,
+        "options": [
+          {
+            "label": "Reflet rouge des deux yeux (Bruckner), à environ 1 m, dans la pénombre",
+            "result": "Reflet rouge normal à droite ; blanc jaunâtre et terne à gauche.",
+            "value": 2,
+            "note": "On compare les deux reflets : un reflet blanc ou asymétrique est anormal."
+          },
+          {
+            "label": "Alignement des yeux : reflets lumineux sur la cornée",
+            "result": "Léger déplacement de l’œil gauche vers le nez en fixant un jouet.",
+            "value": 1,
+            "note": "Le strabisme est le deuxième mode de découverte du rétinoblastome."
+          },
+          {
+            "label": "Voir les photos au flash",
+            "result": "Pupille gauche blanche sur plusieurs photos, droite rouge.",
+            "value": 1,
+            "note": "Un reflet blanc répété se prend au sérieux, même si l’examen est normal."
+          },
+          {
+            "label": "Antécédents familiaux et naissance",
+            "result": "Né à terme, sans oxygène ; aucun cancer de l’œil ; pas de chiots.",
+            "value": 1,
+            "note": "Parent atteint, prématurité, chiots : rien d’évident, mais cela n’exclut rien."
+          },
+          {
+            "label": "TDM des orbites en urgence, pour voir la tumeur",
+            "result": "Calcifications dans l’œil gauche.",
+            "value": -1,
+            "note": "**À éviter** : rayons X chez un possible porteur de RB1 ; échographie B et IRM les remplacent."
+          },
+          {
+            "label": "Rassurer : il voit bien, revoir dans 3 mois",
+            "result": "À 3 mois, l’œil gauche dévie en permanence et la pupille est franchement blanche.",
+            "value": -1,
+            "note": "**Piège** : l’autre œil voit bien ; leucocorie et strabisme alertent, pas la vision."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle est ton hypothèse principale ?",
+        "options": [
+          {
+            "label": "Simple reflet du flash, banal chez l’enfant",
+            "correct": false,
+            "note": "Le flash donne un reflet rouge symétrique ; un reflet blanc ou asymétrique est anormal."
+          },
+          {
+            "label": "Cataracte congénitale",
+            "correct": false,
+            "note": "Elle se réfère elle aussi sans délai ; on exclut d’abord une tumeur."
+          },
+          {
+            "label": "Rétinoblastome jusqu’à preuve du contraire",
+            "correct": true,
+            "note": "Leucocorie et strabisme chez un enfant de moins de 5 ans ; la vie en dépend."
+          },
+          {
+            "label": "Rétinopathie du prématuré",
+            "correct": false,
+            "note": "Elle touche les grands prématurés ; ici, né à terme."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quel est le délai de référence ?",
+        "options": [
+          {
+            "label": "Demande ordinaire au CRDS, avec la priorité pédiatrique la plus élevée",
+            "correct": false,
+            "note": "Un reflet blanc ne passe pas par une demande planifiée."
+          },
+          {
+            "label": "Ophtalmologiste dans 3 mois, si le reflet persiste",
+            "correct": false,
+            "note": "Une tumeur qui grossit peut sortir de l’œil ; trois mois est trop long."
+          },
+          {
+            "label": "Appel direct en ophtalmologie pédiatrique (24 h) ; examen dilaté en 72 h",
+            "correct": true,
+            "note": "Équipe spécialisée de centre tertiaire ; pas de CRDS ordinaire."
+          },
+          {
+            "label": "Surveiller par la photographie au flash pendant un mois",
+            "correct": false,
+            "note": "La photo ne remplace pas l’examen dilaté."
+          }
+        ]
+      },
+      {
+        "kind": "info",
+        "text": "Évolution : l’examen sous anesthésie confirme un rétinoblastome unilatéral, traité par l’équipe d’oncologie. Un test génétique RB1 est proposé, et la fratrie est dépistée."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Qu’expliques-tu aux parents pour la suite ?",
+        "options": [
+          {
+            "label": "Le test génétique n’est utile que si un parent est atteint d’un cancer de l’œil",
+            "correct": false,
+            "note": "Une forme unilatérale peut aussi être héréditaire ; on teste l’enfant."
+          },
+          {
+            "label": "Dépister la fratrie par fond d’œil ; l’enfant sera suivi de près",
+            "correct": true,
+            "note": "Un porteur de RB1 risque d’autres tumeurs ; le dépistage commence tôt."
+          },
+          {
+            "label": "Éviter l’imagerie et le suivi : ils ne servent plus",
+            "correct": false,
+            "note": "Le suivi surveille l’autre œil et les récidives."
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Leucocorie ou strabisme chez l’enfant : rétinoblastome jusqu’à preuve du contraire. Appel direct dans les 24 h, examen dilaté en 72 h au plus.",
+      "Pas de TDM.",
+      "Test RB1 et dépistage de la fratrie."
+    ]
   }
 ]);

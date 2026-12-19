@@ -69,7 +69,7 @@ G.OPH.voirHotspots = {
   "r-endophtalmie": {"photo":"OPH-198","x":48,"y":55,"r":7,"label":{"fr":"Hypopyon","en":"Hypopyon"},"choices":[{"fr":"Hypopyon","en":"Hypopyon"},{"fr":"Hyphéma","en":"Hyphaema"},{"fr":"Cataracte blanche","en":"White cataract"}],"central":true},
   "o-cellulite": {"photo":"IMG3-057","x":27.5,"y":17.5,"r":6,"label":{"fr":"Abcès à paroi rehaussée","en":"Rim-enhancing abscess"}},
   "o-chalazion": {"photo":"OPH-018","x":54.5,"y":54.5,"r":6,"label":{"fr":"Sébum épais à l’orifice","en":"Thick meibum at the opening"},"choices":[{"fr":"Sébum épais à l’orifice","en":"Thick meibum at the opening"},{"fr":"Pustule à la base d’un cil","en":"Pustule at a lash base"},{"fr":"Croûtes autour des cils","en":"Crusts around the lash roots"}],"central":true},
-  "o-tumeurs-paupiere": {"photo":"IMG3-104","x":30,"y":70,"r":8,"label":{"fr":"Nodule perlé du bord libre","en":"Pearly lid-margin nodule"}},
+  "o-tumeurs-paupiere": {"photo":"IMG3-104","x":38,"y":72,"r":9,"label":{"fr":"Nodule perlé du bord libre","en":"Pearly lid-margin nodule"}},
   "o-ptosis": {"photo":"IMG3-137","x":50,"y":50,"r":8,"label":{"fr":"Bord de la paupière sur la pupille","en":"Lid margin over the pupil"},"choices":[{"fr":"Paupière basse sur l’iris","en":"Low lid over the iris"},{"fr":"Rétraction de la paupière","en":"Lid retraction"},{"fr":"Peau en excès sur les cils","en":"Excess skin over the lashes"}],"central":true},
   "o-orbitopathie-thyroidienne": {"photo":"IMG3-106","x":55,"y":34,"r":5,"label":{"fr":"Apex encombré, nerf comprimé","en":"Crowded apex, compressed nerve"}},
   "n-oedeme-papillaire": {"photo":"IMG3-063","x":66,"y":47,"r":12,"label":{"fr":"Papille gonflée, vaisseaux voilés","en":"Swollen disc, veiled vessels"}},
