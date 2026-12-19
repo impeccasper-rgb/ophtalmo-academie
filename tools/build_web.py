@@ -223,6 +223,11 @@ def jpeg_size(path):
         return None
 
 
+# Commons pages sometimes give a placeholder instead of a name ("myself", "own work"): never show it as an author
+def unnamed_author(a):
+    return 'auteur non nommé (Wikimedia Commons)' if (a or '').strip().lower() in ('myself', 'self', 'own work', 'me', 'i', 'author') else (a or '')
+
+
 def catalog3(root):
     """imgsrc3/catalog3.json: openly licensed images (Wikimedia / PMC). Skipped when absent."""
     p = os.path.join(root, 'imgsrc3', 'catalog3.json')
@@ -235,7 +240,7 @@ def catalog3(root):
         tw = 440; th = round(h * tw / w)
         # title/caption may be bilingual {fr, en}: i18n.js picks the language at load
         d = {'id': e['id'], 'title': e.get('title', ''), 'caption': e.get('caption', ''), 'page_url': e.get('page_url') or e.get('source_url', ''), 'module': e.get('module', ''), 'kind': e.get('kind', 'clinical'),
-             'tw': tw, 'th': th, 'license': e.get('license', ''), 'license_url': e.get('license_url', ''), 'author': e.get('author', ''), 'source_url': e.get('source_url', ''),
+             'tw': tw, 'th': th, 'license': e.get('license', ''), 'license_url': e.get('license_url', ''), 'author': unnamed_author(e.get('author', '')), 'source_url': e.get('source_url', ''),
              'share_alike': bool(e.get('share_alike')) or '-SA' in e.get('license', '').upper().replace(' ', '-'), 'exam': e.get('exam', ''), 'src': 'imgsrc3'}
         if os.path.exists(os.path.join(root, 'imgsrc3', 'clean', e['id'] + '.jpg')): d['pre'] = 1  # copy without the author's arrows, shown before the reveal (tools/clean_marks.py)
         out.append(d)
