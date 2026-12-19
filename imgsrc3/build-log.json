@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16T23:37:24Z",
+ "built": "2026-12-19T15:49:38Z",
  "ok": 97,
  "skipped": 0,
  "log": [
@@ -371,7 +371,7 @@
   {
    "id": "IMG3-104",
    "status": "ok",
-   "msg": "CC BY 2.0 751x398 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC4813613.1/JMedLife-07-18-g003.jpg"
+   "msg": "CC BY 2.0 584x391 <- https://pmc-oa-opendata.s3.amazonaws.com/PMC4813613.1/JMedLife-07-18-g003.jpg"
   },
   {
    "id": "IMG3-106",
