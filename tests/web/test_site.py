@@ -172,6 +172,10 @@ def go(page, route, wait=350):
         page.wait_for_function("() => window.Router && Router.cur === Router.parse()", timeout=4000)
     except Exception:
         pass
+    try:  # data loaded on demand (src/labo.js: B–D just after the home, E–H on their routes): the « Chargement… » view is not the page
+        page.wait_for_function("() => !document.querySelector('#view .lazy-wait')", timeout=8000)
+    except Exception:
+        pass
     page.wait_for_timeout(wait)
 
 
@@ -190,6 +194,10 @@ def boot(page, lang=None, hash_=''):
     url = BASE + ('?lang=' + lang if lang else '') + ('#' + hash_ if hash_ else '')
     page.goto(url, wait_until='domcontentloaded')
     page.wait_for_function("() => window.Router && document.getElementById('view') && document.getElementById('view').children.length > 0", timeout=10000)
+    try:  # B–D arrive right after the first screen (OPH_LAZY.defer, src/labo.js): route lists and counts below need them
+        page.wait_for_function("() => !window.Lazy || !Lazy.manifest || !(Lazy.manifest.defer || []).some(m => !Lazy.loaded(m))", timeout=15000)
+    except Exception:
+        pass
     page.wait_for_timeout(300)
 
 
@@ -592,9 +600,18 @@ def run_flows(browser):
 def run_offline(browser):
     log('[offline]')
     combo = '390-light-fr-sw'
+    # the worker must parse, then install: a worker that never installs leaves the offline cache on the previous version without a sign
+    try:
+        import subprocess
+        r = subprocess.run(['node', '--check', os.path.join(SITE, 'sw.js')], capture_output=True, text=True, timeout=30)
+        rec('offline', 'sw-parses', r.returncode == 0, (r.stderr or '').strip()[-200:], combo)
+    except Exception as e:
+        rec('offline', 'sw-parses', False, 'node unavailable or sw.js missing: %r' % e, combo, '', 'minor')
     ctx = new_ctx(browser, 390, 844, 'light', 'fr', sw='allow'); page = ctx.new_page(); st = attach(page)
     try:
         boot(page)
+        inst = page.evaluate("() => navigator.serviceWorker ? Promise.race([navigator.serviceWorker.ready.then(r => r.active ? 'active' : 'no active worker'), new Promise(r => setTimeout(() => r('not installed after 10 s'), 10000))]) : 'no serviceWorker API'")
+        rec('offline', 'sw-installs', inst == 'active', inst, combo)
         ok = page.evaluate("() => navigator.serviceWorker ? navigator.serviceWorker.ready.then(r => !!r.active) : false")
         rec('offline', 'sw-registered', ok, '', combo)
         page.reload(); page.wait_for_timeout(800)

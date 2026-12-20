@@ -40,6 +40,10 @@ var ART = (function () {
       s += vessels('#c23a2c', '#7a2230', 2.6, 4.2);
       s += disc(352, 197);
       s += '<circle cx="224" cy="214" r="18" fill="#9b3524" opacity=".7" filter="url(#' + b + 's)"/>';
+      if (o.kind === 'bull') { // bull's-eye maculopathy: ring of depigmentation around a spared darker centre
+        s += '<circle cx="224" cy="214" r="38" fill="none" stroke="#f6cfa4" stroke-width="22" opacity=".9" filter="url(#' + b + 's)"/><circle cx="224" cy="214" r="38" fill="none" stroke="#fbe3c4" stroke-width="9" opacity=".8"/>';
+        var Rb = K.rng(9); for (var bq = 0; bq < 26; bq++) { var ba = Rb() * Math.PI * 2, br = 30 + Rb() * 18; s += '<circle cx="' + (224 + Math.cos(ba) * br).toFixed(1) + '" cy="' + (214 + Math.sin(ba) * br).toFixed(1) + '" r="' + (1.4 + Rb() * 1.6).toFixed(1) + '" fill="#7a3a22" opacity=".55"/>'; }
+        s += '<circle cx="224" cy="214" r="15" fill="#8a2d1f"/>'; }
       if (o.kind === 'crvo') { // « blood and thunder »: dilated tortuous veins, flame haemorrhages in all quadrants, cotton-wool spots, swollen disc
         var Rv = K.rng(31);
         s += vessels('#c23a2c', '#5c1424', 2.2, 7);
@@ -86,9 +90,15 @@ var ART = (function () {
       s += '<rect width="900" height="560" fill="#d9574d" opacity=".16"/>';
     }
     if (o.flush && !cob) s += '<circle cx="450" cy="280" r="215" fill="url(#' + gl + ')"/>';
+    var gz = o.gaze || [0, 0]; s += '<g transform="translate(' + gz[0] + ',' + gz[1] + ')">';
     s += '<circle cx="450" cy="280" r="150" fill="' + C.ir + '"/>';
     for (var a = 0; a < 360; a += 10) { var r = a * Math.PI / 180; s += '<line x1="' + (450 + Math.cos(r) * 66).toFixed(1) + '" y1="' + (280 + Math.sin(r) * 66).toFixed(1) + '" x2="' + (450 + Math.cos(r) * 144).toFixed(1) + '" y2="' + (280 + Math.sin(r) * 144).toFixed(1) + '" stroke="' + C.ir2 + '" stroke-width="4" opacity=".6"/>'; }
     s += '<circle cx="450" cy="280" r="150" fill="none" stroke="' + C.edge + '" stroke-width="7"/>' + (o.pupil === 0 ? '' : '<circle cx="450" cy="280" r="' + (o.pupil || 56) + '" fill="' + C.pu + '"/>');
+    if (o.reflex) { var rw = o.reflex === 'white', pr = (o.pupil || 56);
+      s += '<radialGradient id="' + cl + 'rf" cx="50%" cy="50%" r="50%">' + (rw ? '<stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f6f1dc"/><stop offset="1" stop-color="#cfc8ae"/>' : '<stop offset="0" stop-color="#ff7a3a"/><stop offset=".65" stop-color="#e23a1c"/><stop offset="1" stop-color="#8f1a10"/>') + '</radialGradient>';
+      s += '<circle cx="450" cy="280" r="' + (pr - 2) + '" fill="url(#' + cl + 'rf)"/>' + (rw ? '<circle cx="450" cy="280" r="' + (pr + 10) + '" fill="#fffbe8" opacity=".35" filter="url(#' + fl + 'h)"/>' : ''); }
+    if (o.glint) s += '<circle cx="420" cy="250" r="15" fill="#fff"/><circle cx="420" cy="250" r="22" fill="#fff" opacity=".25"/>';
+    s += '</g>';
     if (o.haze) s += '<circle cx="450" cy="280" r="152" fill="#e9eef5" opacity="' + o.haze + '"/>';
     if (o.hypopyon) s += '<g><clipPath id="' + cl + 'h"><circle cx="450" cy="280" r="146"/></clipPath><g clip-path="url(#' + cl + 'h)"><rect x="300" y="372" width="300" height="80" fill="#f4efdd"/><rect x="300" y="372" width="300" height="6" fill="#fffdf3"/><rect x="300" y="395" width="300" height="60" fill="#e6dcc0" opacity=".6"/></g></g>';
     if (cob) s += '<circle cx="450" cy="280" r="162" fill="#3a48ff" opacity=".12"/>';
@@ -100,11 +110,58 @@ var ART = (function () {
     if (o.scratch) s += '<path d="M372,190 L430,368 M402,182 L452,350 M470,200 L486,300" stroke="#d8ff3a" stroke-width="12" stroke-linecap="round" filter="url(#' + fl + ')"/>';
     if (o.dendrite) s += '<g filter="url(#' + fl + ')"><path d="' + A.DENDRITE.d + '" fill="none" stroke="#d8ff3a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>' + A.DENDRITE.bulbs.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="17" fill="#d8ff3a"/>'; }).join('') + '</g>';
     s += '<path d="M380,160 Q450,138 520,160" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity="' + (cob ? .35 : .75) + '"/></g>';
+    if (o.ptosis) { var pc = o.ptosis; // control y of the drooping lid edge (apex at (280 + pc) / 2)
+      s += '<path d="M30,280 Q450,-60 870,280 Q450,' + pc + ' 30,280 Z" fill="#cf9d82"/><path d="M110,236 Q450,' + (pc - 150) + ' 790,236" fill="none" stroke="#a97458" stroke-width="5" opacity=".7" stroke-linecap="round"/>';
+      s += '<path d="' + LID + '" fill="none" stroke="' + C.lid + '" stroke-width="16"/><path d="M30,280 Q450,' + pc + ' 870,280" fill="none" stroke="#2a1a14" stroke-width="9" stroke-linecap="round"/>';
+      return s + '</svg>'; }
     s += '<path d="' + LID + '" fill="none" stroke="' + C.lid + '" stroke-width="16"/><path d="M30,280 Q450,-60 870,280" fill="none" stroke="' + (cob ? '#02030f' : '#2a1a14') + '" stroke-width="6"/>';
     return s + '</svg>';
   };
   /* sectoral injection overlays (same 900×560 frame as A.eye): superficial episcleral vessels (blanch with phenylephrine)
      and the deep plexus of scleritis (does not blanch). layer: 'wash' | 'sup' | 'deep' */
+  /* lower-lid nodule, same 900×560 frame as A.eye (use a cropped viewBox). layer 'skin' (backdrop) | 'top' (nodule + lashes).
+     The two nodules are identical on purpose (a carcinoma can masquerade as a chalazion): the only difference is the lash gap (gap: true). */
+  A.LIDPT = function (t) { return [(1 - t) * (1 - t) * 870 + 2 * t * (1 - t) * 450 + t * t * 30, 280 + 2 * t * (1 - t) * 340]; };
+  A.LESION = [517, 494];
+  A.lidLesion = function (gap, layer) {
+    var u = id('ll'), s = '<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg"><defs>' +
+      '<linearGradient id="' + u + 'sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a98d"/><stop offset=".8" stop-color="#cf9d82"/><stop offset="1" stop-color="#b98469"/></linearGradient>' +
+      '<radialGradient id="' + u + 'ch" cx="44%" cy="36%" r="66%"><stop offset="0" stop-color="#e9a796"/><stop offset=".45" stop-color="#dc8f7e"/><stop offset=".82" stop-color="#d09580"/><stop offset="1" stop-color="#cf9d82"/></radialGradient>' +
+      '<filter id="' + u + 'b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter></defs>';
+    if (layer === 'skin') return s + '<rect x="-200" y="-200" width="1300" height="960" fill="url(#' + u + 'sk)"/><path d="M60,360 Q450,720 840,360" fill="none" stroke="#b07f65" stroke-width="5" opacity=".4"/></svg>';
+    var L = A.LESION, R = K.rng(23), lash = '';
+    s += '<ellipse cx="' + (L[0] + 4) + '" cy="' + (L[1] + 10) + '" rx="62" ry="46" fill="#8a4a3a" opacity=".4" filter="url(#' + u + 'b)"/>';
+    s += '<ellipse cx="' + L[0] + '" cy="' + L[1] + '" rx="58" ry="45" fill="url(#' + u + 'ch)"/><path d="M' + (L[0] - 50) + ',' + (L[1] + 16) + ' Q' + L[0] + ',' + (L[1] + 58) + ' ' + (L[0] + 50) + ',' + (L[1] + 16) + '" fill="none" stroke="#a9705a" stroke-width="4" opacity=".45" stroke-linecap="round" filter="url(#' + u + 'b)"/><ellipse cx="' + (L[0] - 16) + '" cy="' + (L[1] - 17) + '" rx="13" ry="6" fill="#fff" opacity=".26" transform="rotate(-18 ' + (L[0] - 16) + ' ' + (L[1] - 17) + ')"/>';
+    for (var t = .08; t <= .92; t += .0105 + R() * .004) { var p = A.LIDPT(t), dx = p[0] - 450, miss = gap && Math.abs(p[0] - L[0]) < 80, r1 = R(), r2 = R(), r3 = R();
+      if (miss) continue;
+      var len = 28 + r1 * 16, sp = dx * .06 + (r2 - .5) * 9, ex = p[0] + sp, ey = p[1] + len, mx = p[0] - sp * .25, my = p[1] + len * .7;
+      lash += '<path d="M' + p[0].toFixed(1) + ',' + (p[1] + 3).toFixed(1) + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1) + '" stroke="#21130e" stroke-width="' + (2.6 + r3 * 1.2).toFixed(1) + '" fill="none" stroke-linecap="round"/>'; }
+    return s + lash + '</svg>';
+  };
+  /* macular OCT B-scan schematic (440×180): inner layers pinching at the foveal pit, dark outer nuclear layer, ellipsoid zone, RPE band, choroid.
+     tox: parafoveal ellipsoid-zone loss that fades in and out, foveal centre spared, outer nuclear layer thinned over the loss.
+     A.OCTGAP = centre of the left zone of loss */
+  A.OCTGAP = [152, 116];
+  A.oct = function (tox) {
+    var u = id('oc'), s = '<svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="' + u + '"><rect x="4" y="4" width="432" height="172" rx="14"/></clipPath>' +
+      '<linearGradient id="' + u + 'ez" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="0">' + (tox ? [[0, 1], [.22, 1], [.29, .08], [.4, .08], [.455, 1], [.545, 1], [.6, .08], [.71, .08], [.78, 1], [1, 1]] : [[0, 1], [1, 1]]).map(function (g) { return '<stop offset="' + g[0] + '" stop-color="#ffffff" stop-opacity="' + g[1] + '"/>'; }).join('') + '</linearGradient>' +
+      '<filter id="' + u + 'b"><feGaussianBlur stdDeviation=".8"/></filter></defs><g clip-path="url(#' + u + ')"><rect width="440" height="180" fill="#03051a"/>';
+    var g = function (x) { return Math.exp(-Math.pow((x - 220) / 52, 2)); }, surf = function (x) { return 22 + 36 * g(x); };
+    var sag = function (x) { return tox ? 7 * (Math.exp(-Math.pow((x - 152) / 30, 2)) + Math.exp(-Math.pow((x - 288) / 30, 2))) : 0; };
+    var bound = function (dk) { return function (x) { return surf(x) + dk * (1 - .93 * g(x)) + (dk > 40 ? sag(x) * (dk - 40) / 24 : 0); }; };
+    var path = function (f, close) { var d = 'M0,' + f(0).toFixed(1); for (var x = 6; x <= 444; x += 6) d += ' L' + x + ',' + f(x).toFixed(1); return d + (close || ''); };
+    var back = function (f) { var d = ''; for (var x = 444; x >= 0; x -= 6) d += ' L' + x + ',' + f(x).toFixed(1); return d + ' Z'; };
+    var band = function (d0, d1, fill, op) { s += '<path d="' + path(bound(d0)) + back(bound(d1)) + '" fill="' + fill + '" opacity="' + (op || 1) + '"/>'; };
+    s += '<path d="' + path(surf) + ' L444,106 L0,106 Z" fill="#141a48"/>';             // retina body down to the external limiting membrane (dark = outer nuclear layer)
+    band(0, 12, '#eef0ff'); band(12, 24, '#8088be'); band(24, 40, '#b9c0ee'); band(40, 52, '#2a3170'); band(52, 58, '#c9ceff', .9);   // RNFL, GCL, IPL, INL, OPL
+    s += '<path d="' + path(surf) + '" fill="none" stroke="#ffffff" stroke-width="2.4"/>';
+    s += '<path d="M0,106 L440,106" stroke="#8088be" stroke-width="1.6" opacity=".7"/>';                                                 // external limiting membrane
+    s += '<path d="M0,117 L440,117" stroke="url(#' + u + 'ez)" stroke-width="7"/>';                                                      // ellipsoid zone
+    s += '<path d="M0,127 L440,127" stroke="url(#' + u + 'ez)" stroke-width="2.4" opacity=".55"/>';                                      // interdigitation zone
+    s += '<path d="M0,138 L440,138" stroke="#dfe3ff" stroke-width="9"/><path d="M0,144.5 L440,144.5" stroke="#6d76b8" stroke-width="2"/>';   // RPE and Bruch membrane: continuous
+    var Rn = K.rng(77); for (var q = 0; q < 240; q++) s += '<circle cx="' + (Rn() * 440).toFixed(0) + '" cy="' + (150 + Rn() * 30).toFixed(0) + '" r="' + (1 + Rn() * 2.2).toFixed(1) + '" fill="#aab0dc" opacity="' + (.14 + Rn() * .3).toFixed(2) + '"/>';
+    return s + '</g><rect x="4" y="4" width="432" height="172" rx="14" fill="none" stroke="#5a68ff" stroke-width="2.5"/></svg>';
+  };
   A.sector = function (kind, layer) {
     var cl = id('sc'), s = '<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="' + cl + '"><path d="' + LID + '"/></clipPath>' +
       '<radialGradient id="' + cl + 'g" cx="78%" cy="50%" r="34%"><stop offset="0" stop-color="' + (kind === 'scl' ? '#7d2a63' : '#ec5b4f') + '" stop-opacity="' + (kind === 'scl' ? .75 : .55) + '"/><stop offset="1" stop-color="#ec5b4f" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#' + cl + ')">';

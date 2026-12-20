@@ -119,8 +119,8 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Ophtalmologiste** : cyclosporine ou lifitégrast, bouchons, IPL."
     ],
     refer: [
-      "Cette semaine si ulcère, amincissement ou bouche sèche (Sjögren) — la cornée est menacée.",
-      "Suivi régulier sinon — maladie chronique traitée par paliers."
+      "Cette semaine si ulcère, amincissement ou bouche sèche (Sjögren) : la cornée est menacée.",
+      "Suivi régulier sinon : maladie chronique traitée par paliers."
     ],
     pitfall: ["Larmes avec BAK plus de 4×/j : toxiques pour la surface."],
     qc: ["L’optométriste traite la plupart des cas ; IPL surtout au privé."]
@@ -270,7 +270,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**1re ligne** : retirer la lentille, moxifloxacine 0,5 % aux heures si petit ulcère périphérique.",
       "**Ophtalmologiste** : grattage, cultures, gouttes fortifiées aux heures."
     ],
-    refer: ["Le jour même pour tout ulcère — il peut perforer en quelques jours.", "Immédiatement si perforation ou descémétocèle — globe ouvert."],
+    refer: ["Le jour même pour tout ulcère : il peut perforer en quelques jours.", "Immédiatement si perforation ou descémétocèle : globe ouvert."],
     pitfall: ["Pansement occlusif chez un porteur de lentilles : favorise Pseudomonas.", "Stéroïde topique avant les cultures : aggrave l’infection."],
     qc: ["Gouttes fortifiées préparées par les pharmacies d’hôpital : diriger vers un centre."]
   },
@@ -411,7 +411,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**1re ligne** : retirer la lentille, aucun stéroïde, adresser le jour même.",
       "**Ophtalmologiste** : prélèvements spécifiques ; biguanide (amibe) ou natamycine 5 % (champignon)."
     ],
-    refer: ["Le jour même — traitement spécifique, souvent en centre de cornée."],
+    refer: ["Le jour même : traitement spécifique, souvent en centre de cornée."],
     pitfall: ["Prednisolone ou autre stéroïde : fait flamber le champignon.", "Anesthésique topique pour la douleur de l’amibe : jamais."],
     qc: ["Biguanides en préparation magistrale d’hôpital."]
   },
@@ -442,7 +442,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     "MUTT I (Prajna NV et al., JAMA Ophthalmol 2013)",
     "MUTT II (Prajna NV et al., JAMA Ophthalmol 2016)",
     "Akantior (polihexanide 0,08 %) : approbation de la Commission européenne (2024)",
-    "AAO PPP Bacterial Keratitis (2023) — indications des cultures"
+    "AAO PPP Bacterial Keratitis (2023) : indications des cultures"
   ]
 },
 
@@ -561,7 +561,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Ophtalmologiste** : stéroïde sous antiviral pour la forme stromale ; prophylaxie (acyclovir 400 mg 2×/j)."
     ],
     refer: [
-      "Dans les 24 h pour toute kératite herpétique — confirmer la forme et suivre la PIO.",
+      "Dans les 24 h pour toute kératite herpétique : confirmer la forme et suivre la PIO.",
       "Le jour même si zona avec œil rouge, baisse de vision ou signe de Hutchinson."
     ],
     pitfall: ["Prednisolone sur une dendrite : ulcère géographique.", "Zona vu après 72 h : traiter quand même si vésicules récentes ou œil atteint.", "Trifluridine plus de 14–21 jours : toxique pour l’épithélium."],
@@ -712,7 +712,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**1re ligne** : faire cesser le frottement, traiter l’allergie, demander une tomographie.",
       "**Ophtalmologiste** : crosslinking (riboflavine + UVA) ; lentilles rigides, greffe si cicatrice."
     ],
-    refer: ["Dans les 24 h si baisse brutale avec cornée blanche — hydrops aigu ; exclure infection et perforation.", "Cette semaine pour un jeune qui progresse — le CXL freine la maladie."],
+    refer: ["Dans les 24 h si baisse brutale avec cornée blanche : hydrops aigu ; exclure infection et perforation.", "Cette semaine pour un jeune qui progresse : le CXL freine la maladie."],
     pitfall: ["LASIK sur une tomographie anormale : risque d’ectasie."],
     qc: ["CXL : couverture publique variable selon le centre."]
   },

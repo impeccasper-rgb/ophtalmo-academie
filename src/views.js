@@ -117,7 +117,7 @@ function eyeSvg() {
   var oc = window.Motion ? Motion.loop(230, 232, 150, 134, 7, { tilt: -.18, over: .42, drift: .12 }) : 'M80 232a150 134 0 1 0 300 0a150 134 0 1 0-300 0';
   var e = D.cat('IMG3-035'), credit = e ? (Photo.owner(e) + ' · ' + (e.license_url ? '<a href="' + U.esc(e.license_url) + '" target="_blank" rel="noopener">' + U.esc(e.license) + '</a>' : U.esc(e.license)) + (Photo.srcUrl(e) ? ' · <a href="' + U.esc(Photo.srcUrl(e)) + '" target="_blank" rel="noopener">Wikimedia Commons</a>' : '') + ' · ' + t('hero.annot')) : '';
   return '<svg class="hero-ocellus" viewBox="0 0 460 460" aria-hidden="true" focusable="false"><path class="mo-path draw" pathLength="1" d="' + oc + '" style="--mo-delay:.15s;--mo-dur:.85s"/><circle cx="240" cy="222" r="46"/></svg>' +
-    '<div class="hero-art"><figure class="hero-photo" style="margin:0"><div class="hero-img" data-loop="53.5,32,23,17"><img src="' + Photo.src('IMG3-035') + '" width="853" height="788" alt="' + U.esc(t('hero.photoAlt')) + '" decoding="async"></div>' +
+    '<div class="hero-art"><figure class="hero-photo" style="margin:0"><div class="hero-img" data-loop="53.5,32,23,17"><img src="' + Photo.src('IMG3-035') + '" width="853" height="788" fetchpriority="high" alt="' + U.esc(t('hero.photoAlt')) + '" decoding="async"></div>' +
     '<figcaption class="hero-cred"><details><summary aria-label="' + U.esc(t('hero.credit')) + '" title="' + U.esc(t('hero.credit')) + '"><span aria-hidden="true">i</span></summary><span class="hero-cred-t">' + credit + '</span></details></figcaption><span class="mo-sticker" aria-hidden="true" style="--mo-delay:1.75s">' + U.esc(t('hero.sticker')) + '</span></figure></div>';
 }
 Plan.next = function () { var all = Plan.tasks(); for (var i = 0; i < all.length; i++) if (!Plan.done(all[i])) return all[i]; return null; };
@@ -131,11 +131,11 @@ Views.accueil = {
     var ltitle = lmod ? 'Module ' + lmod[1].toUpperCase() + ' · ' + (L.modules[lmod[1].toUpperCase()] || '') : (lfiche || D.capsule(lid) || A_SECTIONS.some(function (x) { return x.id === lid; })) ? D.title(lid) : '';
     var last = ltitle && ltitle !== lid ? '<a class="btn hero-btn" href="#' + lid + (lfiche ? '/' + ficheStep(lid) : '') + '">' + U.esc(t('home.resume', { t: ltitle })) + '</a>' : '<a class="btn hero-btn" href="#a-anatomie">' + t('home.start') + '</a>';
     var q = SRS.queue(DAILY, '', 15), nx = Plan.next();
-    var nxt = nx ? (function () { var id = nx.ids.filter(function (x) { return !Prog.ficheDone(x); })[0] || (nx.quiz ? 'quiz' : nx.cases ? 'cas' : 'reviser'); return '<a class="next-step" href="#' + id + '"><span class="eyebrow">' + t('home.next') + '</span><b>' + U.esc(nx.t) + '</b><span class="small">' + U.esc(t('home.open', { t: D.title(id) || t('nav.review') })) + '</span></a>'; })() : '<div class="next-step"><span class="eyebrow">' + t('home.plan') + '</span><b>' + t('home.plandone') + '</b></div>';
+    var nxt = nx ? (function () { var id = nx.ids.filter(function (x) { return !Prog.ficheDone(x); })[0] || (nx.quiz ? 'quiz' : nx.cases ? 'cas' : 'reviser'); return '<a class="next-step" data-next href="#' + id + '"><span class="eyebrow">' + t('home.next') + '</span><b>' + U.esc(nx.t) + '</b><span class="small">' + U.esc(t('home.open', { t: D.title(id) || t('nav.review') })) + '</span></a>'; })() : '<div class="next-step" data-next><span class="eyebrow">' + t('home.plan') + '</span><b>' + t('home.plandone') + '</b></div>';
     var levels = [1, 2, 3].map(function (k) { return '<button type="button" class="level-card' + (d === k ? ' on' : '') + '" data-act="depth" data-v="' + k + '" aria-pressed="' + (d === k) + '"><span class="lvl-n">' + k + '</span><b>' + DEPTHS[k].t + '</b><span class="xs muted">' + DEPTHS[k].en + '</span><span class="small">' + U.esc(DEPTHS[k].d) + '</span></button>'; }).join('');
     var mods = [['A', 'module-a', L.modules.A, t('home.modA.d')]].concat(Mods.shown().map(function (m) { var n = D.ordered(m).length || (window.Lazy ? Lazy.n(m) : 0), dt = Dates.forMod(m); return [m, 'module-' + m.toLowerCase(), L.modules[m], Dates.custom() && dt ? t('home.mod.d', { n: n, d: Dates.fmt(dt) }) : t('home.mod.d0', { n: n })]; })).map(function (x) {
       var st = Prog.stat(x[0], d), unl = Prog.unlocked(x[0]); // bar and count at the learner's level (Essentiel: level-1 QCM; Expert: all)
-      return '<a class="mod-card' + (COVER[x[0]] ? '' : ' nocover') + '" href="#' + x[1] + '">' + (COVER[x[0]] ? '<span class="mod-img" style="' + coverStyle(x[0]) + '"></span>' : '') + '<span class="stack mod-body"><span class="eyebrow">Module ' + x[0] + (unl ? '' : t('home.tounlock')) + '</span><b class="mod-t">' + x[2] + '</b><span class="small muted">' + x[3] + '</span><span class="pbar"><i style="width:' + (100 * st.mastery).toFixed(0) + '%"></i></span><span class="xs mono">' + Later.lvlTxt(st.mastered, st.total, d) + '</span></span></a>';
+      return '<a class="mod-card' + (COVER[x[0]] ? '' : ' nocover') + '" href="#' + x[1] + '">' + (COVER[x[0]] ? '<span class="mod-img"' + coverAttr(x[0]) + '></span>' : '') + '<span class="stack mod-body"><span class="eyebrow">Module ' + x[0] + (unl ? '' : t('home.tounlock')) + '</span><b class="mod-t">' + x[2] + '</b><span class="small muted">' + x[3] + '</span><span class="pbar"><i style="width:' + (100 * st.mastery).toFixed(0) + '%"></i></span><span class="xs mono">' + Later.lvlTxt(st.mastered, st.total, d) + '</span></span></a>';
     }).join('');
     return '<div class="hero2"><div class="hero2-in"><div class="stack hero-text"><div class="eyebrow">' + t('home.eyebrow') + '</div><h1>' + t('home.h1') + '</h1><p class="hero-lead">' + t('home.lead') + '</p>' + cd +
       '<div class="row">' + last + '<a class="btn hero-btn ghost" href="#reviser">' + t('home.today', { n: q.length }) + '</a></div></div><div class="hero-eye">' + eyeSvg() + '</div></div></div>' +
@@ -525,7 +525,7 @@ var FSTEPS = ['voir', 'comprendre', 'decider', 'entrainer'];
 var FSTEP_KEY = { voir: 'f.see', comprendre: 'f.understand', decider: 'f.decide', entrainer: 'f.train' };
 function ficheStep(id) { var s = (Store.p.fstep || {})[id]; return s && FSTEPS.indexOf(s.s) >= 0 ? s.s : 'voir'; }
 /* collapsed overflow block (open by default from level 2) */
-Actions['lvl-open'] = function (el) { var pop = U.$('#lvl-pop'); if (!pop) return; pop.hidden = !pop.hidden; el.setAttribute('aria-expanded', String(!pop.hidden)); };
+Actions['lvl-open'] = function (el) { var pop = U.$('#lvl-pop'); if (!pop) return; pop.hidden = !pop.hidden; el.setAttribute('aria-expanded', String(!pop.hidden)); if (!pop.hidden) { var cur = U.$('[aria-checked="true"]', pop) || U.$('button', pop); if (cur) cur.focus({ preventScroll: true }); } }; // open: the focus goes to the current level (Échap gives it back to the chip)
 /* level-tagged collapsed blocks: level 1 ≤ 1 block, level 2 adds ≤ 2, level 3 adds the rest; never opened automatically */
 function levelBlocks(list) {
   var d = Settings.get().depth;
@@ -572,7 +572,7 @@ function shortSrc(s) {
   if (lab && name.test(lab[2])) x = lab[1]; // « PEDIG : Cotter SA et al., … » → « PEDIG »
   var ea = /\bet al\.[,.]?\s*/.exec(x); if (ea && ea.index < 40) x = x.slice(ea.index + ea[0].length);
   for (k = 0; k < 8; k++) { var m = new RegExp('^' + JR + "(?:(?:de|van|von|da) )?[A-ZÀ-Ý][a-zà-ÿ][\\wÀ-ÿ'’-]* [A-Z]{1,3}(?: Jr)?(?:,|\\.| :)\\s*").exec(x); if (!m) break; x = x.slice(m[0].length); }
-  x = x.split(' ; ')[0].replace(/[\s,;:.]+$/, '').trim();
+  x = x.split(/\s?;\s/)[0].replace(/[\s,;:.]+$/, '').trim();
   if (!x || name.test(x) || /\bet [A-ZÀ-Ý][a-zà-ÿ][\wÀ-ÿ'’-]* [A-Z]{1,2}\b/.test(x)) return '';
   x = x.charAt(0).toUpperCase() + x.slice(1);
   return x.length > 64 ? x.slice(0, 64).replace(/[\s,;:.(-]+\S*$/, '') + '\u2026' : x;
@@ -1004,6 +1004,8 @@ Views.resolve = function (name) {
     var after = v.after;
     if (after && !after._wrapped) { v.after = function (host) { var r = after(host); if (typeof r === 'function') Router._cleanup = r; }; v.after._wrapped = true; }
     origRefresh(soft);
+    try { U.lazyBg(document.getElementById('view')); } catch (e) { } // module covers: fetched when they near the screen
+    try { var fb = String(Router.parse() || '').split('/')[0]; if (window.Offline && D.fiche(fb)) Offline.fiche(fb); } catch (e) { } // a fiche opened: its images stay offline
   };
   Shell.render();
   Router.refresh();

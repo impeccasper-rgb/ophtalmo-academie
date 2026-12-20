@@ -1,0 +1,291 @@
+{
+ "vw": 432,
+ "vh": 960,
+ "shots": {
+  "fiche": {
+   "f": "fiche.jpg",
+   "rects": {
+    "btn": [
+     324.375,
+     138.453125,
+     91.625,
+     44
+    ],
+    "h1": [
+     16,
+     148.53125,
+     298.375,
+     23.84375
+    ]
+   }
+  },
+  "saved": {
+   "f": "saved.jpg",
+   "rects": {
+    "btn": [
+     324.375,
+     138.453125,
+     91.625,
+     44
+    ],
+    "toast": [
+     108,
+     772.625,
+     216,
+     109.375
+    ]
+   }
+  },
+  "revoir": {
+   "f": "revoir.jpg",
+   "rects": {
+    "row": [
+     16,
+     565.21875,
+     350,
+     91.875
+    ],
+    "title": [
+     87,
+     595.5625,
+     270,
+     18.1875
+    ],
+    "start": [
+     35,
+     448.875,
+     230.078125,
+     40
+    ],
+    "sum": [
+     16,
+     302.734375,
+     400,
+     234.484375
+    ],
+    "startText": "Start tonight’s session · 6 min",
+    "n": null
+   }
+  },
+  "stages1": {
+   "f": "stages1.jpg",
+   "rects": {
+    "card": [
+     16,
+     330.234375,
+     400,
+     268.40625
+    ],
+    "row": [
+     35,
+     435.953125,
+     362,
+     39.6875
+    ],
+    "sel": [
+     35,
+     437.796875,
+     165.359375,
+     36
+    ],
+    "save": [
+     161.859375,
+     487.640625,
+     101.453125,
+     40
+    ],
+    "date": [
+     208.359375,
+     435.953125,
+     144.640625,
+     39.6875
+    ]
+   }
+  },
+  "plan1": {
+   "f": "plan1.jpg",
+   "rects": {
+    "card": [
+     16,
+     96.28125,
+     400,
+     472.5625
+    ],
+    "stage": [
+     67,
+     526.046875,
+     242.734375,
+     21
+    ],
+    "stageText": "Rotation starts: Cornea and lens",
+    "dates": [
+     [
+      "Sun, Dec 20",
+      [
+       67,
+       146.625,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "Thu, Dec 24",
+      [
+       67,
+       228.359375,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "Mon, Dec 28",
+      [
+       67,
+       310.09375,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "Sat, Jan 2",
+      [
+       67,
+       367.03125,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "Wed, Jan 6",
+      [
+       67,
+       448.765625,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "Mon, Jan 11",
+      [
+       67,
+       505.703125,
+       330,
+       19.34375
+      ]
+     ]
+    ],
+    "text": "PLAN UNTIL ROTATIONS\nSun, Dec 20\nModule A1–A2: anatomy and physiology (IOP and oedema simulations)\nThu, Dec 24\nModule A3–A5: exam, imaging, retina and lens + quiz A\nMon, Dec 28\nCornea and lens: Foundations + topics 1 to 8\nSat, Jan 2\nCornea and lens: topics 9 to 15 + clinical cases + quiz B\nWed, Jan 6\nTargeted review of my mistakes (all modules)\n★\nMon, Jan 11\nRotation starts: Cornea and lens"
+   }
+  },
+  "stages2": {
+   "f": "stages2.jpg",
+   "rects": {
+    "card": [
+     16,
+     330.21875,
+     400,
+     268.40625
+    ],
+    "row": [
+     35,
+     435.9375,
+     362,
+     39.6875
+    ],
+    "sel": [
+     35,
+     437.78125,
+     165.359375,
+     36
+    ],
+    "save": [
+     161.859375,
+     487.625,
+     101.453125,
+     40
+    ],
+    "date": [
+     208.359375,
+     435.9375,
+     144.640625,
+     39.6875
+    ]
+   }
+  },
+  "plan2": {
+   "f": "plan2.jpg",
+   "rects": {
+    "card": [
+     16,
+     96.28125,
+     400,
+     472.5625
+    ],
+    "stage": [
+     67,
+     526.046875,
+     242.734375,
+     21
+    ],
+    "stageText": "Rotation starts: Cornea and lens",
+    "dates": [
+     [
+      "Sun, Dec 20",
+      [
+       67,
+       146.625,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "Wed, Dec 30",
+      [
+       67,
+       228.359375,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "Sat, Jan 9",
+      [
+       67,
+       310.09375,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "Tue, Jan 19",
+      [
+       67,
+       367.03125,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "Fri, Jan 29",
+      [
+       67,
+       448.765625,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "Mon, Feb 8",
+      [
+       67,
+       505.703125,
+       330,
+       19.34375
+      ]
+     ]
+    ],
+    "text": "PLAN UNTIL ROTATIONS\nSun, Dec 20\nModule A1–A2: anatomy and physiology (IOP and oedema simulations)\nWed, Dec 30\nModule A3–A5: exam, imaging, retina and lens + quiz A\nSat, Jan 9\nCornea and lens: Foundations + topics 1 to 8\nTue, Jan 19\nCornea and lens: topics 9 to 15 + clinical cases + quiz B\nFri, Jan 29\nTargeted review of my mistakes (all modules)\n★\nMon, Feb 8\nRotation starts: Cornea and lens"
+   }
+  }
+ }
+}

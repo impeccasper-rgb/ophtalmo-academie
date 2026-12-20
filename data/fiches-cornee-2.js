@@ -121,7 +121,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**1re ligne** : NaCl 5 % goutte 4×/j ou onguent au coucher ; séchoir au réveil.",
       "**Ophtalmologiste** : greffe endothéliale (DMEK), parfois avec la cataracte."
     ],
-    refer: ["Cette semaine si œdème qui gêne la vision — greffe à discuter.", "Suivi régulier si guttae sans symptômes, et avant toute cataracte."],
+    refer: ["Cette semaine si œdème qui gêne la vision : greffe à discuter.", "Suivi régulier si guttae sans symptômes, et avant toute cataracte."],
     pitfall: ["Dorzolamide ou brinzolamide en gouttes : freinent la pompe endothéliale."]
   },
   pearls: [
@@ -280,7 +280,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**1re ligne** : érythromycine onguent 4×/j ; lentilles : fluoroquinolone. Érosions : NaCl 5 % au coucher.",
       "**Ophtalmologiste** : polissage, ponctions stromales ou PTK si récidives."
     ],
-    refer: ["Le jour même si infiltrat, hypopyon ou projection rapide — infection ou corps intraoculaire.", "Dans les 48 h si pas guéri — chercher une autre cause."],
+    refer: ["Le jour même si infiltrat, hypopyon ou projection rapide : infection ou corps intraoculaire.", "Dans les 48 h si pas guéri : chercher une autre cause."],
     pitfall: ["Anesthésique topique à la maison : ulcère, perforation.", "Pansement occlusif chez un porteur de lentilles : Pseudomonas."],
     qc: ["Blessure au travail : formulaires CNESST."]
   },
@@ -429,7 +429,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Ophtalmologiste** : exérèse avec autogreffe conjonctivale ; biopsie si lésion atypique."
     ],
     refer: [
-      "Cette semaine si lésion gélatineuse, blanche, pigmentée ou qui grossit vite — cancer possible.",
+      "Cette semaine si lésion gélatineuse, blanche, pigmentée ou qui grossit vite : cancer possible.",
       "Suivi régulier sinon, plus tôt si l’axe visuel est menacé."
     ],
     pitfall: ["Exérèse à sclère nue sans greffe : récidive fréquente."]
@@ -584,7 +584,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**1re ligne** : vérifier que les gouttes de stéroïde sont prises ; ne jamais les arrêter.",
       "**Ophtalmologiste** : prednisolone 1 % aux heures si rejet ; cultures si infiltrat."
     ],
-    refer: ["Le jour même pour tout greffé avec RSVP — le rejet traité tôt est réversible.", "Immédiatement après un coup sur une PK — la plaie peut s’ouvrir."],
+    refer: ["Le jour même pour tout greffé avec RSVP : le rejet traité tôt est réversible.", "Immédiatement après un coup sur une PK : la plaie peut s’ouvrir."],
     pitfall: ["Monter la prednisolone sur un infiltrat non cultivé : infection masquée."],
     qc: ["Greffons issus du don de tissus après le décès."]
   },
@@ -731,7 +731,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**1re ligne** : irriguer au NaCl 0,9 % ≥ 30 min jusqu’à pH 7,0–7,5, paupières retournées.",
       "**Ophtalmologiste** : stéroïde court, doxycycline + vitamine C, membrane amniotique."
     ],
-    refer: ["Immédiatement si limbe blanc, cornée voilée (Roper-Hall ≥ II) ou pH qui remonte — perte de la vision.", "Dans les 24 h pour toute brûlure par une base, même légère."],
+    refer: ["Immédiatement si limbe blanc, cornée voilée (Roper-Hall ≥ II) ou pH qui remonte : perte de la vision.", "Dans les 24 h pour toute brûlure par une base, même légère."],
     pitfall: ["Attendre l’acuité ou le produit avant d’irriguer : minutes perdues.", "Prednisolone au-delà de 10–14 jours : fonte de la cornée."],
     qc: ["Au travail : CNESST ; Centre antipoison du Québec pour le produit."]
   },
@@ -771,4 +771,130 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   ]
 }
 
+]);
+
+// c-cataracte (20 déc. 2026) : cataracte de l’adulte, ajoutée en fin de fichier (module B « Cornée et cristallin »).
+// Sources et doutes : docs/FACTS.md, section T. Figures dessinées : fin de src/figures-mech.js (Figures.cristallin, mécanisme).
+G.OPH.fiches = (G.OPH.fiches || []).concat([
+{
+  id: "c-cataracte",
+  module: "B",
+  order: 15,
+  checked: "2026-12",
+  title: "Cataracte de l’adulte",
+  en: "Adult cataract",
+  tags: ["frequent", "highyield"],
+  oneLiner: "Baisse de vision lente et indolore, éblouissement la nuit : cataracte ; on opère pour la gêne. Opéré récent qui a mal : immédiatement.",
+  definition: "Le cristallin s’opacifie avec l’âge : la vision baisse lentement, sans douleur, et la lumière éblouit. On le remplace par un implant quand la gêne au quotidien le justifie.",
+  anatomy: {
+    text: "Le cristallin, lentille transparente derrière l’iris, est suspendu par les zonules dans son sac, la capsule. Son centre, le noyau, se tasse et jaunit avec l’âge ; sa souplesse sert à l’accommodation, perdue avec la presbytie."
+  },
+  compare: {
+    title: "Reflet rouge : normal ou cataracte ?",
+    normal: { figure: { type: "cristallin", view: "reflet-normal" }, caption: "Reflet rouge uniforme" },
+    patho: { figure: { type: "cristallin", view: "reflet-cataracte" }, caption: "Reflet terni, ombres sombres",
+      reveal: ["Reflet plus terne et inégal : la lumière traverse mal le cristallin.", "Ombre sombre au centre : noyau dense ou plaque sous-capsulaire postérieure, la plus gênante.", "Rayons sombres partis du bord : cataracte corticale. Ophtalmoscope à environ 30 cm, pupille dilatée."] }
+  },
+  causal: {
+    title: "Du cristallin qui vieillit à l’implant",
+    steps: [
+      { label: "Le cristallin vieillit", detail: "Ses protéines s’agrègent et jaunissent ; tabac, UV, diabète, cortisone, trauma ou uvéite accélèrent.", kind: "cause" },
+      { label: "Opacité qui diffuse la lumière", detail: "Nucléaire (centre), corticale (rayons) ou sous-capsulaire postérieure (plaque ; cortisone, diabète) : flou, contraste réduit, éblouissement la nuit.", kind: "mecanisme" },
+      { label: "Noyau dense : œil plus myope", detail: "Le noyau réfracte davantage : la vision de loin baisse et le presbyte relit sans lunettes (« seconde vue »).", kind: "signe" },
+      { label: "Gêne au quotidien", detail: "Lecture, conduite de nuit, travail : c’est la gêne, pas un chiffre d’acuité, qui fait opérer.", kind: "signe" },
+      { label: "Après l’opération : rare mais grave", detail: "Endophtalmie dans les jours ou semaines suivantes ; plus tard, œdème maculaire, décollement de rétine, capsule qui s’opacifie.", kind: "complication" }
+    ],
+    levers: [
+      { at: 1, label: "Lunettes et lumière", detail: "Au début, une nouvelle prescription de lunettes et un meilleur éclairage suffisent souvent ; on surveille." },
+      { at: 3, label: "Chirurgie", detail: "Phacoémulsification : le cristallin est fragmenté aux ultrasons et aspiré, puis remplacé par un implant dans son sac, sous anesthésie topique ou locale." },
+      { at: 4, label: "Consignes de retour", detail: "Après l’opération : douleur, rougeur, baisse de vision ou rideau, revenir immédiatement ; éclairs nouveaux, examen dilaté dans les 24 h." }
+    ]
+  },
+  risk: [
+    "Âge : la cause principale (environ la moitié des 60 ans et plus ont une cataracte, souvent sans gêne)",
+    "Tabac, alcool, exposition aux UV",
+    "Diabète",
+    "Corticostéroïdes par voie générale (cataracte sous-capsulaire postérieure)",
+    "Traumatisme de l’œil, parfois des années plus tard ; uvéite ; radiation"
+  ],
+  presentation: [
+    "Vision qui baisse lentement, sans douleur, souvent aux deux yeux, asymétrique",
+    "Éblouissement et halos autour des phares la nuit ; besoin de plus de lumière pour lire",
+    "Contraste et couleurs ternis : le bleu foncé se confond avec le noir",
+    "« Seconde vue » : le presbyte relit sans lunettes (noyau dense)",
+    "Rarement, vision double d’un œil"
+  ],
+  exam: {
+    signs: [
+      { sign: "Acuité de chaque œil, avec correction et au trou sténopéique", why: "Mesure la gêne ; une acuité basse peut aussi venir de la macula ou du nerf." },
+      { sign: "Reflet rouge terni à l’ophtalmoscope (environ 30 cm)", why: "Ombres sombres sur le fond rouge : le geste de première ligne pour voir une cataracte." },
+      { sign: "Pupilles : réflexes normaux, sans DPAR", why: "Un DPAR vient de la rétine ou du nerf optique : il fait chercher une autre cause." },
+      { sign: "Lampe à fente, pupille dilatée", why: "Type et densité : noyau jaune ou brun, rayons corticaux, plaque sous-capsulaire postérieure (cartes A5)." },
+      { sign: "Fond d’œil : macula et papille", why: "Une DMLA, un glaucome ou une rétinopathie limitent le gain." }
+    ],
+    tests: [
+      { test: "Réfraction", when: "Toute baisse de vision lente", read: "Des lunettes à jour suffisent parfois ; une myopisation rapide évoque un noyau dense." },
+      { test: "Biométrie (longueur de l’œil, courbure de la cornée)", when: "Avant la chirurgie", read: "Calcule la puissance de l’implant ; la cible (loin ou près) se choisit avec le patient." },
+      { test: "OCT maculaire", when: "Vision plus basse que ne l’explique la cataracte ; diabète", read: "Œdème maculaire, DMLA, membrane : à traiter ou à annoncer avant d’opérer." },
+      { test: "Acuité binoculaire du conducteur", when: "Patient qui conduit", read: "Classe 5 : au moins 6/15 (20/50), les deux yeux ouverts, avec correction (SAAQ) ; en dessous, la conduite est en principe incompatible." }
+    ]
+  },
+  ddx: [
+    { dx: "DMLA, membrane, œdème maculaire", clue: "Lignes déformées, anomalie de la macula au fond d’œil ou à l’OCT." },
+    { dx: "Glaucome", clue: "Champ visuel rétréci, papille excavée ; la vision centrale reste longtemps bonne." },
+    { dx: "Erreur de réfraction, presbytie", clue: "Le trou sténopéique corrige : des lunettes suffisent." },
+    { dx: "Baisse de vision brutale", clue: "Une cataracte ne baisse pas la vision en quelques heures : chercher une autre cause (fiche Baisse de vision brutale)." },
+    { dx: "Cataracte de l’enfant", clue: "Reflet rouge absent ou blanc chez un bébé : urgence, risque d’amblyopie (fiche Cataracte congénitale)." }
+  ],
+  redFlags: [
+    "Opéré récent avec douleur, rougeur ou baisse de vision : endophtalmie, ophtalmologiste immédiatement",
+    "Opéré avec rideau ou nuée de corps flottants : immédiatement ; éclairs seuls : examen dilaté dans les 24 h",
+    "Baisse brutale, ou œil rouge douloureux sans chirurgie : autre cause, immédiatement"
+  ],
+  cat: {
+    vignette: "Femme de 74 ans : vision floue qui baisse depuis 2 ans, phares éblouissants la nuit ; elle conduit encore. Reflet rouge terni aux deux yeux.",
+    algo: [
+      { q: "Opéré récemment, avec douleur, rougeur ou baisse ?", yes: { t: "Endophtalmie jusqu’à preuve du contraire : ophtalmologiste immédiatement.", urgent: true }, no: "", noGo: 1 },
+      { q: "Baisse brutale, ou œil rouge et douloureux ?", yes: { t: "Pas une cataracte : autre cause, ophtalmologiste immédiatement.", urgent: true }, no: "", noGo: 2 },
+      { q: "Reflet rouge terni, flou lent, éblouissement ?", yes: "", yesGo: 3, no: "Autre cause probable : réfraction, macula ou nerf à examiner." },
+      { q: "La vision gêne-t-elle le quotidien ou la conduite ?", yes: "Ophtalmologie en suivi régulier : chirurgie à discuter.", no: "Lunettes à jour, éclairage ; suivi régulier de la vision." }
+    ],
+    phases: [
+      { phase: "observation", items: ["Gêne légère : lunettes à jour, bon éclairage ; revoir l’acuité régulièrement, la cataracte progresse", "Conducteur : vérifier l’acuité binoculaire (SAAQ, classe 5 : 6/15)"] },
+      { phase: "chirurgie", items: ["Phacoémulsification par une petite incision, implant dans le sac, sous anesthésie topique ou locale ; un œil à la fois, le second selon la gêne qui reste", "Prévenir le chirurgien d’une prise de tamsulosine (iris flasque) ; l’arrêter avant ne suffit pas"] },
+      { phase: "suivi", items: ["Première visite dans les 24 à 48 h ; gouttes antibiotique, corticoïde et anti-inflammatoire jusqu’à 4 semaines ; coque la nuit, ne pas frotter", "Lunettes refaites une fois l’œil stable ; capsule opacifiée des mois ou des années plus tard : laser YAG"] }
+    ],
+    local: "Au Québec, une demande non urgente passe par le CRDS (formulaire « Ophtalmologie ») ; l’optométriste peut aussi diriger vers l’ophtalmologiste. Conduite, classe 5 : acuité binoculaire d’au moins 6/15 (20/50) selon la SAAQ."
+  },
+  treatments: [
+    { name: "Lunettes et éclairage", how: "Nouvelle réfraction, meilleur éclairage pour lire.", why: "Cataracte débutante, gêne légère.", pros: "Simple, sans risque.", cons: "Effet temporaire : la cataracte progresse.", cx: "Aucune." },
+    { name: "Phacoémulsification avec implant", how: "Le cristallin est fragmenté aux ultrasons, aspiré, puis remplacé par un implant dans le sac.", why: "Vision qui ne répond plus aux besoins du patient, avec un gain probable.", pros: "Environ 95 % des yeux sans autre maladie voient 6/12 (20/40) ou mieux.", cons: "Un œil à la fois ; gouttes plusieurs semaines.", cx: "Endophtalmie (rare), œdème maculaire, décollement de rétine, capsule opacifiée, PIO élevée." },
+    { name: "Laser YAG (capsulotomie)", how: "Ouvre la capsule postérieure devenue opaque derrière l’implant.", why: "Capsule opacifiée qui gêne, des mois ou des années après.", pros: "Rapide, sans incision ; la vision revient presque aussitôt.", cons: "Jamais à titre préventif.", cx: "PIO élevée, œdème maculaire, décollement de rétine (rare)." }
+  ],
+  pearls: [
+    { q: "À partir de quelle acuité opère-t-on une cataracte ?", a: "Il n’y a pas de seuil : on opère quand la vision ne répond plus aux besoins du patient (lecture, conduite, travail) et que la chirurgie a de bonnes chances de l’améliorer. Une cataracte sans gêne ne s’opère pas." },
+    { q: "Opérée il y a 5 jours, elle a mal et voit moins depuis hier : que fais-tu ?", a: "Endophtalmie jusqu’à preuve du contraire : appel au chirurgien ou à l’ophtalmologiste de garde, immédiatement. Pas de gouttes antibiotiques à l’aveugle : il faut une ponction et des antibiotiques dans le vitré." },
+    { q: "Ton patient prend de la tamsulosine et attend sa chirurgie de la cataracte : que lui dis-tu ?", a: "D’en parler au chirurgien : la tamsulosine donne un iris flasque pendant l’opération, et l’arrêter avant ne suffit pas à l’éviter." }
+  ],
+  sources: [
+    "AAO PPP Cataract in the Adult Eye (2021) ; Summary Benchmarks (déc. 2023)",
+    "SAAQ, Guide explicatif du Règlement relatif à la santé des conducteurs (mise à jour de sept. 2021), art. 4 et 5",
+    "Manuel Merck (MSD), Cataract, édition professionnelle (consulté le 20 déc. 2026)",
+    "EyeWiki (AAO) : Cataract Surgery Complications ; Posterior Capsule Opacification ; Endophthalmitis Following Cataract Surgery (consultés le 20 déc. 2026)",
+    "ASCRS et AAO, Intraoperative Floppy Iris Syndrome, énoncé clinique (révisé en 2014)"
+  ],
+  treatment: {
+    delai: "suivi",
+    first: [
+      "**Toi** : acuité de chaque œil, trou sténopéique, reflet rouge, pupilles ; demander la gêne (lecture, conduite de nuit) et la tamsulosine.",
+      "**Ophtalmologiste** : lampe à fente, fond d’œil, biométrie ; chirurgie si la gêne le justifie, puis suivi postopératoire."
+    ],
+    refer: "Référer en ophtalmologie : suivi régulier (demande non urgente) si la vision gêne le quotidien ou la conduite ; immédiatement si un opéré récent a mal, l’œil rouge, une baisse ou un rideau, ou si la baisse est brutale ; dans les 24 h pour des éclairs nouveaux après l’opération.",
+    pitfall: [
+      "**Gouttes antibiotiques** pour un « œil rouge » chez un opéré récent : endophtalmie manquée.",
+      "**Tout mettre sur la cataracte** : DMLA, glaucome ou rétinopathie limitent le gain ; fond d’œil d’abord."
+    ],
+    qc: ["Classe 5 : acuité binoculaire d’au moins 6/15 (20/50) exigée par la SAAQ ; conduite de nuit parfois interdite.", "Demande non urgente : CRDS (formulaire « Ophtalmologie ») ou optométriste."]
+  }
+}
 ]);

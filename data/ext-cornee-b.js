@@ -16,7 +16,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   oneLiner: "Œil rouge : lire d’abord la conjonctive (relief, sécrétions, ganglion, limbe), puis toujours vérifier la cornée à la fluorescéine.",
   definition: "Conjonctivite virale, bactérienne, allergique ou mécanique. Souvent bénigne, sauf si la cornée est touchée.",
   anatomy: {
-    text: "La conjonctive palpébrale (sur le tarse) et bulbaire (sur la sclère) contient du tissu lymphoïde, des mastocytes (cellules de l’allergie) et des cellules caliciformes (mucus). Au limbe vivent les cellules souches de l’épithélium cornéen : une inflammation limbique peut donc abîmer la cornée, comme dans la kératoconjonctivite vernale (vernal keratoconjunctivitis), la kératoconjonctivite limbique supérieure ou KLS (superior limbic keratoconjunctivitis) et la rosacée. Formes qui atteignent la cornée : vernale, atopique, rosacée, gonocoque.",
+    text: "La conjonctive palpébrale (sur le tarse) et bulbaire (sur la sclère) contient du tissu lymphoïde, des mastocytes (cellules de l’allergie) et des cellules caliciformes (mucus). Au limbe vivent les cellules souches de l’épithélium cornéen : une inflammation limbique peut donc abîmer la cornée, comme dans la kératoconjonctivite vernale (vernal keratoconjunctivitis), la kératoconjonctivite limbique supérieure ou KLS (superior limbic keratoconjunctivitis) et la rosacée ; l’atopique et le gonocoque atteignent aussi la cornée.",
     figure: {
       type: "eye",
       highlight: ["conjonctive", "limbe", "cornee"]
@@ -126,7 +126,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Ophtalmologiste** : stéroïde court, cyclosporine ou tacrolimus pour vernale et atopique."
     ],
     refer: [
-      "Le jour même si douleur, photophobie, baisse de vision, nouveau-né ou pus abondant — cornée menacée.",
+      "Le jour même si douleur, photophobie, baisse de vision, nouveau-né ou pus abondant : cornée menacée.",
       "Cette semaine si vernale, atopique ou plus de 3–4 semaines."
     ],
     pitfall: ["Fluorométholone ou prednisolone sans suivi : PIO élevée, herpès aggravé.", "Antibiotique pour une conjonctivite virale : inutile."],
@@ -173,7 +173,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   oneLiner: "Cornée périphérique qui s’amincit : intervalle clair et blépharite = kératite marginale ; croissant collé au limbe avec défaut épithélial = PUK, bilan systémique urgent.",
   definition: "Maladies de la cornée près du limbe. Inflammatoires (PUK, Mooren) ou dégénératives (Terrien).",
   anatomy: {
-    text: "La cornée périphérique est nourrie par les arcades vasculaires du limbe : complément et complexes immuns (anticorps liés à leur cible) s’y déposent, et les cellules inflammatoires y libèrent des collagénases qui dissolvent le stroma. La sclère partage le même collagène et les mêmes vaisseaux : PUK et sclérite vont souvent ensemble. Une sclérite est souvent associée ; la dellen est une cause mécanique.",
+    text: "La cornée périphérique est nourrie par les arcades vasculaires du limbe : complément et complexes immuns (anticorps liés à leur cible) s’y déposent, et les cellules inflammatoires y libèrent des collagénases qui dissolvent le stroma. La sclère partage le même collagène et les mêmes vaisseaux : PUK et sclérite vont souvent ensemble. La dellen est une cause mécanique.",
     figure: {
       type: "eye",
       highlight: ["limbe", "cornee", "sclere", "conjonctive"]
@@ -287,8 +287,8 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Ophtalmologiste** : stéroïde doux, corticostéroïdes systémiques avec la rhumatologie, colle si perforation."
     ],
     refer: [
-      "Le jour même si croissant qui s’amincit, sclérite douloureuse ou plage blanche — PUK ou nécrose.",
-      "Immédiatement si descémétocèle ou Seidel positif — globe ouvert."
+      "Le jour même si croissant qui s’amincit, sclérite douloureuse ou plage blanche : PUK ou nécrose.",
+      "Immédiatement si descémétocèle ou Seidel positif : globe ouvert."
     ],
     pitfall: ["Kétorolac ou autre AINS topique sur une cornée amincie : fonte."],
     qc: ["PUK et sclérite nécrosante : rhumatologie du centre le jour même."]

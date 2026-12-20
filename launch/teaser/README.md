@@ -18,9 +18,10 @@
 
 ## Files
 
-### `videos/`: 22 reels × FR + EN = 44 MP4s, each with a `-poster.png`
+### `videos/`: 28 reels × FR + EN = 56 MP4s, each with a `-poster.png`
 - 01–09: the first series (table below).
 - 10–17: the « X ou Y ? » series (its own section further down).
+- 18–23: series 2, four more « X ou Y ? » and two feature reels on the real interface (its own section further down).
 - Posters are half resolution (540×960). The exact cuts are in `cuts.json`.
 - Overview of the FR posters: `apercu-reels-fr.png`.
 
@@ -71,6 +72,7 @@ Slide 5 of each carousel is a quiz (A/B/C), and its answer is on slide 6, next t
 - `render.py`: `videos [filter]`, `stills`, `frames`.
 - `check_reading.py`: the reading-time check (rules above).
 - `ui_capture.py`: the capture of the real interface. The captured frames (`ui-frames/`, 144 MB) are not committed; to recreate them, run `python3 tools/build_web.py`, then `ROUTE='#a-retine/occlusions-retiniennes' python3 ui_capture.py fr cap` (and the same with `en`).
+- `xy.js`: the « X ou Y ? » topics (10–21). `ui2.js` + `ui2_capture.py`: reels 22–23, stills of the real interface (photo-free screens, every raster blanked) with a virtual camera; to recreate the stills, build the site (`python3 tools/build_web.py --out <dir>`), then `python3 ui2_capture.py <dir> fr` and `en` (frames in `ui2-frames/`).
 - `vendor/`: frozen copies of `src/figures-mech.js` and `src/motion.js`. src/ was not modified.
 
 ## Série « X ou Y ? » (8 reels × FR + EN, 20 s each)
@@ -141,6 +143,34 @@ Each reel differentiates two look-alikes:
   - Hashtags: `#ophtalmologie #neuroophtalmologie #examenclinique #EDN #médecine #ophtalmo` · `#ophthalmology #neuroophthalmology #physicalexam #meded #medstudent #ophtho`
 
 **Overview of the series:** `apercu-x-ou-y-fr.png`.
+
+## Series 2 (reels 18–23, FR + EN, 20 s each)
+
+Same rules, same A+E look, same end card. Four « X ou Y ? » on topics the first series did not cover (neuro-ophthalmology, eyelid, paediatrics, drug toxicity) and two feature reels that show one thing each on the real interface. Each reel went through critique passes with an outside model (concept and wording, stills v1, stills v2, then the rendered videos for rhythm and rendering defects); what it flagged and what changed is listed under the table. **Clinical review by the owner is still mandatory before posting**: the points to check are in the last column.
+
+| # | File (`ocelle-teaser-…-{fr,en}.mp4`) | What it shows | The ONE sign or the one idea | « Pourquoi » line (FR / EN) | Sources (as cited in the site's fiche) | To validate before posting |
+|---|---|---|---|---|---|---|
+| 18 | `18-xy-iii-horner` | Two patients with a right ptosis, fellow eye as reference (answer A) | The large pupil on the side of the ptosis, eye down and out (looped). Label on patient 2 so that B does not reassure: « Horner + douleur : dissection ? » | « Anévrisme à exclure : angio-TDM immédiate » / "Exclude an aneurysm: CT angiography now" | EyeWiki, Third Nerve Palsy; EyeWiki, Horner Syndrome; Biousse V et al., Am J Ophthalmol 1998;126:565-77 (fiches `n-paralysies`, `n-horner`) | A pupil-sparing III still needs same-day imaging (the fiche says so; the reel only says what the large pupil adds) |
+| 19 | `19-xy-chalazion-cancer` | Two identical lower-lid nodules, Patient A / Patient B aligned with options A / B (answer **B**) | The gap in the lash row over the nodule (looped on the lash line, not on the nodule) | « Perte focale des cils : avis ophtalmo rapide » / "Focal lash loss: prompt eye referral" | EyeWiki, Basal Cell Carcinoma; Sebaceous Gland Carcinoma; AAO BCSC section 7 (fiche `o-tumeurs-paupiere`) | The fiche goes further (« un seul signal suffit : biopsie »); the reel stops at the referral on purpose |
+| 20 | `20-xy-reflet-blanc` | The two eyes of one flash photo, one per panel, same corneal glint (answer **B**) | The white pupillary reflex (looped: « leucocorie ») | « Rétinoblastome à exclure : appelle l'ophtalmo aujourd'hui » / "Rule out retinoblastoma: call ophthalmology today" | Gallie BL et al., National Retinoblastoma Strategy: Canadian Guidelines for Care, Can J Ophthalmol 2009;44(Suppl 2); AAP, Pediatrics 2008;122:1401-4 (fiche `p-leucocorie`) | The fiche gives the exam within 72 h; the reel says « call today », which is the first step of that |
+| 21 | `21-xy-hydroxychloroquine` | Same eye: a normal-looking fundus and its macular OCT (answer **B**) | Parafoveal attenuation of the ellipsoid zone, foveal centre spared; the scan pushes in on one zone at the reveal (looped: « altération de la zone ellipsoïde ») | « OCT : l'atteinte se voit plus tôt » / "OCT shows the damage earlier" | AAO, Marmor MF et al., Ophthalmology 2016;123:1386-94; ACR, AAD, RDS and AAO joint statement, Arthritis Rheumatol 2021;73:908-11 (fiche `r-hcq`) | The reel names no visual-field test on purpose (10-2 or wide-field autofluorescence depending on the guideline); the OCT is a drawn schematic, not a scan |
+| 22 | `22-garde-la-pour-ce-soir` | Real interface: the Ptosis fiche, a tap on « Ce soir », then « À revoir ce soir » | The same fiche before and after the tap, then in the list; the last caption reads numbers visible on screen (« 3 images. 6 QCM. 6 minutes. ») | none (feature reel) | The site itself (`#o-ptosis/comprendre`, `#revoir`), drawn schemas only | Nothing clinical |
+| 23 | `23-ton-stage-ton-plan` | Real interface: « Mes stages », then the dated plan for two start dates | Two dates called out in large type move between the two plans (fiches 1 à 8 and the start of the rotation) | none (feature reel) | The site itself (`#progression`) | The dates are those of the capture day (rotation on 11 January, then 8 February 2027): re-capture if posted much later |
+
+**What the critique passes changed.** 18: the question asks about the compressed third nerve, not about « which one is dangerous »; the Horner panel carries its own warning; « angio-TDM » no longer breaks across two lines. 19: one clue only (the first draft mixed pain and recurrence), identical nodules, options in the same order as the panels, a softer last line. 20: one eye per panel so that the hook « Deux yeux. Un flash. » is literally what is on screen; the diagnosis to exclude is named. 21: rebuilt around the OCT (the first draft showed a bull's-eye fundus and named the 10-2); the scan was redrawn with layers and a fading ellipsoid zone. 22: zoom on the button at the tap, loop on the single word « Ptosis » in the list. 23: rebuilt so that the dates, not the settings, carry the demonstration. Video pass: when B is the right answer the fluo burst now waits until B has slid into the first slot; long labels no longer touch « Réponse A/B » at the peak of their pop; in 22 and 23 a camera change on a screen change is a hard cut. One request was not applied: holding the reveal until 16 s (the reels are capped at 20 s and the end card lasts 5.5 s in the whole series; every text still passes the reading-time rule).
+
+**Not changed, by choice.** The outside critique also suggested dropping « · Décembre 2026 · » from the end card and the « QUESTION » / « Ton choix ? » / « Réponse A/B » furniture. Both belong to the series template of the 22 earlier reels and were kept for consistency.
+
+**Suggested order.** 20, 18, 22, 19, 21, 23 (23 close to the start of a rotation block).
+
+**Captions (drafts).** Common end as for the other reels.
+- **18:** FR « Deux paupières tombantes. Une seule pupille te fait courir. » / EN "Two drooping lids. Only one pupil makes you run."
+- **19:** FR « Même bosse, même paupière. Regarde les cils. » / EN "Same lump, same lid. Look at the lashes."
+- **20:** FR « Une photo au flash peut suffire. Lequel des deux reflets t'inquiète ? » / EN "A flash photo can be enough. Which of the two reflexes worries you?"
+- **21:** FR « Hydroxychloroquine : le fond d'œil peut rester normal longtemps. Où regarder ? » / EN "Hydroxychloroquine: the fundus can look normal for a long time. Where do you look?"
+- **22:** FR « Entre deux patients, tu n'as pas le temps. Garde la fiche, revois-la ce soir. » / EN "No time between two patients. Save the topic, review it tonight."
+- **23:** FR « Dis à Ocelle quand ton stage commence : ton plan de révision suit. » / EN "Tell Ocelle when your rotation starts: your review plan follows."
+- Hashtags: as for 10–17.
 
 ## Captions, hashtags and sources for each piece
 Common end of every caption: FR « Outil d'apprentissage, pas un avis médical. Site : décembre 2026. » / EN « A learning tool, not medical advice. Site: December 2026. » No link.

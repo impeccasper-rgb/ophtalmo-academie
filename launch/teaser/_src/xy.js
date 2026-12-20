@@ -19,7 +19,9 @@ var XY = (function () {
   function loopPx(panel, cx, cy, rx, ry, t0, seed) {
     var ov = panel.ov; return K.loop(ov, cx, cy, rx, ry, seed || 7, t0, .55, { filter: 'url(#glowA)', tilt: -.1, w: 6.5, hw: 10 });
   }
-  function sticker(S, x, y, txt, t0, rot, fs) { var e = K.div(S, 'left:' + x + 'px;top:' + y + 'px;font-size:' + (fs || 42) + 'px;z-index:35', '<span class="sticker dk">' + txt + '</span>'); e.style.transformOrigin = '20% 50%'; K.pop(e, t0, rot == null ? -5 : rot, .45); return e; }
+  function sticker(S, x, y, txt, t0, rot, fs, flat) { var e = K.div(S, 'left:' + x + 'px;top:' + y + 'px;font-size:' + (fs || 42) + 'px;z-index:35', '<span class="sticker dk">' + txt + '</span>'); e.style.transformOrigin = '20% 50%'; rot = rot == null ? -5 : rot;
+    if (flat) K.track(e, [[0, { opacity: 0, transform: 'scale(.86) rotate(' + rot + 'deg)' }], [t0, { opacity: 0, transform: 'scale(.86) rotate(' + rot + 'deg)' }, EZ.out], [t0 + .45, { opacity: 1, transform: 'scale(1) rotate(' + rot + 'deg)' }]]);   // flat: a long label next to the « Réponse » tag comes in without overshoot
+    else K.pop(e, t0, rot, .45); return e; }
 
   /* ---------- the 8 topics (FR / EN) ---------- */
   X.TOPICS = {
@@ -144,7 +146,67 @@ var XY = (function () {
         return [['sticker-2', H.t({ fr: 'se dilate', en: 'dilates' }), t + 1.15]];
       } }
   };
-  X.ORDER = ['episclerite', 'herpes', 'dpv', 'anisocorie', 'occlusions', 'lentille', 'uveite', 'dpar'];
+  /* ---------- series 2 (reels 18–21) ---------- */
+  var EYES2 = [[150, 40, 320, 270], [490, 40, 320, 270]];
+  X.TOPICS.ptosis = { hook: { fr: 'Ptosis : III<br>ou ' + GL('Horner') + '&nbsp;?', en: 'Ptosis: III<br>or ' + GL('Horner') + '?' },
+    labels: [{ fr: 'Patient 1', en: 'Patient 1' }, { fr: 'Patient 2', en: 'Patient 2' }],
+    q: { fr: 'Ptosis aigu. Quelle pupille évoque une compression du III ?', en: 'Acute ptosis. Which pupil suggests third nerve compression?' }, opts: [{ fr: 'Grande', en: 'Large' }, { fr: 'Petite', en: 'Small' }], ok: 0,
+    why: { fr: 'Anévrisme à exclure :<br>' + GL('angio‑TDM') + ' immédiate', en: 'Exclude an aneurysm:<br>' + GL('CT angiography') + ' now' },
+    draw: function (P) {
+      P[0].r = eyeIn(P[0], { pupil: 92, ptosis: 176, gaze: [-62, 42] }, EYES2[0]); P[0].l = eyeIn(P[0], { pupil: 50 }, EYES2[1]);
+      P[1].r = eyeIn(P[1], { pupil: 27, ptosis: 58 }, EYES2[0]); P[1].l = eyeIn(P[1], { pupil: 50 }, EYES2[1]);
+    },
+    reveal: function (S, P, t) {
+      var c = P[0].r.map(450 - 62, 280 + 46); loopPx(P[0], c[0], c[1], 54, 50, t + .1, 9);
+      var a = H.t({ fr: 'III : anévrisme ?', en: 'CN III palsy: aneurysm?' }), b = H.t({ fr: 'Horner + douleur : dissection ?', en: 'Painful Horner: carotid dissection?' });
+      sticker(S, SX(0), SY(0) + 4, a, t + .4, -4, 46); sticker(S, SX(1) - 18, SY(1) + 8, b, t + .6, -3, H.lang === 'en' ? 34 : 37, true);
+      return [['sticker-1', a, t + .85], ['sticker-2', b, t + 1.05]];
+    } };
+  var LIDVB = [200, 300, 520, 260], LIDBOX = [190, 4, PW - 194, PH - 8], LIDCSS = 'border-radius:22px;overflow:hidden';
+  X.TOPICS.paupiere = { hook: { fr: 'Chalazion<br>ou ' + GL('cancer') + '&nbsp;?', en: 'Chalazion<br>or ' + GL('cancer') + '?' },
+    labels: [{ fr: 'Patient A', en: 'Patient A' }, { fr: 'Patient B', en: 'Patient B' }],
+    q: { fr: 'Deux bosses de paupière. Laquelle est suspecte ?', en: 'Two eyelid lumps. Which one is suspicious?' }, opts: [{ fr: 'Cils intacts', en: 'Intact lashes' }, { fr: 'Cils absents', en: 'Missing lashes' }], ok: 1,
+    why: { fr: 'Perte focale des cils :<br>' + GL('avis ophtalmo') + ' rapide', en: 'Focal lash loss:<br>' + GL('prompt eye referral') },
+    draw: function (P) {
+      P.forEach(function (p, i) {
+        place(p, ART.lidLesion(!!i, 'skin'), LIDVB, LIDBOX, LIDCSS); p.e = place(p, ART.eye({ pupil: 50 }), LIDVB, LIDBOX, LIDCSS); place(p, ART.lidLesion(!!i, 'top'), LIDVB, LIDBOX, LIDCSS); });
+    },
+    reveal: function (S, P, t) {
+      var c = P[1].e.map(ART.LESION[0], 441); loopPx(P[1], c[0], c[1], 124, 30, t + .1, 13);
+      var a = H.t({ fr: 'cils intacts', en: 'lashes intact' }), b = H.t({ fr: 'cils absents', en: 'lashes missing' });
+      sticker(S, SX(1), SY(1), b, t + .5, 4, 48); sticker(S, SX(0), SY(0), a, t + .7, -4, 48);
+      return [['sticker-2', b, t + .95], ['sticker-1', a, t + 1.15]];
+    } };
+  X.TOPICS.leucocorie = { hook: { fr: 'Deux yeux.<br>Un ' + GL('flash') + '.', en: 'Two eyes.<br>One ' + GL('flash') + '.' },
+    labels: [{ fr: 'Œil droit', en: 'Right eye' }, { fr: 'Œil gauche', en: 'Left eye' }],
+    q: { fr: 'Photo d’enfant au flash. Quel reflet nécessite un avis urgent ?', en: 'Child’s flash photo. Which reflex needs urgent referral?' }, opts: [{ fr: 'Rouge', en: 'Red' }, { fr: 'Blanc', en: 'White' }], ok: 1,
+    why: { fr: GL('Rétinoblastome') + ' à exclure :<br>appelle l’ophtalmo aujourd’hui', en: 'Rule out ' + GL('retinoblastoma') + ':<br>call ophthalmology today' },
+    draw: function (P) {
+      P[0].e = eyeIn(P[0], { pupil: 82, reflex: 'red', glint: true }); P[1].e = eyeIn(P[1], { pupil: 82, reflex: 'white', glint: true });
+      P.forEach(function (p) { K.div(p, 'left:' + (PW - 130) + 'px;top:139px;width:72px;height:72px', '<svg viewBox="0 0 60 60"><path d="M34,4 L14,34 L28,34 L24,56 L46,24 L32,24 Z" fill="#d8ff3a"/></svg>'); });
+    },
+    reveal: function (S, P, t) {
+      var c = P[1].e.map(450, 280); loopPx(P[1], c[0], c[1], 64, 60, t + .1, 9);
+      var a = H.t({ fr: 'reflet normal', en: 'normal reflex' }), b = H.t({ fr: 'leucocorie', en: 'leukocoria' });
+      sticker(S, SX(1), SY(1), b, t + .5, 4, 50); sticker(S, SX(0), SY(0), a, t + .7, -4, 46);
+      return [['sticker-2', b, t + .95], ['sticker-1', a, t + 1.15]];
+    } };
+  X.TOPICS.hcq = { hook: { fr: 'Fond d’œil normal.<br>' + GL('Rassuré') + '&nbsp;?', en: 'Normal fundus.<br>' + GL('Reassured') + '?' }, hookFs: 96,
+    labels: [{ fr: 'Fond d’œil', en: 'Fundus' }, { fr: 'OCT', en: 'OCT' }],
+    q: { fr: 'Hydroxychloroquine. Quel examen montre déjà l’atteinte ?', en: 'Hydroxychloroquine. Which test already shows the damage?' }, opts: [{ fr: 'Le fond d’œil', en: 'The fundus' }, { fr: 'L’OCT', en: 'The OCT' }], ok: 1,
+    why: { fr: GL('OCT') + ' : l’atteinte<br>se voit plus tôt', en: GL('OCT') + ' shows the<br>damage earlier' },
+    draw: function (P) { P[0].e = place(P[0], ART.fundus({ kind: 'normal', bg: 'none' }), [0, 0, 440, 400], [250, 6, PW - 500, PH - 12]); P[1].e = place(P[1], ART.oct(true), [0, 0, 440, 180], [136, 12, PW - 148, PH - 24]); },
+    reveal: function (S, P, t) {
+      var e = P[1].e, c = e.map(ART.OCTGAP[0], ART.OCTGAP[1]), ox = c[0] - parseFloat(e.style.left), oy = c[1] - parseFloat(e.style.top);
+      e.style.transformOrigin = ox + 'px ' + oy + 'px'; K.track(e, [[t, { transform: 'scale(1)' }, EZ.io], [t + .55, { transform: 'scale(1.55)' }]]);   // push in on one zone of loss
+      loopPx(P[1], c[0], c[1], 96, 40, t + .6, 21);
+      var a = H.t({ fr: 'aspect normal', en: 'looks normal' }), b = H.t({ fr: 'altération de la zone ellipsoïde', en: 'ellipsoid zone disruption' });
+      sticker(S, SX(1) - 22, SY(1) + 8, b, t + .65, 3, 34, true); sticker(S, SX(0), SY(0), a, t + .45, -4, 46);
+      K.cut(K.div(S, 'left:' + (PXS[1] + 12) + 'px;top:' + (PYS[1] + 8) + 'px;width:104px;height:56px;border-radius:12px;background:rgba(10,15,64,.92);z-index:11'), t + .2, 14.3);   // keeps the « OCT » label legible over the enlarged scan
+      return [['sticker-2', b, t + 1.1], ['sticker-1', a, t + .9]];
+    } };
+  ['ptosis', 'paupiere', 'leucocorie', 'hcq'].forEach(function (k) { X.TOPICS[k].late = true; });
+  X.ORDER = ['episclerite', 'herpes', 'dpv', 'anisocorie', 'occlusions', 'lentille', 'uveite', 'dpar', 'ptosis', 'paupiere', 'leucocorie', 'hcq'];
 
   /* mini tree for « uvéite ou crise » (the sorting questions), A look */
   function tree(S, t0) { // the sorting questions: vision, pupil, fluorescein (keratitis, lens wearer)
@@ -177,7 +239,7 @@ var XY = (function () {
     H.beam(S, [[0, 80], [.1, 80], [snap - .2, 1000]], PYS[0] - 40, PYS[1] + PH - PYS[0] + 80, 0, snap + .05, .7);
     H.flash(S, snap, .4);
     C.labels.forEach(function (l, i) { var tx = H.t(l), e = K.div(S, 'left:' + (PXS[i] + 24) + 'px;top:' + (PYS[i] + 16) + 'px;color:#c9ceff;font:700 36px var(--body);z-index:12', tx); K.fade(e, 0, .25, Q.end - .2, .2); H.reg('panel-' + (i + 1), tx, .25, Q.end - .2, 'label'); });
-    var hook = K.div(S, 'left:72px;top:190px;width:876px;color:#fff;font-size:126px', '<div class="dsp">' + hookTxt + '</div>');
+    var hook = K.div(S, 'left:72px;top:190px;width:876px;color:#fff;font-size:' + (C.hookFs || 126) + 'px', '<div class="dsp">' + hookTxt + '</div>');
     K.rise(hook, 0, .25, 30, snap - .1, .1); H.reg('hook', hookTxt, .25, snap - .1);
     // question + 2 options, 6-s answer window
     var qx = H.t(C.q), card = K.div(S, 'left:72px;top:190px;width:876px;padding:24px 30px 28px;z-index:20', '<div class="eyb" style="margin-bottom:10px">' + H.t({ fr: 'Question', en: 'Question' }) + '</div><div style="color:#fff;font:600 46px/1.2 var(--body)">' + qx + '</div>', 'hud');
@@ -203,7 +265,7 @@ var XY = (function () {
     if (C.ok === 1) K.track(bo, [[Q.rev + .4, { transform: 'translateY(0px)' }, EZ.io], [Q.rev + .8, { transform: 'translateY(-124px)' }]].concat([]));
     var lt = H.t({ fr: 'Réponse ', en: 'Answer ' }) + 'AB'[C.ok], al = K.div(bo, 'right:-12px;top:-44px;font-size:44px;z-index:31', '<span class="sticker dk">' + lt + '</span>');
     K.pop(al, Q.rev + .2, 6, .45); H.reg('answer-letter', lt, Q.rev + .65, Q.end, 'label');
-    H.burst(S, 72 + 24 + 34, BY + 55, Q.rev + .45, 12, 3);
+    H.burst(S, 72 + 24 + 34, BY + 55, Q.rev + (C.late && C.ok === 1 ? .85 : .45), 12, 3);   // series 2 (late): when B is right, the burst waits until B has slid up into the first slot
     var labs = C.reveal(S, P, Q.rev) || [];
     labs.forEach(function (l) { H.reg(l[0], l[1], l[2], Q.end, 'label'); });
     if (C.tree) { var tt = tree(S, Q.rev + .3); H.reg('tree', tt, Q.rev + .6, Q.end); }

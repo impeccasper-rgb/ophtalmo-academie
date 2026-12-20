@@ -413,3 +413,29 @@ Object.assign(G.OPH.hy, {
   }
 
 });
+
+// c-cataracte (20 déc. 2026), ajouté en fin de fichier : sources dans docs/FACTS.md, section T.
+Object.assign(G.OPH.hy, {
+  "c-cataracte": {
+    essentials: [
+      "**Baisse lente et indolore**, éblouissement la nuit, reflet rouge terni : cataracte.",
+      "On opère pour la **gêne au quotidien**, pas pour un chiffre d’acuité.",
+      "**Seconde vue** : le presbyte relit sans lunettes, signe d’un noyau dense.",
+      "Opéré récent avec **douleur, rougeur ou baisse** : **endophtalmie**, immédiatement.",
+      "SAAQ, classe 5 : acuité binoculaire d’au moins **6/15 (20/50)**."
+    ],
+    cloze: [
+      "La cataracte qui gêne le plus en pleine lumière est la sous-capsulaire [[postérieure]].",
+      "Le noyau dense rend l’œil plus myope : c’est la [[seconde vue]].",
+      "La technique de référence est la [[phacoémulsification|phaco]].",
+      "La tamsulosine expose à un iris [[flasque]] pendant la chirurgie.",
+      "Capsule opacifiée après la chirurgie : capsulotomie au laser [[YAG|Nd:YAG]]."
+    ],
+    triage: [
+      { s: "Femme de 78 ans : vision floue depuis 2 ans, phares éblouissants la nuit ; acuité 6/12 à chaque œil.", u: "routine", why: "Cataracte probable avec gêne : demande non urgente en ophtalmologie ; vérifier la conduite (SAAQ)." },
+      { s: "Homme de 70 ans opéré de la cataracte il y a 6 jours : œil rouge, douloureux, vision en baisse depuis ce matin.", u: "urgent", why: "Endophtalmie jusqu’à preuve du contraire : ophtalmologiste immédiatement." },
+      { s: "Femme de 68 ans opérée il y a 2 ans : la vision se voile lentement ; œil blanc et indolore.", u: "routine", why: "Capsule opacifiée probable : demande non urgente, laser YAG." }
+    ],
+    cues: ["Reflet rouge terni, ombre centrale", "Presbyte qui relit sans lunettes"]
+  }
+});

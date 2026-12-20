@@ -562,5 +562,65 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Exact : signalement obligatoire, sans attendre la certitude.",
       "La loi exige un signalement sans délai, sur un motif raisonnable."
     ]
+  },
+  {
+    id: "G-029", module: "G", topic: "p-larmoiement-bebe", type: "cat", level: 2, trap: true,
+    stem: "Bébé de 5 mois : larmoiement et cils collés depuis la naissance, œil blanc. Les parents notent qu’il craint la lumière et que la cornée de l’œil droit semble plus grosse. Quelle est la conduite ?",
+    figure: null,
+    options: [
+      "Massage du sac lacrymal et revoir à 12 mois",
+      "Appel direct à l’ophtalmologiste de garde, dans les 24 h",
+      "Gouttes antibiotiques en continu jusqu’à la guérison",
+      "Sondage du canal lacrymonasal cette semaine"
+    ],
+    answer: 1,
+    explain: "Photophobie et grosse cornée : glaucome congénital jusqu’à preuve du contraire, pas un canal bouché. Appel direct à l’ophtalmologiste de garde, examen dans les 24 h.",
+    deep: "**Ce qui change tout :** la photophobie et la cornée plus grosse sortent ce larmoiement du canal bouché : c’est un glaucome congénital. **Pourquoi c’est urgent :** la pression abîme le nerf optique de l’enfant. **Quoi faire :** appel direct à l’ophtalmologiste de garde, dans les 24 h ; le massage et le sondage vers 12 mois concernent le canal bouché simple.",
+    why: [
+      "Piège : le massage et l’attente conviennent au canal bouché simple, pas à une cornée anormale.",
+      "Exact : glaucome congénital possible, appel direct dans les 24 h.",
+      "Des gouttes antibiotiques en continu sont inutiles sans pus et ne règlent pas un glaucome.",
+      "Le sondage se discute vers 12 mois pour un canal bouché ; il ne traite pas un glaucome."
+    ]
+  },
+  {
+    id: "G-030", module: "G", topic: "p-conjonctivite-nn", type: "cat", level: 2, trap: false,
+    stem: "Nouveau-né de 3 jours : pus abondant aux deux yeux, paupières gonflées, cornée un peu trouble. Quelle est la conduite ?",
+    figure: null,
+    options: [
+      "Gouttes antibiotiques et revoir dans 48 h",
+      "Observer : irritation chimique après la pommade",
+      "Macrolide oral seulement, car une chlamydia est la cause la plus probable",
+      "Gram, culture, ceftriaxone et ophtalmologiste immédiatement"
+    ],
+    answer: 3,
+    explain: "Pus abondant à J3 avec la cornée touchée : gonocoque jusqu’à preuve du contraire, qui perfore la cornée en 24 à 48 h. Prélèvements, ceftriaxone, hospitalisation et ophtalmologiste immédiatement.",
+    deep: "**Le calendrier :** J1 chimique, J2 à J5 gonocoque, J5 à J14 chlamydia. À J3, un pus abondant évoque le gonocoque. **Pourquoi c’est urgent :** il perfore la cornée en 24 à 48 h. **Quoi faire :** Gram, culture, ceftriaxone et hospitalisation le jour même, ophtalmologiste immédiatement ; dépister et traiter la mère.",
+    why: [
+      "Piège : des gouttes seules laissent un gonocoque non traité et la cornée se perfore.",
+      "L’irritation chimique survient dans les 24 h après la pommade, pas à J3 avec du pus abondant.",
+      "La chlamydia arrive plus tard, entre J5 et J14, et un pus abondant à J3 n’en est pas le tableau.",
+      "Exact : gonocoque probable, ceftriaxone et ophtalmologiste immédiatement."
+    ]
+  },
+  {
+    id: "G-031", module: "G", topic: "p-amblyopie", type: "cat", level: 1, trap: false,
+    stem: "Garçon de 8 ans, amblyopie de l’œil gauche découverte aujourd’hui : acuité 6/24 à gauche, 6/6 à droite. Les parents croient qu’il est trop tard. Que réponds-tu ?",
+    figure: null,
+    options: [
+      "Pas trop tard : la moitié des enfants s’améliorent entre 7 et 12 ans",
+      "Trop tard : après 7 ans, le cerveau visuel ne répond plus assez",
+      "Commencer par un cache sur l’œil droit, les lunettes ensuite",
+      "Seule la chirurgie du strabisme peut encore améliorer l’acuité"
+    ],
+    answer: 0,
+    explain: "Le gain est maximal avant 7 ans, mais entre 7 et 12 ans la moitié des enfants s’améliorent encore. On corrige d’abord la réfraction (lunettes), puis cache ou atropine sur le bon œil.",
+    deep: "**Ce que c’est :** une amblyopie, un œil qui voit mal faute d’image nette dans l’enfance. **Le piège :** « trop vieux pour traiter » : entre 7 et 12 ans, la moitié des enfants s’améliorent encore. **Quoi faire :** réfraction sous cycloplégie et lunettes d’abord, puis cache ou atropine sur le bon œil ; référer cette semaine.",
+    why: [
+      "Exact : la moitié des enfants s’améliorent encore entre 7 et 12 ans.",
+      "Piège : le gain est maximal avant 7 ans, mais il reste possible ensuite.",
+      "Un cache sans lunettes laisse l’œil amblyope flou : on corrige d’abord la réfraction.",
+      "L’amblyopie se traite par les lunettes, le cache ou l’atropine ; la chirurgie ne la traite pas."
+    ]
   }
 ]);

@@ -147,7 +147,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : nourrisson qui larmoie et fuit la lumière : comparer la taille et la clarté des cornées.",
       "**Ophtalmologiste** : examen sous anesthésie, chirurgie de l’angle ; gouttes en pont ; timolol 0,25 % seulement avec grande prudence (apnée, bradycardie chez le nourrisson)."
     ],
-    refer: "Référer en ophtalmologie : dans les 24 h — nourrisson avec triade ou cornée large ou trouble.",
+    refer: "Référer en ophtalmologie : dans les 24 h (nourrisson avec triade ou cornée large ou trouble).",
     pitfall: ["**Brimonidine** : contre-indiquée avant 2 ans (dépression du SNC).", "**Larmoiement** mis sur le compte du canal lacrymal sans regarder la cornée."],
     qc: "Québec : CHU Sainte-Justine, Hôpital de Montréal pour enfants, CHU de Québec ; appeler le patron de garde."
   }

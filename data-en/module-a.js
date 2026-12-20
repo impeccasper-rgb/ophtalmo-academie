@@ -29,7 +29,7 @@ Object.assign(G.OPH_EN.A.recog, {
       "Refraction: progressive myopic shift; a presbyope sometimes reads again without glasses, the **second sight**.",
       "Blurred distance vision, reduced contrast, dulled colors (blues look darker); often bilateral and asymmetric."
     ],
-    why: "In cornea, a hard nucleus requires more ultrasound energy during phacoemulsification (phaco): more energy means more endothelial cell loss, which can decompensate a Fuchs cornea (see the fiche \"Fuchs endothelial dystrophy and corneal edema\"). In glaucoma, the lens that thickens with age pushes the iris forward and narrows the angle: lens extraction is a true treatment for angle closure (EAGLE).",
+    why: "In cornea, a hard nucleus requires more ultrasound energy during phacoemulsification (phaco): more energy means more endothelial cell loss, which can decompensate a Fuchs cornea (see the topic \"Fuchs endothelial dystrophy and corneal edema\"). In glaucoma, the lens that thickens with age pushes the iris forward and narrows the angle: lens extraction is a true treatment for angle closure (EAGLE).",
     action: [
       "Document nuclear color and density, best-corrected VA and functional impairment; we operate for impairment, not for the grade alone.",
       "Guttae or a thick cornea: specular microscopy and pachymetry before surgery; discuss with cornea an endothelium-protective phaco, or even a combined or staged endothelial keratoplasty (DMEK).",
@@ -66,7 +66,7 @@ Object.assign(G.OPH_EN.A.recog, {
       "Sutural (often congenital): Y-shaped opacity along the embryonic sutures of the lens, sometimes with small dots; usually stable and minimally bothersome.",
       "Mixed: several types together (e.g. anterior polar, PSC and cortical); describe each component separately."
     ],
-    why: "PSC is the cataract of corticosteroids: corneal graft and uveitis patients on long-term steroid drops, the same patients who develop steroid-induced ocular hypertension (see the fiche \"Steroid-induced and uveitic glaucomas\"). It also explains glare in a young patient, and a central PSC can skew the acuity, refraction and visual field of a glaucoma patient.",
+    why: "PSC is the cataract of corticosteroids: corneal graft and uveitis patients on long-term steroid drops, the same patients who develop steroid-induced ocular hypertension (see the topic \"Steroid-induced and uveitic glaucomas\"). It also explains glare in a young patient, and a central PSC can skew the acuity, refraction and visual field of a glaucoma patient.",
     action: [
       "Look for the cause of a PSC: steroids (drops, oral, inhaled), diabetes, radiotherapy, uveitis, trauma, retinitis pigmentosa; measure IOP if on steroids.",
       "Measure VA under glare conditions (glare test) or in bright light when the complaint is out of proportion to chart VA.",
@@ -102,7 +102,7 @@ Object.assign(G.OPH_EN.A.recog, {
       "Morgagnian: brown nucleus resting at the bottom of the bag, with milky liquefied or resorbed cortex above it.",
       "Vision often reduced to counting fingers (CF), hand motions (HM) or light perception (LP): test light projection in all 4 quadrants and look for a relative afferent pupillary defect (RAPD) to judge the retina and nerve."
     ],
-    why: "Without a fundus view, you do not know whether the retina is detached or whether there is a tumor: a B-scan is mandatory before surgery. In glaucoma, an intumescent cataract can close the angle (**phacomorphic glaucoma**) and a hypermature cataract can leak proteins that clog the trabecular meshwork (**phacolytic glaucoma**): see the fiche on lens-related glaucomas. In cornea, a long, difficult surgery threatens the endothelium.",
+    why: "Without a fundus view, you do not know whether the retina is detached or whether there is a tumor: a B-scan is mandatory before surgery. In glaucoma, an intumescent cataract can close the angle (**phacomorphic glaucoma**) and a hypermature cataract can leak proteins that clog the trabecular meshwork (**phacolytic glaucoma**): see the topic on lens-related glaucomas. In cornea, a long, difficult surgery threatens the endothelium.",
     action: [
       "B-scan before surgery: retina, choroid, mass; optical biometry often fails, so plan ultrasound biometry.",
       "Measure IOP, perform gonioscopy and compare the anterior chamber with the fellow eye: closed angle and flat chamber = phacomorphic; open angle and white particles in the anterior chamber = phacolytic.",
@@ -253,7 +253,7 @@ Object.assign(G.OPH_EN.A.recog, {
       "B-scan: thick, convex, dome-shaped membranes, minimally mobile, not attached to the optic nerve; anechoic (black) content if serous, echogenic (gray, clot) if hemorrhagic.",
       "Shallow anterior chamber from forward shift of the iris-lens diaphragm: think of choroidal detachment in any flat postoperative chamber."
     ],
-    why: "It is a typical complication in patients after glaucoma surgery (see the fiche \"Postoperative patient: trabeculectomy, tubes, MIGS\"): overfiltration or a leak, hypotony, then choroidal effusion. Distinguishing serous (low IOP, little pain) from hemorrhagic (pain, high IOP) changes the whole management. Risk factors for hemorrhage: anticoagulants, systemic hypertension, high myopia, glaucoma, prior vitreoretinal surgery.",
+    why: "It is a typical complication in patients after glaucoma surgery (see the topic \"Postoperative patient: trabeculectomy, tubes, MIGS\"): overfiltration or a leak, hypotony, then choroidal effusion. Distinguishing serous (low IOP, little pain) from hemorrhagic (pain, high IOP) changes the whole management. Risk factors for hemorrhage: anticoagulants, systemic hypertension, high myopia, glaucoma, prior vitreoretinal surgery.",
     action: [
       "Serous effusion with hypotony: find and correct the cause (Seidel test, overfiltering bleb, inflammation); cycloplegic and topical steroid; notify the glaucoma specialist the same day.",
       "Acute pain, high IOP and a flat chamber after surgery: suspect suprachoroidal hemorrhage, lower IOP, relieve pain, notify the surgeon urgently.",
@@ -327,7 +327,7 @@ Object.assign(G.OPH_EN.A.recog, {
       "**Diabetic macular edema** on OCT: thickened retina with dark intraretinal cysts, sometimes subretinal fluid and hyperreflective dots (exudates).",
       "Fluorescein angiography: new vessels leak (fuzzy white blotches) and the nonperfused periphery looks dark, without capillaries."
     ],
-    why: "The ischemia that makes new vessels grow on the disc also makes them grow on the iris and in the angle: this is neovascular glaucoma (see the fiche \"Neovascular glaucoma\"). Hence examining the iris before dilation and gonioscopy in any diabetic with advanced retinopathy or elevated IOP. In cornea and cataract: the diabetic epithelium heals slowly, and cataract surgery can worsen diabetic macular edema.",
+    why: "The ischemia that makes new vessels grow on the disc also makes them grow on the iris and in the angle: this is neovascular glaucoma (see the topic \"Neovascular glaucoma\"). Hence examining the iris before dilation and gonioscopy in any diabetic with advanced retinopathy or elevated IOP. In cornea and cataract: the diabetic epithelium heals slowly, and cataract surgery can worsen diabetic macular edema.",
     action: [
       "PDR (NVD, NVE, vitreous hemorrhage): refer to retina within a few days for panretinal photocoagulation (PRP: laser to the ischemic peripheral retina to reduce VEGF) and/or anti-VEGF.",
       "Severe retinopathy, elevated IOP or vitreous hemorrhage: examine the iris at high magnification before dilating and perform gonioscopy to look for angle new vessels (NVA).",
@@ -479,7 +479,7 @@ Object.assign(G.OPH_EN.A.recog, {
       "Retinal detachment, by comparison: an undulating, mobile elevation, pigment in the vitreous (\"tobacco dust\"), a tear to look for.",
       "Asteroid hyalosis: a myriad of small bright yellow-white particles suspended in the vitreous, moving with the eye; vision usually normal."
     ],
-    why: "Pilocarpine (pigment dispersion, angle closure) contracts the ciliary muscle and pulls on the vitreous base: in a myope with lattice, it increases the risk of retinal detachment, hence the dilated peripheral exam before prescribing it (fiche \"Pigment dispersion and pigmentary glaucoma\"). Asteroid hyalosis can degrade disc photos and OCT, and therefore your glaucoma follow-up.",
+    why: "Pilocarpine (pigment dispersion, angle closure) contracts the ciliary muscle and pulls on the vitreous base: in a myope with lattice, it increases the risk of retinal detachment, hence the dilated peripheral exam before prescribing it (topic \"Pigment dispersion and pigmentary glaucoma\"). Asteroid hyalosis can degrade disc photos and OCT, and therefore your glaucoma follow-up.",
     action: [
       "New flashes or floaters (or a new Weiss ring): dilated exam of the whole periphery without delay, ideally with scleral depression.",
       "Flashes with a curtain, shadow or vision loss: retinal detachment until proven otherwise, urgent retina the same day.",
@@ -516,7 +516,7 @@ Object.assign(G.OPH_EN.A.recog, {
       "**Acute retinal necrosis** (due to varicella-zoster virus, VZV, or herpes simplex, HSV): confluent white patches in the periphery that advance quickly, occlusive vasculitis, marked vitritis.",
       "Endophthalmitis: pain, vision loss, hypopyon, vitritis, loss of the red reflex; **panophthalmitis** if the infection spreads to the sclera and orbit (swollen lids, chemosis, proptosis)."
     ],
-    why: "In glaucoma, 360° posterior synechiae (seclusio pupillae) block aqueous flow: iris bombé closes the angle secondarily, and the steroids used for uveitis can themselves raise IOP (fiche \"Steroid-induced and uveitic glaucomas\"). A patient with a trabeculectomy bleb carries a lifelong risk of bleb-related endophthalmitis (fiche \"Postoperative patient\"), and a corneal wound or ulcer can seed the inside of the eye.",
+    why: "In glaucoma, 360° posterior synechiae (seclusio pupillae) block aqueous flow: iris bombé closes the angle secondarily, and the steroids used for uveitis can themselves raise IOP (topic \"Steroid-induced and uveitic glaucomas\"). A patient with a trabeculectomy bleb carries a lifelong risk of bleb-related endophthalmitis (topic \"Postoperative patient\"), and a corneal wound or ulcer can seed the inside of the eye.",
     action: [
       "Anterior uveitis: cycloplegic (relieves pain, prevents synechiae) + topical steroid after ruling out an infectious cause; IOP at every visit; iris bombé → laser iridotomy or surgical iridectomy.",
       "Endophthalmitis (after surgery, bleb-related, after trauma): tap and inject the same day, with intravitreal **vancomycin 1 mg/0.1 mL and ceftazidime 2.25 mg/0.1 mL**; vitrectomy discussed, especially if vision is reduced to light perception (EVS, after cataract surgery).",
@@ -1238,7 +1238,7 @@ Object.assign(G.OPH_EN.A.physio, {
 Object.assign(G.OPH_EN.A.physio, {
   "transparence": {
     card: {
-      lead: "Regular collagen and a dehydrating endothelium keep the cornea clear. Otherwise it swells and greys.",
+      lead: "Regular collagen and a dehydrating endothelium keep the cornea clear. Otherwise it swells and grays.",
       keys: [
         "“Pump-leak” endothelium: stroma at ≈ 78% water.",
         "Stromal edema: thickened, grayish cornea, Descemet folds.",

@@ -26,6 +26,8 @@ var Tree = (function () {
   }
   function esc(s) { return (W.U && U.esc) ? U.esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var URGENT = /\b(urgent|urgence|urgente|sans délai|tout de suite|immédiat\w*|stat|emergency|urgently|immediate\w*|right away|without delay|same[- ]day|même jour)\b/i;
+  // « non urgent(e) », « non-urgent » never earn the Urgent tag (the words are taken out before the test above)
+  var NOT_URGENT = /\bnon[\s\u00a0\u2011-]?urgent(e|es|s)?\b/gi;
   var FILLER = /^\s*(question suivante|next question|continuer|continue|couche suivante|next layer|suite|passer à la suite|go on)\s*\.?\s*$/i;
   function reduced() { if (document.documentElement.classList.contains('no-motion')) return true; try { return W.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
   function isIdx(v, n, i) { return typeof v === 'number' && v >= 0 && v < n && v !== i && Math.floor(v) === v; }
@@ -40,7 +42,7 @@ var Tree = (function () {
         if (v && typeof v === 'object') { t = v.t || v.text || ''; urgent = !!v.urgent; if (go == null && v.go != null) go = v.go; } else t = String(v == null ? '' : v);
         if (go == null && a.cont === k) go = i + 1;
         if (FILLER.test(t)) t = '';
-        if (!urgent && t) urgent = URGENT.test(t);
+        if (!urgent && t) urgent = URGENT.test(t.replace(NOT_URGENT, ''));
         return { t: t, urgent: urgent, go: isIdx(go, n, i) ? go : null };
       }
       return { q: a.q, b: { yes: br('yes'), no: br('no') } };

@@ -1760,3 +1760,29 @@ Object.assign(G.OPH_EN.hy, {
   }
 
 });
+
+// c-cataracte (20 Dec 2026), appended: English high-yield layer.
+G.OPH_EN.hy = Object.assign(G.OPH_EN.hy || {}, {
+ "c-cataracte": {
+  essentials: [
+   "**Slow, painless loss**, glare at night, dull red reflex: cataract.",
+   "Surgery is for **impact on daily life**, not for an acuity number.",
+   "**Second sight**: the presbyope reads again without glasses, a sign of a dense nucleus.",
+   "Recently operated eye with **pain, redness or vision loss**: **endophthalmitis**, immediately.",
+   "SAAQ, class 5: binocular acuity of at least **6/15 (20/50)**."
+  ],
+  cloze: [
+   "The cataract most disabling in bright light is the posterior [[subcapsular]] cataract.",
+   "A dense nucleus makes the eye more myopic: this is [[second sight]].",
+   "The standard technique is [[phacoemulsification|phaco]].",
+   "Tamsulosin exposes to a [[floppy]] iris during surgery.",
+   "A clouded capsule after surgery: [[YAG|Nd:YAG]] laser capsulotomy."
+  ],
+  triage: [
+   { s: "A 78-year-old woman: blurred vision for 2 years, dazzled by headlights at night; acuity 6/12 in each eye.", u: "routine", why: "Probable cataract causing impairment: non-urgent ophthalmology request; check driving (SAAQ)." },
+   { s: "A 70-year-old man 6 days after cataract surgery: red, painful eye, vision falling since this morning.", u: "urgent", why: "Endophthalmitis until proven otherwise: ophthalmologist immediately." },
+   { s: "A 68-year-old woman operated on 2 years ago: vision slowly clouding; white, painless eye.", u: "routine", why: "Probable clouded capsule: non-urgent request, YAG laser." }
+  ],
+  cues: ["Dull red reflex, central shadow", "A presbyope reading again without glasses"]
+ }
+});

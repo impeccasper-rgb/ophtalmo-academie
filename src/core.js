@@ -36,7 +36,24 @@ var U = {
   wordsDev: function () { try { return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]dev=1/.test(location.search); } catch (e) { return false; } },
   plural: function (n, one, many) { return n + ' ' + (n > 1 ? many : one); },
   debounce: function (fn, ms) { var t; return function () { var a = arguments, self = this; clearTimeout(t); t = setTimeout(function () { fn.apply(self, a); }, ms); }; },
-  toast: function (msg) { var el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; document.body.appendChild(el); setTimeout(function () { el.remove(); }, 2600); }
+  /* the visible toast is decorative for assistive tech: the message is read from one live region that stays in the page (a region created
+     with its text is often not announced); the same message twice is announced twice. Échap closes the toast (src/views.js). */
+  toast: function (msg) {
+    var live = document.getElementById('toast-live');
+    if (!live) { live = document.createElement('div'); live.id = 'toast-live'; live.className = 'sr-only'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite'); live.setAttribute('aria-atomic', 'true'); document.body.appendChild(live); }
+    live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60);
+    U.$$('.toast').forEach(function (o) { o.remove(); }); // one at a time (a second one no longer covers the first)
+    var el = document.createElement('div'); el.className = 'toast'; el.setAttribute('aria-hidden', 'true'); el.textContent = msg; document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 2600);
+  },
+  /* background images marked data-bg (module covers) are set when their element nears the screen (300 px ahead) */
+  lazyBg: function (root) {
+    var els = U.$$('[data-bg]', root || document); if (!els.length) return;
+    var set = function (el) { var u = el.getAttribute('data-bg'); el.removeAttribute('data-bg'); if (u) el.style.backgroundImage = 'url("' + u + '")'; };
+    if (!('IntersectionObserver' in window)) { els.forEach(set); return; }
+    var io = U._bgIO || (U._bgIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); set(e.target); } }); }, { rootMargin: '300px 0px' }));
+    els.forEach(function (el) { io.observe(el); });
+  }
 };
 
 /* ---------- labels ---------- */
@@ -45,7 +62,7 @@ var L = {
   kinds: { cause: 'Cause', mecanisme: 'Mécanisme', lesion: 'Lésion', signe: 'Signe', complication: 'Complication' },
   phases: { observation: 'Observation', medical: 'Médical', laser: 'Laser', chirurgie: 'Chirurgie', suivi: 'Suivi', escalade: 'Escalade' },
   qtypes: { anatomie: 'Anatomie', physiopathologie: 'Physiopathologie', diagnostic: 'Diagnostic', image: 'Interprétation d’image', cat: 'Conduite à tenir' },
-  modules: { A: 'Ophtalmologie générale', B: 'Cornée', C: 'Glaucome', D: 'Rétine', E: 'Urgences et traumatisme', F: 'Neuro-ophtalmologie', G: 'Pédiatrie et strabisme', H: 'Oculoplastie' },
+  modules: { A: 'Ophtalmologie générale', B: 'Cornée et cristallin', C: 'Glaucome', D: 'Rétine', E: 'Urgences et traumatisme', F: 'Neuro-ophtalmologie', G: 'Pédiatrie et strabisme', H: 'Oculoplastie' },
   tag: function (t) { return '<span class="tag ' + t + '">' + (L.tags[t] || t) + '</span>'; }
 };
 
@@ -69,12 +86,12 @@ var LIVE_MODULES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 var LIVE_SIMS = ['pupilles', 'cover', 'reflet', 'motilite', 'voies-optiques', 'triage', 'bscan'];
 
 /* Pedagogical order (never skip steps): foundations first, then simple → complex. A fiche is in the catalogue only when its id is here,
-   and every id here has a fiche (tools/validate.js). Planned for D, not written yet: r-cscr (after r-dmla), r-hcq (after r-cscr). */
+   and every id here has a fiche (tools/validate.js). Planned for D, not written yet: r-cscr (after r-dmla). */
 var ORDER = {
-  'B': ['c-secheresse', 'c-surface', 'c-erosion', 'c-bacterienne', 'c-atypiques', 'c-herpes', 'c-peripherie', 'c-pterygion', 'c-depots', 'c-keratocone', 'c-dystrophies', 'c-fuchs', 'c-greffe', 'c-brulure'],
+  'B': ['c-secheresse', 'c-surface', 'c-erosion', 'c-bacterienne', 'c-atypiques', 'c-herpes', 'c-peripherie', 'c-pterygion', 'c-depots', 'c-keratocone', 'c-dystrophies', 'c-fuchs', 'c-greffe', 'c-brulure', 'c-cataracte'],
   'C': ['g-gpao', 'g-hto', 'g-gpn', 'g-papille', 'g-fermeture', 'g-crise', 'g-pxf', 'g-pigmentaire', 'g-neovasculaire', 'g-secondaires', 'g-cristallin', 'g-dev', 'g-postop'],
-  'D': ['r-dpv', 'r-decollement', 'r-oacr', 'r-ovr', 'r-diabete', 'r-hta', 'r-dmla', 'r-endophtalmie'],
-  'E': ['u-oeil-rouge', 'u-vision-brutale', 'u-globe-ouvert', 'u-hyphema', 'u-hematome-retrobulbaire', 'u-fracture-orbite', 'u-corps-etranger', 'u-plaie-paupiere'],
+  'D': ['r-dpv', 'r-decollement', 'r-oacr', 'r-ovr', 'r-diabete', 'r-hta', 'r-dmla', 'r-hcq', 'r-endophtalmie'],
+  'E': ['u-oeil-rouge', 'u-uveite', 'u-vision-brutale', 'u-globe-ouvert', 'u-hyphema', 'u-hematome-retrobulbaire', 'u-fracture-orbite', 'u-corps-etranger', 'u-plaie-paupiere'],
   'F': ['n-oedeme-papillaire', 'n-noia', 'n-nevrite', 'n-paralysies', 'n-horner', 'n-champ-visuel', 'n-amaurose'],
   'G': ['p-leucocorie', 'p-strabisme', 'p-amblyopie', 'p-rop', 'p-conjonctivite-nn', 'p-larmoiement-bebe', 'p-cataracte-congenitale'],
   'H': ['o-cellulite', 'o-chalazion', 'o-ptosis', 'o-tumeurs-paupiere', 'o-orbitopathie-thyroidienne', 'o-larmoiement', 'o-malpositions', 'o-paralysie-faciale']
@@ -611,9 +628,11 @@ var Shell = {
   invRoutes: function () { return Object.keys(Views).filter(function (k) { return /^(inv-|cas-images(\/|$))/.test(k); }).concat(['image-du-jour', 'cas-vedette']).concat(window.Labo ? Labo.routes() : []);
   },
   render: function () {
-    U.$('#rail').innerHTML = Shell.navHtml();
-    var tb = U.$('#tabbar'); if (tb) { tb.innerHTML = Shell.tabHtml(); tb.setAttribute('data-n', String(tb.children.length)); }
-    var dp = U.$('#drawer .panel'); if (dp) dp.innerHTML = Shell.navHtml();
+    // only what changed is rebuilt (same markup → same nodes: no repaint, focus and open groups kept)
+    var put = function (el, h) { if (el && el._sh !== h) { el.innerHTML = h; el._sh = h; } return el; };
+    var nav = Shell.navHtml(); put(U.$('#rail'), nav);
+    var tb = put(U.$('#tabbar'), Shell.tabHtml()); if (tb) tb.setAttribute('data-n', String(tb.children.length));
+    put(U.$('#drawer .panel'), nav);
     Shell.top();
     Shell.sync();
   },
@@ -684,7 +703,16 @@ document.addEventListener('click', function (ev) {
   if (Actions[act]) Actions[act](el, ev);
 });
 document.addEventListener('keydown', function (ev) {
-  if (ev.key === 'Escape') { Gloss.hide(); Photo.close(); Shell.close(); return; }
+  if (ev.key === 'Escape') {
+    // the open layer closes, topmost first, and the focus goes back to what opened it
+    var lbo = U.$('#lightbox'), dro = U.$('#drawer'), ae = document.activeElement, back = function (el) { if (el && el.focus) try { el.focus({ preventScroll: true }); } catch (e) { } };
+    if ((lbo && !lbo.hidden) || (dro && !dro.hidden) || U.$('#gt-pop')) { Gloss.hide(); Photo.close(); Shell.close(); return; }
+    var lp = U.$('#lvl-pop'); if (lp && !lp.hidden) { lp.hidden = true; var chip = U.$('[data-act="lvl-open"]'); if (chip) { chip.setAttribute('aria-expanded', 'false'); if (!ae || ae === document.body || lp.contains(ae)) back(chip); } return; } // level chip
+    var rf = ae && ae.closest && ae.closest('[data-rform]'); if (rf && !rf.hidden && Actions['report-cancel']) { Actions['report-cancel'](rf); back(U.$('[data-act="report-open"]', rf.closest('[data-report]'))); return; } // « Signaler une erreur »
+    var dt = ae && ae.closest && ae.closest('.hero-cred details[open]'); if (dt) { dt.open = false; back(U.$('summary', dt)); return; } // hero photo credit
+    U.$$('.toast').forEach(function (x) { x.remove(); });
+    return;
+  }
   // « / » opens the search from anywhere (not while typing)
   if (ev.key === '/' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/input|select|textarea/i.test((ev.target && ev.target.tagName) || '') && !(ev.target && ev.target.isContentEditable) && Router.cur !== 'recherche') { ev.preventDefault(); location.hash = 'recherche'; return; }
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.getAttribute && ev.target.getAttribute('data-act') === 'voir-tap') { ev.preventDefault(); Photo.voirKey(ev.target); return; }

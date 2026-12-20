@@ -515,5 +515,125 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Faux : un œdème qui touche le centre fait baisser la vision ; on ne se contente pas de l’observer.",
       "Faux : la vitrectomie n’est pas le traitement d’emblée de cet œdème maculaire."
     ]
+  },
+  {
+    id: "D-027", module: "D", topic: "r-hcq", type: "cat", level: 1, trap: false,
+    stem: "Femme de 55 ans, 62 kg, lupus : hydroxychloroquine 400 mg/jour depuis 6 mois, aucun symptôme visuel. Quelle est la bonne conduite ?",
+    figure: null,
+    options: [
+      "Poursuivre telle quelle : 400 mg/jour est la dose standard",
+      "Faire baisser la dose avec le prescripteur : près de 6,5 mg/kg/jour",
+      "Arrêter le médicament et référer en urgence en ophtalmologie",
+      "Calculer la dose sur le poids idéal de la patiente"
+    ],
+    answer: 1,
+    explain: "La limite est de 5 mg/kg/jour de poids réel : pour 62 kg, environ 310 mg. À 400 mg, la dose dépasse 6 mg/kg. On ajuste avec le prescripteur ; ni urgence ni arrêt.",
+    deep: "**Le calcul :** 400 mg ÷ 62 kg ≈ 6,5 mg/kg/jour, au-dessus de 5 mg/kg. **Pourquoi c’est important :** le risque de toxicité rétinienne dépend de la dose par kilo de poids réel et de la durée ; à 5 mg/kg ou moins, il reste inférieur à 2 % pendant 10 ans. **Quoi faire :** prévenir le prescripteur, qui pèse aussi le contrôle de la maladie. Une dose fixe de 400 mg ne respecte 5 mg/kg qu’à partir de 80 kg ; le poids idéal n’est plus recommandé, car il fait surdoser les personnes minces.",
+    why: [
+      "Piège : 400 mg convient à partir de 80 kg ; ici, la dose est trop haute.",
+      "Exact : 5 mg/kg de poids réel donne environ 310 mg ; on ajuste avec le prescripteur.",
+      "Aucun signe de toxicité : ni urgence ni arrêt ; le médicament est souvent précieux pour la maladie.",
+      "Le poids idéal n’est plus recommandé : il fait surdoser les personnes minces."
+    ]
+  },
+  {
+    id: "D-028", module: "D", topic: "r-hcq", type: "cat", level: 1, trap: false,
+    stem: "Femme de 60 ans, polyarthrite : hydroxychloroquine 300 mg/jour (60 kg) depuis 7 ans, reins normaux, aucun symptôme. Son fond d’œil dilaté de routine est normal. Que faut-il prévoir ?",
+    figure: null,
+    options: [
+      "OCT maculaire et champ visuel 10-2, puis chaque année",
+      "Rien de plus : un fond d’œil normal suffit",
+      "Une grille d’Amsler à domicile, revue dans 5 ans",
+      "Arrêter le médicament par précaution et le remplacer par un autre antirhumatismal"
+    ],
+    answer: 0,
+    explain: "Après 5 ans, le dépistage est annuel : OCT maculaire et champ 10-2. Un fond d’œil normal n’écarte pas une toxicité débutante ; l’œil de bœuf est un stade tardif.",
+    deep: "**Ce qu’on cherche :** une atteinte silencieuse et irréversible des photorécepteurs autour de la fovéa. **Pourquoi pas le fond d’œil :** il reste normal au début ; la maculopathie en œil de bœuf est tardive. **Calendrier :** examen de base la 1re année, puis dépistage annuel à partir de 5 ans sans facteur de risque (AAO 2016, énoncé commun de 2020, Association canadienne de rhumatologie). La dose, ici 5 mg/kg, est dans la cible.",
+    why: [
+      "Exact : OCT maculaire et champ 10-2 chaque année après 5 ans.",
+      "Piège : le fond d’œil est normal au début ; il ne dépiste pas.",
+      "L’Amsler et la vision des couleurs ne sont pas des tests de dépistage de l’hydroxychloroquine.",
+      "Aucun signe de toxicité : on dépiste, on n’arrête pas par précaution."
+    ]
+  },
+  {
+    id: "D-029", module: "D", topic: "r-hcq", type: "diagnostic", level: 2, trap: true,
+    stem: "Quatre patients prennent la même dose raisonnable d’hydroxychloroquine depuis 3 ans. Lequel faut-il dépister chaque année, sans attendre 5 ans ?",
+    figure: null,
+    options: [
+      "Un homme de 74 ans, sans autre maladie",
+      "Une femme de 38 ans, sans autre médicament",
+      "Un homme de 50 ans qui a une maladie du foie",
+      "Une femme de 62 ans qui prend aussi du tamoxifène"
+    ],
+    answer: 3,
+    explain: "Le tamoxifène multiplie le risque d’environ 4 à 5 fois. L’âge et la maladie du foie n’ont pas de lien démontré avec la toxicité ; l’insuffisance rénale, elle, compte.",
+    deep: "**Facteurs de risque :** dose par kilo, durée, insuffisance rénale (le médicament s’accumule), tamoxifène (rapport de cotes d’environ 4,6 dans l’étude de Melles et Marmor, 2014) et maladie de la macula déjà présente. **Pièges :** l’âge et la maladie du foie n’ont pas de lien démontré (AAO 2016). **Quoi faire :** avec un facteur de risque, dépistage annuel sans attendre 5 ans.",
+    why: [
+      "L’âge seul n’est pas un facteur de risque démontré.",
+      "Sans facteur de risque : dépistage annuel à partir de 5 ans.",
+      "La maladie du foie n’est pas un facteur de risque démontré ; c’est la maladie rénale qui compte.",
+      "Exact : le tamoxifène multiplie le risque d’environ 4 à 5 fois."
+    ]
+  },
+  {
+    id: "D-030", module: "D", topic: "r-hcq", type: "cat", level: 2, trap: true,
+    stem: "Homme de 66 ans, hydroxychloroquine depuis 9 ans à 5 mg/kg. Le champ 10-2 de dépistage montre un défaut paracentral isolé ; l’OCT est normal, le patient ne se plaint de rien. Quelle est la suite ?",
+    figure: null,
+    options: [
+      "Arrêter l’hydroxychloroquine dès aujourd’hui, puis revoir la dose",
+      "Refaire le test ; s’il se confirme, rétinologue",
+      "Ignorer le résultat : un seul champ ne compte pas",
+      "Demander une angiographie à la fluorescéine"
+    ],
+    answer: 1,
+    explain: "Un défaut de champ isolé n’est pas définitif : on refait le test. S’il se répète ou si l’OCT change, rétinologue (autofluorescence, ERG multifocal) et arrêt décidé avec le prescripteur.",
+    deep: "**Principe :** un résultat limite ne justifie pas d’arrêter le médicament ; on refait le test ou on réfère pour autofluorescence et ERG multifocal. **Pourquoi :** le champ donne des faux positifs (fatigue, erreurs), et l’hydroxychloroquine est souvent précieuse pour la maladie de fond. **Décision :** partagée entre le patient, le prescripteur et l’ophtalmologiste (énoncé commun de 2020).",
+    why: [
+      "Piège : on n’arrête pas à la légère sur un résultat limite ; la décision est partagée.",
+      "Exact : confirmer, puis rétinologue et décision partagée avec le prescripteur.",
+      "Un défaut isolé peut être un faux positif, mais on le vérifie ; on ne l’ignore pas.",
+      "L’angiographie à la fluorescéine n’est pas un test de dépistage recommandé."
+    ]
+  },
+  {
+    id: "D-031", module: "D", topic: "r-hcq", type: "diagnostic", level: 2, trap: false,
+    stem: "Homme d’origine asiatique, 58 ans, hydroxychloroquine à dose adéquate depuis 7 ans. Quelle adaptation du dépistage est recommandée ?",
+    figure: null,
+    options: [
+      "OCT à balayage plus large et champ 24-2 ou 30-2",
+      "Aucun dépistage : le risque est plus faible",
+      "Seulement le champ 10-2, comme pour tous les patients, sans élargir l’OCT",
+      "Un fond d’œil dilaté chaque année suffit, sans OCT ni champ visuel"
+    ],
+    answer: 0,
+    explain: "Chez les patients d’origine asiatique, l’atteinte est plutôt péricentrale, près des arcades vasculaires. Un OCT étroit et un 10-2 peuvent la manquer : on élargit l’OCT et on utilise un 24-2 ou un 30-2.",
+    deep: "**Ce qui change :** le siège de l’atteinte. Elle se trouve loin de la fovéa, près des arcades vasculaires, au lieu de l’anneau parafovéal classique. **Quoi faire :** OCT à balayage plus large et champ 24-2 ou 30-2 (AAO 2016 ; énoncé commun de 2020). Le reste du calendrier est le même.",
+    why: [
+      "Exact : l’atteinte est péricentrale ; on élargit l’OCT et le champ.",
+      "Faux : c’est le siège de l’atteinte qui change ; le dépistage reste nécessaire.",
+      "Un 10-2 seul peut manquer une atteinte plus loin de la fovéa.",
+      "Le fond d’œil seul n’est pas un test de dépistage."
+    ]
+  },
+  {
+    id: "D-032", module: "D", topic: "r-hcq", type: "diagnostic", level: 2, trap: false,
+    stem: "Femme de 46 ans, traitée pour une tuberculose depuis 4 mois : baisse bilatérale, indolore et symétrique de la vision centrale, difficulté avec le rouge et le vert, fond d’œil normal. Quel médicament est le plus probablement en cause ?",
+    figure: null,
+    options: [
+      "Éthambutol",
+      "Topiramate",
+      "Amiodarone",
+      "Prednisone"
+    ],
+    answer: 0,
+    explain: "L’éthambutol cause une neuropathie optique toxique : perte bilatérale, indolore et symétrique de la vision centrale, dyschromatopsie rouge-vert, fond d’œil souvent normal au début. Vérifier la vision chaque mois ; arrêt avec le prescripteur.",
+    deep: "**Ce que c’est :** une neuropathie optique toxique, dépendante de la dose et de la durée (reins, âge, hypertension). **Indices :** perte bilatérale, indolore, symétrique, dyschromatopsie, fond d’œil souvent normal au début. **Quoi faire :** examen de base avant le traitement, vérification mensuelle de la vision centrale, arrêt décidé avec le prescripteur : stopper vite compte, et seule une partie des patients récupèrent.",
+    why: [
+      "Exact : neuropathie optique toxique, bilatérale, indolore, avec dyschromatopsie.",
+      "Le topiramate donne une fermeture de l’angle des deux yeux avec myopie brutale, pas cette perte indolore.",
+      "L’amiodarone donne surtout une cornée verticillée bénigne ; sa neuropathie optique est rare et gonfle la papille.",
+      "La prednisone peut élever la PIO et causer une cataracte, pas ce tableau."
+    ]
   }
 ]);

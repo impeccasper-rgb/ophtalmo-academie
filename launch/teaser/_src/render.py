@@ -36,10 +36,17 @@ REELS = [  # (file stem, harness r)
     ('15-xy-abrasion-lentille', 'xy:lentille'),
     ('16-xy-uveite-crise', 'xy:uveite'),
     ('17-xy-dpar', 'xy:dpar'),
+    ('18-xy-iii-horner', 'xy:ptosis'),
+    ('19-xy-chalazion-cancer', 'xy:paupiere'),
+    ('20-xy-reflet-blanc', 'xy:leucocorie'),
+    ('21-xy-hydroxychloroquine', 'xy:hcq'),
+    ('22-garde-la-pour-ce-soir', 'ui2:soir'),
+    ('23-ton-stage-ton-plan', 'ui2:stage'),
 ]
 POSTER = {'brand': 8.5, 'quiz:angle:same': 11.5, 'mech': 4.0, 'quiz:dendrite:demain': 7.5, 'quiz:dendrite:recap': 11.0, 'ui': 8.0, 'quiz:rd:same': 11.5,
           'quiz:crao:demain': 7.5, 'quiz:crao:recap': 11.0, 'quiz:hypopyon:same': 11.5, 'countdown:30': 6.5, 'countdown:14': 6.5, 'countdown:7': 6.5, 'countdown:1': 6.5}
 POSTER.update({r: 11.6 for _, r in REELS if r.startswith('xy:')})
+POSTER.update({'ui2:soir': 8.6, 'ui2:stage': 12.4})
 
 
 def serve():

@@ -14,7 +14,9 @@
   // offline cache (web only: WKWebView under Capacitor serves files locally)
   var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if (!native && 'serviceWorker' in navigator && (location.protocol === 'https:' || local)) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { }); });
+    // each visit also asks whether a new version is online: it installs in the background (the open page keeps its own files) and the
+    // next visit runs it (a browser checks on its own only now and then)
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function (r) { if (r && r.active && r.update && navigator.onLine !== false) r.update().catch(function () { }); }).catch(function () { }); });
   }
   window.addEventListener('offline', function () { if (window.U) U.toast(I ? I.t('web.offline') : 'Hors ligne'); });
   if (I) {

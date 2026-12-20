@@ -234,9 +234,9 @@
     [front({ flush: true, haze: '.5', pupil: 'mid', hl: 'pupil', side: pupils('mid') }), 'Pupille anormale : petite, moyenne figée ou en goutte']
   ]; }, {
     'Rougeur diffuse, plus forte en périphérie : conjonctivite': 'Diffuse redness, strongest at the periphery: conjunctivitis',
-    'Nappe rouge plate et nette : hémorragie sous-conjonctivale': 'A flat, sharply bordered red patch: subconjunctival haemorrhage',
+    'Nappe rouge plate et nette : hémorragie sous-conjonctivale': 'A flat, sharply bordered red patch: subconjunctival hemorrhage',
     'Couronne rouge au limbe : l’inflammation est dans l’œil': 'A red ring at the limbus: the inflammation is inside the eye',
-    'Tache blanche ou cornée trouble : kératite ou œdème': 'A white spot or hazy cornea: keratitis or oedema',
+    'Tache blanche ou cornée trouble : kératite ou œdème': 'A white spot or hazy cornea: keratitis or edema',
     'Pupille anormale : petite, moyenne figée ou en goutte': 'An abnormal pupil: small, fixed mid-dilated or peaked',
     'Bénin': 'Benign', 'Vision normale': 'Normal vision', 'Plus rouge': 'Redder', 'en périphérie': 'at the periphery', 'Indolore': 'Painless',
     'Sang sous la': 'Blood under the', 'conjonctive': 'conjunctiva', 'Drapeau rouge': 'Red flag', 'Photophobie': 'Photophobia', 'Iritis, kératite,': 'Iritis, keratitis,',
@@ -351,13 +351,15 @@
       'orbite-normale': function () { return { svg: orbit({}), cap: 'Orbite normale vue d’en haut' }; },
       'hematome': function () { return { svg: orbit({ blood: 1, prop: true }), cap: 'Orbite après la chute, à comparer' }; },
       'plancher-normal': function () { return { svg: coronal({}), cap: 'Orbite et sinus en coupe frontale' }; },
-      'fracture': function () { return { svg: coronal({ broken: true }), cap: 'Orbite après le coup, à comparer' }; }
+      'fracture': function () { return { svg: coronal({ broken: true }), cap: 'Orbite après le coup, à comparer' }; },
+      'uveite': function () { return { svg: front({ flush: true, pupil: 'small', lidsLine: true }), cap: 'Œil rouge douloureux, à comparer' }; } // u-uveite (Dec 20): ciliary flush, small pupil, clear cornea
     };
     var f = CASES[fig && fig.cas], out = f ? f() : { svg: '', cap: '' };
     return { svg: typeof FS !== 'undefined' ? FS.wrap(out.svg, '0 0 252 200', fx0(out.cap)) : '<svg viewBox="0 0 252 200" role="img" aria-label="' + esc(fx0(out.cap)) + '" focusable="false">' + out.svg + '</svg>', cap: fx0(out.cap) };
   }
   addEN({ 'Œil normal de face': 'Normal eye, front view', 'Œil blessé de face, à comparer': 'Injured eye, front view: compare', 'Orbite normale vue d’en haut': 'Normal orbit seen from above',
-    'Orbite après la chute, à comparer': 'Orbit after the fall: compare', 'Orbite et sinus en coupe frontale': 'Orbit and sinus, coronal section', 'Orbite après le coup, à comparer': 'Orbit after the blow: compare', 'Médial': 'Medial', 'Latéral': 'Lateral', 'Sinus maxillaire': 'Maxillary sinus' });
+    'Orbite après la chute, à comparer': 'Orbit after the fall: compare', 'Orbite et sinus en coupe frontale': 'Orbit and sinus, coronal section', 'Orbite après le coup, à comparer': 'Orbit after the blow: compare', 'Médial': 'Medial', 'Latéral': 'Lateral', 'Sinus maxillaire': 'Maxillary sinus',
+    'Œil rouge douloureux, à comparer': 'Painful red eye: compare' });
   W.OPH.urgFigure = urgFigure;
   if (typeof Figures !== 'undefined' && !Figures.urg) Figures.urg = urgFigure;
 
@@ -398,5 +400,36 @@
     'Grain, larmes, photophobie : la fluorescéine entoure la particule': 'Grittiness, tearing, photophobia: fluorescein surrounds the particle',
     'Un éclat de fer s’oxyde en quelques heures : un anneau de rouille': 'An iron fragment oxidises within hours: a rust ring',
     'Infection, cicatrice ; un projectile rapide peut cacher un globe ouvert': 'Infection, scarring; a high-speed projectile can hide an open globe'
+  });
+})();
+
+/* ===== Dec 20 · u-uveite, style « Pictogramme »: the anterior segment in section (Mech.kit.ant, src/figures-mech.js, loaded with the page),
+   one accent per step: inflamed iris, cells and flare, keratic precipitates, the pupil margin stuck to the lens (synechiae), the IOP ===== */
+(function () {
+  'use strict';
+  var W = typeof window !== 'undefined' ? window : globalThis;
+  var ANT = W.Mech && W.Mech.kit && W.Mech.kit.ant;
+  if (typeof FS === 'undefined' || !ANT || !W.OPH || !W.OPH.mech) return;
+  var fx0 = function (s) { return W.fx ? W.fx(s) : s; };
+  function addEN(map) { try { if (W.I18N && I18N.fx) Object.keys(map).forEach(function (k) { if (I18N.fx[k] == null) I18N.fx[k] = map[k]; }); } catch (e) { } }
+  function reg(id, steps, en) { if (en) addEN(en); if (typeof steps === 'function') steps = steps(); W.OPH.mech[id] = { steps: steps.map(function (st) { return { svg: FS.svg(st[0], fx0(st[1])), label: st[1] }; }) }; }
+  // same frame as the kit (it draws inside translate(0,-24)): the flare under the drawing, the precipitates and synechiae over it
+  function under(x) { return '<g transform="translate(0,-24)">' + x + '</g>'; }
+  var FLARE = FS.P('M34,157 C46,76 314,76 326,157 Z', 'var(--cobalt-wash)', null, 0, ' opacity=".75"');
+  function kp(acc) { return under([[222, 100.5], [201, 98.5], [180, 97.5], [159, 98.5], [138, 100.5]].map(function (p) { return FS.O(p[0], p[1], 3.4, acc ? 'var(--fluo)' : 'var(--surface)', acc ? null : 'var(--ink-3)', 1); }).join('')); }
+  function syn() { return under(FS.O(159, 164.5, 3.4, 'var(--ink)') + FS.O(201, 164.5, 3.4, 'var(--ink)')); }
+  reg('u-uveite', function () { return [
+    [ANT({ iris: 'thick', iop: 0.3, hl: 'iris', tags: [[100, 150, 'Iris'], [46, 214, 'Corps ciliaire']] }), 'L’iris et le corps ciliaire s’enflamment'],
+    [under(FLARE) + ANT({ iris: 'thick', cells: true, iop: 0.3, hl: 'cells', tags: [[284, 136, 'Tyndall']] }), 'Cellules et protéines dans l’humeur aqueuse : Tyndall'],
+    [under(FLARE) + ANT({ iris: 'thick', cells: true, iop: 0.3, tags: [[268, 92, 'Précipités']] }) + kp(true), 'Les cellules collent à la cornée : précipités'],
+    [under(FLARE) + ANT({ iris: 'thick', cells: true, iop: 0.3, hl: 'pupil', tags: [[120, 214, 'Synéchies']] }) + kp(false) + syn(), 'Spasme et petite pupille ; l’iris colle au cristallin'],
+    [under(FLARE) + ANT({ iris: 'thick', cells: true, tm: 'clog', iop: 0.82, hl: 'iop' }) + kp(false) + syn(), 'Si elle dure : PIO, cataracte, œdème maculaire']
+  ]; }, {
+    'L’iris et le corps ciliaire s’enflamment': 'The iris and ciliary body become inflamed',
+    'Cellules et protéines dans l’humeur aqueuse : Tyndall': 'Cells and protein in the aqueous: flare',
+    'Les cellules collent à la cornée : précipités': 'Cells stick to the cornea: keratic precipitates',
+    'Spasme et petite pupille ; l’iris colle au cristallin': 'Spasm and a small pupil; the iris sticks to the lens',
+    'Si elle dure : PIO, cataracte, œdème maculaire': 'If it lasts: IOP, cataract, macular edema',
+    'Iris': 'Iris', 'Corps ciliaire': 'Ciliary body', 'Tyndall': 'Flare', 'Précipités': 'Precipitates', 'Synéchies': 'Synechiae'
   });
 })();

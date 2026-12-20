@@ -7,8 +7,8 @@ Object.assign(G.OPH.hy, {
     essentials: [
       "**Éclairs et corps flottants** nouveaux : DPV jusqu’à preuve du contraire ; environ 14 % ont une déchirure.",
       "**Rideau** ou baisse de vision : ophtalmologiste de garde **le jour même**.",
-      "Seul le **fond d’œil dilaté** avec dépression sclérale voit la périphérie, où naissent les déchirures.",
-      "Déchirure sans décollement : **laser** en clinique ; décollement : chirurgie avant que la **macula** se décolle.",
+      "Seul le **fond d’œil dilaté** voit la périphérie, où naissent les déchirures.",
+      "Déchirure : **laser** en clinique ; décollement : chirurgie avant que la **macula** se décolle.",
       "Bulle de gaz dans l’œil : **ni avion, ni altitude, ni protoxyde d’azote**."
     ],
     cloze: [
@@ -178,5 +178,27 @@ Object.assign(G.OPH.hy, {
       { s: "Homme de 81 ans, injection il y a 2 jours : œil rouge, douloureux, voit moins qu’avant.", u: "urgent", why: "Endophtalmie possible : ophtalmologiste le jour même." }
     ],
     cues: ["Douleur, rougeur, hypopyon après une injection", "Vitré trouble, reflet rouge diminué"]
+  },
+  "r-hcq": {
+    essentials: [
+      "**Dose** : 5 mg/kg/jour ou moins de **poids réel** ; 400 mg exige 80 kg.",
+      "**Examen de base** la 1re année ; **dépistage annuel** dès 5 ans, plus tôt si risque.",
+      "Risque accru : **rein**, **tamoxifène**, maladie de la macula, forte dose.",
+      "**OCT maculaire** et champ **10-2** ; atteinte péricentrale chez les patients asiatiques.",
+      "Anomalie : **rétinologue** ; arrêt décidé **avec le prescripteur**, jamais seul."
+    ],
+    cloze: [
+      "La dose maximale se calcule en mg/kg de poids [[réel|réel du patient]], pas idéal.",
+      "Facteurs de risque majeurs : durée, insuffisance rénale et [[tamoxifène]].",
+      "Le champ visuel de dépistage se centre sur les 10 degrés : le test [[10-2]].",
+      "Au stade tardif, la maculopathie ressemble à un [[œil de bœuf|bull’s eye|bull's eye]].",
+      "Devant un résultat limite, on décide de l’arrêt avec le [[prescripteur]]."
+    ],
+    triage: [
+      { s: "Femme de 52 ans, lupus : hydroxychloroquine 400 mg/jour depuis 6 ans, 58 kg, vision normale, jamais dépistée.", u: "routine", why: "Pas urgent : OCT et champ 10-2 à planifier, dose à réviser avec le prescripteur (près de 7 mg/kg)." },
+      { s: "Homme de 70 ans, hydroxychloroquine depuis 8 ans : tache nouvelle au centre de la lecture d’un œil.", u: "rapide", why: "Baisse centrale nouvelle : ophtalmologie cette semaine, OCT et 10-2 (toxicité ou autre maladie maculaire)." },
+      { s: "Femme de 60 ans, hydroxychloroquine et tamoxifène depuis 2 ans, aucun symptôme.", u: "routine", why: "Facteur de risque : dépistage annuel sans attendre 5 ans." }
+    ],
+    cues: ["Anneau parafovéal à l’OCT, scotome annulaire au 10-2", "Dose par kilo de poids réel, rein, tamoxifène"]
   }
 });

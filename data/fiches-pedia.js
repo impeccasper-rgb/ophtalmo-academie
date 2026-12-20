@@ -122,7 +122,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Ophtalmologiste** : fond d’œil dilaté, souvent sous anesthésie ; imagerie et traitement en centre spécialisé."
     ],
     delai: "24h",
-    refer: "Référer en ophtalmologie : dans les 24 h, par appel direct, pour un examen au plus tard dans les 72 h ; pris tôt, le rétinoblastome guérit dans 98 % des cas.",
+    refer: "Référer en ophtalmologie : dans les 24 h, par appel direct, pour un examen au plus tard dans les 72 h ; cette semaine si strabisme, nystagmus ou antécédent familial ; pris tôt, le rétinoblastome guérit dans 98 % des cas.",
     pitfall: [
       "**Photo au flash** jugée banale parce que ton examen est normal : la tumeur ne blanchit la pupille que sous certains angles.",
       "**Strabisme** référé sans regarder le reflet rouge : c’est le deuxième mode de découverte du rétinoblastome."
@@ -689,7 +689,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { q: "Photophobie, grosse cornée ou cornée trouble ?", yes: { t: "Glaucome congénital : appel direct à l’ophtalmologiste de garde, dans les 24 h.", urgent: true }, no: "", noGo: 1 },
       { q: "Tuméfaction rouge du sac, fièvre ?", yes: { t: "Dacryocystite : antibiotiques IV, ophtalmologiste immédiatement.", urgent: true }, no: "", noGo: 2 },
       { q: "Œil blanc, sécrétions collantes, reflux au massage ?", yes: "", yesGo: 3, no: "Autre cause : examen dans les 24 h." },
-      { q: "Encore présent vers 12 mois ?", yes: "Référer cette semaine : sondage du canal.", no: "Suivi régulier : massage, nettoyage, patience." }
+      { q: "Encore présent vers 12 mois ?", yes: "Référer, suivi régulier : sondage du canal.", no: "Suivi régulier : massage, nettoyage, patience." }
     ],
     phases: [
       { phase: "observation", items: ["Massage du sac plusieurs fois par jour, nettoyage des paupières ; la plupart guérissent avant 1 an"] },

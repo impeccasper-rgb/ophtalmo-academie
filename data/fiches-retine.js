@@ -17,10 +17,10 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     text: "La rétine neurosensorielle tient à l’épithélium pigmentaire par une pompe active, sans attache solide sauf à l’ora serrata et à la papille. Le vitré, gel fermement accroché à sa base en périphérie, se liquéfie avec l’âge puis se détache de la rétine postérieure : c’est le décollement postérieur du vitré (DPV, posterior vitreous detachment)."
   },
   causal: {
-    title: "Du vitré qui tire au rideau",
+    title: "Du vitré au rideau",
     steps: [
       { label: "Décollement postérieur du vitré", detail: "Avec l’âge ou la myopie, le gel se liquéfie et se détache : éclairs (traction) et corps flottants.", kind: "cause" },
-      { label: "Traction : déchirure en fer à cheval", detail: "Là où le vitré adhère fort (périphérie, palissades), il arrache un lambeau de rétine.", kind: "mecanisme" },
+      { label: "Déchirure en fer à cheval", detail: "Là où le vitré adhère fort (périphérie, palissades), il arrache un lambeau de rétine.", kind: "mecanisme" },
       { label: "Liquide sous la rétine", detail: "Le vitré liquide passe par la déchirure et sépare la rétine de l’épithélium pigmentaire.", kind: "mecanisme" },
       { label: "Rideau dans le champ", detail: "La zone décollée ne voit plus : ombre du côté opposé (rétine supérieure décollée = rideau inférieur).", kind: "signe" },
       { label: "Macula décollée", detail: "La vision centrale chute ; plus le décollement maculaire dure, moins elle récupère.", kind: "complication" }
@@ -99,7 +99,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { q: "Corps flottants nouveaux, fond d’œil non dilaté normal : tu rassures ?", a: "Non. La déchirure est en périphérie, invisible sans dilatation. Environ 14 % des patients avec éclairs ou corps flottants aigus ont une déchirure (Hollands, JAMA 2009) : examen dilaté dans les 24 h." },
     { q: "Que dis-tu au patient avec un DPV sans déchirure ?", a: "Revenir le jour même en cas de nuée de corps flottants, d’éclairs qui persistent, de rideau ou de baisse de vision : une déchirure peut apparaître dans les semaines suivantes (≈ 3 % en 6 semaines)." }
   ],
-  mnemonic: { title: "Signes d’alarme : « Éclair, Pluie, Rideau »", text: "**Éclair** (le vitré tire), **Pluie** de corps flottants (sang, pigment), **Rideau** (décollement) : examen dilaté, le jour même dès qu’il y a un rideau." },
+  mnemonic: { title: "Alarme : « Éclair, Pluie, Rideau »", text: "**Éclair** (le vitré tire), **Pluie** de corps flottants (sang, pigment), **Rideau** (décollement) : examen dilaté, le jour même devant un rideau." },
   sources: [
     "AAO PPP Posterior Vitreous Detachment, Retinal Breaks, and Lattice Degeneration (Flaxel CJ et al., Ophthalmology 2020) ; AAO Summary Benchmarks 2023",
     "Hollands H et al., Acute-onset floaters and flashes, JAMA 2009;302:2243-9",
@@ -111,7 +111,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : acuité, champ au doigt ; chercher éclairs, nuée de corps flottants, rideau. Pas de réassurance sans examen dilaté.",
       "**Ophtalmologiste** : fond d’œil dilaté ; laser d’une déchirure, chirurgie d’un décollement."
     ],
-    refer: "Référer en ophtalmologie : immédiatement (le jour même) si rideau, baisse de vision ou nuée de corps flottants ; sinon dans les 24 h — une déchirure se traite au laser avant le décollement.",
+    refer: "Référer en ophtalmologie : immédiatement (le jour même) si rideau, baisse de vision ou nuée de corps flottants ; sinon dans les 24 h ; une déchirure se traite au laser avant le décollement.",
     pitfall: [
       "**Fond d’œil non dilaté** jugé normal : la déchirure est en périphérie, invisible sans dilatation.",
       "**Protoxyde d’azote** à l’anesthésie avec une bulle de gaz dans l’œil : la bulle gonfle et la PIO s’envole."
@@ -212,7 +212,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { q: "Une artère ciliorétinienne change quoi ?", a: "Si elle irrigue la macula, une partie de la vision centrale est épargnée et récupère souvent mieux." },
     { q: "Vision revenue après 10 minutes : tu rassures ?", a: "Non. Une amaurose fugace est un AIT de l’œil : même bilan urgent, et VS, CRP à partir de 50 ans." }
   ],
-  mnemonic: { title: "OACR : « AVC, VS, cortico »", text: "**AVC** : urgence d’un centre de l’AVC ; **VS** (avec CRP et plaquettes) dès 50 ans ; **cortico**stéroïdes sans attendre si l’artérite est suspectée." },
+  mnemonic: { title: "« AVC, VS, cortico »", text: "**AVC** : centre de l’AVC ; **VS** (CRP, plaquettes) dès 50 ans ; **cortico**stéroïdes sans attendre si artérite suspectée." },
   sources: [
     "AAO PPP Retinal and Ophthalmic Artery Occlusions (Flaxel CJ et al., Ophthalmology 2020) ; AAO Summary Benchmarks 2023",
     "AHA Scientific Statement : Management of Central Retinal Artery Occlusion (Mac Grory B et al., Stroke 2021)",
@@ -225,7 +225,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi, maintenant** : acuité, DPAR, heure de début ; dès 50 ans, VS, CRP, plaquettes. Appeler l’urgence d’un centre de l’AVC.",
       "**Équipe AVC et ophtalmologiste** : IRM, carotides, rythme ; ACG avec perte visuelle : méthylprednisolone IV en premier, puis prednisone."
     ],
-    refer: "Urgence : immédiatement (le jour même), comme un AVC — à l’urgence d’un centre de l’AVC, pas en clinique externe ; le risque d’AVC cérébral est maximal dans les jours qui suivent.",
+    refer: "Urgence : immédiatement (le jour même), comme un AVC, à l’urgence d’un centre de l’AVC, pas en clinique externe ; le risque d’AVC cérébral est maximal dans les jours qui suivent.",
     pitfall: [
       "**Massage oculaire ou paracentèse** : aucun bénéfice prouvé ; ils ne retardent jamais le transfert.",
       "**Corticostéroïdes reportés** jusqu’à la biopsie quand l’ACG est suspectée : l’autre œil peut être perdu."
@@ -333,7 +333,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : acuité, DPAR, PIO si possible, TA au bureau ; demander glycémie ou HbA1c, lipides, FSC.",
       "**Ophtalmologiste** : OCT, angiographie ; anti-VEGF si œdème maculaire ; laser si néovaisseaux."
     ],
-    refer: "Référer en ophtalmologie : dans la semaine ; le jour même si œil rouge et douloureux avec PIO haute (glaucome néovasculaire) — l’œdème maculaire se traite mieux tôt.",
+    refer: "Référer en ophtalmologie : dans la semaine ; le jour même si œil rouge et douloureux avec PIO haute (glaucome néovasculaire) ; l’œdème maculaire se traite mieux tôt.",
     pitfall: [
       "**Oublier la TA et la glycémie** : l’occlusion signale un risque vasculaire général.",
       "**Arrêter les anti-VEGF** dès que la vision remonte : l’œdème récidive souvent."
@@ -448,7 +448,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : vérifier la date du dernier examen des yeux et l’organiser ; viser HbA1c, TA, lipides ; s’assurer que le résultat te revient.",
       "**Ophtalmologiste** : gradation, OCT ; anti-VEGF si œdème central ; laser panrétinien ou anti-VEGF si forme proliférante."
     ],
-    refer: "Référer en ophtalmologie : en urgence si voile ou corps flottants brutaux ; en quelques jours si néovaisseaux ou forme sévère ; en quelques semaines si œdème maculaire — traitée à temps, la rétinopathie rend rarement aveugle.",
+    refer: "Référer en ophtalmologie : en urgence si voile ou corps flottants brutaux ; en quelques jours si néovaisseaux ou forme sévère ; en quelques semaines si œdème maculaire ; traitée à temps, la rétinopathie rend rarement aveugle.",
     pitfall: [
       "**Attendre des symptômes** pour faire examiner les yeux : la forme proliférante peut être muette.",
       "**Baisse rapide de l’HbA1c** (insuline intensifiée, sémaglutide) sur une rétinopathie avancée : aggravation transitoire possible, surveiller les yeux."
@@ -513,7 +513,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { dx: "Membrane épirétinienne", clue: "Reflet de cellophane, plis à l’OCT ; métamorphopsies lentes." },
     { dx: "Trou maculaire", clue: "Tache centrale nette, trou rond à l’OCT." },
     { dx: "Œdème maculaire diabétique", clue: "Diabète, exsudats, microanévrismes." },
-    { dx: "Toxicité de l’hydroxychloroquine", clue: "Atteinte en anneau autour de la fovéa, traitement de longue date." }
+    { dx: "Toxicité de l’hydroxychloroquine", clue: "Atteinte en anneau autour de la fovéa, traitement de longue date (fiche dédiée)." }
   ],
   redFlags: [
     "Métamorphopsies ou tache centrale nouvelles : ophtalmologie en quelques jours",
@@ -664,7 +664,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : TA répétée, fond d’œil ; créatinine, analyse d’urine, ECG ; à l’urgence si papille gonflée ou hémorragies avec TA très haute.",
       "**Urgence, médecine interne** : baisse IV contrôlée ; **ophtalmologiste** : confirmer et suivre le fond d’œil."
     ],
-    refer: "Référer : immédiatement à l’urgence si papille gonflée, hémorragies ou nodules avec TA ≥ 180/110 — c’est une atteinte d’organe ; HTA chronique sans signe aigu : médecin de famille.",
+    refer: "Référer : immédiatement à l’urgence si papille gonflée, hémorragies ou nodules avec TA ≥ 180/110 ; c’est une atteinte d’organe ; HTA chronique sans signe aigu : médecin de famille.",
     pitfall: [
       "**Nifédipine à action rapide** (sublinguale) ou toute baisse brutale : ischémie cérébrale ou du nerf optique.",
       "**Papille gonflée attribuée à une hypertension intracrânienne** sans avoir mesuré la TA."
@@ -773,7 +773,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : acuité, champ au doigt ; chercher nuée de corps flottants, sang, rideau ; expliquer les signes d’alarme.",
       "**Ophtalmologiste ou optométriste** : examen dilaté avec dépression sclérale ; laser si déchirure."
     ],
-    refer: "Référer : immédiatement (le jour même) si nuée de corps flottants, sang, rideau ou baisse de vision ; sinon examen dilaté dans les 24 h — une déchirure traitée tôt ne devient pas un décollement.",
+    refer: "Référer : immédiatement (le jour même) si nuée de corps flottants, sang, rideau ou baisse de vision ; sinon examen dilaté dans les 24 h ; une déchirure traitée tôt ne devient pas un décollement.",
     pitfall: [
       "**Rassurer sans dilater** : la déchirure est en périphérie.",
       "**Ignorer un changement de symptômes** après un premier examen normal : la déchirure peut venir plus tard."
@@ -808,7 +808,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ]
   },
   risk: [
-    "Chirurgie de la cataracte, surtout avec rupture capsulaire ou plaie qui fuit",
+    "Chirurgie de la cataracte, surtout avec rupture capsulaire ou plaie qui fuit (fiche Cataracte de l’adulte)",
     "Injection intravitréenne",
     "Bulle de filtration (glaucome) : endophtalmie tardive",
     "Blépharite, diabète, immunosuppression",
@@ -878,12 +878,135 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : acuité, recherche d’hypopyon ; pas de gouttes antibiotiques « en attendant ». Appeler le chirurgien ou l’ophtalmologiste de garde maintenant.",
       "**Ophtalmologiste** : ponction et antibiotiques intravitréens le jour même ; vitrectomie si perception lumineuse."
     ],
-    refer: "Référer : immédiatement, le jour même, à l’ophtalmologiste de garde ou au chirurgien — la rétine peut être perdue en quelques heures.",
+    refer: "Référer : immédiatement, le jour même, à l’ophtalmologiste de garde ou au chirurgien ; la rétine peut être perdue en quelques heures.",
     pitfall: [
       "**Gouttes antibiotiques** pour une « conjonctivite » sur un œil opéré ou injecté : endophtalmie manquée.",
       "**Antibiotiques oraux ou IV seuls** : ils n’atteignent pas assez le vitré."
     ],
     qc: ["Joindre directement le chirurgien ou l’ophtalmologiste de garde, fin de semaine comprise.", "Consignes écrites de retour pour tout patient injecté."]
+  }
+},
+{
+  id: "r-hcq",
+  module: "D",
+  order: 9,
+  title: "Toxicité de l’hydroxychloroquine",
+  en: "Hydroxychloroquine retinal toxicity",
+  tags: ["frequent", "highyield"],
+  oneLiner: "Prescrit dans le lupus ou la polyarthrite, il abîme la macula sans symptôme : dose au poids réel, examen de base, dépistage dès 5 ans.",
+  definition: "À long terme, l’hydroxychloroquine abîme en silence les photorécepteurs autour de la fovéa. L’atteinte est irréversible : on dépiste pour la trouver avant que la vision centrale baisse.",
+  anatomy: {
+    text: "La macula, au centre de la rétine, donne la vision fine. Les photorécepteurs de la région parafovéale, juste autour de la fovéa, sont les premiers touchés ; la fovéa elle-même est longtemps épargnée. Chez les patients d’origine asiatique, l’atteinte se fait plutôt à distance de la fovéa, près des arcades vasculaires."
+  },
+  causal: {
+    title: "Du comprimé quotidien à l’œil de bœuf",
+    steps: [
+      { label: "Dose élevée, longue durée", detail: "Le risque dépend de la dose par kilo de poids réel et de la durée ; l’insuffisance rénale et le tamoxifène l’augmentent.", kind: "cause" },
+      { label: "Photorécepteurs touchés", detail: "Autour de la fovéa, les photorécepteurs s’amincissent en premier. L’OCT le voit ; le fond d’œil reste normal.", kind: "mecanisme" },
+      { label: "Anneau parafovéal", detail: "La perte dessine un anneau, fovéa épargnée ; chez les patients asiatiques, plus loin de la fovéa.", kind: "lesion" },
+      { label: "Scotome annulaire au 10-2", detail: "Un anneau de points manqués dans le champ central, que le patient ne remarque pas.", kind: "signe" },
+      { label: "Maculopathie en œil de bœuf", detail: "Stade tardif : atrophie visible au fond d’œil, vision centrale touchée, parfois progressive après l’arrêt.", kind: "complication" }
+    ],
+    levers: [
+      { at: 0, label: "Dose au poids réel", detail: "5 mg/kg/jour ou moins de poids réel : risque inférieur à 2 % pendant 10 ans." },
+      { at: 2, label: "OCT et champ 10-2", detail: "Trouver l’anneau avant les symptômes : examen de base, puis annuel dès 5 ans (plus tôt si risque)." },
+      { at: 4, label: "Arrêt décidé ensemble", detail: "Seule mesure qui limite la suite ; décision partagée, jamais sur un résultat limite seul." }
+    ]
+  },
+  risk: [
+    "Dose supérieure à 5 mg/kg/jour de poids réel",
+    "Durée : le risque monte après 5 ans, nettement après 10 ans",
+    "Insuffisance rénale : le médicament s’accumule",
+    "Tamoxifène en même temps (risque environ 4 à 5 fois plus élevé)",
+    "Maladie de la macula déjà présente (DMLA, dystrophie)"
+  ],
+  presentation: [
+    "Aucun symptôme au début : le patient voit bien",
+    "Fond d’œil normal au début ; œil de bœuf seulement tardif",
+    "Plus tard : lecture difficile, tache ou lettres manquantes près du centre",
+    "Atteinte irréversible : d’où le dépistage"
+  ],
+  exam: {
+    signs: [
+      { sign: "Amincissement parafovéal des couches externes à l’OCT", why: "Premier signe objectif, bien avant l’œil de bœuf." },
+      { sign: "Scotome annulaire ou paracentral au champ 10-2", why: "À confirmer par un second test avant de conclure." },
+      { sign: "Œil de bœuf au fond d’œil", why: "Stade tardif : un fond d’œil normal n’écarte pas une toxicité débutante." },
+      { sign: "Atteinte péricentrale chez les patients d’origine asiatique", why: "Loin de la fovéa : un OCT étroit et un 10-2 peuvent la manquer." }
+    ],
+    tests: [
+      { test: "OCT maculaire (SD-OCT)", when: "Examen de base si maladie maculaire ; dépistage annuel dès 5 ans", read: "Amincissement parafovéal des couches externes ; balayage plus large si origine asiatique." },
+      { test: "Champ visuel automatisé 10-2", when: "Avec l’OCT ; 24-2 ou 30-2 si origine asiatique", read: "Scotome annulaire partiel ou complet, à confirmer par un test répété." },
+      { test: "Autofluorescence et ERG multifocal", when: "Chez le rétinologue, si OCT ou champ douteux", read: "Confirment l’atteinte de façon objective ; équipement et lecture spécialisés." },
+      { test: "Fond d’œil seul, grille d’Amsler, vision des couleurs", when: "À ne pas utiliser pour dépister", read: "Trop tardifs ou peu sensibles : ils ne remplacent ni l’OCT ni le 10-2." }
+    ]
+  },
+  ddx: [
+    { dx: "DMLA", clue: "Drusen, atteinte centrale et non en anneau." },
+    { dx: "Glaucome avancé", clue: "Défauts paracentraux du 10-2 aussi ; la papille et l’OCT maculaire tranchent." },
+    { dx: "Dystrophie maculaire héréditaire", clue: "Atteinte sans médicament, souvent familiale, plus jeune." },
+    { dx: "Chloroquine", clue: "Même atteinte, seuil plus bas (environ 2,3 mg/kg/jour)." },
+    { dx: "Champ 10-2 peu fiable", clue: "Fatigue, erreurs, défaut isolé : refaire le test avant de conclure." }
+  ],
+  redFlags: [
+    "Dose supérieure à 5 mg/kg/jour de poids réel : réviser avec le prescripteur",
+    "Insuffisance rénale ou tamoxifène : dépister chaque année, sans attendre 5 ans",
+    "Défaut au 10-2 ou à l’OCT : rétinologue, sans arrêter seul le médicament"
+  ],
+  cat: {
+    vignette: "Femme de 52 ans, lupus, hydroxychloroquine 400 mg/jour depuis 6 ans, 58 kg : aucun symptôme, jamais dépistée.",
+    algo: [
+      { q: "Dose supérieure à 5 mg/kg de poids réel ?", yes: "Réviser la dose avec le prescripteur, selon le poids réel.", yesGo: 1, no: "", noGo: 1 },
+      { q: "Examen de base de la macula fait ?", yes: "", yesGo: 2, no: "Le planifier, au plus tard la 1re année.", noGo: 2 },
+      { q: "Insuffisance rénale, tamoxifène ou maladie maculaire ?", yes: "Dépistage annuel sans attendre 5 ans : OCT et champ 10-2.", yesGo: 3, no: "Dépistage annuel à partir de 5 ans de traitement.", noGo: 3 },
+      { q: "Anomalie à l’OCT ou au champ ?", yes: "Rétinologue pour confirmer ; arrêt décidé avec le prescripteur.", no: "Poursuivre le dépistage annuel ; revoir la dose chaque année." }
+    ],
+    phases: [
+      { phase: "observation", items: ["Sans facteur de risque : examen de base, puis dépistage annuel à partir de 5 ans"] },
+      { phase: "medical", items: ["Dose de 5 mg/kg/jour ou moins de poids réel, revue à chaque visite : poids, reins, tamoxifène"] },
+      { phase: "suivi", items: ["Toxicité confirmée : arrêt discuté avec le prescripteur ; l’atteinte peut progresser même après l’arrêt"] },
+      { phase: "escalade", items: ["Résultat douteux : autofluorescence et ERG multifocal chez le rétinologue"] }
+    ],
+    local: "Au Québec, le rhumatologue ou le médecin de famille prescrit ; qui organise le dépistage varie selon le milieu : le noter au dossier dès le début."
+  },
+  treatments: [
+    { name: "Ajuster la dose au poids réel", how: "5 mg/kg/jour ou moins : 60 kg, 300 mg ; 80 kg, 400 mg.", why: "La dose quotidienne par kilo est le facteur le plus modifiable.", pros: "Risque inférieur à 2 % pendant 10 ans.", cons: "Le prescripteur pèse le risque de l’œil et le contrôle de la maladie.", cx: "Surdosage silencieux chez la personne mince ou qui a maigri." },
+    { name: "Dépistage par OCT et champ 10-2", how: "OCT maculaire et champ visuel central, refaits si le résultat est douteux.", why: "Trouver l’atteinte avant qu’elle soit visible ou ressentie.", pros: "Sensibles bien avant l’œil de bœuf.", cons: "Un défaut de champ isolé peut être un faux positif.", cx: "Arrêt hâtif d’un médicament utile sur un résultat limite." },
+    { name: "Tests de confirmation", how: "Autofluorescence du fond d’œil et ERG multifocal, chez le rétinologue.", why: "Résultat douteux, patient d’origine asiatique, maladie maculaire associée.", pros: "Mesures objectives.", cons: "Appareils et lecture spécialisés.", cx: "Délai avant la décision." },
+    { name: "Arrêt du médicament", how: "Décidé avec le patient, le prescripteur et l’ophtalmologiste.", why: "Toxicité confirmée.", pros: "Seule mesure qui limite la suite.", cons: "Aucun traitement n’a prouvé son efficacité ; l’atteinte peut progresser.", cx: "Perte de la vision centrale si trouvée tard." }
+  ],
+  pearls: [
+    { q: "Pourquoi le poids réel et non le poids idéal ?", a: "Le poids idéal fait surdoser la personne mince. L’AAO recommande le poids réel : une dose fixe de 400 mg/jour ne respecte 5 mg/kg qu’à partir de 80 kg." },
+    { q: "Fond d’œil normal après 8 ans de traitement : tu rassures ?", a: "Non. L’œil de bœuf est un stade tardif. L’OCT maculaire et le champ 10-2 trouvent l’atteinte beaucoup plus tôt." },
+    { q: "Quels autres médicaments abîment l’œil ?", a: "**Corticoïdes** : PIO élevée et cataracte (fiche Glaucomes cortisonique et uvéitique). **Topiramate** : fermeture de l’angle des deux yeux (fiche Fermeture primaire de l’angle). **Éthambutol** : neuropathie optique, vision des couleurs ; vérifier la vision chaque mois. **Amiodarone** : cornée verticillée bénigne, rarement neuropathie optique." }
+  ],
+  sources: [
+    "AAO, Marmor MF et al., Recommendations on screening for chloroquine and hydroxychloroquine retinopathy (2016 revision), Ophthalmology 2016;123:1386-94",
+    "ACR, AAD, RDS et AAO, énoncé commun de 2020 sur l’hydroxychloroquine et la toxicité rétinienne, Arthritis Rheumatol 2021;73:908-11",
+    "Melles RB, Marmor MF, The risk of toxic retinopathy in patients on long-term hydroxychloroquine therapy, JAMA Ophthalmol 2014;132:1453-60",
+    "Association canadienne de rhumatologie : énoncés de position sur l’hydroxychloroquine (déc. 2024) et sur le suivi par OCT (déc. 2025)",
+    "EyeWiki : Ethambutol Optic Neuropathy ; Amiodarone Associated Optic Neuropathy"
+  ],
+  compare: {
+    title: "Macula normale ou atteinte",
+    normal: { figure: { type: "retine", view: "hcq-normal" }, caption: "Photorécepteurs continus autour de la fovéa" },
+    patho: { figure: { type: "retine", view: "hcq-ring" }, caption: "Anneau parafovéal : couches externes amincies, fovéa épargnée", reveal: [
+      "Anneau autour de la fovéa : les photorécepteurs ont disparu par endroits, la fovéa au centre est encore épargnée.",
+      "À l’OCT, ce sont les couches externes qui s’amincissent de chaque côté de la fovéa ; le fond d’œil, lui, paraît normal.",
+      "Chez les patients d’origine asiatique, l’anneau se trouve plus loin de la fovéa."
+    ] }
+  },
+  treatment: {
+    first: [
+      "**Toi** : poids réel, dose par kilo, durée ; demander rein et tamoxifène ; planifier l’examen de base puis le dépistage.",
+      "**Ophtalmologiste** : OCT, champ 10-2, tests de confirmation ; arrêt discuté avec le prescripteur."
+    ],
+    delai: "suivi",
+    refer: "Référer en ophtalmologie : suivi régulier pour le dépistage (examen de base, puis annuel dès 5 ans) ; cette semaine si baisse de vision centrale ou tache nouvelle.",
+    pitfall: [
+      "**Poids idéal**, ou dose fixe de 400 mg chez une personne de moins de 80 kg : surdosage silencieux.",
+      "**Arrêter seul** le médicament sur un résultat limite : décider avec le prescripteur."
+    ],
+    qc: ["Qui demande le dépistage (prescripteur ou ophtalmologie) varie : se mettre d’accord au dossier dès le début.", "Origine asiatique : OCT plus large et champ 24-2 ou 30-2."]
   }
 }
 

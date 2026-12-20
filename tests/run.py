@@ -133,6 +133,50 @@ def sim_smoke(p):
         srv2.terminate()
         shutil.rmtree(snapdir, ignore_errors=True)
 
+def night3_checks(p):
+    """Night of 20 Dec. (opus-perf): B–D after the first screen (same home counts before and after they arrive), the offline cache
+    (assets.json, image cache generation), Escape on the level chip (focus back), the toast read from one live region."""
+    if USE_DIST: return
+    site = os.path.join(ROOT, 'site'); tag = '[night3] '
+    html = open(os.path.join(site, 'index.html'), encoding='utf-8').read()
+    for stem in ('fiches-cornee', 'fiches-glaucome', 'fiches-retine'):
+        if 'src="js/d-%s.js' % stem in html: problems.append(tag + 'd-%s.js is still a script tag of index.html (B–D load after the first screen)' % stem)
+    labo = open(os.path.join(site, 'js', 'labo.js'), encoding='utf-8').read()
+    import re as _re
+    m = _re.search(r'window\.OPH_LAZY = (.*);\n', labo); man = json.loads(m.group(1)) if m else {}
+    if man.get('defer') != ['B', 'C', 'D'] or not all(man.get('mods', {}).get(k, {}).get('n') for k in 'BCD'): problems.append(tag + 'manifest: defer %s, counts %s' % (man.get('defer'), [man.get('mods', {}).get(k, {}).get('n') for k in 'BCD']))
+    sw = open(os.path.join(site, 'sw.js'), encoding='utf-8').read()
+    try: assets = json.load(open(os.path.join(site, 'assets.json'), encoding='utf-8'))
+    except Exception as e: assets = {}; problems.append(tag + 'assets.json unreadable: %s' % e)
+    if "ASSETS = 'assets.json?v=" not in sw or "IMG = 'oph-img-v2'" not in sw or not any(k.startswith('img/') for k in assets): problems.append(tag + 'sw.js / assets.json: image versioning missing')
+    b = p.chromium.launch(args=['--no-sandbox'])
+    try:
+        ctx = b.new_context(viewport={'width': 390, 'height': 844}, locale='fr-CA', service_workers='block', has_touch=True)
+        page = ctx.new_page(); errs = []
+        page.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
+        page.goto('http://127.0.0.1:%d/index.html?lang=fr#accueil' % PORT, wait_until='domcontentloaded')
+        page.wait_for_function("() => document.querySelector('#view .mod-grid .mod-card')", timeout=15000)
+        early = page.evaluate("() => ({ grid: document.querySelector('#view .mod-grid').innerText, missing: ['B','C','D'].filter(m => !Lazy.loaded(m)).join('') })")
+        page.evaluate("() => Lazy.live()"); page.wait_for_timeout(400)
+        late = page.evaluate("() => { const t = document.createElement('div'); t.innerHTML = Views.accueil.render(); document.body.appendChild(t); const s = t.querySelector('.mod-grid').innerText; t.remove(); return s; }")
+        if early['grid'] != late: problems.append(tag + 'home module cards differ before B–D arrive (%s missing): %r vs %r' % (early['missing'], early['grid'][:160], late[:160]))
+        page.evaluate("h => { location.hash = h }", 'c-bacterienne/voir'); page.wait_for_function("() => document.querySelector('#view .lvl-chip')", timeout=8000)
+        page.click('#view .lvl-chip'); page.wait_for_timeout(150)
+        opened = page.evaluate("() => !document.getElementById('lvl-pop').hidden")
+        page.keyboard.press('Escape'); page.wait_for_timeout(150)
+        st = page.evaluate("() => ({ hidden: document.getElementById('lvl-pop').hidden, focus: document.activeElement && document.activeElement.classList.contains('lvl-chip'), exp: document.querySelector('#view .lvl-chip').getAttribute('aria-expanded') })")
+        if not (opened and st['hidden'] and st['focus'] and st['exp'] == 'false'): problems.append(tag + 'level chip: Escape should close its panel and give the focus back (%s, opened=%s)' % (st, opened))
+        page.evaluate("() => U.toast('Gardé pour ce soir')"); page.wait_for_timeout(200)
+        lv = page.evaluate("() => { const l = document.getElementById('toast-live'); return l ? [l.getAttribute('role'), l.getAttribute('aria-live'), l.textContent] : null; }")
+        if not lv or lv[0] != 'status' or lv[2] != 'Gardé pour ce soir': problems.append(tag + 'toast: live region missing or empty (%s)' % lv)
+        page.keyboard.press('Escape'); page.wait_for_timeout(100)
+        if page.locator('.toast').count(): problems.append(tag + 'toast: Escape does not close it')
+        for e in errs: problems.append(tag + e)
+        ctx.close()
+        log('  night 3 checks done (B–D after the first screen, offline cache files, Escape, toast)')
+    finally:
+        b.close()
+
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--disable-background-networking', '--disable-component-update', '--no-first-run', '--disable-sync', '--disable-default-apps', '--disable-features=Translate,OptimizationHints,MediaRouter,AutofillServerCommunication'])
@@ -448,6 +492,7 @@ try:
             ctx.close()
         browser.close()
         sim_smoke(p)
+        night3_checks(p)
 finally:
     srv.terminate()
 

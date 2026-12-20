@@ -1150,3 +1150,33 @@ a.fb-mod:hover { color: var(--cobalt-ink); text-decoration: underline; }
 /* QA-2 n° 5: main actions at 44 px drawn (not only by their touch hit area): « Je ne trouve pas », the top bar controls */
 .voir-ask [data-act="voir-idk"] { min-height: 44px; }
 .topbar .btn, .topbar .langsw button, .topbar .themesw button { min-height: 44px; }
+
+/* ===== night of 20 Dec. 2026 (opus-perf): touch targets ===== */
+/* the FR/EN pair of the top bar at 44 × 44 like the other top bar controls (web.css, loaded after this file, set 36 px) */
+html .topbar .langsw button { min-height: 44px; min-width: 44px; }
+/* licence and source links of photo credits (« CC BY 4.0 », 11 px text): a larger hit area, same drawing */
+:where(.credit a, .hero-cred-t a, .sos-cred a) { position: relative; }
+:where(.credit a, .hero-cred-t a, .sos-cred a)::after { content: ""; position: absolute; inset: -5px -3px; } /* any pointer: 24 px at least (WCAG 2.5.8) */
+@media (pointer: coarse) { :where(.credit a, .hero-cred-t a, .sos-cred a)::after { inset: -15px -4px; } } /* touch: 44 px */
+/* the logo link of the top bar: a 44 px tall box (the logo stays centred, nothing moves) */
+.topbar .brand { min-height: 44px; }
+/* small links at the foot of the home (« Sources et crédits », « Confidentialité ») */
+:where(.page > .disclaimer a) { position: relative; }
+:where(.page > .disclaimer a)::after { content: ""; position: absolute; inset: -5px -3px; }
+@media (pointer: coarse) {
+  :where(.page > .disclaimer a)::after { inset: -15px -4px; }
+  /* « Mes stages » (Progression): the module, the start date and the remove button of each row */
+  .rot-row select, .rot-row input { min-height: 44px; }
+  .rot-row .btn.sm::after { inset: -9px -6px; }
+  .chip::after { inset: -10px -3px; } /* 29 px chips (quiz filters): 22 px each side of the centre */
+  .crumbs a::after { inset: -13px -6px; } /* « Home » (4 letters) reaches 44 px wide too */
+  /* QA-2 n° 3: the hit area of a button reached 44 px only at its edge (the inset counts from inside the 1.5–2 px border):
+     22 px or more each side of the centre now, still drawn the same */
+  .btn::after { inset: -5px; }
+  .btn.sm::after, .conf button::after { inset: -9px -4px; }
+  .btn.xs::after { inset: -11px; }
+  .fig-cap .btn[data-act="figzoom"]::after { inset: -14px -8px -3px; } /* « Agrandir »: .fig clips 3 px under it, the hit area grows upward (web.css) */
+  /* an open treatment card: its « − » row is drawn 28 px tall, its hit area is 44 px (::after draws the sign) */
+  .tx-grid details.tx-card[open] > summary { position: relative; }
+  .tx-grid details.tx-card[open] > summary::before { content: ""; position: absolute; inset: -8px 0; }
+}

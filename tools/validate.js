@@ -7,9 +7,9 @@ const path = require('path');
 const vm = require('vm');
 
 const FICHE_IDS = {
-  B: ['c-secheresse','c-bacterienne','c-atypiques','c-herpes','c-keratocone','c-fuchs','c-erosion','c-pterygion','c-greffe','c-brulure','c-surface','c-peripherie','c-depots','c-dystrophies'],
+  B: ['c-secheresse','c-bacterienne','c-atypiques','c-herpes','c-keratocone','c-fuchs','c-erosion','c-pterygion','c-greffe','c-brulure','c-surface','c-peripherie','c-depots','c-dystrophies','c-cataracte'],
   C: ['g-gpao','g-hto','g-gpn','g-fermeture','g-crise','g-pxf','g-pigmentaire','g-neovasculaire','g-secondaires','g-postop','g-papille','g-cristallin','g-dev'],
-  D: ['r-decollement','r-oacr','r-ovr','r-diabete','r-dmla','r-hta','r-dpv','r-endophtalmie'], // module D (rétine): fiches present so far, in the order they were written
+  D: ['r-decollement','r-oacr','r-ovr','r-diabete','r-dmla','r-hta','r-dpv','r-endophtalmie','r-hcq'], // module D (rétine): fiches present so far, in the order they were written
 };
 // Clinical modules: ONE source of truth in src/core.js (MODS, CLIN, ORDER), read here without running the app.
 const CORE = (() => {
@@ -53,10 +53,12 @@ const FIG = {
   vanherick: { grade: v => Number.isInteger(v) && v >= 0 && v <= 4 },
   slit: { pattern: v => ['normal','hypopyon','pxf','krukenberg','nvi','tid','aacc','bleb','kp'].includes(v) },
   photo: { id: v => !!CATALOG[v] },
+  retine: { view: v => typeof v === 'string' && /^[a-z0-9-]+$/.test(v) }, // drawn macular schematics for « Voir » without a photo (src/figures-retine.js, Figures.retine), module D
   oculo: { view: v => typeof v === 'string' && /^[a-z0-9-]+$/.test(v) }, // drawn oculoplastic schematics for « Voir » without a photo (src/figures-oculo.js, Figures.oculo), module H
   pedia: { view: v => typeof v === 'string' && /^[a-z0-9-]+$/.test(v) }, // drawn pediatric schematics (src/figures-pedia.js, Figures.pedia), module G
   neuro: { cas: v => ['regard-normal','iii-od','horner-og-lumiere','horner-og-noir','pupilles-normales','lampe-od-normal','dpar-od','pupilles-noir','vf-normal','vf-bitemporal'].includes(v) }, // src/figures-neuro.js (Figures.neuro), module F
-  urg: { cas: v => ['oeil-normal','globe-ouvert','orbite-normale','hematome','plancher-normal','fracture'].includes(v) }, // src/figures-urgences.js (Figures.urg), module E
+  cristallin: { view: v => ['reflet-normal','reflet-cataracte'].includes(v) }, // drawn red reflex for « Voir » without a photo (src/figures-mech.js, Figures.cristallin), c-cataracte
+  urg: { cas: v => ['oeil-normal','globe-ouvert','orbite-normale','hematome','plancher-normal','fracture','uveite'].includes(v) }, // src/figures-urgences.js (Figures.urg), module E
 };
 
 let errors = [], warnings = [];

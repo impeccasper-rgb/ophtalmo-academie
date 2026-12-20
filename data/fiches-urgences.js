@@ -93,7 +93,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { name: "Hémorragie sous-conjonctivale", how: "Aucun traitement ; larmes artificielles si irritation.", why: "Le sang se résorbe en 2 à 3 semaines.", pros: "Bénigne.", cons: "Récidives : chercher HTA, trouble de coagulation, INR sous warfarine.", cx: "Après un trauma : chercher une plaie du globe." }
   ],
   pearls: [
-    { q: "Comment distingues-tu la rougeur d’une conjonctivite de celle d’une iritis ?", a: "La conjonctivite rougit surtout en périphérie et vers les culs-de-sac. L’iritis fait une couronne rouge autour de la cornée (injection ciliaire), avec photophobie et petite pupille." },
+    { q: "Comment distingues-tu la rougeur d’une conjonctivite de celle d’une iritis ?", a: "La conjonctivite rougit surtout en périphérie et vers les culs-de-sac. L’iritis fait une couronne rouge autour de la cornée (injection ciliaire), avec photophobie et petite pupille (fiche Uvéite antérieure aiguë)." },
     { q: "Pourquoi ne jamais prescrire de goutte anesthésiante à emporter ?", a: "Elle soulage, donc masque l’aggravation ; répétée, elle empêche l’épithélium de guérir et peut mener à une kératite grave, parfois jusqu’à la greffe. Elle sert seulement à examiner." },
     { q: "Œil rouge purulent chez un nouveau-né de 4 jours : que crains-tu ?", a: "Une ophtalmie du nouveau-né à gonocoque (2 à 5 jours après la naissance, écoulement abondant, perforation possible) ou à chlamydia (5 à 14 jours). Prélèvements, traitement systémique, ophtalmologiste et pédiatre immédiatement." }
   ],
@@ -616,7 +616,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   ddx: [
     { dx: "Globe ouvert", clue: "Pupille en goutte, Seidel, chémosis à 360° : coque, pas de PIO." },
     { dx: "Hyphéma spontané", clue: "Sans trauma : néovaisseaux (diabète, occlusion veineuse), implant, anticoagulant ; chercher la cause." },
-    { dx: "Hypopyon", clue: "Niveau blanc-jaune de pus, pas de sang : endophtalmie, kératite, uvéite (fiches dédiées)." }
+    { dx: "Hypopyon", clue: "Niveau blanc-jaune de pus, pas de sang : endophtalmie, kératite, uvéite (fiches dédiées, dont Uvéite antérieure aiguë)." }
   ],
   redFlags: [
     "Pupille en goutte ou Seidel positif : traiter d’abord comme un globe ouvert",
@@ -863,7 +863,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ],
     phases: [
       { phase: "medical", items: ["Irrigation au sérum physiologique, retrait des débris", "Antibiotique oral seulement si plaie souillée ou morsure (morsure : amoxicilline-clavulanate) ; tétanos et rage selon le protocole local"] },
-      { phase: "chirurgie", items: ["Bord libre, canalicule, graisse, releveur ou tendon canthal interne : réparation au bloc par l’ophtalmologiste, idéalement dans les 12 à 24 h", "Canalicule : tuteur laissé plusieurs mois ; dans les séries, la réparation différée de quelques jours donne des résultats comparables si l’œil a été examiné d’urgence"] },
+      { phase: "chirurgie", items: ["Bord libre, canalicule, graisse, releveur ou tendon canthal interne : réparation au bloc par l’ophtalmologiste, idéalement dans les 12 à 24 h", "Canalicule : tuteur laissé environ 2 à 3 mois ; dans les séries, la réparation différée de quelques jours donne des résultats comparables si l’œil a été examiné d’urgence"] },
       { phase: "suivi", items: ["Points du bord libre retirés à 5 à 10 jours ; encoche, larmoiement et fermeture de la paupière revus à 3 à 6 mois"] }
     ],
     local: "Selon le centre, la plaie complexe de la paupière est réparée par l’ophtalmologie (oculoplastie) ou la chirurgie plastique. Morsure : tétanos et rage selon le protocole local."
@@ -872,7 +872,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     { name: "Soins locaux", how: "Irrigation au sérum physiologique, retrait des débris, pommade antibiotique ou colle tissulaire.", why: "Plaie horizontale, superficielle, dans un pli, moins du quart de la paupière, bord libre intact.", pros: "Aucune suture.", cons: "Réservé aux plaies simples.", cx: "Infection, cicatrice." },
     { name: "Suture fine d’une plaie simple", how: "Fil 6-0 ou 7-0 ; pas de points profonds entre le tarse et le rebord orbitaire, qui peuvent percer le septum.", why: "Plaie cutanée simple, sans atteinte du bord libre ni du canalicule.", pros: "Rapide, sans bloc.", cons: "Points à retirer vers 5 à 7 jours.", cx: "Infection, cicatrice hypertrophique." },
     { name: "Réparation du bord libre", how: "Au bloc : point de repère dans la ligne grise, puis tarse, bord libre et peau.", why: "Plaie qui interrompt le bord libre.", pros: "Évite l’encoche.", cons: "Bloc et ophtalmologiste.", cx: "Encoche, lagophtalmie, cicatrice." },
-    { name: "Réparation du canalicule", how: "Au bloc : retrouver les deux bouts, les suturer sur un tuteur laissé plusieurs mois.", why: "Plaie en dedans du point lacrymal.", pros: "Rétablit le drainage des larmes.", cons: "Tuteur à retirer plus tard.", cx: "Larmoiement résiduel, ectropion, perte du tuteur." }
+    { name: "Réparation du canalicule", how: "Au bloc : retrouver les deux bouts, les suturer sur un tuteur laissé environ 2 à 3 mois.", why: "Plaie en dedans du point lacrymal.", pros: "Rétablit le drainage des larmes.", cons: "Tuteur à retirer plus tard.", cx: "Larmoiement résiduel, ectropion, perte du tuteur." }
   ],
   pearls: [
     { q: "Une plaie de paupière en apparence banale : que fais-tu avant de la suturer ?", a: "Tu examines l’œil : acuité, pupille, lampe à fente. Une plaie palpébrale peut cacher un globe ouvert ou un corps étranger ; la suture vient après." },
@@ -881,7 +881,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   ],
   mnemonic: { title: "Avant de suturer", text: "**Œil d’abord**, puis **bord libre**, **canalicule**, **graisse**." },
   sources: [
-    "EyeWiki (AAO) : Eyelid Laceration (consulté le 19 déc. 2026)",
+    "EyeWiki (AAO) : Eyelid Laceration ; Canalicular Laceration (Trauma) (consulté le 20 déc. 2026)",
     "AAO Editors’ Choice : « Is canalicular laceration repair a true emergency? » (série de 334 patients, consulté le 19 déc. 2026)",
     "Gland Surg 2022;11(11):1801-7 : 338 lacérations canaliculaires réparées sur tuteur bicanaliculaire (PMC9742051)"
   ],
@@ -897,6 +897,126 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Fermer une plaie en dedans du point** sans chercher le canalicule : larmoiement permanent."
     ],
     qc: ["Selon le centre : ophtalmologie (oculoplastie) ou chirurgie plastique.", "Morsure : tétanos et rage selon le protocole local ; chez l’enfant, penser à la maltraitance."]
+  }
+},
+{
+  id: "u-uveite",
+  module: "E",
+  order: 9,
+  title: "Uvéite antérieure aiguë (iritis)",
+  en: "Acute anterior uveitis (iritis)",
+  tags: ["urgent", "highyield", "piege"],
+  oneLiner: "Œil rouge douloureux, photophobie, petite pupille, couronne rouge au limbe : ophtalmologiste immédiatement, jamais de corticoïde à l’aveugle.",
+  definition: "L’iris et le corps ciliaire s’enflamment : l’œil rouge fait mal et craint la lumière. Bien traitée, elle guérit en quelques semaines, mais récidive souvent.",
+  anatomy: {
+    text: "L’uvée antérieure, c’est l’iris et le corps ciliaire ; celui-ci fabrique l’humeur aqueuse et porte le muscle de l’accommodation. Leurs vaisseaux forment une barrière qui garde l’humeur aqueuse claire : quand elle cède, cellules et protéines entrent dans la chambre antérieure."
+  },
+  compare: {
+    title: "Œil normal ou iritis ?",
+    normal: { figure: { type: "urg", cas: "oeil-normal" }, caption: "Limbe blanc, pupille ronde" },
+    patho: { figure: { type: "urg", cas: "uveite" }, caption: "Couronne rouge, petite pupille",
+      reveal: ["Couronne rouge serrée autour de la cornée : injection ciliaire, l’inflammation est dans l’œil.", "Pupille petite, parfois irrégulière : spasme du sphincter, iris collé au cristallin (synéchies).", "Cornée claire : ni la cornée trouble d’une crise d’angle, ni la tache blanche d’une kératite."] }
+  },
+  causal: {
+    title: "De l’iris enflammé à l’œil abîmé",
+    steps: [
+      { label: "Iris et corps ciliaire enflammés", detail: "Souvent sans cause trouvée ou liée au HLA-B27 ; parfois herpès, sarcoïdose, syphilis, chirurgie ou trauma.", kind: "cause" },
+      { label: "Barrière rompue : Tyndall", detail: "Cellules et protéines passent dans l’humeur aqueuse : à la lampe à fente, le faisceau devient visible (Tyndall).", kind: "mecanisme" },
+      { label: "Précipités sur l’endothélium", detail: "Les cellules se déposent à la face arrière de la cornée : fines, ou grosses et grasses dans les formes granulomateuses.", kind: "lesion" },
+      { label: "Spasme, petite pupille, synéchies", detail: "Le muscle ciliaire et le sphincter de l’iris se contractent : douleur, photophobie, myosis ; l’iris peut coller au cristallin (synéchies postérieures).", kind: "signe" },
+      { label: "PIO, cataracte, macula", detail: "PIO souvent basse (corps ciliaire au ralenti), parfois haute (herpès, cortisone) ; si l’inflammation dure ou récidive : cataracte, glaucome, œdème maculaire.", kind: "complication" }
+    ],
+    levers: [
+      { at: 0, label: "Corticoïde topique", detail: "Prescrit par l’ophtalmologiste après la lampe à fente : il éteint l’inflammation, puis on le diminue lentement sur des semaines." },
+      { at: 3, label: "Cycloplégique", detail: "Il relâche le muscle ciliaire (moins de douleur) et dilate la pupille : il prévient ou rompt les synéchies." },
+      { at: 4, label: "Surveiller, chercher la cause", detail: "PIO et fond d’œil à chaque visite ; bilan si l’uvéite est sévère, bilatérale, récidivante ou granulomateuse." }
+    ]
+  },
+  risk: [
+    "HLA-B27 : environ la moitié des uvéites antérieures aiguës ; adulte de 20 à 40 ans, plus souvent un homme",
+    "Spondylarthrite ankylosante, arthrite psoriasique ou réactive, maladie de Crohn ou colite ulcéreuse",
+    "Épisode antérieur : récidives fréquentes, souvent d’un œil puis de l’autre",
+    "Herpès oculaire ou zona ophtalmique",
+    "Sarcoïdose, syphilis, tuberculose",
+    "Chirurgie ou trauma récent de l’œil ; rarement un médicament (rifabutine, bisphosphonate)"
+  ],
+  presentation: [
+    "Douleur sourde de l’œil et du sourcil, installée en heures ou en jours",
+    "Photophobie, parfois consensuelle : la lumière dans l’œil sain fait mal dans l’œil atteint",
+    "Rougeur en couronne autour de la cornée, larmoiement, sans écoulement purulent",
+    "Vision un peu floue ; un seul œil le plus souvent"
+  ],
+  exam: {
+    signs: [
+      { sign: "Injection ciliaire (couronne rouge au limbe)", why: "L’inflammation est dans l’œil ; la conjonctivite rougit surtout vers les culs-de-sac." },
+      { sign: "Pupille petite, peu réactive, parfois irrégulière", why: "Spasme du sphincter ; une pupille qui se dilate de façon irrégulière signe des synéchies postérieures." },
+      { sign: "Cellules et Tyndall dans la chambre antérieure (lampe à fente)", why: "Le signe qui confirme l’uvéite ; cellules gradées de 0 à 4+ dans un faisceau de 1 mm sur 1 mm (classification SUN)." },
+      { sign: "Précipités kératiques fins, ou en graisse de mouton", why: "En graisse de mouton : forme granulomateuse (sarcoïdose, tuberculose, syphilis, herpès), bilan nécessaire." },
+      { sign: "Hypopyon", why: "Pus stérile au fond de la chambre : uvéite sévère (HLA-B27, Behçet) ; après une chirurgie, endophtalmie jusqu’à preuve du contraire." }
+    ],
+    tests: [
+      { test: "Fluorescéine au bleu cobalt", when: "Tout œil rouge douloureux, avant toute goutte", read: "Une prise (dendrite, ulcère, infiltrat) oriente vers une kératite, pas une iritis." },
+      { test: "Lampe à fente, PIO, fond d’œil dilaté (ophtalmologiste)", when: "À chaque épisode", read: "Cellules, précipités, synéchies ; PIO souvent basse, haute dans l’herpès ou sous cortisone ; œdème maculaire." },
+      { test: "Syphilis, HLA-B27, radiographie pulmonaire", when: "Uvéite sévère, bilatérale, récidivante ou chronique (prescrits par l’ophtalmologiste)", read: "Cherchent une cause qui change le traitement : syphilis, spondylarthrite, sarcoïdose, tuberculose." },
+      { test: "Questions ciblées : dos, intestin, peau, articulations", when: "Toute uvéite antérieure", read: "Douleur lombaire du matin, diarrhée chronique, psoriasis : spondylarthrite liée au HLA-B27 probable ; radiographie des sacro-iliaques, rhumatologie." }
+    ]
+  },
+  ddx: [
+    { dx: "Conjonctivite", clue: "Rougeur surtout en périphérie, écoulement, peu de douleur ; vision et pupille normales." },
+    { dx: "Kératite (herpès, lentilles)", clue: "Prise de fluorescéine : dendrite, ulcère ou infiltrat blanc." },
+    { dx: "Crise de fermeture de l’angle", clue: "Pupille moyenne figée, cornée trouble, PIO très haute, halos et nausées." },
+    { dx: "Sclérite", clue: "Douleur profonde, nocturne, sclère violacée et sensible ; maladie générale." },
+    { dx: "Endophtalmie", clue: "Après une chirurgie, une injection ou une plaie : baisse de vision, hypopyon, vitré trouble." }
+  ],
+  redFlags: [
+    "Douleur, photophobie et petite pupille : ophtalmologiste immédiatement",
+    "Chirurgie ou injection récente, ou hypopyon : endophtalmie à écarter immédiatement",
+    "Uvéite qui récidive ou touche les deux yeux : chercher une maladie générale"
+  ],
+  cat: {
+    vignette: "Homme de 32 ans, raideur du dos le matin : œil droit rouge et douloureux depuis 2 jours, photophobie, pupille droite plus petite.",
+    algo: [
+      { q: "Chirurgie, injection ou plaie récente de l’œil ?", yes: { t: "Endophtalmie possible : ophtalmologiste immédiatement.", urgent: true }, no: "", noGo: 1 },
+      { q: "Douleur, photophobie, couronne rouge, petite pupille ?", yes: "", yesGo: 2, no: "Pas d’iritis : trier avec la fiche Œil rouge." },
+      { q: "Cornée trouble ou prise de fluorescéine ?", yes: { t: "Kératite à craindre : ophtalmologiste immédiatement.", urgent: true }, no: { t: "Uvéite probable : ophtalmologiste immédiatement, sans corticoïde avant.", urgent: true }, noGo: 3 },
+      { q: "Récidive, deux yeux ou maladie générale ?", yes: "Bilan ciblé : syphilis, HLA-B27, radiographie pulmonaire ; rhumatologie si dos ou intestin.", no: "Premier épisode d’un œil : traitement topique et suivi rapproché." }
+    ],
+    phases: [
+      { phase: "medical", items: ["Acétate de prednisolone 1 %, prescrit par l’ophtalmologiste : 1 goutte toutes les 1 à 2 h d’éveil au début, selon l’intensité, puis diminution lente sur plusieurs semaines (souvent 6 ou plus)", "Cycloplégique : cyclopentolate 1 % jusqu’à 3 fois par jour (ou homatropine), crise d’angle écartée", "Herpès : antiviral oral (valacyclovir 1 g 3 fois par jour) avec le corticoïde ; PIO haute : hypotenseur oculaire"] },
+      { phase: "suivi", items: ["Revoir dans les 48 h si possible, puis à chaque palier : PIO, cellules, fond d’œil", "Ne jamais arrêter la cortisone d’un coup : l’inflammation rebondit"] },
+      { phase: "escalade", items: ["Uvéite sévère : injection de corticoïde autour de l’œil ou prednisone orale", "Récidives fréquentes ou maladie générale : immunomodulateur avec la rhumatologie (méthotrexate, biologique)"] }
+    ],
+    local: "Au Québec, l’optométriste voit l’œil rouge sans référence et dirige vers l’ophtalmologiste. Le diagnostic et le premier traitement se font à la lampe à fente, souvent à l’urgence ophtalmologique ; la rhumatologie suit la spondylarthrite."
+  },
+  treatments: [
+    { name: "Corticoïde topique (acétate de prednisolone 1 %)", how: "Calme l’inflammation de l’iris et du corps ciliaire.", why: "Uvéite antérieure non infectieuse, confirmée à la lampe à fente.", pros: "Efficace, sans effet général.", cons: "Gouttes fréquentes ; un arrêt brutal fait rebondir l’inflammation.", cx: "Hausse de la PIO, cataracte, aggravation d’une kératite herpétique ou fongique." },
+    { name: "Cycloplégique (cyclopentolate 1 %)", how: "Relâche le muscle ciliaire et dilate la pupille.", why: "Douleur, photophobie ; prévenir ou rompre les synéchies postérieures.", pros: "Soulage vite.", cons: "Vision de près floue, éblouissement.", cx: "Crise d’angle sur un angle étroit ; rarement, effets anticholinergiques chez la personne âgée." },
+    { name: "Antiviral oral (uvéite herpétique)", how: "Freine le virus pendant que le corticoïde calme l’inflammation.", why: "Uvéite d’un œil avec PIO haute, atrophie de l’iris en plages ou cornée moins sensible.", pros: "Traite la cause ; une faible dose au long cours peut réduire les récidives.", cons: "Dose ajustée au rein.", cx: "Peu fréquentes." }
+  ],
+  pearls: [
+    { q: "Sans lampe à fente, comment distingues-tu une iritis d’une conjonctivite ?", a: "Iritis : douleur, photophobie (parfois consensuelle), couronne rouge au limbe, petite pupille. Conjonctivite : rougeur surtout en périphérie, écoulement, vision et pupille normales." },
+    { q: "Pourquoi ne pas prescrire toi-même une goutte de cortisone à cet œil rouge ?", a: "Sans lampe à fente, tu ne vois ni les cellules ni une kératite herpétique ou fongique, que la cortisone aggrave ; elle fait aussi monter la PIO." },
+    { q: "Un homme de 30 ans fait sa troisième iritis, d’un œil puis de l’autre : que cherches-tu ?", a: "Une spondylarthrite liée au HLA-B27 : douleur lombaire du matin qui s’améliore en bougeant, diarrhée chronique (Crohn, colite), psoriasis. HLA-B27, rhumatologie ; la syphilis se cherche aussi." }
+  ],
+  sources: [
+    "EyeWiki (AAO) : Acute Anterior Uveitis ; HLA-B27 Associated Acute Anterior Uveitis ; Herpes Simplex Uveitis (consultés le 20 déc. 2026)",
+    "Xie JS, Ocampo V, Kaplan AJ, Anterior uveitis for the comprehensive ophthalmologist, Can J Ophthalmol 2025;60(2):69-78",
+    "SUN Working Group, Standardization of Uveitis Nomenclature, Am J Ophthalmol 2005;140:509-16",
+    "StatPearls : Iritis (NCBI Bookshelf, NBK430909)",
+    "NHS Scotland, Eyecare guidelines, 7.1 Acute Anterior Uveitis (révisé en déc. 2025)"
+  ],
+  treatment: {
+    delai: "immediat",
+    first: [
+      "**Toi** : acuité, pupilles, fluorescéine (écarter une kératite) ; demander chirurgie récente, herpès, dos, intestin, peau. Aucune goutte de cortisone.",
+      "**Ophtalmologiste** : lampe à fente, PIO, fond d’œil ; corticoïde topique et cycloplégique ; bilan si récidive ou deux yeux."
+    ],
+    refer: "Référer en ophtalmologie : immédiatement pour tout œil rouge douloureux avec photophobie ou petite pupille ; le diagnostic se fait à la lampe à fente.",
+    pitfall: [
+      "**Corticoïde topique sans lampe à fente** : il aggrave une kératite herpétique ou fongique et fait monter la PIO.",
+      "**Iritis qui récidive sans bilan** : spondylarthrite, maladie de Crohn, sarcoïdose ou syphilis passent inaperçues."
+    ],
+    qc: ["L’optométriste voit l’œil rouge sans référence et dirige vers l’ophtalmologiste.", "Spondylarthrite soupçonnée : rhumatologie ; le patient connu consulte dès le début d’une récidive."]
   }
 }
 ]);

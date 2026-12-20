@@ -61,7 +61,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   "Affected first-degree relative; myopia",
   "Elevated IOP (the only proven modifiable factor)",
   "Thin cornea; low corneal hysteresis (cornea that dampens poorly)",
-  "AAO, Preferred Practice Pattern: larger C/D (cup-to-disc ratio), disc hemorrhage, high PSD (localized field defect), low blood pressure"
+  "Larger C/D (cup-to-disc ratio), disc hemorrhage, high PSD (localized field defect), low blood pressure (AAO, Preferred Practice Pattern)"
  ],
  "presentation": [
   "No symptoms until an advanced stage; found on screening",
@@ -149,7 +149,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    },
    {
     "q": "Target met (prostaglandin or SLT laser)?",
-    "yes": "Regular follow-up: OCT and visual field.",
+    "yes": "Routine follow-up: OCT and visual field.",
     "no": "Check adherence, then add a drop or SLT.",
     "yesGo": 3
    },
@@ -293,7 +293,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: spot the suspicious disc and family history; refer.",
    "**Ophthalmologist**: latanoprost 0.005% at bedtime or SLT; then add-on, MIGS or surgery."
   ],
-  "refer": "Refer to ophthalmology: within a few weeks — suspicious disc, IOP > 21 mmHg or family history of glaucoma.",
+  "refer": "Refer to ophthalmology: within a few weeks (suspicious disc, IOP > 21 mmHg or family history of glaucoma).",
   "pitfall": [
    "**Timolol**: contraindicated in asthma, severe COPD or AV block, even as a drop.",
    "**Latanoprost**: irreversible iris darkening; warn if only one eye is treated."
@@ -610,7 +610,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You, now**: timolol 0.5%, brimonidine 0.2%, dorzolamide 2% (1 drop of each); acetazolamide 500 mg PO or IV; dimenhydrinate (Gravol) 50 mg IV or PO, or ondansetron 4 mg IV.",
    "**Ophthalmologist**: pilocarpine once IOP is lowered, mannitol if refractory, then LPI in both eyes."
   ],
-  "refer": "Refer to ophthalmology: immediately (on-call ophthalmologist) — the nerve and cornea are damaged within hours.",
+  "refer": "Refer to ophthalmology: immediately (on-call ophthalmologist), because the nerve and cornea are damaged within hours.",
   "pitfall": [
    "**Pilocarpine**: useless before IOP falls; never for a lens cause or topiramate.",
    "**Acetazolamide**: check sulfa allergy, kidney, potassium, sickle cell."
@@ -916,7 +916,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: spot the shallow chamber (Van Herick) and at-risk drugs; refer.",
    "**Ophthalmologist**: gonioscopy, then laser iridotomy or lens extraction."
   ],
-  "refer": "Refer to ophthalmology: within a few weeks — suspected narrow angle; immediately if a painful red eye with halos.",
+  "refer": "Refer to ophthalmology: within a few weeks (suspected narrow angle); immediately if a painful red eye with halos.",
   "pitfall": [
    "**Anticholinergic or mydriatic** with a narrow angle: can trigger an attack.",
    "**Topiramate**: acute bilateral myopia = effusion; no iridotomy."
@@ -1074,7 +1074,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    },
    {
     "q": "Proven neuropathy (OCT, reproducible field)?",
-    "yes": "Glaucoma: see the POAG fiche.",
+    "yes": "Glaucoma: see the POAG topic.",
     "no": "Estimate 5-year risk (OHTS-EGPS calculator).",
     "noGo": 3
    },
@@ -1195,7 +1195,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: explain \"a risk, not a disease\"; make sure follow-up happens.",
    "**Ophthalmologist**: OHTS-EGPS risk; observe, or latanoprost 0.005% at bedtime or SLT."
   ],
-  "refer": "Refer to ophthalmology or optometry: regular follow-up — confirmed IOP > 21 mmHg; within a few weeks if ≥ 30 mmHg.",
+  "refer": "Refer to ophthalmology or optometry: routine follow-up (confirmed IOP > 21 mmHg); within a few weeks if ≥ 30 mmHg.",
   "pitfall": [
    "**Lifelong drops** for a low risk: calculate the risk first.",
    "**Cancelled follow-up**: conversion goes unnoticed."
@@ -1348,7 +1348,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   },
   {
    "dx": "Optic disc drusen",
-   "clue": "Lumpy disc without a cup, pseudoedema, slowly progressive defects; calcium on B-scan and autofluorescence."
+   "clue": "Lumpy disc without a cup, pseudedema, slowly progressive defects; calcium on B-scan and autofluorescence."
   }
  ],
  "redFlags": [
@@ -1493,7 +1493,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: VA, color vision, RAPD; note disc size and rim color.",
    "**Ophthalmologist**: serial OCT and fields; MRI if red flag; treat confirmed glaucoma."
   ],
-  "refer": "Refer to ophthalmology: within a few weeks — large C/D; same day if age ≥ 50 with headache or jaw claudication.",
+  "refer": "Refer to ophthalmology: within a few weeks (large C/D); same day if age ≥ 50 with headache or jaw claudication.",
   "pitfall": [
    "**IOP-lowering drops** on a pale disc: compression missed (MRI first)."
   ],
@@ -1737,7 +1737,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "cx": "Hypotony, leak, bleb infection.",
    "dose": "Trabeculectomy with MMC or tube, in the OR.",
    "refer": "Progression or uncontrolled IOP.",
-   "pitfall": "Intensive postoperative follow-up (post-op fiche)."
+   "pitfall": "Intensive postoperative follow-up (post-op topic)."
   },
   {
    "name": "Adapted cataract surgery",
@@ -1795,7 +1795,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: refer; write \"pseudoexfoliation\" for the cataract surgeon.",
    "**Ophthalmologist**: latanoprost 0.005% at bedtime or SLT, lower target; earlier surgery."
   ],
-  "refer": "Refer to ophthalmology: within a few weeks — whitish deposits on the lens; same day if sudden vision loss after cataract surgery (endophthalmitis, detachment, dislocated IOL with high IOP).",
+  "refer": "Refer to ophthalmology: within a few weeks (whitish deposits on the lens); same day if sudden vision loss after cataract surgery (endophthalmitis, detachment, dislocated IOL with high IOP).",
   "pitfall": [
    "**Cataract surgery** without planning for weak zonules: vitreous loss.",
    "**SLT**: IOP spike more likely; recheck afterwards."
@@ -2098,7 +2098,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: ask about flashes and floaters (myope); refer.",
    "**Ophthalmologist**: latanoprost 0.005% at bedtime or low-energy SLT."
   ],
-  "refer": "Refer to ophthalmology: within a few weeks — Krukenberg spindle or halos with exercise; same day if flashes or a curtain.",
+  "refer": "Refer to ophthalmology: within a few weeks (Krukenberg spindle or halos with exercise); same day if flashes or a curtain.",
   "pitfall": [
    "**Pilocarpine**: dilated fundus exam first (detachment in myopes).",
    "**Full-energy SLT**: marked IOP spike."
@@ -2405,7 +2405,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: glucose, blood pressure; with no retinal cause, carotid Doppler.",
    "**Ophthalmologist**: bevacizumab 1.25 mg intravitreal, PRP, IOP lowering; tube or cyclophotocoagulation."
   ],
-  "refer": "Refer to ophthalmology: same day — the angle closes within days to weeks.",
+  "refer": "Refer to ophthalmology: same day (the angle closes within days to weeks).",
   "pitfall": [
    "**Pilocarpine**: contraindicated (inflammation, synechiae).",
    "**Anti-VEGF alone**: temporary effect; PRP is still essential."
@@ -2553,13 +2553,13 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    {
     "q": "IOP truly ≤ 21 (curve, cornea)?",
     "yes": "",
-    "no": "Classic open-angle glaucoma (POAG fiche).",
+    "no": "Classic open-angle glaucoma (POAG topic).",
     "yesGo": 1
    },
    {
     "q": "Open angle, no secondary cause?",
     "yes": "",
-    "no": "Closure or secondary glaucoma: other fiche.",
+    "no": "Closure or secondary glaucoma: other topic.",
     "yesGo": 2
    },
    {
@@ -2701,7 +2701,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: look for nocturnal hypotension and sleep apnea; discuss with the family physician.",
    "**Ophthalmologist**: exclude mimics (MRI if atypical), then latanoprost 0.005% at bedtime, target −30%."
   ],
-  "refer": "Refer to ophthalmology: within a few weeks — cupping with normal IOP; same day if age ≥ 50 with headache or jaw claudication.",
+  "refer": "Refer to ophthalmology: within a few weeks (cupping with normal IOP); same day if age ≥ 50 with headache or jaw claudication.",
   "pitfall": [
    "**Bedtime antihypertensive**: do not change it without the family physician.",
    "**NTG label** on a pale disc: compression missed without MRI."
@@ -2819,7 +2819,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
     "read": "Virus identified = targeted antiviral."
    },
    {
-    "test": "Uveitis workup, OCT and field",
+    "test": "Uveitis workup (Acute anterior uveitis topic), OCT and field",
     "when": "Recurrent, granulomatous or bilateral uveitis",
     "read": "Systemic cause (sarcoidosis, tuberculosis before immunosuppression); neuropathy."
    }
@@ -3016,7 +3016,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: ask about every steroid (drops, inhaled, cream, injection); IOP if used long term.",
    "**Ophthalmologist**: loteprednol or taper; timolol 0.5% BID, dorzolamide 2%; SLT, surgery."
   ],
-  "refer": "Refer to ophthalmology: this week — high IOP on a steroid; immediately if a painful red eye.",
+  "refer": "Refer to ophthalmology: this week (high IOP on a steroid); immediately if a painful red eye.",
   "pitfall": [
    "**Prolonged topical steroid** without IOP checks: silent steroid glaucoma.",
    "**Pilocarpine**: never in uveitis."
@@ -3092,7 +3092,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
   ]
  },
  "risk": [
-  "Neglected mature or hypermature cataract",
+  "Neglected mature or hypermature cataract (Adult cataract topic)",
   "Weak zonules: PXF, Marfan, homocystinuria, trauma",
   "Single-piece IOL in the sulcus, anterior chamber IOL or decentered IOL",
   "Blunt trauma; sickle cell disease or trait; anticoagulants",
@@ -3355,7 +3355,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: hyphema: head of bed at 30–45°, shield, no NSAIDs or aspirin.",
    "**Ophthalmologist**: lower IOP, prednisolone acetate 1%, cycloplegic; remove or reposition the cause."
   ],
-  "refer": "Refer to ophthalmology: same day — trauma with blood, white cataract with a painful eye, or a dislocated lens; immediately if pain after vitrectomy with gas.",
+  "refer": "Refer to ophthalmology: same day (trauma with blood, white cataract with a painful eye, or a dislocated lens); immediately if pain after vitrectomy with gas.",
   "pitfall": [
    "**Acetazolamide** in sickle cell: sickling in the hyphema.",
    "**Pilocarpine**: never for a lens cause."
@@ -3666,7 +3666,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: infant with tearing and photophobia: compare corneal size and clarity.",
    "**Ophthalmologist**: examination under anesthesia, angle surgery; bridging drops; timolol 0.25% only with great caution (apnea, bradycardia in infants)."
   ],
-  "refer": "Refer to ophthalmology: within 24 h — infant with the triad or a large or cloudy cornea.",
+  "refer": "Refer to ophthalmology: within 24 h (infant with the triad or a large or cloudy cornea).",
   "pitfall": [
    "**Brimonidine**: contraindicated under age 2 (CNS depression).",
    "**Tearing** blamed on the tear duct without looking at the cornea."
@@ -3940,7 +3940,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "dose": "iStent, Hydrus or KDB, often with cataract surgery.",
    "refer": "Mild to moderate glaucoma.",
    "pitfall": "Modest lowering: not for a very low target IOP.",
-   "qc": "Quebec: mostly in hospital centers; coverage of MIGS and implants varies by centre."
+   "qc": "Quebec: mostly in hospital centers; coverage of MIGS and implants varies by center."
   }
  ],
  "pearls": [
@@ -3988,11 +3988,11 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, {
    "**You**: recognize the bleb (under the upper lid); red or painful operated eye = call.",
    "**Ophthalmologist**: Seidel, IOP × chamber; intensive antibiotics, tap and injection if endophthalmitis."
   ],
-  "refer": "Refer to ophthalmology: immediately — red, painful operated eye, white bleb or vision ↓.",
+  "refer": "Refer to ophthalmology: immediately (red, painful operated eye, white bleb or vision ↓).",
   "pitfall": [
    "**Treating \"conjunctivitis\"** in an operated eye: missed bleb infection."
   ],
-  "qc": "Quebec: mostly in hospital centers; coverage of MIGS and implants varies by centre."
+  "qc": "Quebec: mostly in hospital centers; coverage of MIGS and implants varies by center."
  }
 }
 });

@@ -144,7 +144,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : AV, couleurs, DPAR ; noter la taille du disque et la couleur de l’anneau.",
       "**Ophtalmologiste** : OCT et champs en série ; IRM si drapeau rouge ; traiter un glaucome confirmé."
     ],
-    refer: "Référer en ophtalmologie : en quelques semaines — C/D élevé ; le jour même si ≥ 50 ans avec céphalée ou claudication de la mâchoire.",
+    refer: "Référer en ophtalmologie : en quelques semaines (C/D élevé) ; le jour même si ≥ 50 ans avec céphalée ou claudication de la mâchoire.",
     pitfall: ["**Gouttes hypotensives** sur une papille pâle : compression manquée (IRM d’abord)."],
     qc: "Québec : nommer le drapeau rouge sur la requête d’IRM pour la prioriser."
   }
@@ -183,7 +183,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     ]
   },
   risk: [
-    "Cataracte mature ou hypermûre négligée",
+    "Cataracte mature ou hypermûre négligée (fiche Cataracte de l’adulte)",
     "Zonule fragile : PXF, Marfan, homocystinurie, trauma",
     "Implant monobloc dans le sulcus, implant de chambre antérieure ou décentré",
     "Trauma contusif ; drépanocytose ou trait drépanocytaire ; anticoagulants",
@@ -304,7 +304,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : hyphéma : tête du lit à 30–45°, coque, pas d’AINS ni d’aspirine.",
       "**Ophtalmologiste** : baisser la PIO, prednisolone acétate 1 %, cycloplégique ; retirer ou replacer la cause."
     ],
-    refer: "Référer en ophtalmologie : le jour même — trauma avec sang, cataracte blanche et œil douloureux, ou cristallin luxé ; immédiatement si douleur après une vitrectomie avec gaz.",
+    refer: "Référer en ophtalmologie : le jour même (trauma avec sang, cataracte blanche et œil douloureux, ou cristallin luxé) ; immédiatement si douleur après une vitrectomie avec gaz.",
     pitfall: ["**Acétazolamide** en drépanocytose : falciformation dans l’hyphéma.", "**Pilocarpine** : jamais si la cause est cristallinienne."],
     qc: "Montréal : électrophorèse de l’hémoglobine si origine haïtienne, africaine, antillaise, méditerranéenne, moyen-orientale ou indienne."
   }

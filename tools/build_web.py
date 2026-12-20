@@ -54,11 +54,20 @@ RIGHTS_FILTER_JS = r"""(function () {
 # English overlays (data-en/*.js, ~1.5 MB raw, a third of the first-load JS) are only read by I18N.applyContent() when the page is in
 # English, so a French visit skips them. Same rule as pickLang() in src/i18n.js (?lang=, then localStorage oph-lang, then navigator.languages,
 # else fr); parser-blocking document.write keeps them before i18n.js. Any error → load them (former behaviour). Switching language reloads the page.
-EN_LOADER = ("(function () { var l = 'en'; try { var ok = function (v) { v = String(v || '').toLowerCase().slice(0, 2); return v === 'fr' || v === 'en' ? v : ''; }, q = '', s = '', n = [];"
-             " try { q = ok(new URLSearchParams(location.search).get('lang')); } catch (e) { } try { s = ok(localStorage.getItem('oph-lang')); } catch (e) { }"
-             " try { n = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) || []; } catch (e) { }"
-             " l = q || s; for (var i = 0; !l && i < n.length; i++) l = ok(n[i]); l = l || 'fr'; } catch (e) { l = 'en'; }"
-             " window.OPH_EN_LOADED = l === 'en'; if (l === 'en') document.write(__TAGS__); })();")
+LANG_JS = ("var l = 'en'; try { var ok = function (v) { v = String(v || '').toLowerCase().slice(0, 2); return v === 'fr' || v === 'en' ? v : ''; }, q = '', s = '', n = [];"
+           " try { q = ok(new URLSearchParams(location.search).get('lang')); } catch (e) { } try { s = ok(localStorage.getItem('oph-lang')); } catch (e) { }"
+           " try { n = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) || []; } catch (e) { }"
+           " l = q || s; for (var i = 0; !l && i < n.length; i++) l = ok(n[i]); l = l || 'fr'; } catch (e) { l = 'en'; }")
+EN_LOADER = "(function () { " + LANG_JS + " window.OPH_EN_LOADED = l === 'en'; if (l === 'en') document.write(__TAGS__); })();"
+# <head>: warm the cache for files the first screen will ask for later (preload, nothing executed): the English overlays (written by
+# EN_LOADER at the end of <body>, found late otherwise), and on a deep link the files of the route's module and of the deferred modules B–D.
+PRELOAD_JS = ("(function () { try { " + LANG_JS + " var M = __M__, h = String(location.hash || '').replace(/^#\\/?/, '').split('/')[0], want = [], seen = {};"
+              " var add = function (u) { if (seen[u]) return; seen[u] = 1; var k = document.createElement('link'); k.rel = 'preload'; k.as = 'script'; k.href = u; document.head.appendChild(k); };"
+              " if (l === 'en') M.en.forEach(add);"
+              " var mm = /^(?:module|express)-([a-z])$/.exec(h), m = mm ? mm[1].toUpperCase() : '';"
+              " if (!m) for (var k in M.pre) if (h.indexOf(M.pre[k]) === 0) { m = k; break; }"
+              " if (m && M.mods[m]) want.push(m); if (h && h !== 'accueil') M.defer.forEach(function (d) { if (want.indexOf(d) < 0) want.push(d); });"
+              " want.forEach(function (d) { (M.mods[d].fr || []).concat(l === 'en' ? M.mods[d].en || [] : []).forEach(add); }); } catch (e) { } })();")
 def chat_endpoint():
     """« Demande à Ocelle »: CHAT_ENDPOINT at the top of src/chat.js (the single switch). Empty → chat.js, chat.css and the search index
     are NOT shipped, the CSP is unchanged: the site is byte-for-byte the build without the feature. OCELLE_CHAT_ENDPOINT overrides it (tests)."""
@@ -83,6 +92,13 @@ def core_literal(name):
 MODS, CLIN = core_literal('MODS'), core_literal('CLIN')
 NEW_MODULES = [m for m in CLIN if m not in ('B', 'C', 'D')]
 def module_data(m): return ['fiches-' + MODS[m]['file'], 'quiz-' + m.lower(), 'hy-' + MODS[m]['file'], 'ext-' + MODS[m]['file']]
+# B–D data (listed in tools/build.py data_order: fiches-cornee, fiches-cornee-2, quiz-c2, ext-glaucome-a…) load right after the first screen,
+# with the same on-demand mechanism as E–H (src/labo.js: every route but the home waits for them). Their figure files stay with the page
+# (case thumbnails draw with them). The single-file build (tools/build.py) is unchanged: everything inline.
+DEFER_MODULES = ['B', 'C', 'D']
+def deferred_data(m, order):
+    rx = re.compile(r'^(?:(?:fiches|hy|ext)-%s(?:-[a-z0-9]+)?|quiz-%s\d*)$' % (re.escape(MODS[m]['file']), m.lower()))
+    return [n for n in order if rx.match(n)]
 # a module may also need another module's figure file (E: the eyelid-laceration fiche draws with Figures.oculo, src/figures-oculo.js)
 SRC_EXTRA = {'E': ['figures-oculo']}
 def module_src(m): return ['figures-' + MODS[m]['file']] + [x for x in SRC_EXTRA.get(m, []) if x != 'figures-' + MODS[m]['file']]
@@ -115,20 +131,25 @@ process.stdout.write(JSON.stringify(out));
 '''
 MODS_NODE = r'''
 const fs = require('fs'), vm = require('vm'), out = {}, job = JSON.parse(process.argv[1]);
-for (const m of Object.keys(job)) {
-  const sb = { console: { log() {}, info() {}, warn() {}, error() {} } }; sb.globalThis = sb; vm.createContext(sb);
-  for (const f of job[m]) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), sb, { filename: f, timeout: 5000 }); } catch (e) { process.stderr.write(f + ': ' + e.message + '\n'); } }
-  const O = sb.OPH || {}, EN = (sb.OPH_EN && sb.OPH_EN.fiches) || {};
+for (const m of Object.keys(job.mods)) {
+  const sb = { console: { log() {}, info() {}, warn() {}, error() {} } }; sb.globalThis = sb; sb.window = sb; vm.createContext(sb);
+  for (const f of job.mods[m]) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), sb, { filename: f, timeout: 5000 }); } catch (e) { process.stderr.write(f + ': ' + e.message + '\n'); } }
+  try { if (job.rights) vm.runInContext(job.rights, sb, { timeout: 5000 }); } catch (e) { process.stderr.write('rights filter: ' + e.message + '\n'); } // same image-rights filter as the page
+  const O = sb.OPH || {}, EN = (sb.OPH_EN && sb.OPH_EN.fiches) || {}, F = {};
+  (O.fiches || []).forEach(f => { if (f && f.id) F[f.id] = f; });
   out[m] = { fiches: (O.fiches || []).filter(f => f && f.module === m).map(f => ({ id: f.id, fr: f.title, en: (EN[f.id] && EN[f.id].title) || f.en || f.title })),
              quiz: (O.quiz || []).filter(q => q && q.module === m).map(q => ({ id: q.id, topic: q.topic, level: q.level || 1 })) };
+  // photos of the module's fiches ([key, image id], duplicates kept): the image-of-the-day pool of a deferred module (Daily.pool, src/learn.js)
+  if ((job.img || []).indexOf(m) >= 0) { const img = []; Object.keys(O.photos || {}).forEach(k => { if (F[k] && F[k].module === m) (O.photos[k] || []).forEach(p => { if (p && p.id) img.push([k, p.id]); }); }); out[m].img = img; }
 }
 process.stdout.write(JSON.stringify(out));
 '''
-def module_stats(job):
-    """{m: [files]} → per module: catalogued fiche count, their titles, catalogued QCM ids (home cards and counters before the data loads)."""
+def module_stats(job, rights='', img=()):
+    """{m: [files]} → per module: catalogued fiche count, their titles, catalogued QCM ids (home cards and counters before the data loads);
+    for the modules in img, the photos of their fiches too. rights: the page's image-rights filter (restricted images and their QCM out)."""
     if not job: return {}
     import subprocess
-    try: r = subprocess.run(['node', '-e', MODS_NODE, json.dumps(job)], capture_output=True, text=True, timeout=120)
+    try: r = subprocess.run(['node', '-e', MODS_NODE, json.dumps({'mods': job, 'rights': rights, 'img': list(img)})], capture_output=True, text=True, timeout=120)
     except Exception: print('module stats: Node unavailable, home counts of the on-demand modules wait for their data'); return {}
     if r.returncode: print('module stats: Node error, home counts of the on-demand modules wait for their data: ' + r.stderr[-300:]); return {}
     if r.stderr.strip(): print('module stats: ' + r.stderr.strip().replace('\n', '; '))
@@ -139,7 +160,12 @@ def module_stats(job):
         out[m] = {'n': len(cat), 't': {f['id']: [f['fr'], f['en']] for f in d['fiches'] if f['id'] in cat},
                   'q': [q['id'] for q in d['quiz'] if q['topic'] in cat or q['topic'] == MODS[m]['bonus']],
                   'ql': {q['id']: q.get('level', 1) for q in d['quiz'] if (q['topic'] in cat or q['topic'] == MODS[m]['bonus']) and q.get('level', 1) != 1}}  # level ≠ 1 only (Prog.lvl in src/core.js: level-adapted bars)
+        if 'img' in d: out[m]['img'] = d['img']
     return out
+def node_ok():
+    import subprocess
+    try: return subprocess.run(['node', '-e', '0'], capture_output=True, timeout=30).returncode == 0
+    except Exception: return False
 def sim_deps(n):
     """Files a simulator file needs loaded first: a file that uses the « yeux » engine (OPH.simYeux) needs src/sim-yeux.js."""
     if n == 'sim-yeux' or 'sim-yeux' not in SIMS_JS: return []
@@ -397,16 +423,21 @@ def main():
         files.append('js/%s?v=%s' % (name, h))
     emit('catalog.js', "var G = (typeof window !== 'undefined') ? window : globalThis;\nG.OPH = G.OPH || {};\nG.OPH.catalog = " +
          json.dumps([{k: v for k, v in e.items() if k != 'src'} for e in slim], ensure_ascii=False) + ";\n")
-    for name in data_order():
-        if name == 'catalog': continue
+    order = data_order()
+    defer = [m for m in DEFER_MODULES if m in MODS] if node_ok() else []  # no Node, no home counts before the data: B–D stay with the page
+    deferred = {n: m for m in defer for n in deferred_data(m, order)}
+    for name in order:
+        if name == 'catalog' or name in deferred: continue
         p = os.path.join(DATA, name + '.js')
         if os.path.exists(p): emit('d-' + name + '.js', read(p))
         else: missing.append('data/' + name)
-    # ---- on demand: modules after B–D (absent files skipped silently) and simulators; listed in js/lazy.js, precached, no script tag ----
+    # ---- on demand: B–D right after the first screen, modules after B–D (absent files skipped silently) and simulators; listed in the
+    # manifest at the top of labo.js, precached, no script tag ----
     lazy_urls, lazy_mods, lazy_en, lazy_css, lazy_sims, emitted = set(), {}, set(), [], [], {}
-    for m in NEW_MODULES:
+    mod_names = lambda m: deferred_data(m, order) if m in defer else module_data(m)
+    for m in defer + NEW_MODULES:
         fr, en = [], []
-        for d, names, pre in ((DATA, module_data(m), 'd-'), (SRC, module_src(m), '')):
+        for d, names, pre in ((DATA, mod_names(m), 'd-'), (SRC, [] if m in defer else module_src(m), '')):
             for n in names:
                 p = os.path.join(d, n + '.js')
                 if pre + n in emitted: fr.append(emitted[pre + n]); continue  # shared by two modules (SRC_EXTRA): one file, one URL
@@ -415,8 +446,13 @@ def main():
         if os.path.exists(pe) and fr: emit('en-' + os.path.basename(pe), read(pe)); en.append(files[-1])
         if fr: lazy_mods[m] = {'fr': fr, 'en': en}
         lazy_urls.update(fr + en)
-    stats = module_stats({m: [os.path.join(DATA, n + '.js') for n in module_data(m) if n.startswith(('fiches-', 'quiz-')) and os.path.exists(os.path.join(DATA, n + '.js'))] +
-                             [p for p in [os.path.join(DATA_EN, 'fiches-' + MODS[m]['file'] + '.js')] if os.path.exists(p)] for m in lazy_mods})
+    # B–D: their ext-* files add fiches and QCM too; quiz-photos and ext-photos (with the page) hold QCM of their fiches (counted once their
+    # fiche is there), photos and ext-photos photos of their fiches (image of the day)
+    WITH_PAGE = ['quiz-photos', 'photos', 'ext-photos']
+    rank = lambda n: order.index(n) if n in order else len(order)  # the page's order (data/photos.js replaces OPH.photos: it must run before ext-*)
+    stats = module_stats({m: [os.path.join(DATA, n + '.js') for n in sorted(mod_names(m) + (WITH_PAGE if m in defer else []), key=rank) if (n in WITH_PAGE or n.startswith(('fiches-', 'quiz-') + (('ext-',) if m in defer else ()))) and os.path.exists(os.path.join(DATA, n + '.js'))] +
+                             [p for p in [os.path.join(DATA_EN, 'fiches-' + MODS[m]['file'] + '.js')] if os.path.exists(p)] for m in lazy_mods},
+                         RIGHTS_FILTER_JS.replace('__IDS__', json.dumps(sorted(restricted))), [m for m in defer if m in lazy_mods])
     for m in lazy_mods: lazy_mods[m].update(stats.get(m, {}))
     sim_meta = sims_index(SIMS_JS)
     eager_sims = sim_meta is None  # no Node: the simulators load with the page (former behaviour), still correct
@@ -442,7 +478,7 @@ def main():
     en_urls = files[n0:]  # loaded only when the page runs in English (EN_LOADER below); still precached for offline language switches
     emit('rights-filter.js', RIGHTS_FILTER_JS.replace('__IDS__', json.dumps(sorted(restricted))))
     # the manifest rides at the top of labo.js (one request less on the critical path)
-    lazy_js = '/* on-demand files (src/labo.js), written by tools/build_web.py */\nwindow.OPH_LAZY = ' + json.dumps({'mods': lazy_mods, 'sims': lazy_sims}, ensure_ascii=False) + ';\n'
+    lazy_js = '/* on-demand files (src/labo.js), written by tools/build_web.py */\nwindow.OPH_LAZY = ' + json.dumps({'mods': lazy_mods, 'sims': lazy_sims, 'defer': [m for m in defer if m in lazy_mods]}, ensure_ascii=False) + ';\n'
     for name in SRC_ORDER[:SRC_ORDER.index('views')] + (['bscan-sim'] + SIMS_JS if eager_sims else []) + SRC_ORDER[SRC_ORDER.index('views'):]:
         p = os.path.join(SRC, name + '.js')
         if os.path.exists(p): emit(name + '.js', read(p).replace("'use strict';\n", "'use strict';\n" + lazy_js, 1) if name == 'labo' else read(p))
@@ -486,6 +522,9 @@ def main():
     preload = ''.join('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % f for f in font_files if f.endswith('-latin-wght-normal.woff2') and 'mono' not in f)
     CSP = '<meta http-equiv="Content-Security-Policy" content="%s">' % (CSP_POLICY.replace("connect-src 'self' ", "connect-src 'self' %s " % CHAT_ORIGIN) if CHAT else CSP_POLICY)
     esc = lambda s: s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
+    pre_map = {'mods': {m: {'fr': v['fr'], 'en': v.get('en', [])} for m, v in lazy_mods.items()}, 'pre': {m: MODS[m]['pre'] for m in lazy_mods},
+               'defer': [m for m in defer if m in lazy_mods], 'en': en_urls}
+    preload_js = js(PRELOAD_JS.replace('__M__', json.dumps(pre_map, ensure_ascii=False, separators=(',', ':'))))
     head = f'''<!doctype html>
 <html lang="fr">
 <head>
@@ -519,6 +558,7 @@ def main():
 {splash_links()}{preload}{fonts}
 <link rel="stylesheet" href="app.css?v={hcss}">
 <style>:root{{color-scheme:light dark}}body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}</style>
+<script>{preload_js}</script>
 </head>
 <body>
 '''
@@ -574,28 +614,77 @@ def main():
     for n in os.listdir(img):
         if n not in want: os.remove(os.path.join(img, n))
 
+    # ---- assets.json: content hash of every image, font and icon (the service worker drops a cached copy whose file changed) ----
+    assets = {}
+    for sub in ('img', 'img/q', 'fonts', 'icons'):
+        d = os.path.join(OUT, sub)
+        for n in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            p = os.path.join(d, n)
+            if os.path.isfile(p): assets[sub + '/' + n] = hashlib.sha1(open(p, 'rb').read()).hexdigest()[:8]
+    atext = json.dumps(assets, separators=(',', ':'), sort_keys=True)
+    open(os.path.join(OUT, 'assets.json'), 'w', encoding='utf-8').write(atext)
+    aurl = 'assets.json?v=' + hashlib.sha1(atext.encode()).hexdigest()[:10]
+
     # ---- service worker ----
-    version = hashlib.sha1((hjs + hcss).encode()).hexdigest()[:10]
-    sw = '''/* offline cache: network-first for pages, cache-first for images, fonts and versioned assets */
-const V = '%s', CORE = 'oph-core-' + V, IMG = 'oph-img-v1', FONT = 'oph-font-v1';
-const PRE = ['./', 'index.html', 'app.css?v=%s', 'manifest.webmanifest', '%s', '%s'].concat(%s);
-self.addEventListener('install', e => { e.waitUntil(caches.open(CORE).then(c => c.addAll(PRE)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('oph-core-') && k !== CORE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-const cacheFirst = (req, name) => caches.open(name).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone()); return r; })));
+    version = hashlib.sha1((hjs + hcss + aurl).encode()).hexdigest()[:10]  # an image or a font that changed is an update too
+    sw = '''/* offline cache (tools/build_web.py): pages network-first; versioned files (?v=), images and fonts cache-first.
+   Update: every file of the new version is fetched (the page and the manifest revalidated: never a stale copy from the HTTP cache), the
+   previous version's files are kept until the next update (a page still open on it stays whole);
+   images, fonts and icons follow assets.json (path -> content hash): a cached copy whose file changed is dropped when the new version
+   activates. An image neither cached nor reachable (offline) gets a neutral frame instead of a broken image. Page -> worker message
+   {type: 'warm', urls}: keep these images for offline use (the images of a fiche the learner opened, src/learn.js Offline). */
+const V = '%s', CORE = 'oph-core-' + V, IMG = 'oph-img-v2', FONT = 'oph-font-v2', ASSETS = '%s';
+const RETIRED = ['oph-img-v1', 'oph-font-v1']; // before assets.json: an image may have changed since (dropped once)
+const PRE = ['./', 'index.html', 'app.css?v=%s', 'manifest.webmanifest', ASSETS, '%s', '%s'].concat(%s);
+const versioned = u => /[?&]v=/.test(u);
+self.addEventListener('install', e => { e.waitUntil(caches.open(CORE).then(c => c.addAll(PRE.map(u => new Request(u, versioned(u) ? {} : { cache: 'no-cache' })))).then(() => self.skipWaiting())); });
+const pathKey = url => { const p = new URL(url).pathname, i = p.search(/\\/(img|fonts|icons)\\//); return i < 0 ? '' : p.slice(i + 1); };
+const readJson = async (cache, test) => { for (const r of await cache.keys()) if (test(r.url)) { try { return await (await cache.match(r)).json(); } catch (x) { return null; } } return null; };
+self.addEventListener('activate', e => {
+  e.waitUntil((async () => {
+    const keys = await caches.keys(), olds = keys.filter(k => k.startsWith('oph-core-') && k !== CORE);
+    let prev = null; for (const k of olds.slice().reverse()) { prev = await readJson(await caches.open(k), u => /\\/assets\\.json(\\?|$)/.test(u)); if (prev) break; } // the latest one
+    const cur = await readJson(await caches.open(CORE), u => u === new URL(ASSETS, location).href);
+    if (prev && cur) for (const n of [IMG, FONT]) { const c = await caches.open(n); for (const r of await c.keys()) { const k = pathKey(r.url); if (k && prev[k] !== cur[k]) await c.delete(r); } }
+    // the previous version stays until the next update: a page still open on it keeps its own files (never old code with new data)
+    await Promise.all(keys.filter(k => (olds.includes(k) && k !== olds[olds.length - 1]) || RETIRED.includes(k)).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+const OFF = '<svg xmlns="http://www.w3.org/2000/svg" width="100%%" height="100%%"><rect width="100%%" height="100%%" fill="#8a8f98" fill-opacity=".16"/><svg x="50%%" y="50%%" overflow="visible"><g transform="translate(-16 -14)" fill="none" stroke="#8a8f98" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="28" height="20" rx="3"/><path d="M6 20l6-6 4 4 3-3 5 5M4 26L28 2"/></g></svg></svg>';
+const offImg = () => new Response(OFF, { headers: { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' } });
+// a miss revalidates with the server (never an old copy from the HTTP cache); an image out of reach gets the neutral frame
+const cached = req => caches.open(CORE).then(c => c.match(req)).then(hit => hit || caches.match(req)); // this version's copy first (the previous one is kept)
+const cacheFirst = (req, name, img) => cached(req).then(hit => hit || fetch(req, { cache: 'no-cache' }).then(r => { if (r && (r.ok || r.type === 'opaque')) { const cp = r.clone(); caches.open(name).then(c => c.put(req, cp)); } return r; }, err => { if (img) return offImg(); throw err; }));
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.hostname === 'gc.zgo.at' || u.hostname.endsWith('.goatcounter.com')) return; // audience counter: never cached, fails silently offline
   if (u.origin === location.origin) {
     if (req.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('index.html')) {
-      e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(CORE).then(c => c.put('index.html', cp)); return r; }).catch(() => caches.match('index.html', { ignoreSearch: true })));
-    } else if (u.pathname.includes('/img/') || u.pathname.includes('/icons/')) e.respondWith(cacheFirst(req, IMG));
+      // only the app's own page is kept for offline use (never a 404 or a redirect page)
+      e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok && r.type === 'basic' && /(\\/|\\/index\\.html)$/.test(u.pathname)) { const cp = r.clone(); caches.open(CORE).then(c => c.put('index.html', cp)); } return r; }).catch(() => caches.open(CORE).then(c => c.match('index.html', { ignoreSearch: true })).then(r => r || caches.match('index.html', { ignoreSearch: true })))); // offline: this version's page first
+    } else if (u.pathname.includes('/img/') || u.pathname.includes('/icons/')) e.respondWith(cacheFirst(req, IMG, u.pathname.includes('/img/')));
     else if (u.pathname.includes('/fonts/')) e.respondWith(cacheFirst(req, FONT));
-    else e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) { const cp = r.clone(); caches.open(CORE).then(c => c.put(req, cp)); } return r; })));
+    else e.respondWith(cached(req).then(hit => hit || fetch(req).then(r => { if (r.ok) { const cp = r.clone(); caches.open(CORE).then(c => c.put(req, cp)); } return r; })));
   } else if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') e.respondWith(cacheFirst(req, FONT));
 });
-''' % (version, hcss, ic['svg'], ic['icon-192.png'], json.dumps(files + lazy_css + vendor_files + [f for f in font_files if '-latin-wght-normal' in f]))
+// keep images for offline use, 2 at a time (the learner's own requests stay first); same-origin images only
+self.addEventListener('message', e => {
+  const d = e.data || {}; if (d.type !== 'warm' || !Array.isArray(d.urls)) return;
+  const urls = d.urls.slice(0, 80).map(x => new URL(x, location).href).filter(x => new URL(x).origin === location.origin && pathKey(x).startsWith('img/'));
+  e.waitUntil((async () => {
+    const c = await caches.open(IMG); let i = 0;
+    const one = async () => { while (i < urls.length) { const x = urls[i++]; try { if (!(await caches.match(x))) { const r = await fetch(x, { cache: 'no-cache' }); if (r.ok) await c.put(x, r); } } catch (err) { } } };
+    await Promise.all([one(), one()]);
+  })());
+});
+''' % (version, aurl, hcss, ic['svg'], ic['icon-192.png'], json.dumps(files + lazy_css + vendor_files + [f for f in font_files if '-latin-wght-normal' in f]))
     open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8').write(sw)
+    if node_ok():  # a worker that does not parse never installs: the offline cache would silently stay on the previous version
+        import subprocess
+        r = subprocess.run(['node', '--check', os.path.join(OUT, 'sw.js')], capture_output=True, text=True)
+        if r.returncode: raise SystemExit('sw.js does not parse:\n' + r.stderr[-600:])
 
     # ---- 404: send unknown paths back to the SPA (/repo/cas-b1 → /repo/#cas-b1) ----
     base = json.dumps(SITE_BASE)

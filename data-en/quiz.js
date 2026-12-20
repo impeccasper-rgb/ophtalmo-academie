@@ -1331,7 +1331,7 @@ Object.assign(G.OPH_EN.quiz, {
     ]
   },
   "B-042": {
-    stem: "A 44-year-old man has an old penetrating keratoplasty (PK) for keratoconus. A branch just struck his eye. He thinks the graft is solid and wants to wait for his next routine visit. What is the most appropriate management?",
+    stem: "A 44-year-old man has an old penetrating keratoplasty (PK) for keratoconus. A branch just hit his eye. He thinks the graft is solid and wants to wait for his next routine visit. What is the most appropriate management?",
     options: [
       "Topical antibiotic and a check in one week",
       "Reassure him: a healed PK is solid and does not reopen",
@@ -1736,7 +1736,7 @@ Object.assign(G.OPH_EN.quiz, {
       "Operate the cataract promptly, like an ordinary cataract"
     ],
     explain: "A target pattern on the capsule: pseudoexfoliation. The same material clogs the meshwork: asymmetric IOP raises concern for aggressive glaucoma. Full workup, and warn the surgeon: the zonules are weak.",
-    deep: "**What the photo shows:** the typical target of pseudoexfoliation (PXF) on the capsule — a central disc, a clear ring where the iris rubs, a granular peripheral band seen after dilation. This fibrillar material also clogs the meshwork: the asymmetric IOP of 27 mmHg raises concern for secondary glaucoma, often aggressive. **What to do:** gonioscopy (irregular pigment, Sampaolesi line), disc exam, OCT and visual field to look for neuropathy; note the zonular fragility in the chart for future cataract surgery (capsular tension ring, hooks, experienced surgeon).",
+    deep: "**What the photo shows:** the typical target of pseudoexfoliation (PXF) on the capsule: a central disc, a clear ring where the iris rubs, a granular peripheral band seen after dilation. This fibrillar material also clogs the meshwork: the asymmetric IOP of 27 mmHg raises concern for secondary glaucoma, often aggressive. **What to do:** gonioscopy (irregular pigment, Sampaolesi line), disc exam, OCT and visual field to look for neuropathy; note the zonular fragility in the chart for future cataract surgery (capsular tension ring, hooks, experienced surgeon).",
     why: [
       "False: an IOP of 27 mmHg with PXF is not benign; this glaucoma progresses faster than POAG.",
       "Correct: look for neuropathy and plan the cataract surgery, which is riskier here.",
@@ -1805,7 +1805,7 @@ Object.assign(G.OPH_EN.quiz, {
       "The anterior surface of the iris touching the central corneal endothelium"
     ],
     explain: "In a young myope the midperipheral iris is concave: its posterior surface rubs on the zonules. The pigment that is shed leaves radial slits and clogs the meshwork, especially with exercise.",
-    deep: "**What it is:** in pigment dispersion syndrome, typical of young myopic men, the midperipheral iris bows backward (reverse pupillary block: aqueous trapped in front pushes the iris back) and its pigment epithelium rubs against the zonular bundles. **Why it matters:** the rubbed areas lose their pigment and let light through as midperipheral spokes (transillumination defects); the released pigment deposits as a vertical spindle on the endothelium (Krukenberg spindle) and as a dense, homogeneous band in the trabecular meshwork, and exercise releases clouds of it that clog the filter and drive IOP up. **What to do:** baseline gonioscopy, OCT and visual field, regular follow-up (per Siddiqui 2003, about 10% progress to glaucoma at 5 years and 15% at 15 years) and examination of the peripheral retina, since these myopes have more lattice degeneration (thin areas of retina that can tear).",
+    deep: "**What it is:** in pigment dispersion syndrome, typical of young myopic men, the midperipheral iris bows backward (reverse pupillary block: aqueous trapped in front pushes the iris back) and its pigment epithelium rubs against the zonular bundles. **Why it matters:** the rubbed areas lose their pigment and let light through as midperipheral spokes (transillumination defects); the released pigment deposits as a vertical spindle on the endothelium (Krukenberg spindle) and as a dense, homogeneous band in the trabecular meshwork, and exercise releases clouds of it that clog the filter and drive IOP up. **What to do:** baseline gonioscopy, OCT and visual field, routine follow-up (per Siddiqui 2003, about 10% progress to glaucoma at 5 years and 15% at 15 years) and examination of the peripheral retina, since these myopes have more lattice degeneration (thin areas of retina that can tear).",
     why: [
       "That is the mechanism of PXF, in an older person, with defects around the pupil rather than midperipheral spokes.",
       "That is the iridotrabecular contact of angle closure, in a hyperope with a shallow chamber; here, the iris is concave and the angle wide.",
@@ -3556,7 +3556,7 @@ Object.assign(G.OPH_EN.quiz, {
     ]
   },
   "A-041": {
-    stem: "Your attending asks you to describe the optic disc of a 58-year-old man. The disc is large, and the vertical cup-to-disc ratio (size of the cup relative to the disc) is about 0.7. What comes first before concluding glaucoma?",
+    stem: "Your attending asks you to describe the optic disc of a 58-year-old man. The disc is large, and the vertical cup-to-disc ratio (size of the cup relative to the disc) is about 0.7. What should you check before concluding glaucoma?",
     options: [
       "A cup-to-disc ratio of 0.7 is always pathological, whatever the disc size",
       "Measure the disc size first: on a large disc, a ratio of 0.7 can be normal",
@@ -3618,5 +3618,69 @@ Object.assign(G.OPH_EN.quiz, {
       "The visual field remains essential; OCT does not replace it.",
       "Comparing the two eyes does not track progression; serial exams over time are needed."
     ]
+  }
+});
+
+// c-cataracte (20 Dec 2026), appended: B-045 to B-049.
+Object.assign(G.OPH_EN.quiz, {
+  "B-045": {
+    stem: "A 76-year-old woman: for 2 years her distance vision has been falling slowly, headlights dazzle her at night and, oddly, she reads again without glasses. White, painless eye, dull red reflex in both eyes. What is the most likely diagnosis?",
+    options: ["Nuclear cataract", "Macular degeneration", "Open-angle glaucoma", "Regressing presbyopia"],
+    explain: "Slow painless loss, glare at night, a dull red reflex and “second sight”: the denser lens nucleus makes the eye more myopic. This is a nuclear cataract, not an improving eye.",
+    deep: "**Mechanism:** the nucleus compacts and yellows; it refracts more, hence the myopic shift: distance vision falls, near vision returns. **What sets it apart:** AMD distorts lines and affects the macula; glaucoma narrows the visual field while central vision stays good for a long time. **Next:** a non-urgent ophthalmology request if the impairment warrants it.",
+    why: ["Correct: second sight, glare and a dull reflex mean a dense nucleus.", "AMD distorts lines and affects central vision; it does not improve near vision.", "Glaucoma narrows the visual field, without glare or second sight.", "Presbyopia does not regress: the myopic shift of the nucleus gives second sight."]
+  },
+  "B-046": {
+    stem: "A 71-year-old man: moderate cataract, acuity 6/9 right and 6/12 left with his glasses. He reads and drives without difficulty and has no complaint. He asks whether he should have surgery. What do you answer?",
+    options: ["Yes: below 6/9, surgery is recommended", "Not now: with no impairment, we watch", "Yes, early: surgery gets harder later", "No: we wait until he only sees fingers"],
+    explain: "A cataract is operated on when vision no longer meets the patient’s needs and surgery is likely to improve it. With no impairment, we watch, with updated glasses: there is no acuity threshold.",
+    deep: "**Rule:** the indication rests on functional impairment (reading, driving, work), not on a number. **Driving:** check binocular acuity (class 5: at least 6/15 per the SAAQ); here he sees 6/9 with the right eye and has no complaint. **Next:** recheck vision regularly, sooner if impairment appears.",
+    why: ["There is no acuity threshold: with no impairment, we do not operate.", "Correct: no impairment, no surgery; updated glasses and routine follow-up.", "Operating without impairment exposes him to the risks of surgery with no expected benefit.", "Waiting for blindness is not the rule: surgery comes when impairment appears."]
+  },
+  "B-047": {
+    stem: "A 79-year-old woman had cataract surgery on the right eye 5 days ago. Since last night, the eye has been red and painful and she sees less well. What do you do?",
+    options: ["Antibiotic drops and review in 48 h", "Artificial tears: this is normal after surgery", "On-call ophthalmologist, immediately", "Oral anti-inflammatory and a shield at night"],
+    explain: "Pain, redness and falling vision in the days after cataract surgery: endophthalmitis until proven otherwise. Ophthalmologist immediately: a tap and antibiotics into the vitreous.",
+    deep: "**Why it is urgent:** infection of the vitreous can destroy the retina within hours. **The right move:** call the surgeon or the on-call ophthalmologist; an operated eye should get better every day, not worse. **Trap:** antibiotic drops for “conjunctivitis” delay the diagnosis; they do not treat the vitreous.",
+    why: ["Drops do not treat an infection of the vitreous and waste precious time.", "An operated eye should get better every day: pain and vision loss are not normal.", "Correct: endophthalmitis until proven otherwise, ophthalmologist immediately.", "An oral anti-inflammatory masks the pain without treating the infection."]
+  },
+  "B-048": {
+    stem: "A 73-year-old man with cataracts in both eyes drives his car every day. Acuity with both eyes open, wearing his glasses: 6/19. What do you conclude about driving?",
+    options: ["He can drive: the threshold is 6/30", "He can drive as long as he avoids highways", "Only night driving is a problem", "Below 6/15: driving in principle excluded"],
+    explain: "For class 5, the SAAQ requires an acuity of at least 6/15 (20/50) with both eyes open, with correction; below that, driving is in principle incompatible. Cataract surgery may give him back the vision he needs.",
+    deep: "**Standard:** class 5 (car), binocular acuity of at least 6/15, with glasses if he wears them; heavy vehicles: 6/9. **Cataract:** night driving can also be banned, and vision is rechecked regularly because cataract progresses. **Next:** ophthalmology request; the impairment here is obvious.",
+    why: ["The class 5 threshold is 6/15, not 6/30.", "Avoiding highways does not change the acuity standard.", "Night is a problem too, but here daytime acuity is already below the standard.", "Correct: below 6/15 with both eyes open, driving is in principle incompatible (SAAQ)."]
+  },
+  "B-049": {
+    stem: "A 68-year-old man on tamsulosin for an enlarged prostate is booked for cataract surgery in a month. He asks whether he should do anything before then. What do you advise?",
+    options: ["Tell the surgeon about the tamsulosin", "Stop the tamsulosin 2 weeks before", "Nothing: the drug does not affect the eye", "Replace the tamsulosin with a beta-blocker"],
+    explain: "Tamsulosin exposes to a floppy iris during surgery. The surgeon needs to know in order to prepare; stopping the drug beforehand is not enough to prevent it.",
+    deep: "**The trap:** thinking that stopping tamsulosin solves the problem: the ASCRS and AAO statement says stopping does not prevent floppy iris. **The right move:** tell the surgeon about any past or current alpha-blocker. **If a cataract already bothers him:** talk to the surgeon before starting this drug.",
+    why: ["Correct: the surgeon adapts the technique; stopping is not enough.", "Stopping before surgery does not prevent floppy iris.", "Tamsulosin also acts on the iris during surgery: risk of floppy iris.", "A beta-blocker does not treat the prostate and solves nothing for the eye."]
+  }
+});
+
+// c-secheresse (20 Dec 2026), appended: B-050 to B-052.
+Object.assign(G.OPH_EN.quiz, {
+  "B-050": {
+    stem: "A 45-year-old programmer has burning and a gritty feeling at the end of the day at his screen. At the slit lamp, the meibomian gland openings are plugged; on pressure, the oil comes out thick like paste. He has not tried anything yet. What do you suggest first for his glands?",
+    options: ["Cyclosporine or lifitegrast drops", "IPL: light flashes on the eyelid skin", "Warm compresses, then lid massage", "Autologous serum: drops made from his blood"],
+    explain: "Plugged meibomian glands: start with lid care, along with preservative-free tears. Heat melts the solidified oil, massage empties the glands. The other options are later steps.",
+    deep: "**The routine:** warm compresses for 5 to 10 min, then lid massage, once or twice a day; screen breaks, because we blink less at a screen. **The steps:** IPL if the glands stay plugged; cyclosporine or lifitegrast if symptoms persist after 1 to 2 months; autologous serum or a scleral lens for severe forms. **Follow-up:** recheck at 1 to 3 months and step up if needed.",
+    why: ["Cyclosporine or lifitegrast: the next step, if symptoms persist after 1 to 2 months of basic care.", "IPL comes in if the glands stay plugged despite home care.", "Correct: heat melts the solidified oil, massage empties the glands.", "Autologous serum is kept for severe dry eye."]
+  },
+  "B-051": {
+    stem: "A 77-year-old woman is followed for dry eye with blepharitis. Despite months of warm compresses and massage, her left upper eyelid stays red and thickened, and some lashes have fallen out; the right eye is fine. What do you do?",
+    options: ["Step up: add cyclosporine drops", "Refer to ophthalmology for a biopsy", "Add IPL for the stubborn glands", "Reassure: chronic blepharitis, nothing more"],
+    explain: "One-sided blepharitis that does not heal, with lash loss: sebaceous carcinoma (an eyelid cancer) must be ruled out; it mimics blepharitis and chalazion. Only a biopsy settles it; the dry eye steps no longer apply.",
+    deep: "**The trap:** climbing the steps for ordinary dry eye when only one side is affected; this cancer is often recognized late because it looks like blepharitis. **The clues:** one side, upper eyelid, older person, lost lashes (madarosis), blepharitis or chalazion that persists or keeps coming back. **Next:** the ophthalmologist does a full-thickness biopsy, often with biopsies of the conjunctiva, where the tumor can spread.",
+    why: ["Cyclosporine is a step for dry eye in both eyes; here one side does not heal and lashes are falling out.", "Correct: one-sided, stubborn blepharitis with lash loss = biopsy, to rule out sebaceous carcinoma.", "IPL treats plugged glands; it would delay the biopsy of a possible tumor.", "One-sided blepharitis that does not heal and makes lashes fall out is not trivial."]
+  },
+  "B-052": {
+    stem: "A 44-year-old woman had LASIK 3 years ago. She has had intense burning in both eyes for months, despite preservative-free tears and lid care. At the slit lamp, the surface is nearly normal: 2 fluorescein dots. One anesthetic drop in clinic does not change her pain. What does this picture suggest?",
+    options: ["Severe dry eye from too few tears", "Neurotrophic keratitis (numb cornea)", "Allergic conjunctivitis", "Ocular neuropathic pain"],
+    explain: "Severe pain, a nearly normal surface, and pain the anesthetic does not relieve: the surface no longer explains the pain. The corneal nerves are dysregulated (neuropathic component).",
+    deep: "**The test:** one anesthetic drop, in clinic only (never at home), numbs the surface; if the pain persists, it does not come from the surface. **The traps:** neurotrophic keratitis does the opposite, little pain for a lot of staining; allergy shows itself through itching. **Next:** adding more tears will not be enough; if treatment fails, get an ophthalmologist’s opinion.",
+    why: ["A severe lack of tears stains the surface, and the pain would ease with the anesthetic.", "Neurotrophic keratitis is the opposite: little pain for a lot of staining.", "Allergy shows itself through itching in the foreground, on an atopic background.", "Correct: severe pain, nearly normal surface, and the anesthetic changes nothing."]
   }
 });

@@ -180,10 +180,13 @@
       });
     }],
     ['fiche', function (st) {
-      var fiches = (window.OPH && OPH.fiches) || [], en = (window.OPH_EN && OPH_EN.fiches) || {};
-      var f = fiches.filter(function (x) { return en[x.id]; })[0] || fiches[0];
+      // the fiches of modules B–H load just after the home (src/labo.js): wait for them before picking one
+      var f = null, en = {};
+      return Promise.resolve(window.Lazy && Lazy.live ? Lazy.live() : null).then(function () {
+      var fiches = (window.OPH && OPH.fiches) || []; en = (window.OPH_EN && OPH_EN.fiches) || {};
+      f = fiches.filter(function (x) { return en[x.id]; })[0] || fiches[0];
       if (!f) throw new Error('OPH.fiches is empty');
-      return go(f.id).then(function () {
+      return go(f.id); }).then(function () {
         var h1 = $('h1', view());
         if (!h1) throw new Error('fiche ' + f.id + ' has no <h1>');
         if (text().length < 400) throw new Error('fiche ' + f.id + ' too short');

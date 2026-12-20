@@ -5,6 +5,8 @@
 'use strict';
 var Lazy = (function () {
   var M = window.OPH_LAZY || {}, mods = M.mods || {}, loaded = {}, inflight = {}, files = {}, gates = {};
+  // B–D (M.defer): left out of the first screen only; every other route waits for them, and they load as soon as the home is drawn
+  var defer = (M.defer || []).filter(function (m) { return !!mods[m]; });
   var S = function (fr, en) { return window.I18N && I18N.lang === 'en' ? en : fr; };
   function script(src) {
     if (files[src]) return files[src];
@@ -27,7 +29,16 @@ var Lazy = (function () {
     var O = window.OPH, E = window.OPH_EN; if (!O || !E || !window.I18N || I18N.lang !== 'en' || !I18N._merge) return;
     var byId = function (arr, ov) { arr.forEach(function (it) { if (it && it.id != null && ov[it.id] && !it._en) { I18N._merge(it, ov[it.id]); I18N._mark(it); } }); };
     Object.keys(E).forEach(function (k) {
-      var over = E[k], cur = O[k]; if (!over || k === 'glossary' || k === 'A') return; // applied at boot (shared content)
+      var over = E[k], cur = O[k];
+      if (k === 'glossary' && over && I18N._isObj(cur)) { // B–C add French terms (ext-* files): same renaming as I18N.applyContent(), idempotent
+        Object.keys(over).forEach(function (term) {
+          var v = over[term]; if (cur[term] == null) return;
+          if (typeof v === 'string') cur[term] = v;
+          else if (v && (v.def || v.term)) { var def = v.def || cur[term]; if (v.term && v.term !== term) delete cur[term]; cur[v.term || term] = def; }
+        });
+        return;
+      }
+      if (!over || k === 'glossary' || k === 'A') return; // applied at boot (shared content)
       if (Array.isArray(cur)) { byId(cur, over); return; }
       if (!I18N._isObj(cur)) return;
       Object.keys(over).forEach(function (key) {
@@ -63,6 +74,8 @@ var Lazy = (function () {
     if (m && mods[m] && !loaded[m]) out.push(m);
     // whole-catalogue views and every simulator (a simulator may draw its cases from all published fiches, e.g. the triage)
     if (GLOBAL.indexOf(base) >= 0 || (window.Labo && Labo.byRoute(base))) liveMods().forEach(function (k) { if (out.indexOf(k) < 0) out.push(k); });
+    // B–D: every screen but the home (cases, atlas, capsules, module A links… all read them)
+    if (base && base !== 'accueil') defer.forEach(function (k) { if (!loaded[k] && out.indexOf(k) < 0) out.push(k); });
     return out;
   }
   /* a simulator file, after the files it needs (deps: e.g. the « yeux » engine); scripts are inserted in order, executed in order */
@@ -82,31 +95,37 @@ var Lazy = (function () {
     return (gates[name] = { title: S('Chargement…', 'Loading…'), track: false,
       render: function () { return '<div class="page"><p class="muted lazy-wait" role="status" aria-live="polite">' + S('Chargement…', 'Loading…') + '</p></div>'; },
       after: function (host) {
-        var alive = true;
+        var alive = true, home = '<a class="btn" href="#accueil">' + S('Accueil', 'Home') + '</a>';
+        var retry = '<div class="row"><a class="btn primary" href="#' + U.esc(name) + '" data-act="lazy-retry">' + S('Réessayer', 'Try again') + '</a>' + home + '</div>';
+        // a very slow network: after 12 s the learner is told, and can retry or go home (the page still opens if the files arrive)
+        var slow = setTimeout(function () { var w = alive && U.$('.lazy-wait', host); if (w) w.insertAdjacentHTML('afterend', '<p class="small muted">' + S('C’est long : vérifie la connexion.', 'This is taking a while: check your connection.') + '</p>' + retry); }, 12000);
         Promise.all(ms.map(loadMod).concat(se ? [loadSim(se)] : [])).then(function () {
-          delete gates[name]; if (alive && Router.parse() === name) { Shell.render(); Router.refresh(); }
+          clearTimeout(slow); delete gates[name]; if (alive && Router.parse() === name) { Shell.render(); Router.refresh(); }
         }, function () {
-          delete gates[name]; if (!alive) return;
-          host.innerHTML = '<div class="page"><div class="callout amber" role="alert"><span class="small">' + S('Ce contenu n’a pas pu se charger. Vérifie la connexion.', 'This content could not load. Check your connection.') + '</span></div><a class="btn primary" href="#' + U.esc(name) + '" data-act="lazy-retry">' + S('Réessayer', 'Try again') + '</a></div>';
+          clearTimeout(slow); delete gates[name]; if (!alive) return;
+          host.innerHTML = '<div class="page"><div class="callout amber" role="alert"><span class="small">' + S('Ce contenu n’a pas pu se charger. Vérifie la connexion.', 'This content could not load. Check your connection.') + '</span></div>' + retry + '</div>';
         });
-        return function () { alive = false; };
+        return function () { alive = false; clearTimeout(slow); };
       } });
   }
   /* after the first render, quietly fetch the live modules (home and hub counts become complete, no wait later) */
   function prefetch() {
-    var live = liveMods(); if (!live.length) return;
-    var go = function () {
-      Promise.all(live.map(loadMod)).then(function () {
-        try { Shell.render(); } catch (e) { }
-        // home already shown: patch the module grid and the hero buttons in place (the hero animation and the image of the day stay)
-        if (Router.cur === 'accueil' && Views.accueil) try {
-          var tmp = document.createElement('div'); tmp.innerHTML = Views.accueil.render();
-          ['.mod-grid', '.hero-text .row'].forEach(function (sel) { var a = document.querySelector('#view ' + sel), b = tmp.querySelector(sel); if (a && b) a.innerHTML = b.innerHTML; });
-        } catch (e) { }
-      }, function () { });
+    if (!liveMods().length) return;
+    var norm = function (h) { return h.replace(/<span class="mod-img"[^>]*>/g, '<span class="mod-img">'); }; // a cover already shown (lazy background) is not a change
+    var patch = function () {
+      try { Shell.render(); } catch (e) { }
+      // home already shown: patch the module grid, the hero buttons and the next step in place (the hero animation and the image of the day stay)
+      if (Router.cur === 'accueil' && Views.accueil) try {
+        var tmp = document.createElement('div'); tmp.innerHTML = Views.accueil.render();
+        ['.mod-grid', '.hero-text .row'].forEach(function (sel) { var a = document.querySelector('#view ' + sel), b = tmp.querySelector(sel); if (a && b && norm(a.innerHTML) !== norm(b.innerHTML)) { a.innerHTML = b.innerHTML; U.lazyBg(a); } }); // unchanged: untouched (no repaint)
+        var na = document.querySelector('#view [data-next]'), nb = tmp.querySelector('[data-next]'); if (na && nb && na.outerHTML !== nb.outerHTML && !na.contains(document.activeElement)) na.outerHTML = nb.outerHTML;
+      } catch (e) { }
     };
-    // 6 s after load (outside the interactivity window), or as soon as the learner reaches for the navigation or a module card
-    var started = false, once = function () { if (started) return; started = true; document.removeEventListener('pointerdown', intent, true); go(); };
+    var go = function (list) { list = list.filter(function (m) { return !loaded[m]; }); if (list.length) Promise.all(list.map(loadMod)).then(patch, function () { }); };
+    // B–D: as soon as the page is idle after the first screen (every other screen needs them)
+    if (defer.length) { var first = function () { go(defer.filter(function (m) { return Mods.live(m); })); }; if (window.requestIdleCallback) requestIdleCallback(first, { timeout: 1000 }); else setTimeout(first, 100); }
+    // the others: 6 s after load (outside the interactivity window), or as soon as the learner reaches for the navigation or a module card
+    var started = false, once = function () { if (started) return; started = true; document.removeEventListener('pointerdown', intent, true); go(liveMods()); };
     var intent = function (ev) { if (ev.target && ev.target.closest && ev.target.closest('#tabbar, #rail, #drawer, .mod-card, .topbar')) once(); };
     document.addEventListener('pointerdown', intent, true);
     setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(once, { timeout: 4000 }); else once(); }, 6000);
@@ -116,6 +135,10 @@ var Lazy = (function () {
   return {
     gate: gate, loadMod: loadMod, loadSim: loadSim, needs: needs, applyEN: applyEN, manifest: M,
     isLazy: function (m) { return !!mods[m]; }, loaded: function (m) { return !mods[m] || !!loaded[m]; },
+    /* B–D: loaded right after the home (not « on demand »: they count in the image of the day) */
+    isDeferred: function (m) { return defer.indexOf(m) >= 0; },
+    /* photos of the deferred modules not loaded yet, from the build ([fiche id, image id]): the image-of-the-day pool stays the same */
+    imgStubs: function () { var l = []; defer.forEach(function (m) { if (!loaded[m]) l = l.concat(mods[m].img || []); }); return l; },
     /* before a module's data arrive, the build's figures keep home cards and counters right: catalogued fiches, their titles, QCM ids */
     n: function (m) { return mods[m] && !loaded[m] ? mods[m].n || 0 : 0; },
     qstubs: function (m) { return mods[m] && !loaded[m] ? (mods[m].q || []).map(function (id) { return { id: id, module: m, stub: true }; }) : []; },

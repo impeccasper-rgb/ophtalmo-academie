@@ -30,7 +30,7 @@ G.OPH.inv = [
     normal: [
       { fr: "Vitré anéchogène (noir) à gain normal.", en: "Vitreous is echolucent (black) at normal gain." },
       { fr: "Paroi postérieure : une ligne concave, lisse et brillante (rétine, choroïde et sclère confondues).", en: "Posterior wall: one smooth, bright, concave line (retina, choroid and sclera blend together)." },
-      { fr: "Ombre du nerf optique : bande sombre derrière le globe, le repère d’orientation.", en: "Optic nerve shadow: a dark band behind the globe — your orientation landmark." },
+      { fr: "Ombre du nerf optique : bande sombre derrière le globe, le repère d’orientation.", en: "Optic nerve shadow: a dark band behind the globe, your orientation landmark." },
       { fr: "Graisse orbitaire très échogène (blanche) derrière la paroi.", en: "Orbital fat is highly reflective (white) behind the wall." },
       { fr: "La zone affichée est celle qui fait face à la sonde, de l’autre côté du globe.", en: "What you see is the area facing the probe, across the globe." }
     ],
@@ -118,7 +118,7 @@ G.OPH.inv = [
       { fr: "Papille : cercle de mesure de la couche des fibres nerveuses (RNFL). Chaque secteur est comparé à une base normative (vert, jaune, rouge) et à l’autre œil.",
         en: "Optic nerve: the retinal nerve fiber layer (RNFL) circle scan. Each sector is compared with a normative database (green, yellow, red) and with the fellow eye." },
       { fr: "Segment antérieur (AS-OCT) : angle iridocornéen, profondeur de chambre, épaisseur cornéenne, sans contact.",
-        en: "Anterior segment (AS-OCT): iridocorneal angle, chamber depth, corneal thickness — no contact." },
+        en: "Anterior segment (AS-OCT): iridocorneal angle, chamber depth, corneal thickness, no contact." },
       { fr: "Toujours confronter OCT, fond d’œil et champ visuel.",
         en: "Always match OCT with the fundus and the visual field." }
     ],
@@ -154,7 +154,7 @@ G.OPH.inv = [
     en_term: "Gonioscopy",
     why: {
       fr: "Voir l’angle iridocornéen, invisible à la lampe à fente. C’est elle qui dit si un glaucome est à angle ouvert ou fermé : la première décision de classification.",
-      en: "See the iridocorneal angle, which the slit lamp alone can’t show. It tells you whether glaucoma is open- or closed-angle — the first classification decision."
+      en: "See the iridocorneal angle, which the slit lamp alone can’t show. It tells you whether glaucoma is open- or closed-angle: the first classification decision."
     },
     how: [
       { fr: "Pourquoi une lentille : la lumière de l’angle subit une réflexion totale interne (total internal reflection) à l’interface cornée-air. La lentille l’élimine.",
@@ -324,7 +324,7 @@ G.OPH.invPractice = [
       { fr: "Le signe du T (sclérite postérieure) est une bande noire le long de la sclère qui rejoint l’ombre du nerf. Ici, rien ne longe la paroi.", en: "The T-sign (posterior scleritis) is a black band along the sclera joining the nerve shadow. Nothing runs along the wall here." },
       { fr: "Une réverbération donne des échos répétés et parallèles, pas une bande sombre anatomique.", en: "Reverberation gives repeated parallel echoes, not an anatomic dark band." }
     ],
-    reveal: { fr: "La bande hypoéchogène derrière la paroi, sous la macula, est l’ombre du nerf optique : le repère qui oriente chaque coupe.", en: "The hypoechoic band behind the wall, below the macula, is the optic nerve shadow — the landmark that orients every scan." }
+    reveal: { fr: "La bande hypoéchogène derrière la paroi, sous la macula, est l’ombre du nerf optique : le repère qui oriente chaque coupe.", en: "The hypoechoic band behind the wall, below the macula, is the optic nerve shadow: the landmark that orients every scan." }
   },
   {
     id: "p-bscan-3", inv: "bscan", media: "m-bscan-3g", level: 1,
@@ -686,7 +686,7 @@ G.OPH.invPractice = [
       { fr: "L’iris est bombé vers l’avant et la chambre est étroite en périphérie.", en: "The iris bows forward and the chamber is shallow peripherally." },
       { fr: "L’AS-OCT montre bien le contact iridocornéen, sans toucher l’œil. La gonioscopie reste la référence pour distinguer apposition et synéchies.", en: "AS-OCT shows iridocorneal contact well, without touching the eye. Gonioscopy remains the reference to tell apposition from synechiae." }
     ],
-    reveal: { fr: "Pas de récessus noir en périphérie : l’iris est accolé à la cornée des deux côtés, angle fermé.", en: "No black recess peripherally: the iris is against the cornea on both sides — closed angle." }
+    reveal: { fr: "Pas de récessus noir en périphérie : l’iris est accolé à la cornée des deux côtés, angle fermé.", en: "No black recess peripherally: the iris is against the cornea on both sides, closed angle." }
   },
   {
     id: "p-oct-9", inv: "oct", media: "m-oct-9g", level: 1,
@@ -737,11 +737,11 @@ G.OPH.invPractice = [
     answer: 1,
     why: [
       { fr: "L’éperon (blanc) est entre la bande ciliaire et le trabéculum, pas avant la bande ciliaire.", en: "The (white) spur lies between the ciliary band and the meshwork, not before the ciliary band." },
-      { fr: "Juste : « I Can’t See Til Schwalbe » — Iris, Ciliary body band, Scleral spur, Trabecular meshwork, Schwalbe.", en: "Correct: “I Can’t See Til Schwalbe” — Iris, Ciliary body band, Scleral spur, Trabecular meshwork, Schwalbe." },
+      { fr: "Juste : « I Can’t See Til Schwalbe » (Iris, Ciliary body band, Scleral spur, Trabecular meshwork, Schwalbe).", en: "Correct: “I Can’t See Til Schwalbe” (Iris, Ciliary body band, Scleral spur, Trabecular meshwork, Schwalbe)." },
       { fr: "Le trabéculum est en avant de l’éperon.", en: "The meshwork is anterior to the spur." },
       { fr: "C’est l’ordre inversé (antérieur vers postérieur).", en: "That’s the reverse order (anterior to posterior)." }
     ],
-    reveal: { fr: "« I Can’t See Til Schwalbe » : la ligne de Schwalbe marque la fin de la cornée (Descemet), donc la limite antérieure de l’angle.", en: "“I Can’t See Til Schwalbe”: Schwalbe line marks the end of Descemet membrane — the anterior limit of the angle." }
+    reveal: { fr: "« I Can’t See Til Schwalbe » : la ligne de Schwalbe marque la fin de la cornée (Descemet), donc la limite antérieure de l’angle.", en: "“I Can’t See Til Schwalbe”: Schwalbe line marks the end of Descemet membrane, the anterior limit of the angle." }
   },
   {
     id: "p-gonio-3", inv: "gonio", media: "m-gonio-3", level: 2,
@@ -759,7 +759,7 @@ G.OPH.invPractice = [
       { fr: "Des synéchies resteraient collées pendant l’indentation.", en: "Synechiae would stay stuck during indentation." },
       { fr: "On grade l’angle sans indentation : seule la ligne de Schwalbe visible n’est pas un angle ouvert.", en: "The angle is graded without indentation: seeing only Schwalbe line isn’t an open angle." }
     ],
-    reveal: { fr: "L’angle qui s’ouvre à l’indentation = apposition, pas synéchie : c’est l’indentation qui fait la différence.", en: "An angle that opens with indentation = apposition, not synechiae — indentation makes the call." }
+    reveal: { fr: "L’angle qui s’ouvre à l’indentation = apposition, pas synéchie : c’est l’indentation qui fait la différence.", en: "An angle that opens with indentation = apposition, not synechiae: indentation makes the call." }
   },
   {
     id: "p-gonio-4", inv: "gonio", media: "m-gonio-4", level: 2,
@@ -795,7 +795,7 @@ G.OPH.invPractice = [
       { fr: "Juste : pigment déposé en avant de la ligne de Schwalbe; classique en pseudoexfoliation.", en: "Correct: pigment deposited anterior to Schwalbe line; classic in pseudoexfoliation." },
       { fr: "Le trabéculum est en arrière de la ligne de Schwalbe. Le confondre avec Sampaolesi fait surestimer l’ouverture de l’angle.", en: "The meshwork is posterior to Schwalbe line. Confusing the two overestimates how open the angle is." }
     ],
-    reveal: { fr: "Ligne de pigment ondulée en avant de Schwalbe : ligne de Sampaolesi, pensez pseudoexfoliation.", en: "A wavy pigment line anterior to Schwalbe: Sampaolesi line — think pseudoexfoliation." }
+    reveal: { fr: "Ligne de pigment ondulée en avant de Schwalbe : ligne de Sampaolesi, pensez pseudoexfoliation.", en: "A wavy pigment line anterior to Schwalbe: Sampaolesi line, think pseudoexfoliation." }
   },
   {
     id: "p-gonio-6", inv: "gonio", media: "m-gonio-6", level: 3,
@@ -920,9 +920,9 @@ G.OPH.invPractice = [
       { fr: "Le glaucome creuse et pâlit la papille; il ne la fait pas gonfler.", en: "Glaucoma cups and pales the disc; it doesn’t swell it." },
       { fr: "Les drusen donnent une papille bosselée et réfringente, sans vaisseaux masqués ni hémorragies abondantes.", en: "Drusen give a lumpy, refractile disc, without obscured vessels or abundant hemorrhages." },
       { fr: "Les mouches volantes évoquent un DPV, mais une papille gonflée ne s’ignore jamais.", en: "Floaters suggest a PVD, but a swollen disc is never ignored." },
-      { fr: "Juste : papille soulevée, bords effacés, vaisseaux masqués, hémorragies péripapillaires. Hypertension intracrânienne jusqu’à preuve du contraire, mais une urgence hypertensive peut aussi le faire : TA d’abord. Ici, plusieurs causes s’additionnaient (urgence hypertensive, apnée du sommeil, intoxication au CO, méningite aseptique).", en: "Correct: elevated disc, blurred margins, obscured vessels, peripapillary hemorrhages. Raised intracranial pressure until proven otherwise — but a hypertensive emergency can do this too: check BP first. Here several causes added up (hypertensive emergency, sleep apnea, CO poisoning, aseptic meningitis)." }
+      { fr: "Juste : papille soulevée, bords effacés, vaisseaux masqués, hémorragies péripapillaires. Hypertension intracrânienne jusqu’à preuve du contraire, mais une urgence hypertensive peut aussi le faire : TA d’abord. Ici, plusieurs causes s’additionnaient (urgence hypertensive, apnée du sommeil, intoxication au CO, méningite aseptique).", en: "Correct: elevated disc, blurred margins, obscured vessels, peripapillary hemorrhages. Raised intracranial pressure until proven otherwise, but a hypertensive emergency can do this too: check BP first. Here several causes added up (hypertensive emergency, sleep apnea, CO poisoning, aseptic meningitis)." }
     ],
-    reveal: { fr: "Papille soulevée aux bords effacés, vaisseaux masqués, hémorragies péripapillaires : œdème papillaire — TA et imagerie en urgence.", en: "Elevated disc with blurred margins, obscured vessels, peripapillary hemorrhages: disc swelling — BP and urgent imaging." }
+    reveal: { fr: "Papille soulevée aux bords effacés, vaisseaux masqués, hémorragies péripapillaires : œdème papillaire, TA et imagerie en urgence.", en: "Elevated disc with blurred margins, obscured vessels, peripapillary hemorrhages: disc swelling, BP and urgent imaging." }
   },
   {
     id: "p-fondoeil-6", inv: "fondoeil", media: "m-fondoeil-6", level: 2,
@@ -1103,7 +1103,7 @@ G.OPH.invPractice = [
       { fr: "Une hémianopsie respecte la verticale et reste visible sur la déviation corrigée.", en: "A hemianopia respects the vertical and stays visible on pattern deviation." },
       { fr: "Les faux positifs élevés donnent des sensibilités trop hautes, pas une baisse diffuse.", en: "High false positives give sensitivities that are too high, not a diffuse loss." }
     ],
-    reveal: { fr: "La déviation corrigée efface tout : la baisse est diffuse, pas localisée — pensez milieux avant glaucome.", en: "Pattern deviation wipes it all out: the loss is diffuse, not localized — think media before glaucoma." }
+    reveal: { fr: "La déviation corrigée efface tout : la baisse est diffuse, pas localisée, pensez milieux avant glaucome.", en: "Pattern deviation wipes it all out: the loss is diffuse, not localized, think media before glaucoma." }
   },
   {
     id: "p-cv-8", inv: "cv", media: "m-cv-8g", level: 2,

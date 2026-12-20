@@ -985,8 +985,8 @@ G.OPH.invMedia = Object.assign(G.OPH.invMedia || {}, {
     "y": 14.3,
     "r": 3.5,
     "label": {
-     "fr": "Piège : temporal 50 µm (plus petit chiffre) mais VERT — la norme temporale est plus basse",
-     "en": "Trap: temporal 50 µm (smallest number) but GREEN — the temporal norm is lower"
+     "fr": "Piège : temporal 50 µm (plus petit chiffre) mais VERT, la norme temporale est plus basse",
+     "en": "Trap: temporal 50 µm (smallest number) but GREEN, the temporal norm is lower"
     }
    },
    {

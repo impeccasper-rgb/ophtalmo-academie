@@ -662,5 +662,185 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Exact : examiner l’œil avant la paupière ; coque, TDM, ophtalmologiste immédiatement.",
       "Un pansement compressif peut chasser le contenu de l’œil par la plaie."
     ]
+  },
+  {
+    id: "E-035", module: "E", topic: "u-uveite", type: "diagnostic", level: 1, trap: false,
+    stem: "Homme de 29 ans : œil droit rouge et douloureux depuis 2 jours, il plisse les yeux à la lumière, vision un peu floue. Rougeur serrée autour de la cornée, pupille droite plus petite, pas d’écoulement. Quel est le diagnostic le plus probable ?",
+    figure: null,
+    options: [
+      "Uvéite antérieure (iritis)",
+      "Conjonctivite virale débutante",
+      "Crise de fermeture de l’angle",
+      "Hémorragie sous-conjonctivale"
+    ],
+    answer: 0,
+    explain: "Douleur, photophobie, couronne rouge au limbe (injection ciliaire) et petite pupille : l’inflammation est dans l’œil, c’est une iritis. La lampe à fente la confirme : cellules et Tyndall dans la chambre antérieure.",
+    deep: "**Ce que c’est :** une inflammation de l’iris et du corps ciliaire ; le spasme du sphincter rétrécit la pupille, celui du muscle ciliaire fait mal. **Ce qui la distingue :** la conjonctivite rougit surtout vers les culs-de-sac sans toucher la pupille ; la crise d’angle donne une pupille moyenne figée et une cornée trouble. **Quoi faire :** ophtalmologiste immédiatement, sans goutte de cortisone avant.",
+    why: [
+      "Exact : douleur, photophobie, injection ciliaire et petite pupille signent une iritis.",
+      "La conjonctivite rougit surtout en périphérie, avec écoulement, sans vraie douleur ni pupille anormale.",
+      "La crise d’angle donne une pupille moyenne figée, une cornée trouble et une PIO très haute.",
+      "L’hémorragie sous-conjonctivale est une nappe rouge plate et indolore, avec une pupille normale."
+    ]
+  },
+  {
+    id: "E-036", module: "E", topic: "u-uveite", type: "cat", level: 1, trap: true,
+    stem: "Femme de 41 ans, vue au sans rendez-vous : œil gauche rouge et douloureux depuis hier, photophobie, couronne rouge au limbe, pupille gauche plus petite. Aucune prise de fluorescéine ; pas de lampe à fente sur place. Quelle conduite ?",
+    figure: null,
+    options: [
+      "Goutte de prednisolone 1 % et revoir dans 1 semaine",
+      "Ophtalmologiste immédiatement, sans cortisone avant",
+      "Antibiotique topique et revoir si pas mieux en 7 jours",
+      "Anti-inflammatoire oral, lunettes de soleil, suivi régulier"
+    ],
+    answer: 1,
+    explain: "Iritis probable : le diagnostic et le traitement se font à la lampe à fente, par l’ophtalmologiste, immédiatement. Une goutte de cortisone donnée à l’aveugle peut aggraver une kératite herpétique ou fongique et faire monter la PIO.",
+    deep: "**Pourquoi pas de cortisone :** sans lampe à fente, on ne voit ni les cellules de l’uvéite ni une kératite que la cortisone aggrave ; elle fait aussi monter la PIO. **Ce que fera l’ophtalmologiste :** corticoïde topique dégressif et cycloplégique, PIO et fond d’œil. **Piège :** l’antibiotique pour une « conjonctivite » retarde le diagnostic.",
+    why: [
+      "Piège : une cortisone à l’aveugle aggrave une kératite herpétique ou fongique et fait monter la PIO.",
+      "Exact : iritis probable, la lampe à fente d’abord ; aucune goutte de cortisone avant.",
+      "L’antibiotique ne traite pas une iritis et retarde le diagnostic d’une semaine.",
+      "Un anti-inflammatoire oral ne remplace pas l’examen à la lampe à fente ; le délai est dangereux."
+    ]
+  },
+  {
+    id: "E-037", module: "E", topic: "u-uveite", type: "physiopathologie", level: 2, trap: false,
+    stem: "Dans une uvéite antérieure, l’ophtalmologiste prescrit un cycloplégique en plus du corticoïde topique. À quoi sert-il surtout ?",
+    figure: null,
+    options: [
+      "À baisser la PIO en ouvrant le trabéculum",
+      "À remplacer le corticoïde si la PIO monte",
+      "À calmer le spasme, prévenir les synéchies",
+      "À traiter une infection herpétique associée"
+    ],
+    answer: 2,
+    explain: "Le cycloplégique relâche le muscle ciliaire (moins de douleur et de photophobie) et dilate la pupille : l’iris ne colle plus au cristallin, et des synéchies récentes peuvent se rompre.",
+    deep: "**Mécanisme :** dans l’iritis, le muscle ciliaire et le sphincter de l’iris se contractent : douleur et petite pupille ; l’iris enflammé colle au cristallin (synéchies postérieures). **Le cycloplégique** paralyse ces muscles : soulagement et pupille dilatée. **Précaution :** il se donne une fois la crise d’angle écartée.",
+    why: [
+      "Il ne baisse pas la PIO ; il peut même déclencher une crise sur un angle étroit.",
+      "Il ne remplace pas le corticoïde, seul à éteindre l’inflammation.",
+      "Exact : relâcher le muscle ciliaire et dilater la pupille, contre la douleur et les synéchies.",
+      "L’uvéite herpétique se traite par un antiviral oral, pas par le cycloplégique."
+    ]
+  },
+  {
+    id: "E-038", module: "E", topic: "u-uveite", type: "diagnostic", level: 2, trap: true,
+    stem: "Femme de 46 ans : troisième uvéite de l’œil gauche en 2 ans, toujours le même œil. PIO à 38 mmHg pendant la crise, atrophie de l’iris en plages, cornée moins sensible. Quelle cause crains-tu d’abord ?",
+    figure: null,
+    options: [
+      "Uvéite liée au HLA-B27",
+      "Uvéite de la sarcoïdose",
+      "Dispersion pigmentaire",
+      "Uvéite herpétique"
+    ],
+    answer: 3,
+    explain: "Uvéite d’un seul œil, récidivante, avec PIO haute, atrophie de l’iris en plages et cornée moins sensible : l’herpès est la cause à craindre. L’ophtalmologiste ajoute un antiviral oral au corticoïde topique.",
+    deep: "**Indices :** l’uvéite herpétique touche un œil, élève souvent beaucoup la PIO et laisse des plages d’atrophie de l’iris ; la cornée est moins sensible. **Traitement :** antiviral oral (valacyclovir 1 g 3 fois par jour) avec le corticoïde topique ; hypotenseur si la PIO est haute. **Piège :** la cortisone seule, sans antiviral.",
+    why: [
+      "L’uvéite liée au HLA-B27 passe souvent d’un œil à l’autre, avec une PIO plutôt basse et sans atrophie en plages.",
+      "La sarcoïdose donne plutôt une uvéite granulomateuse des deux yeux.",
+      "La dispersion pigmentaire élève la PIO sans uvéite qui récidive ni cornée moins sensible.",
+      "Exact : un œil, PIO haute, atrophie de l’iris en plages, cornée moins sensible : herpès."
+    ]
+  },
+  {
+    id: "E-039", module: "E", topic: "u-uveite", type: "cat", level: 2, trap: false,
+    stem: "Homme de 34 ans : deuxième iritis en un an, l’autre œil cette fois. Depuis des mois, une douleur lombaire le réveille la nuit et une raideur matinale cède en bougeant. Une fois l’œil traité, quelle démarche s’impose ?",
+    figure: null,
+    options: [
+      "HLA-B27, radiographie des sacro-iliaques, rhumatologie",
+      "Aucun bilan : l’iritis récidive souvent sans aucune cause",
+      "IRM cérébrale pour une sclérose en plaques",
+      "Antibiotique oral pour une arthrite réactive"
+    ],
+    answer: 0,
+    explain: "Iritis qui récidive d’un œil puis de l’autre et douleur lombaire inflammatoire : spondylarthrite liée au HLA-B27 probable. HLA-B27, radiographie des sacro-iliaques et rhumatologie ; un traitement de fond peut réduire les récidives.",
+    deep: "**Indices :** environ la moitié des uvéites antérieures aiguës sont liées au HLA-B27 ; elles touchent l’adulte jeune et passent souvent d’un œil à l’autre. Une douleur lombaire nocturne avec raideur matinale qui cède en bougeant évoque une spondylarthrite. **Démarche :** HLA-B27, radiographie des sacro-iliaques, rhumatologie ; la syphilis se cherche aussi devant une uvéite qui récidive.",
+    why: [
+      "Exact : récidive et douleur lombaire inflammatoire : chercher une spondylarthrite liée au HLA-B27.",
+      "Une iritis qui récidive mérite un bilan : une maladie générale traitable peut se cacher.",
+      "Rien n’évoque ici une maladie neurologique ; l’IRM cérébrale n’est pas indiquée.",
+      "L’arthrite réactive fait partie des maladies liées au HLA-B27 ; un antibiotique à l’aveugle ne remplace pas le bilan."
+    ]
+  },
+  {
+    id: "E-045", module: "E", topic: "u-plaie-paupiere", type: "cat", level: 1, trap: false,
+    stem: "Femme de 40 ans, chute sur une table basse : plaie de 2 cm de la paupière supérieure, qui traverse la peau et dépasse le quart de la largeur de la paupière ; bord libre intact, loin du point lacrymal, pas de graisse visible. Acuité 6/6, pupille ronde. Quelle suite ?",
+    figure: null,
+    options: [
+      "Réparation au bloc par l’ophtalmologiste dans les 24 h",
+      "TDM des orbites et du massif facial d’emblée",
+      "Antibiotique oral pendant 10 jours, sans soins de la plaie",
+      "Irrigation, retrait des débris, puis suture fine"
+    ],
+    answer: 3,
+    explain: "Bord libre intact, pas de graisse, œil indemne : plaie simple. Trop étendue pour la colle ou la pommade seules : irrigation, retrait des débris, suture fine, points retirés à 5 à 7 jours.",
+    deep: "**Indices :** plaie loin du point lacrymal, bord libre intact, sans graisse ni ptosis ; l’œil est examiné d’abord et reste normal. **Démarche :** irrigation, retrait des débris, suture fine (la colle ou la pommade suffisent pour une plaie horizontale, superficielle, de moins du quart de la paupière) ; l’antibiotique oral ne se donne que si la plaie est souillée ou s’il s’agit d’une morsure.",
+    why: [
+      "Bord libre intact, pas de graisse ni de ptosis : la réparation au bloc est réservée aux plaies complexes.",
+      "Aucun trauma sévère ni indice de fracture ou de corps étranger : la TDM n’est pas nécessaire.",
+      "L’antibiotique oral se réserve aux plaies souillées et aux morsures ; il ne remplace pas les soins de la plaie.",
+      "Exact : plaie simple, soins locaux et suture fine."
+    ]
+  },
+  {
+    id: "E-046", module: "E", topic: "u-plaie-paupiere", type: "cat", level: 2, trap: true,
+    stem: "Homme de 45 ans, éclat de verre : plaie de 2 cm de la paupière supérieure gauche, avec de la graisse jaune visible dans la plaie. Acuité 6/6, pupille ronde. Que signifie la graisse et que fais-tu ?",
+    figure: null,
+    options: [
+      "Graisse du tissu sous la peau, sans gravité : suture simple en urgence",
+      "Septum percé : plaie profonde, ophtalmologiste dans les 24 h",
+      "Œdème de la paupière : compresses froides, retour dans une semaine",
+      "Canalicule sectionné : sondage et réparation sur place sans ophtalmologiste"
+    ],
+    answer: 1,
+    explain: "La graisse visible signe un septum orbitaire percé : plaie profonde, releveur possiblement atteint. Ophtalmologiste dans les 24 h, après l’examen de l’œil.",
+    deep: "**Indices :** le septum orbitaire retient la graisse ; graisse visible, c’est un septum percé. Le releveur de la paupière peut être atteint : chercher un ptosis. **Démarche :** examiner l’œil d’abord, puis ophtalmologiste dans les 24 h ; ce n’est pas une plaie à suturer à la légère.",
+    why: [
+      "Piège : la graisse n’est pas banale ici, elle montre que le septum est percé.",
+      "Exact : graisse visible, septum percé, plaie profonde : ophtalmologiste dans les 24 h.",
+      "Il n’y a pas d’œdème seul : la plaie est ouverte et profonde.",
+      "Le canalicule se cherche près du point lacrymal, pas pour une graisse visible ; son sondage revient à l’ophtalmologiste."
+    ]
+  },
+  {
+    id: "E-047", module: "E", topic: "u-vision-brutale", type: "cat", level: 1, trap: false,
+    stem: "Homme de 74 ans, fibrillation auriculaire : perte indolore de la vision de l’œil droit depuis 3 heures. DPAR droit, rétine pâle avec une tache rouge cerise à la macula. Où l’envoies-tu ?",
+    figure: null,
+    options: [
+      "Consultation d’ophtalmologie la semaine prochaine, puis bilan cardiaque",
+      "Clinique d’ophtalmologie dans les 24 h, avec VS et CRP au préalable",
+      "Collyre hypotenseur et retour seulement si une douleur apparaît",
+      "Urgence d’un centre d’AVC : IRM, carotides, rythme"
+    ],
+    answer: 3,
+    explain: "Perte indolore, DPAR, rétine pâle et tache rouge cerise : occlusion de l’artère centrale de la rétine. Elle se traite comme un AVC : urgence d’un centre d’AVC, immédiatement.",
+    deep: "**Indices :** perte indolore d’un œil, DPAR, rétine blanche avec tache rouge cerise, fibrillation auriculaire comme source d’embole. **Démarche :** urgence immédiate vers un centre d’AVC (IRM de diffusion, carotides, rythme cardiaque) ; l’ophtalmologiste est appelé en parallèle.",
+    why: [
+      "Attendre une semaine perd le temps utile : l’artère centrale se traite comme un AVC.",
+      "VS et CRP servent pour une artérite après 50 ans, mais ne remplacent pas la filière AVC.",
+      "Rien n’évoque un glaucome aigu : l’œil n’est pas douloureux ni rouge.",
+      "Exact : occlusion de l’artère centrale, urgence d’un centre d’AVC."
+    ]
+  },
+  {
+    id: "E-048", module: "E", topic: "u-vision-brutale", type: "cat", level: 2, trap: true,
+    stem: "Femme de 26 ans : baisse de vision de l’œil gauche depuis 2 jours, avec douleur aux mouvements des yeux. Acuité 6/24, DPAR gauche, fond d’œil normal. Quel délai pour l’ophtalmologiste ?",
+    figure: null,
+    options: [
+      "Dans les 24 h : névrite optique probable",
+      "Immédiatement, par le centre d’AVC, comme une occlusion artérielle",
+      "Corticoïdes à haute dose sans attendre, comme pour une artérite",
+      "Suivi régulier en ophtalmologie, sans urgence particulière"
+    ],
+    answer: 0,
+    explain: "Adulte jeune, douleur aux mouvements, DPAR et fond d’œil normal : névrite optique typique. Ophtalmologiste dans les 24 h ; l’artérite et l’AVC de l’œil visent d’autres profils.",
+    deep: "**Indices :** la névrite optique touche l’adulte jeune, avec douleur aux mouvements des yeux ; la papille est souvent normale. **Démarche :** névrite typique : ophtalmologiste dans les 24 h ; les corticoïdes sans attendre sont pour l’artérite après 50 ans, et la filière AVC pour une perte indolore avec rétine pâle.",
+    why: [
+      "Exact : névrite optique typique, ophtalmologiste dans les 24 h.",
+      "Piège : la filière AVC concerne la perte indolore avec rétine pâle, pas ce tableau douloureux.",
+      "L’artérite à cellules géantes se cherche après 50 ans, avec céphalée ou claudication de la mâchoire.",
+      "Une baisse de vision brutale ne se suit pas en routine : le délai est de 24 h."
+    ]
   }
 ]);

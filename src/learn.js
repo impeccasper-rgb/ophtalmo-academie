@@ -439,6 +439,8 @@ Views.progression = {
 var COVER = { A: 'OPH-192', B: 'OPH-001', C: 'IMG3-055', D: 'IMG3-034', E: 'IMG3-060', F: 'IMG3-118', G: 'IMG3-080', H: 'IMG3-104' }; // C: advanced glaucomatous disc (CC BY-SA 3.0), E: hyphema (CC BY-SA 2.5), F: optic neuritis MRI (CC BY 2.5), G: retinoblastoma fundus (CC BY 2.5, no child shown), H: eyelid BCC, eye-region crop (CC BY 2.0)
 var COVER_POS = { F: 'center 45%;background-size:114% auto', G: 'center 30%', H: '0 80%;background-size:128% auto' }; // keep the lesion in the band; H also hides the source's blank right margin
 function coverStyle(m) { return COVER[m] ? 'background-image:url(' + Photo.src(COVER[m]) + ')' + (COVER_POS[m] ? ';background-position:' + COVER_POS[m] : '') : ''; }
+/* same cover, fetched only when the card nears the screen (U.lazyBg after each render): the home loads its hero first, not 8 covers below the fold */
+function coverAttr(m) { return COVER[m] ? ' style="' + (COVER_POS[m] ? 'background-position:' + COVER_POS[m] : '') + '" data-bg="' + Photo.src(COVER[m]) + '"' : ''; }
 var THUMB_ALIAS = { 'a-physiologie': 'a-gonioscopie', 'a-examen': 'a-lampe', 'a-imagerie': 'a-oct', 'a-retine': 'a5-retinopathie-diabetique' };
 function thumbFor(key) {
   // real photo first (fiche photos, alias, a photo question on this topic), then the fiche's own schematic; never an empty tile
@@ -455,7 +457,7 @@ Views.apprendre = {
     var row = function (id, n, title, sub) { var dot = Prog.ficheDone(id) ? 'done' : (Prog.ficheSeen(id) ? 'seen' : ''); return '<a class="lrow" href="#' + id + '"><span class="lthumb">' + thumbFor(id) + '</span><span class="stack" style="gap:2px;min-width:0"><span class="xs mono muted">' + n + '</span><b>' + U.esc(title) + '</b>' + (sub ? '<span class="xs muted">' + U.esc(sub) + '</span>' : '') + '</span>' + Prog.dot(dot) + '</a>'; };
     var A = A_SECTIONS.map(function (s) { return row(s.id, s.n, s.title, s.blurb); }).join('');
     var mod = function (m) { var cap = CAPS[m]; return (cap ? row(cap, m + '0', t('nav.foundations'), t('learn.first')) : '') + D.ordered(m).map(function (f, i) { return row(f.id, m + (i + 1), I18N.title(f), ''); }).join(''); };
-    var dd = Settings.get().depth, col = function (m, title, html) { var s = Prog.stat(m, dd); return '<section class="lcol" id="lcol-' + m + '"><div class="lcover" style="' + coverStyle(m) + '"><span class="eyebrow">Module ' + m + '</span><b>' + title + '</b><span class="xs">' + Later.lvlTxt(s.mastered, s.total, dd) + '</span></div><div class="stack" style="gap:6px">' + html + '</div></section>'; };
+    var dd = Settings.get().depth, col = function (m, title, html) { var s = Prog.stat(m, dd); return '<section class="lcol" id="lcol-' + m + '"><div class="lcover"' + coverAttr(m) + '><span class="eyebrow">Module ' + m + '</span><b>' + title + '</b><span class="xs">' + Later.lvlTxt(s.mastered, s.total, dd) + '</span></div><div class="stack" style="gap:6px">' + html + '</div></section>'; };
     return '<div class="page">' + crumbs([[t('nav.home'), 'accueil'], [t('nav.learn'), null]]) + '<div class="phead"><div class="eyebrow">' + t('learn.eyebrow') + '</div><h1>' + t('learn.h1') + '</h1><p class="muted">' + t('learn.lead') + '</p>' + depthSeg() + '</div>' +
       (Views.investigations ? '<a class="card link inv-banner" href="#investigations"><span class="eyebrow">' + t('brand.method') + '</span><h3>' + t('nav.inv') + '</h3><span class="small muted">' + t('learn.inv.d') + '</span></a>' : '') +
       (Views['ce-soir'] ? '<a class="labo-all" href="#ce-soir">' + (I18N.lang === 'en' ? 'Tonight or Monday? Topics by referral delay\u00a0→' : 'Ce soir ou lundi ? Les fiches par délai de référence\u00a0→') + '</a>' : '') + '<nav class="chips mod-jump" aria-label="' + U.esc(t('learn.jump')) + '">' + ['A'].concat(Mods.shown()).map(function (m) { return '<button type="button" class="chip" data-act="goto" data-target="lcol-' + m + '" title="' + U.esc(L.modules[m]) + '" aria-label="' + U.esc('Module ' + m + ' · ' + L.modules[m]) + '">' + m + '</button>'; }).join('') + '</nav>' + '<div class="lgrid">' + col('A', L.modules.A, A) + Mods.shown().map(function (m) { return col(m, L.modules[m], mod(m)); }).join('') + '</div></div>';
@@ -499,7 +501,9 @@ var Daily = {
     // demand (the image of the day must not change once it arrives); everything as before if nothing qualifies
     var out = [], all = [], open = function (id) { var e = id && D.cat(id); return !!(e && e.lc === 'open'); };
     ((window.OPH && OPH.invPractice) || []).forEach(function (p) { if (!p || !p.options || p.options.length < 2) return; var x = { kind: 'inv', id: p.id, item: p }, m = OPH.invMedia && OPH.invMedia[p.media]; if (m && m.photo && Photo.marked(m.photo)) return; all.push(x); if (!(m && m.kind === 'photo') || open(m.photo)) out.push(x); });
-    SRS.all().forEach(function (c) { if (c.deck !== 'images' || !c.img || (window.Lazy && Lazy.isLazy(c.mod))) return; var x = { kind: 'card', id: c.id, card: c }; all.push(x); if (open(c.img)) out.push(x); });
+    SRS.all().forEach(function (c) { if (c.deck !== 'images' || !c.img || (window.Lazy && Lazy.isLazy(c.mod) && !(Lazy.isDeferred && Lazy.isDeferred(c.mod)))) return; var x = { kind: 'card', id: c.id, card: c }; all.push(x); if (open(c.img)) out.push(x); });
+    // B–D arrive just after the home: their cards from the build's list until then (same ids and same filters as SRS.all, so the same pick)
+    if (window.Lazy && Lazy.imgStubs) Lazy.imgStubs().forEach(function (s) { var k = s[0], id = s[1]; if (!Mods.keyOk(k) || !D.cat(id) || Photo.marked(id)) return; var x = { kind: 'card', id: 'i:' + k + ':' + id, card: { id: 'i:' + k + ':' + id, deck: 'images', mod: Mods.ofId(k), ref: k, img: id, stub: true } }; all.push(x); if (open(id)) out.push(x); });
     return (out.length ? out : all).sort(function (a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
   },
   today: function () { var p = Daily.pool(); return p.length ? p[U.hash('ocelle-' + Streak.iso()) % p.length] : null; },
@@ -780,5 +784,37 @@ Views['revoir/seance'] = {
     if (window.MutationObserver) { mo = new MutationObserver(onDone); mo.observe(box, { subtree: true, attributes: true, attributeFilter: ['data-done'] }); }
     if (P.imgs.length) drawImg(); else drawQ();
     return function () { box.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); if (mo) mo.disconnect(); };
+  }
+};
+
+/* ---------- offline: the images of what the learner opens stay available (service worker message « warm », tools/build_web.py) ----------
+   A fiche opened: its images (4 screens, QCM, spot-the-sign) are kept in the background, once per session, never on « save data ».
+   An image neither kept nor reachable shows the worker's neutral frame (no broken image). */
+var Offline = {
+  ok: function () { try { return !!(navigator.serviceWorker && navigator.serviceWorker.controller); } catch (e) { return false; } },
+  saver: function () { try { return !!(navigator.connection && navigator.connection.saveData); } catch (e) { return false; } },
+  /* catalogue images inside data (any string that is an image id of the catalogue, at any depth) */
+  ids: function (list) {
+    var out = {}, walk = function (x, d) {
+      if (x == null || d > 9) return;
+      if (typeof x === 'string') { if (x.length < 16 && D.cat(x)) out[x] = 1; return; }
+      if (Array.isArray(x)) { for (var i = 0; i < x.length; i++) walk(x[i], d + 1); return; }
+      if (typeof x === 'object') for (var k in x) if (Object.prototype.hasOwnProperty.call(x, k)) walk(x[k], d + 1);
+    };
+    list.forEach(function (x) { walk(x, 0); });
+    return Object.keys(out).filter(function (id) { return !(window.OPH_RESTRICTED && OPH_RESTRICTED[id]); });
+  },
+  ficheParts: function (f) {
+    var parts = [f, (OPH.photos || {})[f.id], OPH.voirHotspots && OPH.voirHotspots[f.id]];
+    (OPH.quiz || []).forEach(function (q) { if (q && q.topic === f.id) parts.push(q); });
+    return parts;
+  },
+  urls: function (ids) { var l = []; ids.forEach(function (id) { var e = D.cat(id); l.push(Photo.src(id)); if (e && e.pre) l.push('img/q/' + id + '.jpg'); }); return l; },
+  warm: function (urls) { if (!Offline.ok() || !urls.length) return false; try { navigator.serviceWorker.controller.postMessage({ type: 'warm', urls: urls }); return true; } catch (e) { return false; } },
+  _f: {},
+  fiche: function (fid) {
+    if (Offline._f[fid] || !Offline.ok() || Offline.saver()) return; Offline._f[fid] = 1;
+    var go = function () { var f = D.fiche(fid); if (f) Offline.warm(Offline.urls(Offline.ids(Offline.ficheParts(f)))); };
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 800);
   }
 };

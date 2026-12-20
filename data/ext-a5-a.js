@@ -5,7 +5,7 @@ G.OPH = G.OPH || {};
 G.OPH.A = G.OPH.A || {};
 G.OPH.A.recog = (G.OPH.A.recog || []).concat([
   {
-    id: "cataracte-nucleaire", order: 1, group: "cristallin",
+    id: "cataracte-nucleaire", order: 1, group: "cristallin", full: ["c-cataracte"],
     card: { nk: 2,
       lead: "Le noyau jaunit et durcit avec l’âge ; le cristallin épaissi rétrécit l’angle.",
       keys: [
@@ -41,7 +41,7 @@ G.OPH.A.recog = (G.OPH.A.recog || []).concat([
     pearl: { q: "Pourquoi ton patient de 75 ans dit-il qu’il lit mieux sans lunettes depuis quelques mois ?", a: "La sclérose nucléaire augmente l’indice de réfraction du noyau : l’œil devient plus myope et le presbyte retrouve sa vision de près, la « seconde vue ». C’est un signe de cataracte nucléaire, pas une amélioration de l’œil." }
   },
   {
-    id: "cataracte-corticale-scp", order: 2, group: "cristallin",
+    id: "cataracte-corticale-scp", order: 2, group: "cristallin", full: ["c-cataracte"],
     card: { nk: 2,
       lead: "Corticale : rayons blancs en périphérie. Sous-capsulaire postérieure (SCP) : plaque centrale, très gênante, typique des stéroïdes.",
       keys: [
@@ -76,7 +76,7 @@ G.OPH.A.recog = (G.OPH.A.recog || []).concat([
     pearl: { q: "Pourquoi une SCP gêne-t-elle surtout de près et en plein soleil ?", a: "La plaque est centrale et postérieure. En lumière vive et pendant l’accommodation (myosis de la vision de près), la pupille se contracte et toute la lumière doit traverser la plaque." }
   },
   {
-    id: "cataracte-mature", order: 3, group: "cristallin",
+    id: "cataracte-mature", order: 3, group: "cristallin", full: ["c-cataracte"],
     card: {
       lead: "Cristallin opaque d’un bord à l’autre, sans reflet rouge. On ne voit plus le fond, et le cristallin peut causer un glaucome phacomorphique ou phacolytique.",
       keys: [
@@ -112,7 +112,7 @@ G.OPH.A.recog = (G.OPH.A.recog || []).concat([
     pearl: { q: "Pourquoi le bleu trypan dans une cataracte blanche, et où le retrouves-tu en cornée ?", a: "Sans reflet rouge, la capsule antérieure est presque invisible : le colorant la teint en bleu pour guider le capsulorhexis. En cornée, il sert aussi à colorer le greffon de DMEK pour voir son orientation dans la chambre antérieure." }
   },
   {
-    id: "opacification-capsulaire", order: 4, group: "cristallin",
+    id: "opacification-capsulaire", order: 4, group: "cristallin", full: ["c-cataracte"],
     card: {
       lead: "La capsule se voile derrière l’implant. Le YAG la traite, mais peut monter la PIO.",
       keys: [

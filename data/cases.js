@@ -2142,5 +2142,446 @@ G.OPH.cases = (G.OPH.cases || []).concat([
       "Pas de TDM.",
       "Test RB1 et dépistage de la fratrie."
     ]
+  },
+  {
+    "id": "cas-d3",
+    "module": "D",
+    "title": "Lupus, hydroxychloroquine depuis 6 ans et aucun symptôme",
+    "tags": [
+      "frequent",
+      "highyield"
+    ],
+    "intro": "Une femme de 52 ans, qui a un lupus, prend de l’hydroxychloroquine 400 mg par jour depuis 6 ans. Elle voit bien et n’a aucune plainte. Son médecin de famille la réfère pour un « bilan des yeux » : elle n’a jamais été dépistée. Elle pèse 58 kg.",
+    "steps": [
+      {
+        "kind": "exams",
+        "prompt": "Quels examens fais-tu maintenant ? (choisis-en 3)",
+        "pick": 3,
+        "options": [
+          {
+            "label": "Poids réel, dose quotidienne et durée du traitement",
+            "result": "58 kg, 400 mg/jour depuis 6 ans : près de 6,9 mg/kg/jour.",
+            "value": 2,
+            "note": "Au-delà de 5 mg/kg de poids réel : facteur de risque modifiable."
+          },
+          {
+            "label": "OCT maculaire",
+            "result": "Amincissement parafovéal des couches externes, plus net à droite ; fovéa épargnée.",
+            "value": 2,
+            "note": "L’OCT trouve l’atteinte avant qu’elle soit visible au fond d’œil."
+          },
+          {
+            "label": "Champ visuel automatisé 10-2",
+            "result": "Défaut paracentral partiel à droite ; œil gauche normal ; fiabilité moyenne.",
+            "value": 2,
+            "note": "Le 10-2 cherche le scotome annulaire ; à confirmer par un second test."
+          },
+          {
+            "label": "Fonction rénale et autres médicaments (tamoxifène)",
+            "result": "DFG normal ; pas de tamoxifène.",
+            "value": 1,
+            "note": "L’insuffisance rénale et le tamoxifène augmentent le risque."
+          },
+          {
+            "label": "Fond d’œil dilaté, sans OCT ni champ",
+            "result": "Macula d’aspect normal des deux côtés.",
+            "value": 0,
+            "note": "Il reste normal au début : il ne dépiste pas."
+          },
+          {
+            "label": "Grille d’Amsler et vision des couleurs",
+            "result": "Amsler sans distorsion ; planches d’Ishihara normales.",
+            "value": 0,
+            "note": "Ce ne sont pas des tests de dépistage de l’hydroxychloroquine."
+          },
+          {
+            "label": "Angiographie à la fluorescéine",
+            "result": "Aucune fuite ; examen long et invasif.",
+            "value": -1,
+            "note": "Non recommandée pour le dépistage ; elle retarde la décision."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle est ta lecture ?",
+        "options": [
+          {
+            "label": "Dose trop haute, atteinte parafovéale possible : à confirmer",
+            "correct": true,
+            "note": "Près de 7 mg/kg et des tests anormaux : on confirme avant de conclure."
+          },
+          {
+            "label": "Toxicité certaine : le médicament doit être arrêté aujourd’hui même",
+            "correct": false,
+            "note": "Un champ isolé peut être un faux positif ; l’arrêt se décide à plusieurs."
+          },
+          {
+            "label": "Aucun problème, puisque le fond d’œil est normal des deux côtés",
+            "correct": false,
+            "note": "Le fond d’œil est normal au début ; l’OCT et le 10-2 sont anormaux."
+          },
+          {
+            "label": "DMLA débutante",
+            "correct": false,
+            "note": "Pas de drusen, et l’atteinte dessine un anneau autour de la fovéa."
+          }
+        ]
+      },
+      {
+        "kind": "info",
+        "text": "Évolution : le 10-2 refait chez le rétinologue montre le même défaut annulaire partiel à droite. L’autofluorescence confirme un anneau parafovéal. La patiente reste sans symptôme, la fovéa est épargnée.",
+        "figure": {
+          "type": "retine",
+          "view": "hcq-ring"
+        }
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle est la suite immédiate ?",
+        "options": [
+          {
+            "label": "Reprendre le dépistage de routine dans 5 ans, comme prévu",
+            "correct": false,
+            "note": "Après 6 ans et des tests anormaux, le suivi est annuel ou plus rapproché."
+          },
+          {
+            "label": "Arrêter l’hydroxychloroquine seule dès aujourd’hui, par précaution",
+            "correct": false,
+            "note": "On n’arrête pas seul : le médicament protège souvent d’une poussée grave."
+          },
+          {
+            "label": "Continuer 400 mg et revoir le champ dans 1 an",
+            "correct": false,
+            "note": "La dose dépasse déjà 5 mg/kg ; il faut la réviser."
+          },
+          {
+            "label": "Rétinologue pour confirmer, puis appel au rhumatologue",
+            "correct": true,
+            "note": "Test répété et confirmation objective, puis décision avec le prescripteur."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Qui décide de la suite du traitement ?",
+        "options": [
+          {
+            "label": "L’ophtalmologiste seul, qui arrête le médicament",
+            "correct": false,
+            "note": "Le prescripteur connaît la maladie de fond et les autres options."
+          },
+          {
+            "label": "Patiente, prescripteur et ophtalmologiste ensemble",
+            "correct": true,
+            "note": "Baisse de dose, suivi rapproché ou arrêt : une décision partagée."
+          },
+          {
+            "label": "La patiente, qui choisit sans conseil",
+            "correct": false,
+            "note": "Elle doit comprendre le risque pour la vision et celui d’une poussée."
+          },
+          {
+            "label": "Le rhumatologue seul, qui décide sans parler à l’ophtalmologiste",
+            "correct": false,
+            "note": "Le dépistage et le traitement se coordonnent entre les deux."
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Dose de 5 mg/kg/jour ou moins de poids réel ; 400 mg exige 80 kg.",
+      "Examen de base, puis OCT et champ 10-2 annuels dès 5 ans ; un fond d’œil normal n’exclut rien.",
+      "Résultat anormal : confirmer, rétinologue, décision partagée avec le prescripteur."
+    ]
+  }
+]);
+
+// cas-e4 (20 déc. 2026, opus-contenu) : uvéite antérieure, ajouté en fin de fichier ; faits de la fiche u-uveite et de docs/FACTS.md, section S.
+G.OPH.cases = (G.OPH.cases || []).concat([
+  {
+    "id": "cas-e4",
+    "module": "E",
+    "title": "Œil rouge, photophobie et dos raide le matin",
+    "tags": [
+      "urgent",
+      "piege"
+    ],
+    "intro": "Un homme de 32 ans consulte au sans rendez-vous, où il n’y a pas de lampe à fente : son œil droit est rouge et douloureux depuis 2 jours, et il plisse les yeux à la lumière. L’an dernier, il a eu « une conjonctivite » au même œil, traitée par des gouttes. Depuis quelques mois, une douleur au bas du dos le réveille la nuit, avec une raideur le matin. Acuité : 6/9 à droite, 6/6 à gauche.",
+    "steps": [
+      {
+        "kind": "exams",
+        "prompt": "Quels examens fais-tu maintenant ? (choisis-en 3)",
+        "pick": 3,
+        "options": [
+          {
+            "label": "Fluorescéine au bleu cobalt",
+            "result": "Aucune prise de colorant ; cornée claire.",
+            "value": 2,
+            "note": "Écarte une kératite, à commencer par une dendrite d’herpès."
+          },
+          {
+            "label": "Pupilles et répartition de la rougeur",
+            "result": "Pupille droite plus petite, peu réactive ; rougeur en couronne serrée autour de la cornée.",
+            "value": 2,
+            "note": "Injection ciliaire et petite pupille : l’inflammation est dans l’œil."
+          },
+          {
+            "label": "Lumière dirigée dans l’œil gauche",
+            "result": "Il a mal à l’œil droit.",
+            "value": 2,
+            "note": "Photophobie consensuelle : iritis ou kératite plutôt que conjonctivite."
+          },
+          {
+            "label": "Acuité au trou sténopéique",
+            "result": "6/9, inchangée.",
+            "value": 1,
+            "note": "La baisse ne vient pas d’une erreur de réfraction."
+          },
+          {
+            "label": "Prélèvement pour culture",
+            "result": "Aucun écoulement à prélever.",
+            "value": 0,
+            "note": "Utile devant un écoulement abondant ou un infiltrat, pas ici."
+          },
+          {
+            "label": "Goutte de cortisone « pour voir »",
+            "result": "La douleur diminue un peu ; le diagnostic reste inconnu.",
+            "value": -1,
+            "note": "Sans lampe à fente, elle peut aggraver une kératite herpétique et faire monter la PIO."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quel diagnostic retiens-tu ?",
+        "options": [
+          {
+            "label": "Conjonctivite virale qui récidive",
+            "correct": false,
+            "note": "Elle rougit surtout en périphérie, sans petite pupille ni vraie douleur."
+          },
+          {
+            "label": "Uvéite antérieure aiguë (iritis)",
+            "correct": true,
+            "note": "Douleur, photophobie consensuelle, couronne rouge au limbe et petite pupille."
+          },
+          {
+            "label": "Crise de fermeture de l’angle",
+            "correct": false,
+            "note": "Pupille moyenne figée, cornée trouble, halos et nausées : pas ce tableau."
+          },
+          {
+            "label": "Kératite herpétique",
+            "correct": false,
+            "note": "Aucune prise de fluorescéine : pas de dendrite."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Que fais-tu maintenant ?",
+        "options": [
+          {
+            "label": "Antibiotique en gouttes et revoir dans une semaine",
+            "correct": false,
+            "note": "Il ne traite pas une iritis et retarde le diagnostic."
+          },
+          {
+            "label": "Goutte de prednisolone et revoir dans 48 h",
+            "correct": false,
+            "note": "Pas de corticoïde sans lampe à fente : kératite et PIO."
+          },
+          {
+            "label": "Ophtalmologiste immédiatement, sans cortisone",
+            "correct": true,
+            "note": "Le diagnostic et le traitement se font à la lampe à fente."
+          },
+          {
+            "label": "Anti-inflammatoire oral, lunettes de soleil, suivi régulier",
+            "correct": false,
+            "note": "Le délai est dangereux et rien n’est confirmé."
+          }
+        ]
+      },
+      {
+        "kind": "info",
+        "text": "Évolution : à la lampe à fente, cellules 2+ et Tyndall dans la chambre antérieure, fins précipités sur l’endothélium, une synéchie postérieure ; PIO 12 mmHg ; fond d’œil normal. L’ophtalmologiste prescrit de l’acétate de prednisolone 1 %, à diminuer lentement sur plusieurs semaines, et du cyclopentolate, puis le revoit dans les 48 h."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quatre mois plus tard, iritis de l’œil gauche. Que cherches-tu ?",
+        "options": [
+          {
+            "label": "Rien : l’iritis récidive souvent sans aucune cause",
+            "correct": false,
+            "note": "Une iritis qui récidive mérite un bilan : une maladie traitable peut se cacher."
+          },
+          {
+            "label": "Une sclérose en plaques, avec une IRM cérébrale",
+            "correct": false,
+            "note": "Rien n’évoque ici une maladie neurologique."
+          },
+          {
+            "label": "Une infection : antibiotique oral à large spectre",
+            "correct": false,
+            "note": "Un antibiotique à l’aveugle ne remplace pas le bilan."
+          },
+          {
+            "label": "HLA-B27, sacro-iliaques, rhumatologie",
+            "correct": true,
+            "note": "Iritis d’un œil puis de l’autre et douleur lombaire nocturne : spondylarthrite probable ; la syphilis se cherche aussi."
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Douleur, photophobie, couronne rouge au limbe et petite pupille : iritis jusqu’à preuve du contraire, ophtalmologiste immédiatement.",
+      "Jamais de cortisone sans lampe à fente : la fluorescéine écarte une kératite, la lampe à fente confirme l’uvéite.",
+      "Iritis qui récidive d’un œil à l’autre et dos raide la nuit : HLA-B27, sacro-iliaques, rhumatologie ; la syphilis se cherche aussi."
+    ]
+  },
+  {
+    "id": "cas-f2",
+    "module": "F",
+    "title": "Paupière tombante et douleur au cou",
+    "tags": [
+      "urgent",
+      "piege",
+      "highyield"
+    ],
+    "intro": "Un homme de 44 ans consulte pour une douleur à gauche du cou depuis 2 jours. Sa conjointe trouve que sa paupière gauche est tombante. Il a vu un chiropraticien la semaine dernière. Il n’a ni faiblesse ni trouble de la parole.",
+    "steps": [
+      {
+        "kind": "exams",
+        "prompt": "Quels examens fais-tu maintenant ? (choisis-en 3)",
+        "pick": 3,
+        "options": [
+          {
+            "label": "Pupilles à la lumière, puis à l’obscurité",
+            "result": "Gauche 3 mm, droite 5 mm à l’obscurité ; écart moindre à la lumière.",
+            "value": 2,
+            "note": "À l’obscurité, la petite pupille est celle qui est anormale."
+          },
+          {
+            "label": "Paupières et mouvements des yeux",
+            "result": "Ptosis gauche de 1 à 2 mm ; mouvements normaux ; pas de diplopie.",
+            "value": 2,
+            "note": "Un ptosis léger sans diplopie oriente vers un Horner, pas vers un III."
+          },
+          {
+            "label": "Palpation du cou et examen neurologique",
+            "result": "Cou gauche sensible ; force, parole et marche normales.",
+            "value": 2,
+            "note": "La douleur du cou oriente vers une dissection."
+          },
+          {
+            "label": "Lampe alternée à la recherche d’un DPAR",
+            "result": "Pas de DPAR ; réflexe à la lumière conservé des deux côtés.",
+            "value": 1,
+            "note": "Le nerf optique et la voie qui contracte la pupille sont intacts."
+          },
+          {
+            "label": "Pression intraoculaire",
+            "result": "14 mmHg des deux côtés.",
+            "value": 0,
+            "note": "Normale : elle ne change pas la conduite ici."
+          },
+          {
+            "label": "Apraclonidine, imagerie seulement si le test est positif",
+            "result": "Dilatation de la petite pupille gauche : écart inversé.",
+            "value": -1,
+            "note": "**Piège** : l’apraclonidine ne retarde jamais l’imagerie d’un Horner douloureux."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle est ta lecture ?",
+        "options": [
+          {
+            "label": "Anisocorie physiologique : on rassure le patient",
+            "correct": false,
+            "note": "Elle donne un écart de 1 mm ou moins, sans ptosis ni douleur."
+          },
+          {
+            "label": "Horner gauche douloureux : dissection carotidienne probable",
+            "correct": true,
+            "note": "Petite pupille, ptosis léger et douleur du cou : la voie sympathique est atteinte."
+          },
+          {
+            "label": "Paralysie du III gauche : anévrisme de la communicante postérieure",
+            "correct": false,
+            "note": "Le III donne une grande pupille, un ptosis marqué et une diplopie."
+          },
+          {
+            "label": "Pupille tonique d’Adie : pilocarpine diluée en consultation externe",
+            "correct": false,
+            "note": "Adie donne une grande pupille qui réagit mal, sans ptosis ni douleur du cou."
+          }
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "Quelle imagerie, et dans quel délai ?",
+        "options": [
+          {
+            "label": "Aucune imagerie : revoir le patient dans un mois pour la pupille",
+            "correct": false,
+            "note": "Un Horner douloureux ne s’attend pas : le risque d’AVC est dans les jours."
+          },
+          {
+            "label": "IRM cérébrale sans angiographie, dans les deux semaines",
+            "correct": false,
+            "note": "Trop tard, et sans angiographie elle ne voit pas la carotide."
+          },
+          {
+            "label": "Angio-TDM ou angio-IRM tête et cou, immédiatement",
+            "correct": true,
+            "note": "Horner aigu et douloureux : dissection, AVC ou masse à chercher sans délai."
+          },
+          {
+            "label": "Radiographie du thorax cette semaine pour l’apex du poumon",
+            "correct": false,
+            "note": "Elle vise un Horner indolore ; ici la douleur du cou domine."
+          }
+        ]
+      },
+      {
+        "kind": "info",
+        "text": "Évolution : l’angio-TDM montre une dissection de la carotide interne gauche, sans AVC à ce stade. Il est pris en charge par l’équipe d’AVC."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Que fait-on pour réduire le risque d’AVC ?",
+        "options": [
+          {
+            "label": "Une chirurgie du ptosis d’abord, pour le confort du patient",
+            "correct": false,
+            "note": "On opère le ptosis seulement une fois la cause stable, et cela ne traite pas la carotide."
+          },
+          {
+            "label": "Un anticoagulant débuté par l’ophtalmologiste seul, sans équipe d’AVC",
+            "correct": false,
+            "note": "Le choix du traitement se fait avec l’équipe d’AVC, selon le risque de saignement."
+          },
+          {
+            "label": "Rien : le Horner passe seul, on revoit la paupière dans 6 mois",
+            "correct": false,
+            "note": "Le Horner peut persister, mais c’est la dissection qui menace."
+          },
+          {
+            "label": "Un antiplaquettaire ou un anticoagulant, choisi avec l’équipe d’AVC",
+            "correct": true,
+            "note": "Le caillot dans la paroi peut partir vers le cerveau dans les jours qui suivent."
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Au noir, la petite pupille est l’anormale : Horner, avec ptosis de 1 à 2 mm.",
+      "Horner aigu ou douloureux : angio-TDM ou angio-IRM de la tête et du cou immédiatement, jamais retardée par un test.",
+      "Dissection de la carotide : traitement antithrombotique choisi avec l’équipe d’AVC."
+    ]
   }
 ]);

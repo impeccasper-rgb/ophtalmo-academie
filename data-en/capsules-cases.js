@@ -4,7 +4,7 @@ G.OPH_EN = G.OPH_EN || {};
 G.OPH_EN.capsules = Object.assign(G.OPH_EN.capsules || {}, {
 "b-bases": {
  "title": "Cornea clinic essentials",
- "intro": "A map of the territory before the fiches, which take it as known: what you see in cornea clinic, slit-lamp vocabulary, disease families, tests and treatments.",
+ "intro": "A map of the territory before the topics, which take it as known: what you see in cornea clinic, slit-lamp vocabulary, disease families, tests and treatments.",
  "sections": [
   {
    "title": "What we do in cornea clinic",
@@ -138,7 +138,7 @@ G.OPH_EN.capsules = Object.assign(G.OPH_EN.capsules || {}, {
    "bullets": [
     "**Where severe keratitis goes**: often to a center's ophthalmology emergency (CHUM, HMR, MUHC, Jewish General Hospital, CHU de Québec). First visits in optometry: red eye, contact lenses, dry eye, foreign body.",
     "**CNESST**: workplace injury (chemical burn, foreign body) → CNESST forms to complete.",
-    "**CXL**: offered in specialized centers; public coverage varies by centre.",
+    "**CXL**: offered in specialized centers; public coverage varies by center.",
     "**Oxervate** (cenegermin 0.002%): approved by Health Canada for moderate or severe neurotrophic keratitis in adults.",
     "**Anti-amebic agents**: compounded preparations (PHMB 0.02%, chlorhexidine 0.02%, ± propamidine); polihexanide 0.08%: approved in Europe in 2024.",
     "**Recent US products** (lotilaner, perfluorohexyloctane, nasal varenicline, epi-on CXL Epioxa): approved in the US; in Canada, the ophthalmologist will know what is offered.",
@@ -412,7 +412,7 @@ G.OPH_EN.capsules = Object.assign(G.OPH_EN.capsules || {}, {
 G.OPH_EN.capsules = Object.assign(G.OPH_EN.capsules || {}, {
 "c-bases": {
  "title": "Glaucoma essentials",
- "intro": "Glaucoma is not \"pressure that is too high\": it is a disease of the optic nerve in which pressure is the main modifiable risk factor. Here: the vocabulary, classification, workup and treatment ladder used in the fiches.",
+ "intro": "Glaucoma is not \"pressure that is too high\": it is a disease of the optic nerve in which pressure is the main modifiable risk factor. Here: the vocabulary, classification, workup and treatment ladder used in the topics.",
  "sections": [
   {
    "title": "What is glaucoma?",
@@ -540,7 +540,7 @@ G.OPH_EN.capsules = Object.assign(G.OPH_EN.capsules || {}, {
     "**Tubes**: Ahmed (valved, less early hypotony) or Baerveldt (nonvalved, ligated at first, lower IOP in the long term).",
     "**Cyclophotocoagulation**: part of the ciliary body is destroyed (↓ F); refractory eyes or those with poor visual potential.",
     "**Choosing**: stage, target, state of the conjunctiva, lens status, risk of hypotony, patient's ability to attend follow-up.",
-    "**The postoperative patient**: hypotony, leak (Seidel), scarring bleb, bleb infection (emergency); see the postoperative fiche."
+    "**The postoperative patient**: hypotony, leak (Seidel), scarring bleb, bleb infection (emergency); see the postoperative topic."
    ],
    "figure": {
     "type": "slit",
@@ -2618,7 +2618,7 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
     {
      "label": "CXL in the right eye now, without waiting for documented progression; stop rubbing",
      "correct": true,
-     "note": "CXL stiffens the cornea: the epithelium is removed (epi-off), riboflavin 0.1% (vitamin B2) is instilled, then UV-A irradiation creates bonds between the collagen fibers. Common protocols: Dresden (3 mW/cm² × 30 min) or accelerated (9 mW/cm² × 10 min). The 2nd global consensus (2025) recommends CXL in children at diagnosis, because the disease progresses quickly at this age; stopping eye rubbing helps, but must never delay CXL. Then plan the OS, which already shows tomographic signs, and treat the allergy to curb the urge to rub. In Quebec, CXL is offered in specialized centers; public coverage varies by centre."
+     "note": "CXL stiffens the cornea: the epithelium is removed (epi-off), riboflavin 0.1% (vitamin B2) is instilled, then UV-A irradiation creates bonds between the collagen fibers. Common protocols: Dresden (3 mW/cm² × 30 min) or accelerated (9 mW/cm² × 10 min). The 2nd global consensus (2025) recommends CXL in children at diagnosis, because the disease progresses quickly at this age; stopping eye rubbing helps, but must never delay CXL. Then plan the OS, which already shows tomographic signs, and treat the allergy to curb the urge to rub. In Quebec, CXL is offered in specialized centers; public coverage varies by center."
     },
     {
      "label": "Wait for progression documented on two tomographies 6 months apart before any CXL",
@@ -3188,7 +3188,7 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
      {
       "label": "Refer to ophthalmology for a biopsy, within the next few weeks",
       "correct": true,
-      "note": "Full-thickness biopsy and conjunctival biopsies. In Quebec: through the CRDS, within the next few weeks."
+      "note": "Full-thickness biopsy and conjunctival biopsies. In Quebec: through the CRDS (Quebec's specialist referral center), within a few weeks."
      }
     ]
    },
@@ -3255,7 +3255,7 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
   ],
   "debrief": [
    "A “chalazion” that returns, lost lashes, one eye: sebaceous carcinoma until proven otherwise; any curetted tissue goes to pathology.",
-   "Ophthalmology within the next few weeks (biopsy; through the CRDS); this week if diplopia, a fixed eye or a fast-growing medial canthus mass.",
+   "Ophthalmology within a few weeks (biopsy; through the CRDS); this week if diplopia, a fixed eye or a fast-growing medial canthus mass.",
    "Margin-controlled excision; follow-up, and a search for Muir-Torre syndrome."
   ]
  },
@@ -3349,7 +3349,7 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
      {
       "label": "Admit, IV antibiotics, immediate call to the on-call ophthalmologist and ENT",
       "correct": true,
-      "note": "Immediately, antibiotics per local protocol. In Quebec: direct call (priority A), no CRDS."
+      "note": "Immediately, antibiotics per local protocol. In Quebec: direct call (priority A), no request to the CRDS (Quebec's specialist referral center)."
      },
      {
       "label": "CRDS consultation request for next week",
@@ -3696,7 +3696,7 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
       "note": "Infiltrate, ulcer or symptoms persisting at 24 h: ophthalmology within 24 h."
      },
      {
-      "label": "This week, through a CRDS request",
+      "label": "This week, through a request to the CRDS (Quebec's specialist referral center)",
       "correct": false,
       "note": "The CRDS is for planned requests, not a fresh infiltrate."
      }
@@ -3929,7 +3929,7 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
       "note": "The timing for isolated flashes; a shadow or curtain needs the same day."
      },
      {
-      "label": "CRDS request, since the eye is white and painless",
+      "label": "Request to the CRDS (Quebec's specialist referral center), since the eye is white and painless",
       "correct": false,
       "note": "The CRDS is for planned requests; a retinal emergency is reached directly."
      },
@@ -4086,7 +4086,7 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
     "prompt": "What is the referral plan?",
     "options": [
      {
-      "label": "Ophthalmology through the CRDS, top priority, next week",
+      "label": "Ophthalmology through the CRDS (Quebec's specialist referral center), top priority, next week",
       "correct": false,
       "note": "**Pitfall**: a CRAO is not a planned request; stroke risk is highest in the following days."
      },
@@ -4163,6 +4163,284 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
    "Sudden painless loss in a white eye with RAPD: CRAO. Immediately, like a stroke.",
    "From 50: ESR, CRP, platelets; if GCA suspected, corticosteroids without waiting, biopsy within 2 weeks.",
    "Massage and paracentesis: no proven benefit."
+  ]
+ },
+ "cas-f2": {
+  "title": "Drooping eyelid and neck pain",
+  "intro": "A 44-year-old man consults for pain on the left side of the neck for 2 days. His partner finds his left eyelid droopy. He saw a chiropractor last week. He has no weakness or speech trouble.",
+  "steps": [
+   {
+    "kind": "exams",
+    "prompt": "Which tests do you order now? (choose 3)",
+    "pick": 3,
+    "options": [
+     {
+      "label": "Pupils in light, then in the dark",
+      "result": "Left 3 mm, right 5 mm in the dark; smaller difference in light.",
+      "value": 2,
+      "note": "In the dark, the small pupil is the abnormal one."
+     },
+     {
+      "label": "Eyelids and eye movements",
+      "result": "Left ptosis of 1 to 2 mm; normal movements; no diplopia.",
+      "value": 2,
+      "note": "Mild ptosis without diplopia points to Horner, not to a third nerve palsy."
+     },
+     {
+      "label": "Neck palpation and neurological exam",
+      "result": "Tender left neck; strength, speech and gait normal.",
+      "value": 2,
+      "note": "Neck pain points to a dissection."
+     },
+     {
+      "label": "Swinging light test for an RAPD",
+      "result": "No RAPD; light reflex preserved on both sides.",
+      "value": 1,
+      "note": "The optic nerve and the pathway that constricts the pupil are intact."
+     },
+     {
+      "label": "Intraocular pressure",
+      "result": "14 mmHg on both sides.",
+      "value": 0,
+      "note": "Normal: it does not change the plan here."
+     },
+     {
+      "label": "Apraclonidine, imaging only if the test is positive",
+      "result": "The small left pupil dilates: difference reversed.",
+      "value": -1,
+      "note": "**Trap**: apraclonidine never delays imaging of a painful Horner."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is your reading?",
+    "options": [
+     {
+      "label": "Physiological anisocoria: reassure the patient",
+      "correct": false,
+      "note": "It gives a difference of 1 mm or less, without ptosis or pain."
+     },
+     {
+      "label": "Painful left Horner: probable carotid dissection",
+      "correct": true,
+      "note": "Small pupil, mild ptosis and neck pain: the sympathetic pathway is involved."
+     },
+     {
+      "label": "Left third nerve palsy: posterior communicating artery aneurysm",
+      "correct": false,
+      "note": "A third nerve palsy gives a large pupil, marked ptosis and diplopia."
+     },
+     {
+      "label": "Adie tonic pupil: diluted pilocarpine as an outpatient",
+      "correct": false,
+      "note": "Adie gives a large, poorly reactive pupil, without ptosis or neck pain."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "Which imaging, and how soon?",
+    "options": [
+     {
+      "label": "No imaging: see the patient in a month for the pupil",
+      "correct": false,
+      "note": "A painful Horner does not wait: the stroke risk is in the coming days."
+     },
+     {
+      "label": "Brain MRI without angiography, within two weeks",
+      "correct": false,
+      "note": "Too late, and without angiography it does not show the carotid."
+     },
+     {
+      "label": "CT or MR angiography of head and neck, immediately",
+      "correct": true,
+      "note": "Acute painful Horner: look for dissection, stroke or a mass without delay."
+     },
+     {
+      "label": "Chest X-ray this week for the lung apex",
+      "correct": false,
+      "note": "It targets a painless Horner; here the neck pain dominates."
+     }
+    ]
+   },
+   {
+    "kind": "info",
+    "text": "Course: CT angiography shows a left internal carotid dissection, with no stroke at this stage. He is taken on by the stroke team."
+   },
+   {
+    "kind": "choice",
+    "prompt": "What lowers the stroke risk?",
+    "options": [
+     {
+      "label": "Ptosis surgery first, for the patient’s comfort",
+      "correct": false,
+      "note": "Ptosis is operated only once the cause is stable, and it does not treat the carotid."
+     },
+     {
+      "label": "An anticoagulant started by the ophthalmologist alone, without the stroke team",
+      "correct": false,
+      "note": "Treatment is chosen with the stroke team, given the bleeding risk."
+     },
+     {
+      "label": "Nothing: the Horner goes away alone, recheck the lid in 6 months",
+      "correct": false,
+      "note": "The Horner may persist, but it is the dissection that threatens."
+     },
+     {
+      "label": "An antiplatelet or an anticoagulant, chosen with the stroke team",
+      "correct": true,
+      "note": "The clot in the wall can travel to the brain in the following days."
+     }
+    ]
+   }
+  ],
+  "debrief": [
+   "In the dark, the small pupil is the abnormal one: Horner, with 1 to 2 mm of ptosis.",
+   "Acute or painful Horner: CT or MR angiography of head and neck immediately, never delayed by a test.",
+   "Carotid dissection: antithrombotic treatment chosen with the stroke team."
+  ]
+ },
+ "cas-d3": {
+  "title": "Lupus, hydroxychloroquine for 6 years and no symptoms",
+  "intro": "A 52-year-old woman with lupus has taken hydroxychloroquine 400 mg a day for 6 years. She sees well and has no complaints. Her family doctor refers her for an “eye check”: she has never been screened. She weighs 58 kg.",
+  "steps": [
+   {
+    "kind": "exams",
+    "prompt": "Which tests do you order now? (choose 3)",
+    "pick": 3,
+    "options": [
+     {
+      "label": "Real weight, daily dose and duration of treatment",
+      "result": "58 kg, 400 mg/day for 6 years: nearly 6.9 mg/kg/day.",
+      "value": 2,
+      "note": "Above 5 mg/kg of real weight: a modifiable risk factor."
+     },
+     {
+      "label": "Macular OCT",
+      "result": "Parafoveal thinning of the outer layers, clearer on the right; fovea spared.",
+      "value": 2,
+      "note": "OCT finds the damage before it is visible on the fundus."
+     },
+     {
+      "label": "Automated 10-2 visual field",
+      "result": "Partial paracentral defect on the right; left eye normal; moderate reliability.",
+      "value": 2,
+      "note": "The 10-2 looks for a ring scotoma; to be confirmed on a second test."
+     },
+     {
+      "label": "Kidney function and other drugs (tamoxifen)",
+      "result": "Normal GFR; no tamoxifen.",
+      "value": 1,
+      "note": "Kidney failure and tamoxifen raise the risk."
+     },
+     {
+      "label": "Dilated fundus exam, without OCT or field",
+      "result": "Macula looks normal on both sides.",
+      "value": 0,
+      "note": "It stays normal at first: it does not screen."
+     },
+     {
+      "label": "Amsler grid and color vision",
+      "result": "Amsler without distortion; Ishihara plates normal.",
+      "value": 0,
+      "note": "These are not screening tests for hydroxychloroquine."
+     },
+     {
+      "label": "Fluorescein angiography",
+      "result": "No leakage; a long, invasive test.",
+      "value": -1,
+      "note": "Not recommended for screening; it delays the decision."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is your reading?",
+    "options": [
+     {
+      "label": "Certain toxicity: the drug must be stopped today, right now",
+      "correct": false,
+      "note": "An isolated field can be a false positive; stopping is decided together."
+     },
+     {
+      "label": "Dose too high, parafoveal damage possible: confirm",
+      "correct": true,
+      "note": "Nearly 7 mg/kg and abnormal tests: confirm before concluding."
+     },
+     {
+      "label": "No problem, since the fundus is normal on both sides",
+      "correct": false,
+      "note": "The fundus is normal at first; the OCT and 10-2 are abnormal."
+     },
+     {
+      "label": "Early AMD",
+      "correct": false,
+      "note": "No drusen, and the damage forms a ring around the fovea."
+     }
+    ]
+   },
+   {
+    "kind": "info",
+    "text": "Course: the 10-2 repeated with the retina specialist shows the same partial ring defect on the right. Autofluorescence confirms a parafoveal ring. The patient stays symptom-free, the fovea is spared."
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is the immediate next step?",
+    "options": [
+     {
+      "label": "Continue 400 mg and recheck the field in 1 year",
+      "correct": false,
+      "note": "The dose already exceeds 5 mg/kg; it must be reviewed."
+     },
+     {
+      "label": "Stop hydroxychloroquine on her own today, as a precaution",
+      "correct": false,
+      "note": "We do not stop alone: the drug often protects against a serious flare."
+     },
+     {
+      "label": "Retina specialist, then a call to the rheumatologist",
+      "correct": true,
+      "note": "Repeat test and objective confirmation, then a decision with the prescriber."
+     },
+     {
+      "label": "Resume routine screening in 5 years, as planned",
+      "correct": false,
+      "note": "After 6 years and abnormal tests, follow-up is yearly or closer."
+     }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "Who decides how treatment goes on?",
+    "options": [
+     {
+      "label": "The rheumatologist alone, deciding without the ophthalmologist",
+      "correct": false,
+      "note": "Screening and treatment are coordinated between the two."
+     },
+     {
+      "label": "The patient, choosing without advice",
+      "correct": false,
+      "note": "She must understand the risk to her vision and that of a flare."
+     },
+     {
+      "label": "The ophthalmologist alone, who stops the drug",
+      "correct": false,
+      "note": "The prescriber knows the underlying disease and the other options."
+     },
+     {
+      "label": "Patient, prescriber and ophthalmologist together",
+      "correct": true,
+      "note": "Dose reduction, closer follow-up or stopping: a shared decision."
+     }
+    ]
+   }
+  ],
+  "debrief": [
+   "Dose of 5 mg/kg/day or less of real weight; 400 mg requires 80 kg.",
+   "Baseline exam, then yearly OCT and 10-2 field from year 5; a normal fundus rules out nothing.",
+   "Abnormal result: confirm, retina specialist, shared decision with the prescriber."
   ]
  },
  "cas-f1": {
@@ -4379,7 +4657,7 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
     "prompt": "How soon should he be referred?",
     "options": [
      {
-      "label": "Ordinary CRDS request, with the highest pediatric priority",
+      "label": "Ordinary request to the CRDS (Quebec's specialist referral center), with the highest pediatric priority",
       "correct": false,
       "note": "A white reflex does not go through a planned request."
      },
@@ -4430,6 +4708,68 @@ G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
    "Leukocoria or strabismus in a child: retinoblastoma until proven otherwise. Direct call within 24 h, dilated exam within 72 h at most.",
    "No CT.",
    "RB1 testing and sibling screening."
+  ]
+ }
+});
+
+// cas-e4 (20 Dec 2026), appended.
+G.OPH_EN.cases = Object.assign(G.OPH_EN.cases || {}, {
+ "cas-e4": {
+  "title": "Red eye, photophobia and a stiff back in the morning",
+  "intro": "A 32-year-old man comes to a walk-in clinic with no slit lamp: his right eye has been red and painful for 2 days, and he squints in the light. Last year he had “conjunctivitis” in the same eye, treated with drops. For a few months, low back pain has been waking him at night, with morning stiffness. Acuity: 6/9 right, 6/6 left.",
+  "steps": [
+   {
+    "kind": "exams",
+    "prompt": "Which tests do you do now? (choose 3)",
+    "pick": 3,
+    "options": [
+     { "label": "Fluorescein under cobalt blue", "result": "No dye uptake; clear cornea.", "value": 2, "note": "Rules out keratitis, starting with a herpes dendrite." },
+     { "label": "Pupils and pattern of redness", "result": "Smaller, sluggish right pupil; a tight red ring around the cornea.", "value": 2, "note": "Ciliary injection and a small pupil: the inflammation is inside the eye." },
+     { "label": "Light shone into the left eye", "result": "His right eye hurts.", "value": 2, "note": "Consensual photophobia: iritis or keratitis rather than conjunctivitis." },
+     { "label": "Pinhole acuity", "result": "6/9, unchanged.", "value": 1, "note": "The loss is not due to a refractive error." },
+     { "label": "Swab for culture", "result": "No discharge to swab.", "value": 0, "note": "Useful with heavy discharge or an infiltrate, not here." },
+     { "label": "A steroid drop “to see”", "result": "The pain eases a little; the diagnosis is still unknown.", "value": -1, "note": "Without a slit lamp, it can worsen herpetic keratitis and raise IOP." }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What is your diagnosis?",
+    "options": [
+     { "label": "Recurrent viral conjunctivitis", "correct": false, "note": "It is reddest at the periphery, with no small pupil and no real pain." },
+     { "label": "Acute anterior uveitis (iritis)", "correct": true, "note": "Pain, consensual photophobia, a red ring at the limbus and a small pupil." },
+     { "label": "Acute angle closure", "correct": false, "note": "Fixed mid-dilated pupil, hazy cornea, halos and nausea: not this picture." },
+     { "label": "Herpetic keratitis", "correct": false, "note": "No fluorescein uptake: no dendrite." }
+    ]
+   },
+   {
+    "kind": "choice",
+    "prompt": "What do you do now?",
+    "options": [
+     { "label": "Antibiotic drops and review in a week", "correct": false, "note": "It does not treat iritis and delays the diagnosis." },
+     { "label": "Prednisolone drops and review in 48 h", "correct": false, "note": "No steroid without a slit lamp: keratitis and IOP." },
+     { "label": "Ophthalmologist immediately, no steroid", "correct": true, "note": "Diagnosis and treatment happen at the slit lamp." },
+     { "label": "Oral anti-inflammatory, sunglasses, routine follow-up", "correct": false, "note": "The delay is dangerous and nothing is confirmed." }
+    ]
+   },
+   {
+    "kind": "info",
+    "text": "Course: at the slit lamp, 2+ cells and flare in the anterior chamber, fine precipitates on the endothelium, one posterior synechia; IOP 12 mmHg; normal fundus. The ophthalmologist prescribes prednisolone acetate 1%, tapered slowly over several weeks, and cyclopentolate, then reviews him within 48 h."
+   },
+   {
+    "kind": "choice",
+    "prompt": "Four months later, iritis in the left eye. What do you look for?",
+    "options": [
+     { "label": "Nothing: iritis often recurs without any cause", "correct": false, "note": "Recurrent iritis deserves a work-up: a treatable disease may be hiding." },
+     { "label": "Multiple sclerosis, with a brain MRI", "correct": false, "note": "Nothing here suggests a neurological disease." },
+     { "label": "An infection: a broad-spectrum oral antibiotic", "correct": false, "note": "A blind antibiotic does not replace the work-up." },
+     { "label": "HLA-B27, sacroiliac joints, rheumatology", "correct": true, "note": "Iritis in one eye then the other, with night-time low back pain: spondyloarthritis is likely; syphilis is looked for too." }
+    ]
+   }
+  ],
+  "debrief": [
+   "Pain, photophobia, a red ring at the limbus and a small pupil: iritis until proven otherwise, ophthalmologist immediately.",
+   "Never a steroid without a slit lamp: fluorescein rules out keratitis, the slit lamp confirms uveitis.",
+   "Iritis that switches eyes, with a stiff back at night: HLA-B27, sacroiliac joints, rheumatology; syphilis is looked for too."
   ]
  }
 });

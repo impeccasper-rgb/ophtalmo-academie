@@ -120,7 +120,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**1re ligne** : érosions : onguent NaCl 5 % au coucher ; éviter la chirurgie réfractive.",
       "**Ophtalmologiste** : PTK pour les opacités superficielles ; DALK ou PK si profondes."
     ],
-    refer: ["Suivi régulier en ophtalmologie — plus tôt si vision ↓, érosions répétées ou projet de LASIK."],
+    refer: ["Suivi régulier en ophtalmologie : plus tôt si vision ↓, érosions répétées ou projet de LASIK."],
     pitfall: ["LASIK ou PKR sur une dystrophie TGFBI : les dépôts prolifèrent.", "PTK : les dépôts reviennent avec le temps."]
   },
   pearls: [
@@ -165,7 +165,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   oneLiner: "Devant une opacité : quelle couche, quelle couleur, quel contexte ? Ces trois questions mènent au dépôt, au bilan et au traitement.",
   definition: "Dégénérescence : changement acquis. Dépôt : substance venue d’ailleurs, avec sa couche et sa couleur.",
   anatomy: {
-    text: "Chaque couche retient ses dépôts : épithélium (médicaments en tourbillon, lignes de fer), Bowman (calcium), stroma (lipides, sang, cicatrices), Descemet périphérique (cuivre). La cornée normale n’a aucun vaisseau : les lipides de la kératopathie lipidique fuient de vaisseaux anormaux venus du limbe (l’arc cornéen, lui, se forme sans vaisseaux). Pour situer la couche : fente fine et rétroillumination (éclairage par le reflet de l’iris ou du fond d’œil). Couche + couleur + contexte : blanc crayeux dans la Bowman = calcium (bande) ; gris-blanc en anneau périphérique = lipides (arc) ; jaune au bout de vaisseaux = kératopathie lipidique ; brun doré en tourbillon épithélial = médicament ou Fabry, en anneau de Descemet = cuivre (Wilson), autour d’un corps étranger = rouille ; brun-rouge à vert diffus = sang ; cristaux dans un greffon = infection. Anneau brun périphérique avec atteinte du foie ou du système nerveux : maladie de Wilson.",
+    text: "Chaque couche retient ses dépôts : épithélium (médicaments en tourbillon, lignes de fer), Bowman (calcium), stroma (lipides, sang, cicatrices), Descemet périphérique (cuivre). La cornée normale n’a aucun vaisseau : les lipides de la kératopathie lipidique fuient de vaisseaux anormaux venus du limbe (l’arc cornéen, lui, se forme sans vaisseaux). Pour situer la couche : fente fine et rétroillumination (éclairage par le reflet de l’iris ou du fond d’œil). Couche + couleur + contexte : blanc crayeux dans la Bowman = calcium (bande) ; gris-blanc en anneau périphérique = lipides (arc) ; jaune au bout de vaisseaux = kératopathie lipidique ; brun doré en tourbillon épithélial = médicament ou Fabry, en anneau de Descemet = cuivre (Wilson), autour d’un corps étranger = rouille ; brun-rouge à vert diffus = sang ; cristaux dans un greffon = infection.",
     figure: {
       type: "cornea",
       highlight: ["epithelium", "bowman", "stroma", "descemet"]
@@ -280,7 +280,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**1re ligne** : retirer un corps étranger superficiel ; bilan sanguin selon la couleur (lipides, calcium, cuivre).",
       "**Ophtalmologiste** : anneau de rouille, EDTA pour le calcium, fermeture des vaisseaux."
     ],
-    refer: ["Le jour même si cristaux ou infiltrat sur une greffe — infection.", "Cette semaine si anneau de rouille ou bande calcique qui gêne — geste en clinique."],
+    refer: ["Le jour même si cristaux ou infiltrat sur une greffe : infection.", "Cette semaine si anneau de rouille ou bande calcique qui gêne : geste en clinique."],
     pitfall: ["Creuser une rouille profonde à l’aiguille : risque de perforation."]
   },
   pearls: [

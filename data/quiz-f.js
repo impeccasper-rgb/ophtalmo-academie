@@ -562,5 +562,65 @@ G.OPH.quiz = (G.OPH.quiz || []).concat([
       "Le IV donne une diplopie verticale.",
       "Un VI gauche limiterait l’abduction gauche."
     ]
+  },
+  {
+    id: "F-029", module: "F", topic: "n-nevrite", type: "cat", level: 1, trap: false,
+    stem: "Femme de 29 ans : baisse de vision de l’œil droit depuis 3 jours, douleur aux mouvements de l’œil, DPAR droit, papille d’aspect normal. Quelle affirmation est exacte ?",
+    figure: null,
+    options: [
+      "Une papille normale écarte la névrite optique",
+      "Une prednisone orale seule à 1 mg/kg est le traitement de choix",
+      "Papille normale : névrite rétrobulbaire, cas fréquent",
+      "Le tableau doit faire écarter d’abord une artérite à cellules géantes"
+    ],
+    answer: 2,
+    explain: "La papille est normale dans environ 2 cas sur 3 : c’est la névrite rétrobulbaire. Une papille normale n’écarte donc pas la névrite. La prednisone orale seule à 1 mg/kg augmente les récidives (ONTT).",
+    deep: "**Ce que c’est :** une névrite optique, souvent rétrobulbaire : le nerf est atteint derrière la papille, qui reste normale dans environ 2 cas sur 3. **Pourquoi c’est piégeux :** un fond d’œil normal ne rassure pas devant une douleur aux mouvements et un DPAR. **Quoi faire :** ophtalmologie dans les 24 h, IRM ; pas de prednisone orale seule à 1 mg/kg, qui donne plus de récidives dans l’ONTT.",
+    why: [
+      "Piège : la papille est normale dans environ 2 cas sur 3 ; elle n’écarte pas la névrite.",
+      "La prednisone orale seule à 1 mg/kg donne plus de récidives dans l’ONTT.",
+      "Exact : névrite rétrobulbaire, papille normale, DPAR et douleur aux mouvements.",
+      "L’artérite à cellules géantes se cherche dès 50 ans ; ici, 29 ans et douleur aux mouvements."
+    ]
+  },
+  {
+    id: "F-030", module: "F", topic: "n-horner", type: "cat", level: 2, trap: false,
+    stem: "Homme de 44 ans : anisocorie découverte à l’examen, avec un léger ptosis du côté de la petite pupille. L’écart entre les pupilles, de 2 mm dans le noir, diminue à la lumière. Quelle pupille est anormale ?",
+    figure: null,
+    options: [
+      "La grande pupille : paralysie du III probable",
+      "La petite pupille : Horner probable",
+      "La grande pupille : Horner probable",
+      "Aucune : l’anisocorie est physiologique"
+    ],
+    answer: 1,
+    explain: "Un écart plus grand au noir désigne la petite pupille : elle se dilate mal, comme dans un Horner. Un écart plus grand à la lumière désignerait la grande pupille (III, Adie, gouttes).",
+    deep: "**La règle :** l’écart qui augmente au noir signe la petite pupille, car elle ne se dilate pas ; c’est un Horner (myosis, ptosis léger). L’écart qui augmente à la lumière signe la grande pupille (III, Adie, gouttes). **Quoi faire :** si le Horner est récent ou douloureux, angio-TDM immédiatement ; ancien et indolore, imagerie de toute la voie cette semaine.",
+    why: [
+      "Piège : la grande pupille est malade quand l’écart est plus grand à la lumière, pas au noir.",
+      "Exact : la petite pupille se dilate mal au noir, ce qui fait augmenter l’écart.",
+      "Le Horner touche la petite pupille, pas la grande.",
+      "Un écart qui change avec la lumière n’est pas un écart égal : il oriente vers une pupille malade."
+    ]
+  },
+  {
+    id: "F-031", module: "F", topic: "n-champ-visuel", type: "diagnostic", level: 1, trap: false,
+    stem: "Un déficit qui touche la moitié temporale des deux champs visuels, arrêté net au méridien vertical, évoque une lésion à quel endroit ?",
+    figure: null,
+    options: [
+      "La rétine des deux yeux",
+      "Le nerf optique d’un côté",
+      "La bandelette ou le cortex d’un côté",
+      "Le chiasma optique"
+    ],
+    answer: 3,
+    explain: "Deux champs temporaux atteints (hémianopsie bitemporale) : lésion du chiasma, classiquement un adénome hypophysaire. Un seul œil : avant le chiasma ; la même moitié des deux yeux : derrière.",
+    deep: "**La règle :** un œil seul, lésion avant le chiasma (nerf optique) ; deux champs temporaux, chiasma ; même moitié des deux yeux, derrière le chiasma, du côté opposé. **Quoi faire :** déficit bitemporal : IRM de la selle cette semaine ; céphalée brutale ou vision qui chute : apoplexie hypophysaire, urgence immédiatement.",
+    why: [
+      "Une atteinte des deux rétines ne s’arrête pas net au méridien vertical.",
+      "Un nerf optique atteint donne un déficit d’un seul œil.",
+      "Une lésion derrière le chiasma touche la même moitié du champ des deux yeux.",
+      "Exact : les deux champs temporaux, c’est le chiasma, par exemple un adénome hypophysaire."
+    ]
   }
 ]);

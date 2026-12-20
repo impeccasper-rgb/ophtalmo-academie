@@ -19,7 +19,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Coming soon \u00b7 Ocelle",
+     "text": "Coming soon · Ocelle",
      "words": 3
     },
     {
@@ -81,7 +81,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Bient\u00f4t \u00b7 Ocelle",
+     "text": "Bientôt · Ocelle",
      "words": 2
     },
     {
@@ -97,7 +97,7 @@
      "id": "word-2",
      "kind": "card",
      "start": 2.8,
-     "text": "R\u00e9ponds.",
+     "text": "Réponds.",
      "words": 1
     },
     {
@@ -105,7 +105,7 @@
      "id": "word-3",
      "kind": "card",
      "start": 5.3,
-     "text": "R\u00e9v\u00e8le.",
+     "text": "Révèle.",
      "words": 1
     },
     {
@@ -121,7 +121,7 @@
      "id": "end",
      "kind": "card",
      "start": 11.8,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -152,7 +152,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -223,7 +223,7 @@
      "id": "hook",
      "kind": "card",
      "start": 0.25,
-     "text": "Ouvert ou ferm\u00e9 ?",
+     "text": "Ouvert ou fermé ?",
      "words": 3
     },
     {
@@ -231,7 +231,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -239,7 +239,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.85,
-     "text": "\u0152il rouge et flou. Diagnostic ? Conjonctivite Uv\u00e9ite ant\u00e9rieure Fermeture de l\u2019angle",
+     "text": "Œil rouge et flou. Diagnostic ? Conjonctivite Uvéite antérieure Fermeture de l’angle",
      "words": 11
     },
     {
@@ -255,7 +255,7 @@
      "id": "sign-sticker",
      "kind": "label",
      "start": 10.85,
-     "text": "angle ferm\u00e9",
+     "text": "angle fermé",
      "words": 2
     },
     {
@@ -263,7 +263,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.7,
-     "text": "R\u00e9ponse C",
+     "text": "Réponse C",
      "words": 2
     },
     {
@@ -271,7 +271,7 @@
      "id": "answer",
      "kind": "card",
      "start": 10.75,
-     "text": "Fermeture de l\u2019angle : baisser la PIO",
+     "text": "Fermeture de l’angle : baisser la PIO",
      "words": 6
     },
     {
@@ -279,7 +279,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -300,7 +300,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Mechanism \u00b7 angle closure",
+     "text": "Mechanism · angle closure",
      "words": 3
     },
     {
@@ -361,7 +361,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "M\u00e9canisme \u00b7 crise d\u2019angle",
+     "text": "Mécanisme · crise d’angle",
      "words": 3
     },
     {
@@ -377,7 +377,7 @@
      "id": "step-2",
      "kind": "card",
      "start": 3.25,
-     "text": "L\u2019angle se ferme",
+     "text": "L’angle se ferme",
      "words": 3
     },
     {
@@ -393,7 +393,7 @@
      "id": "step-4",
      "kind": "card",
      "start": 9.25,
-     "text": "L\u2019iridotomie rouvre",
+     "text": "L’iridotomie rouvre",
      "words": 2
     },
     {
@@ -401,7 +401,7 @@
      "id": "end",
      "kind": "card",
      "start": 12.8,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -432,7 +432,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -448,7 +448,7 @@
      "id": "prompt",
      "kind": "label",
      "start": 4.4,
-     "text": "What\u2019s the sign?",
+     "text": "What’s the sign?",
      "words": 3
     },
     {
@@ -495,7 +495,7 @@
      "id": "hook",
      "kind": "card",
      "start": 0.25,
-     "text": "Qu\u2019est-ce qui s\u2019allume ?",
+     "text": "Qu’est-ce qui s’allume ?",
      "words": 3
     },
     {
@@ -503,7 +503,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -511,7 +511,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.85,
-     "text": "Fluoresc\u00e9ine, bleu cobalt. Quel signe ? Ulc\u00e8re bact\u00e9rien K\u00e9ratite ponctu\u00e9e Dendrite \u00e0 bulbes",
+     "text": "Fluorescéine, bleu cobalt. Quel signe ? Ulcère bactérien Kératite ponctuée Dendrite à bulbes",
      "words": 12
     },
     {
@@ -519,7 +519,7 @@
      "id": "prompt",
      "kind": "label",
      "start": 4.4,
-     "text": "C\u2019est quoi le signe ?",
+     "text": "C’est quoi le signe ?",
      "words": 4
     },
     {
@@ -527,7 +527,7 @@
      "id": "answer-tomorrow",
      "kind": "label",
      "start": 10.6,
-     "text": "R\u00e9ponse demain",
+     "text": "Réponse demain",
      "words": 2
     },
     {
@@ -543,7 +543,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -564,7 +564,7 @@
      "id": "hook",
      "kind": "card",
      "start": 0.25,
-     "text": "Yesterday\u2019s answer",
+     "text": "Yesterday’s answer",
      "words": 2
     },
     {
@@ -572,7 +572,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -641,7 +641,7 @@
      "id": "hook",
      "kind": "card",
      "start": 0.25,
-     "text": "La r\u00e9ponse d\u2019hier",
+     "text": "La réponse d’hier",
      "words": 3
     },
     {
@@ -649,7 +649,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -657,7 +657,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.4,
-     "text": "Fluoresc\u00e9ine, bleu cobalt. Quel signe ? Ulc\u00e8re bact\u00e9rien K\u00e9ratite ponctu\u00e9e Dendrite \u00e0 bulbes",
+     "text": "Fluorescéine, bleu cobalt. Quel signe ? Ulcère bactérien Kératite ponctuée Dendrite à bulbes",
      "words": 12
     },
     {
@@ -681,7 +681,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.2,
-     "text": "R\u00e9ponse C",
+     "text": "Réponse C",
      "words": 2
     },
     {
@@ -689,7 +689,7 @@
      "id": "answer",
      "kind": "card",
      "start": 10.25,
-     "text": "K\u00e9ratite herp\u00e9tique : antiviral, pas de cortico\u00efde",
+     "text": "Kératite herpétique : antiviral, pas de corticoïde",
      "words": 6
     },
     {
@@ -697,7 +697,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -746,7 +746,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Real interface \u00b7 diagram",
+     "text": "Real interface · diagram",
      "words": 3
     },
     {
@@ -762,7 +762,7 @@
      "id": "caption-2",
      "kind": "card",
      "start": 3.25,
-     "text": "Miss: \u201cnot here\u201d.",
+     "text": "Miss: “not here”.",
      "words": 3
     },
     {
@@ -835,7 +835,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Vraie interface \u00b7 sch\u00e9ma",
+     "text": "Vraie interface · schéma",
      "words": 3
     },
     {
@@ -851,7 +851,7 @@
      "id": "caption-2",
      "kind": "card",
      "start": 3.25,
-     "text": "Rat\u00e9 : \u00ab pas ici \u00bb.",
+     "text": "Raté : « pas ici ».",
      "words": 3
     },
     {
@@ -859,7 +859,7 @@
      "id": "caption-3",
      "kind": "card",
      "start": 6.25,
-     "text": "Touch\u00e9 : le marqueur l\u2019entoure .",
+     "text": "Touché : le marqueur l’entoure .",
      "words": 4
     },
     {
@@ -875,7 +875,7 @@
      "id": "end",
      "kind": "card",
      "start": 14.8,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -906,7 +906,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -914,7 +914,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.85,
-     "text": "Vision loss. What\u2019s on the fundus? Retinal detachment Vein occlusion Diabetic retinopathy",
+     "text": "Vision loss. What’s on the fundus? Retinal detachment Vein occlusion Diabetic retinopathy",
      "words": 12
     },
     {
@@ -985,7 +985,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -993,7 +993,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.85,
-     "text": "Baisse de vision. Fond d\u2019\u0153il ? D\u00e9collement de r\u00e9tine Occlusion veineuse R\u00e9tinopathie diab\u00e9tique",
+     "text": "Baisse de vision. Fond d’œil ? Décollement de rétine Occlusion veineuse Rétinopathie diabétique",
      "words": 12
     },
     {
@@ -1001,7 +1001,7 @@
      "id": "prompt",
      "kind": "label",
      "start": 4.4,
-     "text": "Qu\u2019est-ce que tu vois ?",
+     "text": "Qu’est-ce que tu vois ?",
      "words": 4
     },
     {
@@ -1009,7 +1009,7 @@
      "id": "sign-sticker",
      "kind": "label",
      "start": 10.85,
-     "text": "d\u00e9chirure en fer \u00e0 cheval",
+     "text": "déchirure en fer à cheval",
      "words": 5
     },
     {
@@ -1017,7 +1017,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.7,
-     "text": "R\u00e9ponse A",
+     "text": "Réponse A",
      "words": 2
     },
     {
@@ -1025,7 +1025,7 @@
      "id": "answer",
      "kind": "card",
      "start": 10.75,
-     "text": "D\u00e9collement de r\u00e9tine : ophtalmo aujourd\u2019hui",
+     "text": "Décollement de rétine : ophtalmo aujourd’hui",
      "words": 5
     },
     {
@@ -1033,7 +1033,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -1064,7 +1064,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -1080,7 +1080,7 @@
      "id": "prompt",
      "kind": "label",
      "start": 4.4,
-     "text": "What\u2019s the sign?",
+     "text": "What’s the sign?",
      "words": 3
     },
     {
@@ -1135,7 +1135,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -1143,7 +1143,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.85,
-     "text": "Brutal, indolore. Quel signe ? H\u00e9morragies diffuses Papille gonfl\u00e9e Tache rouge cerise",
+     "text": "Brutal, indolore. Quel signe ? Hémorragies diffuses Papille gonflée Tache rouge cerise",
      "words": 11
     },
     {
@@ -1151,7 +1151,7 @@
      "id": "prompt",
      "kind": "label",
      "start": 4.4,
-     "text": "C\u2019est quoi le signe ?",
+     "text": "C’est quoi le signe ?",
      "words": 4
     },
     {
@@ -1159,7 +1159,7 @@
      "id": "answer-tomorrow",
      "kind": "label",
      "start": 10.6,
-     "text": "R\u00e9ponse demain",
+     "text": "Réponse demain",
      "words": 2
     },
     {
@@ -1175,7 +1175,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -1196,7 +1196,7 @@
      "id": "hook",
      "kind": "card",
      "start": 0.25,
-     "text": "Yesterday\u2019s answer",
+     "text": "Yesterday’s answer",
      "words": 2
     },
     {
@@ -1204,7 +1204,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -1273,7 +1273,7 @@
      "id": "hook",
      "kind": "card",
      "start": 0.25,
-     "text": "La r\u00e9ponse d\u2019hier",
+     "text": "La réponse d’hier",
      "words": 3
     },
     {
@@ -1281,7 +1281,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -1289,7 +1289,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.4,
-     "text": "Brutal, indolore. Quel signe ? H\u00e9morragies diffuses Papille gonfl\u00e9e Tache rouge cerise",
+     "text": "Brutal, indolore. Quel signe ? Hémorragies diffuses Papille gonflée Tache rouge cerise",
      "words": 11
     },
     {
@@ -1313,7 +1313,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.2,
-     "text": "R\u00e9ponse C",
+     "text": "Réponse C",
      "words": 2
     },
     {
@@ -1321,7 +1321,7 @@
      "id": "answer",
      "kind": "card",
      "start": 10.25,
-     "text": "Occlusion de l\u2019art\u00e8re centrale de la r\u00e9tine",
+     "text": "Occlusion de l’artère centrale de la rétine",
      "words": 7
     },
     {
@@ -1329,7 +1329,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -1360,7 +1360,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -1439,7 +1439,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -1447,7 +1447,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.85,
-     "text": "Douleur apr\u00e8s une cataracte. Que vois-tu ? Hyph\u00e9ma Hypopyon \u0152d\u00e8me corn\u00e9en",
+     "text": "Douleur après une cataracte. Que vois-tu ? Hyphéma Hypopyon Œdème cornéen",
      "words": 10
     },
     {
@@ -1471,7 +1471,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.7,
-     "text": "R\u00e9ponse B",
+     "text": "Réponse B",
      "words": 2
     },
     {
@@ -1479,7 +1479,7 @@
      "id": "answer",
      "kind": "card",
      "start": 10.75,
-     "text": "Endophtalmie : ophtalmo le jour m\u00eame",
+     "text": "Endophtalmie : ophtalmo le jour même",
      "words": 5
     },
     {
@@ -1487,7 +1487,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -1563,7 +1563,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Compte \u00e0 rebours",
+     "text": "Compte à rebours",
      "words": 3
     },
     {
@@ -1595,7 +1595,7 @@
      "id": "end",
      "kind": "card",
      "start": 10.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -1671,7 +1671,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Compte \u00e0 rebours",
+     "text": "Compte à rebours",
      "words": 3
     },
     {
@@ -1695,7 +1695,7 @@
      "id": "line",
      "kind": "card",
      "start": 5.45,
-     "text": "Deux semaines. Les signes sont pr\u00eats.",
+     "text": "Deux semaines. Les signes sont prêts.",
      "words": 6
     },
     {
@@ -1703,7 +1703,7 @@
      "id": "end",
      "kind": "card",
      "start": 10.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -1779,7 +1779,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Compte \u00e0 rebours",
+     "text": "Compte à rebours",
      "words": 3
     },
     {
@@ -1803,7 +1803,7 @@
      "id": "line",
      "kind": "card",
      "start": 5.45,
-     "text": "Le compte \u00e0 rebours commence.",
+     "text": "Le compte à rebours commence.",
      "words": 5
     },
     {
@@ -1811,7 +1811,7 @@
      "id": "end",
      "kind": "card",
      "start": 10.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -1887,7 +1887,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Compte \u00e0 rebours",
+     "text": "Compte à rebours",
      "words": 3
     },
     {
@@ -1911,7 +1911,7 @@
      "id": "line",
      "kind": "card",
      "start": 5.45,
-     "text": "Une semaine. Entra\u00eene ton \u0153il.",
+     "text": "Une semaine. Entraîne ton œil.",
      "words": 5
     },
     {
@@ -1919,7 +1919,7 @@
      "id": "end",
      "kind": "card",
      "start": 10.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -1940,7 +1940,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -2041,7 +2041,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -2049,7 +2049,7 @@
      "id": "panel-1",
      "kind": "label",
      "start": 0.25,
-     "text": "\u00c9piscl\u00e9rite",
+     "text": "Épisclérite",
      "words": 1
     },
     {
@@ -2057,7 +2057,7 @@
      "id": "panel-2",
      "kind": "label",
      "start": 0.25,
-     "text": "Scl\u00e9rite",
+     "text": "Sclérite",
      "words": 1
     },
     {
@@ -2065,7 +2065,7 @@
      "id": "hook",
      "kind": "card",
      "start": 0.25,
-     "text": "\u00c9piscl\u00e9rite ou scl\u00e9rite ?",
+     "text": "Épisclérite ou sclérite ?",
      "words": 3
     },
     {
@@ -2073,7 +2073,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.6,
-     "text": "Qu\u2019est-ce qui les d\u00e9partage ? Une goutte de ph\u00e9nyl\u00e9phrine La fluoresc\u00e9ine",
+     "text": "Qu’est-ce qui les départage ? Une goutte de phényléphrine La fluorescéine",
      "words": 10
     },
     {
@@ -2089,7 +2089,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.15,
-     "text": "R\u00e9ponse A",
+     "text": "Réponse A",
      "words": 2
     },
     {
@@ -2113,7 +2113,7 @@
      "id": "why",
      "kind": "card",
      "start": 10.25,
-     "text": "Scl\u00e9rite : douleur profonde, bilan syst\u00e9mique",
+     "text": "Sclérite : douleur profonde, bilan systémique",
      "words": 5
     },
     {
@@ -2121,7 +2121,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -2142,7 +2142,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -2243,7 +2243,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -2251,7 +2251,7 @@
      "id": "panel-1",
      "kind": "label",
      "start": 0.25,
-     "text": "Herp\u00e8s (VHS)",
+     "text": "Herpès (VHS)",
      "words": 2
     },
     {
@@ -2267,7 +2267,7 @@
      "id": "hook",
      "kind": "card",
      "start": 0.25,
-     "text": "Herp\u00e8s ou zona ?",
+     "text": "Herpès ou zona ?",
      "words": 3
     },
     {
@@ -2275,7 +2275,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.6,
-     "text": "Quel signe trahit le VHS ? L\u00e9sion sur\u00e9lev\u00e9e Bulbes terminaux",
+     "text": "Quel signe trahit le VHS ? Lésion surélevée Bulbes terminaux",
      "words": 9
     },
     {
@@ -2291,7 +2291,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.15,
-     "text": "R\u00e9ponse B",
+     "text": "Réponse B",
      "words": 2
     },
     {
@@ -2315,7 +2315,7 @@
      "id": "why",
      "kind": "card",
      "start": 10.25,
-     "text": "VHS : vrai ulc\u00e8re, prend la fluoresc\u00e9ine",
+     "text": "VHS : vrai ulcère, prend la fluorescéine",
      "words": 6
     },
     {
@@ -2323,7 +2323,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -2344,7 +2344,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -2445,7 +2445,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -2461,7 +2461,7 @@
      "id": "panel-2",
      "kind": "label",
      "start": 0.25,
-     "text": "DPV + d\u00e9chirure",
+     "text": "DPV + déchirure",
      "words": 2
     },
     {
@@ -2469,7 +2469,7 @@
      "id": "hook",
      "kind": "card",
      "start": 0.25,
-     "text": "DPV simple ou d\u00e9chirure ?",
+     "text": "DPV simple ou déchirure ?",
      "words": 4
     },
     {
@@ -2477,7 +2477,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 4.1,
-     "text": "Quel signe annonce la d\u00e9chirure ? Poussi\u00e8re de tabac Anneau de Weiss",
+     "text": "Quel signe annonce la déchirure ? Poussière de tabac Anneau de Weiss",
      "words": 11
     },
     {
@@ -2493,7 +2493,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.65,
-     "text": "R\u00e9ponse A",
+     "text": "Réponse A",
      "words": 2
     },
     {
@@ -2517,7 +2517,7 @@
      "id": "why",
      "kind": "card",
      "start": 10.75,
-     "text": "Signe de Shafer : r\u00e9tine en urgence",
+     "text": "Signe de Shafer : rétine en urgence",
      "words": 6
     },
     {
@@ -2525,7 +2525,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -2546,7 +2546,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -2602,7 +2602,7 @@
      "id": "sticker-2",
      "kind": "label",
      "start": 10.45,
-     "text": "won\u2019t dilate",
+     "text": "won’t dilate",
      "words": 2
     },
     {
@@ -2639,7 +2639,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -2647,7 +2647,7 @@
      "id": "panel-1",
      "kind": "label",
      "start": 0.25,
-     "text": "Lumi\u00e8re",
+     "text": "Lumière",
      "words": 1
     },
     {
@@ -2655,7 +2655,7 @@
      "id": "panel-2",
      "kind": "label",
      "start": 0.25,
-     "text": "Obscurit\u00e9",
+     "text": "Obscurité",
      "words": 1
     },
     {
@@ -2671,7 +2671,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.6,
-     "text": "L\u2019\u00e9cart grandit \u00e0 l\u2019obscurit\u00e9. Laquelle est anormale ? La grande La petite",
+     "text": "L’écart grandit à l’obscurité. Laquelle est anormale ? La grande La petite",
      "words": 11
     },
     {
@@ -2687,7 +2687,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.15,
-     "text": "R\u00e9ponse B",
+     "text": "Réponse B",
      "words": 2
     },
     {
@@ -2703,7 +2703,7 @@
      "id": "why",
      "kind": "card",
      "start": 10.25,
-     "text": "\u00c9cart \u00e0 l\u2019obscurit\u00e9 : la petite, Horner",
+     "text": "Écart à l’obscurité : la petite, Horner",
      "words": 6
     },
     {
@@ -2711,7 +2711,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -2732,7 +2732,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -2833,7 +2833,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -2857,7 +2857,7 @@
      "id": "hook",
      "kind": "card",
      "start": 0.25,
-     "text": "Art\u00e8re ou veine bouch\u00e9e ?",
+     "text": "Artère ou veine bouchée ?",
      "words": 4
     },
     {
@@ -2865,7 +2865,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 4.1,
-     "text": "Lequel est un AVC de l\u2019\u0153il ? Tache rouge cerise Sang partout",
+     "text": "Lequel est un AVC de l’œil ? Tache rouge cerise Sang partout",
      "words": 11
     },
     {
@@ -2881,7 +2881,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.65,
-     "text": "R\u00e9ponse A",
+     "text": "Réponse A",
      "words": 2
     },
     {
@@ -2905,7 +2905,7 @@
      "id": "why",
      "kind": "card",
      "start": 10.75,
-     "text": "OACR : centre d\u2019AVC, tout de suite",
+     "text": "OACR : centre d’AVC, tout de suite",
      "words": 6
     },
     {
@@ -2913,7 +2913,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -2934,7 +2934,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -3027,7 +3027,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -3075,7 +3075,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.15,
-     "text": "R\u00e9ponse B",
+     "text": "Réponse B",
      "words": 2
     },
     {
@@ -3099,7 +3099,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -3120,7 +3120,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -3221,7 +3221,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -3245,7 +3245,7 @@
      "id": "hook",
      "kind": "card",
      "start": 0.25,
-     "text": "Uv\u00e9ite ou crise ?",
+     "text": "Uvéite ou crise ?",
      "words": 3
     },
     {
@@ -3253,7 +3253,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.6,
-     "text": "\u0152il rouge, vision floue. Quel signe tranche ? La pupille La rougeur",
+     "text": "Œil rouge, vision floue. Quel signe tranche ? La pupille La rougeur",
      "words": 11
     },
     {
@@ -3269,7 +3269,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.15,
-     "text": "R\u00e9ponse A",
+     "text": "Réponse A",
      "words": 2
     },
     {
@@ -3277,7 +3277,7 @@
      "id": "sticker-1",
      "kind": "label",
      "start": 10.45,
-     "text": "uv\u00e9ite",
+     "text": "uvéite",
      "words": 1
     },
     {
@@ -3285,7 +3285,7 @@
      "id": "sticker-2",
      "kind": "label",
      "start": 10.55,
-     "text": "crise d\u2019angle",
+     "text": "crise d’angle",
      "words": 2
     },
     {
@@ -3293,7 +3293,7 @@
      "id": "tree",
      "kind": "card",
      "start": 10.1,
-     "text": "Vision Conjonctivite Pupille K\u00e9ratite lentille Uv\u00e9ite Crise",
+     "text": "Vision Conjonctivite Pupille Kératite lentille Uvéite Crise",
      "words": 7
     },
     {
@@ -3301,7 +3301,7 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]
@@ -3322,7 +3322,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "Daily challenge \u00b7 Ocelle",
+     "text": "Daily challenge · Ocelle",
      "words": 3
     },
     {
@@ -3415,7 +3415,7 @@
      "id": "eyebrow",
      "kind": "label",
      "start": 0.35,
-     "text": "D\u00e9fi du jour \u00b7 Ocelle",
+     "text": "Défi du jour · Ocelle",
      "words": 4
     },
     {
@@ -3423,7 +3423,7 @@
      "id": "panel-1",
      "kind": "label",
      "start": 0.25,
-     "text": "\u0152il droit",
+     "text": "Œil droit",
      "words": 2
     },
     {
@@ -3431,7 +3431,7 @@
      "id": "panel-2",
      "kind": "label",
      "start": 0.25,
-     "text": "\u0152il gauche",
+     "text": "Œil gauche",
      "words": 2
     },
     {
@@ -3447,7 +3447,7 @@
      "id": "question+options",
      "kind": "card",
      "start": 3.6,
-     "text": "Lumi\u00e8re qui balance : o\u00f9 est le DPAR ? \u0152il droit \u0152il gauche",
+     "text": "Lumière qui balance : où est le DPAR ? Œil droit Œil gauche",
      "words": 11
     },
     {
@@ -3463,7 +3463,7 @@
      "id": "answer-letter",
      "kind": "label",
      "start": 10.15,
-     "text": "R\u00e9ponse B",
+     "text": "Réponse B",
      "words": 2
     },
     {
@@ -3479,7 +3479,7 @@
      "id": "why",
      "kind": "card",
      "start": 10.25,
-     "text": "DPAR : la pupille \u00e9clair\u00e9e se dilate",
+     "text": "DPAR : la pupille éclairée se dilate",
      "words": 6
     },
     {
@@ -3487,7 +3487,1143 @@
      "id": "end",
      "kind": "card",
      "start": 15.3,
-     "text": "ocelle L\u2019ophtalmo en images \u00b7 D\u00e9cembre 2026 \u00b7 Abonne-toi",
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
+     "words": 7
+    }
+   ]
+  },
+  "ocelle-teaser-18-xy-iii-horner-en": {
+   "T": 20,
+   "cuts": [
+    0,
+    3.5,
+    4,
+    10,
+    14.5,
+    20
+   ],
+   "texts": [
+    {
+     "end": 14.3,
+     "id": "eyebrow",
+     "kind": "label",
+     "start": 0.35,
+     "text": "Daily challenge · Ocelle",
+     "words": 3
+    },
+    {
+     "end": 14.3,
+     "id": "panel-1",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Patient 1",
+     "words": 2
+    },
+    {
+     "end": 14.3,
+     "id": "panel-2",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Patient 2",
+     "words": 2
+    },
+    {
+     "end": 3.4,
+     "id": "hook",
+     "kind": "card",
+     "start": 0.25,
+     "text": "Ptosis: III or Horner ?",
+     "words": 4
+    },
+    {
+     "end": 10,
+     "id": "question+options",
+     "kind": "card",
+     "start": 4.1,
+     "text": "Acute ptosis. Which pupil suggests third nerve compression? Large Small",
+     "words": 10
+    },
+    {
+     "end": 10,
+     "id": "prompt",
+     "kind": "label",
+     "start": 4.4,
+     "text": "Your pick?",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "answer-letter",
+     "kind": "label",
+     "start": 10.65,
+     "text": "Answer A",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-1",
+     "kind": "label",
+     "start": 10.85,
+     "text": "CN III palsy: aneurysm?",
+     "words": 4
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-2",
+     "kind": "label",
+     "start": 11.05,
+     "text": "Painful Horner: carotid dissection?",
+     "words": 4
+    },
+    {
+     "end": 14.5,
+     "id": "why",
+     "kind": "card",
+     "start": 10.75,
+     "text": "Exclude an aneurysm: CT angiography now",
+     "words": 6
+    },
+    {
+     "end": 20,
+     "id": "end",
+     "kind": "card",
+     "start": 15.3,
+     "text": "ocelle Ophthalmology in images Coming December 2026 Follow",
+     "words": 8
+    }
+   ]
+  },
+  "ocelle-teaser-18-xy-iii-horner-fr": {
+   "T": 20,
+   "cuts": [
+    0,
+    3.5,
+    4,
+    10,
+    14.5,
+    20
+   ],
+   "texts": [
+    {
+     "end": 14.3,
+     "id": "eyebrow",
+     "kind": "label",
+     "start": 0.35,
+     "text": "Défi du jour · Ocelle",
+     "words": 4
+    },
+    {
+     "end": 14.3,
+     "id": "panel-1",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Patient 1",
+     "words": 2
+    },
+    {
+     "end": 14.3,
+     "id": "panel-2",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Patient 2",
+     "words": 2
+    },
+    {
+     "end": 3.4,
+     "id": "hook",
+     "kind": "card",
+     "start": 0.25,
+     "text": "Ptosis : III ou Horner ?",
+     "words": 4
+    },
+    {
+     "end": 10,
+     "id": "question+options",
+     "kind": "card",
+     "start": 4.1,
+     "text": "Ptosis aigu. Quelle pupille évoque une compression du III ? Grande Petite",
+     "words": 11
+    },
+    {
+     "end": 10,
+     "id": "prompt",
+     "kind": "label",
+     "start": 4.4,
+     "text": "Ton choix ?",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "answer-letter",
+     "kind": "label",
+     "start": 10.65,
+     "text": "Réponse A",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-1",
+     "kind": "label",
+     "start": 10.85,
+     "text": "III : anévrisme ?",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-2",
+     "kind": "label",
+     "start": 11.05,
+     "text": "Horner + douleur : dissection ?",
+     "words": 3
+    },
+    {
+     "end": 14.5,
+     "id": "why",
+     "kind": "card",
+     "start": 10.75,
+     "text": "Anévrisme à exclure : angio‑TDM immédiate",
+     "words": 6
+    },
+    {
+     "end": 20,
+     "id": "end",
+     "kind": "card",
+     "start": 15.3,
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
+     "words": 7
+    }
+   ]
+  },
+  "ocelle-teaser-19-xy-chalazion-cancer-en": {
+   "T": 20,
+   "cuts": [
+    0,
+    3,
+    3.5,
+    9.5,
+    14.5,
+    20
+   ],
+   "texts": [
+    {
+     "end": 14.3,
+     "id": "eyebrow",
+     "kind": "label",
+     "start": 0.35,
+     "text": "Daily challenge · Ocelle",
+     "words": 3
+    },
+    {
+     "end": 14.3,
+     "id": "panel-1",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Patient A",
+     "words": 2
+    },
+    {
+     "end": 14.3,
+     "id": "panel-2",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Patient B",
+     "words": 2
+    },
+    {
+     "end": 2.9,
+     "id": "hook",
+     "kind": "card",
+     "start": 0.25,
+     "text": "Chalazion or cancer ?",
+     "words": 3
+    },
+    {
+     "end": 9.5,
+     "id": "question+options",
+     "kind": "card",
+     "start": 3.6,
+     "text": "Two eyelid lumps. Which one is suspicious? Intact lashes Missing lashes",
+     "words": 11
+    },
+    {
+     "end": 9.5,
+     "id": "prompt",
+     "kind": "label",
+     "start": 3.9,
+     "text": "Your pick?",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "answer-letter",
+     "kind": "label",
+     "start": 10.15,
+     "text": "Answer B",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-2",
+     "kind": "label",
+     "start": 10.45,
+     "text": "lashes missing",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-1",
+     "kind": "label",
+     "start": 10.65,
+     "text": "lashes intact",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "why",
+     "kind": "card",
+     "start": 10.25,
+     "text": "Focal lash loss: prompt eye referral",
+     "words": 6
+    },
+    {
+     "end": 20,
+     "id": "end",
+     "kind": "card",
+     "start": 15.3,
+     "text": "ocelle Ophthalmology in images Coming December 2026 Follow",
+     "words": 8
+    }
+   ]
+  },
+  "ocelle-teaser-19-xy-chalazion-cancer-fr": {
+   "T": 20,
+   "cuts": [
+    0,
+    3,
+    3.5,
+    9.5,
+    14.5,
+    20
+   ],
+   "texts": [
+    {
+     "end": 14.3,
+     "id": "eyebrow",
+     "kind": "label",
+     "start": 0.35,
+     "text": "Défi du jour · Ocelle",
+     "words": 4
+    },
+    {
+     "end": 14.3,
+     "id": "panel-1",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Patient A",
+     "words": 2
+    },
+    {
+     "end": 14.3,
+     "id": "panel-2",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Patient B",
+     "words": 2
+    },
+    {
+     "end": 2.9,
+     "id": "hook",
+     "kind": "card",
+     "start": 0.25,
+     "text": "Chalazion ou cancer ?",
+     "words": 3
+    },
+    {
+     "end": 9.5,
+     "id": "question+options",
+     "kind": "card",
+     "start": 3.6,
+     "text": "Deux bosses de paupière. Laquelle est suspecte ? Cils intacts Cils absents",
+     "words": 11
+    },
+    {
+     "end": 9.5,
+     "id": "prompt",
+     "kind": "label",
+     "start": 3.9,
+     "text": "Ton choix ?",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "answer-letter",
+     "kind": "label",
+     "start": 10.15,
+     "text": "Réponse B",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-2",
+     "kind": "label",
+     "start": 10.45,
+     "text": "cils absents",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-1",
+     "kind": "label",
+     "start": 10.65,
+     "text": "cils intacts",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "why",
+     "kind": "card",
+     "start": 10.25,
+     "text": "Perte focale des cils : avis ophtalmo rapide",
+     "words": 7
+    },
+    {
+     "end": 20,
+     "id": "end",
+     "kind": "card",
+     "start": 15.3,
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
+     "words": 7
+    }
+   ]
+  },
+  "ocelle-teaser-20-xy-reflet-blanc-en": {
+   "T": 20,
+   "cuts": [
+    0,
+    3.5,
+    4,
+    10,
+    14.5,
+    20
+   ],
+   "texts": [
+    {
+     "end": 14.3,
+     "id": "eyebrow",
+     "kind": "label",
+     "start": 0.35,
+     "text": "Daily challenge · Ocelle",
+     "words": 3
+    },
+    {
+     "end": 14.3,
+     "id": "panel-1",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Right eye",
+     "words": 2
+    },
+    {
+     "end": 14.3,
+     "id": "panel-2",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Left eye",
+     "words": 2
+    },
+    {
+     "end": 3.4,
+     "id": "hook",
+     "kind": "card",
+     "start": 0.25,
+     "text": "Two eyes. One flash .",
+     "words": 4
+    },
+    {
+     "end": 10,
+     "id": "question+options",
+     "kind": "card",
+     "start": 4.1,
+     "text": "Child’s flash photo. Which reflex needs urgent referral? Red White",
+     "words": 10
+    },
+    {
+     "end": 10,
+     "id": "prompt",
+     "kind": "label",
+     "start": 4.4,
+     "text": "Your pick?",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "answer-letter",
+     "kind": "label",
+     "start": 10.65,
+     "text": "Answer B",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-2",
+     "kind": "label",
+     "start": 10.95,
+     "text": "leukocoria",
+     "words": 1
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-1",
+     "kind": "label",
+     "start": 11.15,
+     "text": "normal reflex",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "why",
+     "kind": "card",
+     "start": 10.75,
+     "text": "Rule out retinoblastoma : call ophthalmology today",
+     "words": 6
+    },
+    {
+     "end": 20,
+     "id": "end",
+     "kind": "card",
+     "start": 15.3,
+     "text": "ocelle Ophthalmology in images Coming December 2026 Follow",
+     "words": 8
+    }
+   ]
+  },
+  "ocelle-teaser-20-xy-reflet-blanc-fr": {
+   "T": 20,
+   "cuts": [
+    0,
+    3.5,
+    4,
+    10,
+    14.5,
+    20
+   ],
+   "texts": [
+    {
+     "end": 14.3,
+     "id": "eyebrow",
+     "kind": "label",
+     "start": 0.35,
+     "text": "Défi du jour · Ocelle",
+     "words": 4
+    },
+    {
+     "end": 14.3,
+     "id": "panel-1",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Œil droit",
+     "words": 2
+    },
+    {
+     "end": 14.3,
+     "id": "panel-2",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Œil gauche",
+     "words": 2
+    },
+    {
+     "end": 3.4,
+     "id": "hook",
+     "kind": "card",
+     "start": 0.25,
+     "text": "Deux yeux. Un flash .",
+     "words": 4
+    },
+    {
+     "end": 10,
+     "id": "question+options",
+     "kind": "card",
+     "start": 4.1,
+     "text": "Photo d’enfant au flash. Quel reflet nécessite un avis urgent ? Rouge Blanc",
+     "words": 12
+    },
+    {
+     "end": 10,
+     "id": "prompt",
+     "kind": "label",
+     "start": 4.4,
+     "text": "Ton choix ?",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "answer-letter",
+     "kind": "label",
+     "start": 10.65,
+     "text": "Réponse B",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-2",
+     "kind": "label",
+     "start": 10.95,
+     "text": "leucocorie",
+     "words": 1
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-1",
+     "kind": "label",
+     "start": 11.15,
+     "text": "reflet normal",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "why",
+     "kind": "card",
+     "start": 10.75,
+     "text": "Rétinoblastome à exclure : appelle l’ophtalmo aujourd’hui",
+     "words": 6
+    },
+    {
+     "end": 20,
+     "id": "end",
+     "kind": "card",
+     "start": 15.3,
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
+     "words": 7
+    }
+   ]
+  },
+  "ocelle-teaser-21-xy-hydroxychloroquine-en": {
+   "T": 20,
+   "cuts": [
+    0,
+    3,
+    3.5,
+    9.5,
+    14.5,
+    20
+   ],
+   "texts": [
+    {
+     "end": 14.3,
+     "id": "eyebrow",
+     "kind": "label",
+     "start": 0.35,
+     "text": "Daily challenge · Ocelle",
+     "words": 3
+    },
+    {
+     "end": 14.3,
+     "id": "panel-1",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Fundus",
+     "words": 1
+    },
+    {
+     "end": 14.3,
+     "id": "panel-2",
+     "kind": "label",
+     "start": 0.25,
+     "text": "OCT",
+     "words": 1
+    },
+    {
+     "end": 2.9,
+     "id": "hook",
+     "kind": "card",
+     "start": 0.25,
+     "text": "Normal fundus. Reassured ?",
+     "words": 3
+    },
+    {
+     "end": 9.5,
+     "id": "question+options",
+     "kind": "card",
+     "start": 3.6,
+     "text": "Hydroxychloroquine. Which test already shows the damage? The fundus The OCT",
+     "words": 11
+    },
+    {
+     "end": 9.5,
+     "id": "prompt",
+     "kind": "label",
+     "start": 3.9,
+     "text": "Your pick?",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "answer-letter",
+     "kind": "label",
+     "start": 10.15,
+     "text": "Answer B",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-2",
+     "kind": "label",
+     "start": 10.6,
+     "text": "ellipsoid zone disruption",
+     "words": 3
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-1",
+     "kind": "label",
+     "start": 10.4,
+     "text": "looks normal",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "why",
+     "kind": "card",
+     "start": 10.25,
+     "text": "OCT shows the damage earlier",
+     "words": 5
+    },
+    {
+     "end": 20,
+     "id": "end",
+     "kind": "card",
+     "start": 15.3,
+     "text": "ocelle Ophthalmology in images Coming December 2026 Follow",
+     "words": 8
+    }
+   ]
+  },
+  "ocelle-teaser-21-xy-hydroxychloroquine-fr": {
+   "T": 20,
+   "cuts": [
+    0,
+    3.5,
+    4,
+    10,
+    14.5,
+    20
+   ],
+   "texts": [
+    {
+     "end": 14.3,
+     "id": "eyebrow",
+     "kind": "label",
+     "start": 0.35,
+     "text": "Défi du jour · Ocelle",
+     "words": 4
+    },
+    {
+     "end": 14.3,
+     "id": "panel-1",
+     "kind": "label",
+     "start": 0.25,
+     "text": "Fond d’œil",
+     "words": 2
+    },
+    {
+     "end": 14.3,
+     "id": "panel-2",
+     "kind": "label",
+     "start": 0.25,
+     "text": "OCT",
+     "words": 1
+    },
+    {
+     "end": 3.4,
+     "id": "hook",
+     "kind": "card",
+     "start": 0.25,
+     "text": "Fond d’œil normal. Rassuré ?",
+     "words": 4
+    },
+    {
+     "end": 10,
+     "id": "question+options",
+     "kind": "card",
+     "start": 4.1,
+     "text": "Hydroxychloroquine. Quel examen montre déjà l’atteinte ? Le fond d’œil L’OCT",
+     "words": 10
+    },
+    {
+     "end": 10,
+     "id": "prompt",
+     "kind": "label",
+     "start": 4.4,
+     "text": "Ton choix ?",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "answer-letter",
+     "kind": "label",
+     "start": 10.65,
+     "text": "Réponse B",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-2",
+     "kind": "label",
+     "start": 11.1,
+     "text": "altération de la zone ellipsoïde",
+     "words": 5
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-1",
+     "kind": "label",
+     "start": 10.9,
+     "text": "aspect normal",
+     "words": 2
+    },
+    {
+     "end": 14.5,
+     "id": "why",
+     "kind": "card",
+     "start": 10.75,
+     "text": "OCT : l’atteinte se voit plus tôt",
+     "words": 6
+    },
+    {
+     "end": 20,
+     "id": "end",
+     "kind": "card",
+     "start": 15.3,
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
+     "words": 7
+    }
+   ]
+  },
+  "ocelle-teaser-22-garde-la-pour-ce-soir-en": {
+   "T": 20,
+   "cuts": [
+    0,
+    3,
+    4,
+    7,
+    10.5,
+    14.5,
+    20
+   ],
+   "texts": [
+    {
+     "end": 6.8,
+     "id": "sticker-1",
+     "kind": "label",
+     "start": 4.3,
+     "text": "topic saved ✓",
+     "words": 2
+    },
+    {
+     "end": 14.3,
+     "id": "eyebrow",
+     "kind": "label",
+     "start": 0.35,
+     "text": "Real interface · Ocelle",
+     "words": 3
+    },
+    {
+     "end": 3,
+     "id": "caption-1",
+     "kind": "card",
+     "start": 0.25,
+     "text": "Between two patients ?",
+     "words": 3
+    },
+    {
+     "end": 7,
+     "id": "caption-2",
+     "kind": "card",
+     "start": 3.25,
+     "text": "Keep this topic for tonight .",
+     "words": 5
+    },
+    {
+     "end": 10.5,
+     "id": "caption-3",
+     "kind": "card",
+     "start": 7.25,
+     "text": "Find it again tonight .",
+     "words": 4
+    },
+    {
+     "end": 14.5,
+     "id": "caption-4",
+     "kind": "card",
+     "start": 10.75,
+     "text": "3 images. 6 MCQs. 6 minutes .",
+     "words": 6
+    },
+    {
+     "end": 20,
+     "id": "end",
+     "kind": "card",
+     "start": 15.3,
+     "text": "ocelle Ophthalmology in images Coming December 2026 Follow",
+     "words": 8
+    }
+   ]
+  },
+  "ocelle-teaser-22-garde-la-pour-ce-soir-fr": {
+   "T": 20,
+   "cuts": [
+    0,
+    3,
+    4,
+    7,
+    10.5,
+    14.5,
+    20
+   ],
+   "texts": [
+    {
+     "end": 6.8,
+     "id": "sticker-1",
+     "kind": "label",
+     "start": 4.3,
+     "text": "fiche ajoutée ✓",
+     "words": 2
+    },
+    {
+     "end": 14.3,
+     "id": "eyebrow",
+     "kind": "label",
+     "start": 0.35,
+     "text": "Vraie interface · Ocelle",
+     "words": 3
+    },
+    {
+     "end": 3,
+     "id": "caption-1",
+     "kind": "card",
+     "start": 0.25,
+     "text": "Entre deux patients ?",
+     "words": 3
+    },
+    {
+     "end": 7,
+     "id": "caption-2",
+     "kind": "card",
+     "start": 3.25,
+     "text": "Garde cette fiche pour ce soir .",
+     "words": 6
+    },
+    {
+     "end": 10.5,
+     "id": "caption-3",
+     "kind": "card",
+     "start": 7.25,
+     "text": "Retrouve-la ce soir .",
+     "words": 3
+    },
+    {
+     "end": 14.5,
+     "id": "caption-4",
+     "kind": "card",
+     "start": 10.75,
+     "text": "3 images. 6 QCM. 6 minutes .",
+     "words": 6
+    },
+    {
+     "end": 20,
+     "id": "end",
+     "kind": "card",
+     "start": 15.3,
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
+     "words": 7
+    }
+   ]
+  },
+  "ocelle-teaser-23-ton-stage-ton-plan-en": {
+   "T": 20,
+   "cuts": [
+    0,
+    3.5,
+    5.5,
+    6.5,
+    10.5,
+    14.5,
+    20
+   ],
+   "texts": [
+    {
+     "end": 10.3,
+     "id": "sticker-1",
+     "kind": "label",
+     "start": 7.4,
+     "text": "Mon, Dec 28",
+     "words": 3
+    },
+    {
+     "end": 10.3,
+     "id": "sticker-2",
+     "kind": "label",
+     "start": 7.7,
+     "text": "Mon, Jan 11",
+     "words": 3
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-3",
+     "kind": "label",
+     "start": 11.2,
+     "text": "Sat, Jan 9",
+     "words": 3
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-4",
+     "kind": "label",
+     "start": 11.5,
+     "text": "Mon, Feb 8",
+     "words": 3
+    },
+    {
+     "end": 14.3,
+     "id": "eyebrow",
+     "kind": "label",
+     "start": 0.35,
+     "text": "Real interface · Ocelle",
+     "words": 3
+    },
+    {
+     "end": 3.5,
+     "id": "caption-1",
+     "kind": "card",
+     "start": 0.25,
+     "text": "When does your rotation start ?",
+     "words": 5
+    },
+    {
+     "end": 6.5,
+     "id": "caption-2",
+     "kind": "card",
+     "start": 3.75,
+     "text": "Enter its date .",
+     "words": 3
+    },
+    {
+     "end": 10.5,
+     "id": "caption-3",
+     "kind": "card",
+     "start": 6.75,
+     "text": "Your review calendar is ready .",
+     "words": 5
+    },
+    {
+     "end": 14.5,
+     "id": "caption-4",
+     "kind": "card",
+     "start": 10.75,
+     "text": "Rotation moved? Your plan adapts .",
+     "words": 5
+    },
+    {
+     "end": 20,
+     "id": "end",
+     "kind": "card",
+     "start": 15.3,
+     "text": "ocelle Ophthalmology in images Coming December 2026 Follow",
+     "words": 8
+    }
+   ]
+  },
+  "ocelle-teaser-23-ton-stage-ton-plan-fr": {
+   "T": 20,
+   "cuts": [
+    0,
+    3.5,
+    5.5,
+    6.5,
+    10.5,
+    14.5,
+    20
+   ],
+   "texts": [
+    {
+     "end": 10.3,
+     "id": "sticker-1",
+     "kind": "label",
+     "start": 7.4,
+     "text": "lun. 28 déc.",
+     "words": 3
+    },
+    {
+     "end": 10.3,
+     "id": "sticker-2",
+     "kind": "label",
+     "start": 7.7,
+     "text": "lun. 11 janv.",
+     "words": 3
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-3",
+     "kind": "label",
+     "start": 11.2,
+     "text": "sam. 9 janv.",
+     "words": 3
+    },
+    {
+     "end": 14.5,
+     "id": "sticker-4",
+     "kind": "label",
+     "start": 11.5,
+     "text": "lun. 8 févr.",
+     "words": 3
+    },
+    {
+     "end": 14.3,
+     "id": "eyebrow",
+     "kind": "label",
+     "start": 0.35,
+     "text": "Vraie interface · Ocelle",
+     "words": 3
+    },
+    {
+     "end": 3.5,
+     "id": "caption-1",
+     "kind": "card",
+     "start": 0.25,
+     "text": "Ton stage commence quand ?",
+     "words": 4
+    },
+    {
+     "end": 6.5,
+     "id": "caption-2",
+     "kind": "card",
+     "start": 3.75,
+     "text": "Entre sa date .",
+     "words": 3
+    },
+    {
+     "end": 10.5,
+     "id": "caption-3",
+     "kind": "card",
+     "start": 6.75,
+     "text": "Ton calendrier de révision est prêt .",
+     "words": 6
+    },
+    {
+     "end": 14.5,
+     "id": "caption-4",
+     "kind": "card",
+     "start": 10.75,
+     "text": "Stage reporté ? Ton plan s’ajuste .",
+     "words": 5
+    },
+    {
+     "end": 20,
+     "id": "end",
+     "kind": "card",
+     "start": 15.3,
+     "text": "ocelle L’ophtalmo en images · Décembre 2026 · Abonne-toi",
      "words": 7
     }
    ]

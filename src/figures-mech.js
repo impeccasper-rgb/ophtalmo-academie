@@ -759,3 +759,63 @@ var Mech = (function () {
   }
   return { html: html, go: go, ids: function () { return Object.keys(G.OPH.mech); }, kit: { ant: ant, cor: cor, onhCut: onhCut, disc: disc, front: front, nerve: nerve, profile: profile, retina: retina, svg: svg } };
 })();
+
+/* ===== Dec 20 · c-cataracte (module B), style « Pictogramme »: the red reflex seen through the ophthalmoscope for « Voir » (Figures.cristallin),
+   and the mechanism on the anterior-segment section of the kit above (Mech.kit.ant): one accent per step (nucleus, scattered light, probe, implant, cells) ===== */
+(function () {
+  'use strict';
+  var W = typeof window !== 'undefined' ? window : globalThis;
+  var ANT = W.Mech && W.Mech.kit && W.Mech.kit.ant;
+  if (typeof FS === 'undefined' || !ANT || !W.OPH || !W.OPH.mech) return;
+  var K = FS.k, fx0 = function (s) { return W.fx ? W.fx(s) : s; };
+  function addEN(map) { try { if (W.I18N && I18N.fx) Object.keys(map).forEach(function (k) { if (I18N.fx[k] == null) I18N.fx[k] = map[k]; }); } catch (e) { } }
+  function n1(v) { return Math.round(v * 10) / 10; }
+  /* « Voir »: a dilated pupil lit by the ophthalmoscope at about 30 cm; a cataract dims the reflex and casts dark shadows (central plaque, peripheral spokes) */
+  function reflex(cat) {
+    var cx = 126, cy = 100, k = 0.82, u = 8 * k, pr = 3.6 * u, id = 'rr' + K.uid();
+    var s = K.eye({ mrd: 4.4, pupil: 3.6, pupilCol: cat ? 'var(--fg-rust)' : 'var(--fg-inflam)' }, cx, cy, k);
+    if (cat) {
+      s += '<clipPath id="' + id + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + n1(pr) + '"/></clipPath><g clip-path="url(#' + id + ')">';
+      s += K.dot(cx + 2, cy + 1, n1(pr * 0.42), K.DK, ' opacity=".85"');
+      [20, 75, 140, 200, 250, 310].forEach(function (a) { var r = a * Math.PI / 180; s += K.line('M' + n1(cx + Math.cos(r) * pr * 1.05) + ',' + n1(cy + Math.sin(r) * pr * 1.05) + ' L' + n1(cx + Math.cos(r) * pr * 0.58) + ',' + n1(cy + Math.sin(r) * pr * 0.58), K.DK, 3.4, ' opacity=".8"'); });
+      s += '</g>';
+    }
+    return s;
+  }
+  var VIEWS = { 'reflet-normal': [false, 'Reflet rouge normal'], 'reflet-cataracte': [true, 'Reflet rouge d’une cataracte, à comparer'] };
+  function cristallin(fig) { var v = VIEWS[fig && fig.view]; if (!v) return { svg: '', cap: '' }; return { svg: FS.wrap(reflex(v[0]), '0 0 252 200', fx0(v[1])), cap: fx0(v[1]) }; }
+  addEN({ 'Reflet rouge normal': 'Normal red reflex', 'Reflet rouge d’une cataracte, à comparer': 'Red reflex with a cataract: compare' });
+  if (W.Figures && !W.Figures.cristallin) W.Figures.cristallin = cristallin;
+  /* mechanism: drawn inside the kit's own frame (translate(0,-24)) */
+  function under(x) { return '<g transform="translate(0,-24)">' + x + '</g>'; }
+  function nucleus(acc) { return under(FS.E(180, 186, 42, 13, acc ? 'var(--fluo)' : 'var(--fg-fat)')); }
+  function rays() {
+    var s = '';
+    [[168, 36, 172, 168], [180, 32, 180, 170], [192, 36, 188, 168]].forEach(function (r) { s += FS.arL(r[0], r[1], r[2], r[3], 'var(--ink-3)', 2); });
+    [[174, 196, 126, 228], [186, 196, 234, 228], [178, 200, 158, 234], [182, 200, 204, 234]].forEach(function (r) { s += FS.arL(r[0], r[1], r[2], r[3], 'var(--fluo)', 2.4); });
+    return under(s);
+  }
+  function probe() { return under(FS.flP('M352,104 L192,164', 3) + FS.E(168, 188, 12, 6, 'var(--fg-fat)') + FS.E(196, 192, 11, 5, 'var(--fg-fat)') + FS.E(180, 178, 9, 4, 'var(--fg-fat)')); }
+  function iol(acc) {
+    var hap = 'M150,186 C128,188 116,182 112,176 M210,182 C232,180 244,186 248,192';
+    return under((acc ? FS.flP(hap, 2.2) : FS.P(hap, 'none', 'var(--ink-3)', 2)) + FS.E(180, 184, 32, 8, 'var(--fg-cornea)', acc ? null : 'var(--ink-3)', 1));
+  }
+  W.OPH.mech['c-cataracte'] = (function () {
+    addEN({
+      'Avec l’âge, le noyau du cristallin jaunit et durcit': 'With age, the lens nucleus yellows and hardens',
+      'L’opacité diffuse la lumière : flou, halos, éblouissement': 'The opacity scatters light: blur, halos, glare',
+      'Chirurgie : la sonde fragmente le noyau aux ultrasons et l’aspire': 'Surgery: the probe breaks up the nucleus with ultrasound and aspirates it',
+      'Un implant prend sa place, dans le sac du cristallin': 'An implant takes its place, inside the lens capsule',
+      'Douleur, rougeur, baisse de vision dans les jours suivants : endophtalmie': 'Pain, redness, falling vision in the following days: endophthalmitis',
+      'Noyau': 'Nucleus', 'Implant': 'Implant', 'Sonde': 'Probe'
+    });
+    var steps = [
+      [ANT({ iris: 'flat', tags: [[180, 222, 'Noyau']] }) + nucleus(true), 'Avec l’âge, le noyau du cristallin jaunit et durcit'],
+      [ANT({ iris: 'flat' }) + nucleus(false) + rays(), 'L’opacité diffuse la lumière : flou, halos, éblouissement'],
+      [ANT({ iris: 'flat', tags: [[300, 96, 'Sonde']] }) + probe(), 'Chirurgie : la sonde fragmente le noyau aux ultrasons et l’aspire'],
+      [ANT({ iris: 'flat', tags: [[180, 222, 'Implant']] }) + iol(true), 'Un implant prend sa place, dans le sac du cristallin'],
+      [ANT({ iris: 'flat', cells: true, hl: 'cells' }) + iol(false), 'Douleur, rougeur, baisse de vision dans les jours suivants : endophtalmie']
+    ];
+    return { steps: steps.map(function (st) { return { svg: FS.svg(st[0], fx0(st[1])), label: st[1] }; }) };
+  })();
+})();

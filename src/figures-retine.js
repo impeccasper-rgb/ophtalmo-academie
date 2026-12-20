@@ -342,5 +342,71 @@
     'Ponction et antibiotiques dans le vitré, le jour même': 'Vitreous tap and antibiotics, the same day'
   });
 
+  /* ===== D9 · Toxicité de l'hydroxychloroquine: kit « macula » (en face, OCT en coupe, champ 10-2, dose) ===== */
+  var HQ = { band: 'var(--fg-iris)', inner: 'var(--fg-mid)', wash: 'var(--fg-wash)', dark: 'var(--fg-dark)', skin: 'var(--fg-skin)', pink: 'var(--fg-pink)', solid: 'var(--fg-solid)', mute: 'var(--fg-mute)', acc: 'var(--fg-acc)' };
+  function hqOct(o, cx, cy, w) { // OCT cross-section: inner retina with a foveal dip, photoreceptor band, RPE line; o.gap = parafoveal photoreceptors lost
+    o = o || {}; var s = '', x0 = cx - w, x1 = cx + w, gap = o.gap ? [[cx - 56, cx - 22], [cx + 22, cx + 56]] : [];
+    s += P('M' + x0 + ',' + (cy - 14) + ' L' + (cx - 26) + ',' + (cy - 14) + ' Q' + cx + ',' + (cy + 4) + ' ' + (cx + 26) + ',' + (cy - 14) + ' L' + x1 + ',' + (cy - 14), 'none', HQ.inner, 7);
+    var cuts = [x0].concat(gap[0] || [], gap[1] || [], [x1]);
+    for (var i = 0; i < cuts.length; i += 2) s += P('M' + cuts[i] + ',' + (cy + 2) + ' L' + cuts[i + 1] + ',' + (cy + 2), 'none', HQ.band, 5);
+    s += P('M' + x0 + ',' + (cy + 12) + ' L' + x1 + ',' + (cy + 12), 'none', HQ.dark, 1.2);
+    gap.forEach(function (g) { s += flP('M' + (g[0] + 3) + ',' + (cy + 2) + ' L' + (g[1] - 3) + ',' + (cy + 2), 2.6); });
+    s += T(cx, cy - 26, 'Fovéa', 'middle') + T(x0 + 16, cy + 30, 'Photorécepteurs', 'start');
+    return s;
+  }
+  function hqFace(o, cx, cy, r) { // macula seen from the front: fovea, parafoveal ring (accent) or late bull's-eye
+    o = o || {}; var s = O(cx, cy, r, HQ.wash, null, 0);
+    if (o.bull) s += O(cx, cy, r * 0.56, 'none', HQ.solid, 7) + O(cx, cy, r * 0.56, 'none', HQ.skin, 0.5) + flO(cx, cy, r * 0.56);
+    else if (o.ring) s += flO(cx, cy, r * 0.56);
+    s += O(cx, cy, o.bull ? 8 : 6, HQ.band, null, 0);
+    if (!o.nolabel && (o.bull || o.ring)) s += T(cx, cy - r - 6, o.bull ? 'Atrophie' : 'Anneau parafovéal', 'middle');
+    return s;
+  }
+  function hqField(o, cx, cy) { // 10-2 field: a ring of missed points (accent) around the fixation point
+    var s = '', st = 12.5, n = 4, k, j;
+    s += O(cx, cy, 60, 'none', HQ.mute, 0.8);
+    for (j = -n; j <= n; j++) for (k = -n; k <= n; k++) {
+      var d = Math.sqrt(k * k + j * j) * st; if (d > 52) continue;
+      var miss = o.ring && d > 19 && d < 36;
+      s += miss ? O(cx + k * st, cy + j * st, 4.4, HQ.acc, null, 0, ' class="fs-accf"') : O(cx + k * st, cy + j * st, 2.2, HQ.mute, null, 0);
+    }
+    return s + T(cx, cy + 80, '10-2', 'middle');
+  }
+  function hqDose(o) { // pill ÷ real weight → dose per kilo, shown on a gauge with the 5 mg/kg line
+    var s = '', gx = 252, gy = 34, gh = 150, lim = gy + gh * 0.5, top = o.high ? gy + gh * 0.12 : gy + gh * 0.62;
+    s += R(gx, gy, 28, gh, HQ.wash, null, 0, 6);
+    s += R(gx + 3, lim, 22, gy + gh - lim - 3, HQ.inner, null, 0, 4);
+    s += R(gx + 3, top, 22, lim - top, o.high ? HQ.acc : HQ.inner, null, 0, 4, o.high ? ' class="fs-accf"' : '');
+    s += Ln(gx - 12, lim, gx + 42, lim, HQ.dark, 2.4, ' stroke-dasharray="5 4"') + T(gx - 16, lim + 4, '5 mg/kg', 'end');
+    s += R(46, 48, 80, 30, HQ.solid, null, 0, 15) + R(46, 48, 40, 30, HQ.pink, null, 0, 15) + R(66, 48, 20, 30, HQ.pink, null, 0, 0);
+    s += T(86, 108, '÷', 'middle');
+    s += P('M52,172 L120,172 L110,128 L62,128 Z', HQ.inner, null, 0) + T(86, 160, 'kg', 'middle') + T(86, 192, 'Poids réel', 'middle');
+    s += arL(132, 126, 226, 126, HQ.dark, 2);
+    return s;
+  }
+  function hqFigure(fig) { // « Voir » compare figures without a photo: Figures.retine({ type: 'retine', view })
+    var v = (fig && fig.view) || 'hcq-normal', ring = v === 'hcq-ring', s = hqFace({ ring: ring, nolabel: true }, 130, 66, 38) + hqOct({ gap: ring }, 130, 148, 106);
+    var cap = ring ? 'Anneau parafovéal : couches externes amincies, fovéa épargnée' : 'Photorécepteurs continus autour de la fovéa';
+    return { svg: FS.wrap(s, '14 0 232 178', fx0(cap)), cap: fx0(cap) };
+  }
+  if (typeof Figures !== 'undefined' && !Figures.retine) Figures.retine = hqFigure;
+
+  reg('r-hcq', [
+    [hqDose({ high: true }), 'Dose par kilo trop haute, ou durée longue'],
+    [hqOct({ gap: true }, 180, 112, 150), 'Les photorécepteurs autour de la fovéa s’amincissent'],
+    [hqFace({ ring: true }, 180, 118, 78), 'Anneau parafovéal : la fovéa est encore épargnée'],
+    [hqField({ ring: true }, 180, 112), 'Au champ 10-2 : un anneau de points manqués'],
+    [hqFace({ bull: true }, 180, 118, 78), 'Tard : œil de bœuf, vision centrale touchée']
+  ], {
+    'Dose par kilo trop haute, ou durée longue': 'Dose per kilo too high, or long duration',
+    'Les photorécepteurs autour de la fovéa s’amincissent': 'Photoreceptors around the fovea thin out',
+    'Anneau parafovéal : la fovéa est encore épargnée': 'Parafoveal ring: the fovea is still spared',
+    'Au champ 10-2 : un anneau de points manqués': 'On the 10-2 field: a ring of missed points',
+    'Tard : œil de bœuf, vision centrale touchée': 'Late: bull’s-eye, central vision affected',
+    'Photorécepteurs': 'Photoreceptors', 'Anneau parafovéal': 'Parafoveal ring', 'Atrophie': 'Atrophy', 'Poids réel': 'Real weight',
+    'Photorécepteurs continus autour de la fovéa': 'Photoreceptors continuous around the fovea',
+    'Anneau parafovéal : couches externes amincies, fovéa épargnée': 'Parafoveal ring: outer layers thinned, fovea spared'
+  });
+
   W.MechRetine = { kit: { globe: globe, fundus: fundus, layers: layers, svg: svg } };
 })();

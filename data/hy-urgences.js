@@ -175,5 +175,27 @@ Object.assign(G.OPH.hy, {
       { s: "Homme de 60 ans, chute sur une branche : plaie de la paupière, pupille irrégulière, vision 6/60.", u: "urgent", why: "Globe ouvert possible : coque, TDM, ophtalmologiste immédiatement." }
     ],
     cues: ["Cils interrompus sur le bord libre", "Plaie en dedans du point lacrymal"]
+  },
+  "u-uveite": {
+    essentials: [
+      "**Douleur, photophobie, couronne rouge au limbe, petite pupille** : penser iritis.",
+      "Seule la **lampe à fente** confirme : cellules et **Tyndall** dans la chambre antérieure.",
+      "**Jamais de corticoïde** sans lampe à fente : herpès, champignon, PIO.",
+      "Ophtalmologiste **immédiatement** ; œil opéré récemment : penser **endophtalmie**.",
+      "**Récidive** ou deux yeux : **HLA-B27**, spondylarthrite, MICI, sarcoïdose, syphilis."
+    ],
+    cloze: [
+      "Cellules et protéines visibles dans le faisceau de la lampe à fente : effet [[Tyndall]].",
+      "L’iris collé au cristallin rend la pupille irrégulière : synéchies [[postérieures]].",
+      "Gros précipités gras sur l’endothélium : précipités en graisse de [[mouton]], forme granulomateuse.",
+      "Uvéite d’un œil avec PIO très haute et atrophie de l’iris en plages : penser à l’[[herpès|HSV]].",
+      "Le [[cycloplégique|cyclopentolate]] relâche le muscle ciliaire et prévient les synéchies."
+    ],
+    triage: [
+      { s: "Homme de 28 ans : œil gauche rouge et douloureux depuis hier, photophobie, pupille gauche plus petite, cornée claire.", u: "urgent", why: "Uvéite antérieure probable : ophtalmologiste immédiatement, aucune goutte de cortisone avant la lampe à fente." },
+      { s: "Femme de 74 ans opérée de cataracte il y a 4 jours : œil rouge, douloureux, vision en baisse.", u: "urgent", why: "Endophtalmie jusqu’à preuve du contraire : ophtalmologiste immédiatement." },
+      { s: "Homme de 35 ans suivi pour une uvéite liée au HLA-B27 : œil calme, gouttes de cortisone en diminution comme prévu.", u: "routine", why: "Suivi prévu : PIO et inflammation à chaque palier ; consulter dès le début d’une récidive." }
+    ],
+    cues: ["Couronne rouge au limbe, petite pupille, photophobie", "Précipités sur l’endothélium, Tyndall"]
   }
 });

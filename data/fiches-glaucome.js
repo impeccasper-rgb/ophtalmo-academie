@@ -38,7 +38,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
     "Parent du premier degré atteint ; myopie",
     "PIO élevée (seul facteur modifiable prouvé)",
     "Cornée mince ; hystérésis cornéenne basse (cornée qui amortit mal)",
-    "AAO, Preferred Practice Pattern : C/D (excavation/disque) plus grand, hémorragie papillaire, PSD élevé (défaut localisé du champ), tension artérielle basse"
+    "C/D (excavation/disque) plus grand, hémorragie papillaire, PSD élevé (défaut localisé du champ), tension artérielle basse (AAO, Preferred Practice Pattern)"
   ],
   presentation: [
     "Aucun symptôme avant un stade avancé ; découverte au dépistage",
@@ -147,7 +147,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : repérer la papille suspecte et le glaucome familial ; diriger.",
       "**Ophtalmologiste** : latanoprost 0,005 % au coucher ou SLT ; puis ajout, MIGS ou chirurgie."
     ],
-    refer: "Référer en ophtalmologie : en quelques semaines — papille suspecte, PIO > 21 mmHg ou glaucome familial.",
+    refer: "Référer en ophtalmologie : en quelques semaines (papille suspecte, PIO > 21 mmHg ou glaucome familial).",
     pitfall: [
       "**Timolol** : contre-indiqué si asthme, MPOC sévère ou bloc AV, même en goutte.",
       "**Latanoprost** : iris foncé irréversible ; prévenir si un seul œil est traité."
@@ -292,7 +292,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : expliquer « un risque, pas une maladie » ; s’assurer que le suivi a lieu.",
       "**Ophtalmologiste** : risque OHTS-EGPS ; observer, ou latanoprost 0,005 % au coucher ou SLT."
     ],
-    refer: "Référer en ophtalmologie ou optométrie : suivi régulier — PIO > 21 mmHg confirmée ; en quelques semaines si ≥ 30 mmHg.",
+    refer: "Référer en ophtalmologie ou optométrie : suivi régulier (PIO > 21 mmHg confirmée) ; en quelques semaines si ≥ 30 mmHg.",
     pitfall: ["**Gouttes à vie** pour un risque faible : calculer le risque d’abord.", "**Suivi annulé** : la conversion passe inaperçue."],
     qc: "Québec : souvent suivie en cogestion optométriste–ophtalmologiste."
   }
@@ -445,7 +445,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : chercher hypotension nocturne et apnée du sommeil ; en parler au médecin traitant.",
       "**Ophtalmologiste** : exclure les imitateurs (IRM si atypique), puis latanoprost 0,005 % au coucher, cible −30 %."
     ],
-    refer: "Référer en ophtalmologie : en quelques semaines — excavation avec PIO normale ; le jour même si ≥ 50 ans avec céphalée ou claudication de la mâchoire.",
+    refer: "Référer en ophtalmologie : en quelques semaines (excavation avec PIO normale) ; le jour même si ≥ 50 ans avec céphalée ou claudication de la mâchoire.",
     pitfall: [
       "**Antihypertenseur du coucher** : ne pas le modifier sans le médecin traitant.",
       "**Étiquette GPN** sur une papille pâle : compression manquée sans IRM."
@@ -597,7 +597,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : repérer la chambre étroite (Van Herick) et les médicaments à risque ; diriger.",
       "**Ophtalmologiste** : gonioscopie, puis iridotomie au laser ou extraction du cristallin."
     ],
-    refer: "Référer en ophtalmologie : en quelques semaines — angle étroit suspecté ; immédiatement si œil rouge douloureux avec halos.",
+    refer: "Référer en ophtalmologie : en quelques semaines (angle étroit suspecté) ; immédiatement si œil rouge douloureux avec halos.",
     pitfall: [
       "**Anticholinergique ou mydriatique** sur angle étroit : peut déclencher une crise.",
       "**Topiramate** : myopie aiguë bilatérale = effusion ; pas d’iridotomie."
@@ -758,7 +758,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi, maintenant** : timolol 0,5 %, brimonidine 0,2 %, dorzolamide 2 % (1 goutte de chaque) ; acétazolamide 500 mg PO ou IV ; dimenhydrinate (Gravol) 50 mg IV ou PO, ou ondansétron 4 mg IV.",
       "**Ophtalmologiste** : pilocarpine une fois la PIO abaissée, mannitol si réfractaire, puis LPI des deux yeux."
     ],
-    refer: "Référer en ophtalmologie : immédiatement (ophtalmologiste de garde) — le nerf et la cornée s’abîment en quelques heures.",
+    refer: "Référer en ophtalmologie : immédiatement (ophtalmologiste de garde), car le nerf et la cornée s’abîment en quelques heures.",
     pitfall: [
       "**Pilocarpine** : inutile avant la baisse de PIO ; jamais si cause cristallinienne ou topiramate.",
       "**Acétazolamide** : vérifier allergie sulfa, rein, potassium, drépanocytose."
@@ -902,7 +902,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : diriger ; noter « pseudo-exfoliation » pour le chirurgien de cataracte.",
       "**Ophtalmologiste** : latanoprost 0,005 % au coucher ou SLT, cible plus basse ; chirurgie plus tôt."
     ],
-    refer: "Référer en ophtalmologie : en quelques semaines — dépôts blanchâtres sur le cristallin ; le jour même si vision ↓ brusque après une cataracte (endophtalmie, décollement, implant luxé avec PIO haute).",
+    refer: "Référer en ophtalmologie : en quelques semaines (dépôts blanchâtres sur le cristallin) ; le jour même si vision ↓ brusque après une cataracte (endophtalmie, décollement, implant luxé avec PIO haute).",
     pitfall: ["**Chirurgie de cataracte** sans prévoir les zonules faibles : issue de vitré.", "**SLT** : pic de PIO plus probable ; recontrôler après."],
     qc: "Québec : hors glaucome suspect, débutant ou cortisonique, l’optométriste traite seulement avec le consentement d’un médecin (O-7)."
   }
@@ -1048,7 +1048,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
   ],
   treatment: {
     first: ["**Toi** : demander éclairs et corps flottants (myope) ; diriger.", "**Ophtalmologiste** : latanoprost 0,005 % au coucher ou SLT à énergie basse."],
-    refer: "Référer en ophtalmologie : en quelques semaines — fuseau de Krukenberg ou halos à l’effort ; le jour même si éclairs ou voile.",
+    refer: "Référer en ophtalmologie : en quelques semaines (fuseau de Krukenberg ou halos à l’effort) ; le jour même si éclairs ou voile.",
     pitfall: ["**Pilocarpine** : fond d’œil dilaté avant (décollement chez le myope).", "**SLT à pleine énergie** : pic de PIO marqué."],
     qc: "Québec : la dispersion sans neuropathie est souvent suivie en optométrie (glaucome suspect)."
   }
@@ -1199,7 +1199,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : glycémie, tension ; sans cause rétinienne, Doppler carotidien.",
       "**Ophtalmologiste** : bévacizumab 1,25 mg intravitréen, PRP, baisse de PIO ; tube ou cyclophotocoagulation."
     ],
-    refer: "Référer en ophtalmologie : le jour même — l’angle se ferme en jours ou semaines.",
+    refer: "Référer en ophtalmologie : le jour même (l’angle se ferme en jours ou semaines).",
     pitfall: ["**Pilocarpine** : contre-indiquée (inflammation, synéchies).", "**Anti-VEGF seul** : effet temporaire ; la PRP reste indispensable."],
     qc: "Québec : injections et PRP en clinique de rétine ; tubes en centre hospitalier."
   }
@@ -1259,7 +1259,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       { test: "Tonométrie sous stéroïde", when: "Quelques semaines après le début, puis à chaque visite", read: "Hausse avec œil calme et angle ouvert = réponse cortisonique probable ; ≈ 1/3 de la population répond modérément et ≈ 5 % fortement (Armaly, Becker), davantage en cas de GPAO." },
       { test: "Gonioscopie (lentille à miroir qui montre l’angle)", when: "Toute uvéite hypertensive", read: "Débris, synéchies antérieures (PAS) ou néovaisseaux." },
       { test: "Ponction de chambre antérieure (PCR HSV, VZV, CMV)", when: "Uvéite hypertensive unilatérale récidivante", read: "Virus identifié = antiviral ciblé." },
-      { test: "Bilan de l’uvéite, OCT et champ", when: "Uvéite récidivante, granulomateuse ou bilatérale", read: "Cause systémique (sarcoïdose, tuberculose avant immunosuppression) ; neuropathie." }
+      { test: "Bilan de l’uvéite (fiche Uvéite antérieure aiguë), OCT et champ", when: "Uvéite récidivante, granulomateuse ou bilatérale", read: "Cause systémique (sarcoïdose, tuberculose avant immunosuppression) ; neuropathie." }
     ]
   },
   ddx: [
@@ -1351,7 +1351,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : demander tout stéroïde (gouttes, inhalé, crème, injection) ; PIO si usage prolongé.",
       "**Ophtalmologiste** : loteprednol ou espacer ; timolol 0,5 % BID, dorzolamide 2 % ; SLT, chirurgie."
     ],
-    refer: "Référer en ophtalmologie : cette semaine — PIO élevée sous stéroïde ; immédiatement si œil rouge douloureux.",
+    refer: "Référer en ophtalmologie : cette semaine (PIO élevée sous stéroïde) ; immédiatement si œil rouge douloureux.",
     pitfall: ["**Stéroïde topique prolongé** sans mesure de PIO : glaucome cortisonique silencieux.", "**Pilocarpine** : jamais en uvéite."],
     qc: "Québec : l’optométriste outillé peut traiter un glaucome cortisonique, puis doit diriger (O-7)."
   }
@@ -1513,7 +1513,7 @@ G.OPH.fiches = (G.OPH.fiches || []).concat([
       "**Toi** : reconnaître la bulle (sous la paupière supérieure) ; œil opéré rouge ou douloureux = appeler.",
       "**Ophtalmologiste** : Seidel, PIO × chambre ; antibiotiques intensifs, ponction et injection si endophtalmie."
     ],
-    refer: "Référer en ophtalmologie : immédiatement — œil opéré rouge, douloureux, bulle blanche ou vision ↓.",
+    refer: "Référer en ophtalmologie : immédiatement (œil opéré rouge, douloureux, bulle blanche ou vision ↓).",
     pitfall: ["**Traiter une « conjonctivite »** sur un œil opéré : infection de bulle manquée."],
     qc: "Québec : surtout en centre hospitalier ; couverture des MIGS et des implants variable selon le centre."
   }

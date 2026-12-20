@@ -688,3 +688,20 @@ G.OPH.glossary = Object.assign(G.OPH.glossary || {}, {
   "CMV": "Cytomégalovirus, virus du groupe herpès : cause d’uvéite antérieure hypertensive unilatérale récidivante (précipités en pièce de monnaie), souvent derrière un Posner-Schlossman ; diagnostic par PCR de l’humeur aqueuse.",
   "Posner-Schlossman": "Crises récidivantes d’un seul œil : PIO très haute, peu de cellules, quelques précipités fins, angle ouvert (glaucomatocyclitic crisis) ; souvent liées au CMV."
 });
+
+// Glossaire des fiches du 20 déc. 2026 (u-uveite, c-cataracte, r-hcq), ajouté en fin de fichier par opus-contenu ; EN en fin de data-en/glossary.js.
+Object.assign(G.OPH.glossary, {
+  "Tyndall": "Halo laiteux que dessine le faisceau de la lampe à fente dans la chambre antérieure : des protéines sorties des vaisseaux, signe d’inflammation dans l’œil.",
+  "injection ciliaire": "Rougeur en couronne serrée autour de la cornée, par dilatation des vaisseaux profonds du limbe : l’inflammation est dans l’œil (iritis, kératite, crise d’angle).",
+  "synéchie postérieure": "Adhérence du bord de l’iris au cristallin, laissée par une iritis : la pupille se dilate alors de façon irrégulière.",
+  "graisse de mouton": "Se dit de gros précipités kératiques gras, signe d’une uvéite granulomateuse (sarcoïdose, tuberculose, syphilis, herpès).",
+  "HLA-B27": "Marqueur génétique trouvé dans environ la moitié des uvéites antérieures aiguës ; associé aux spondylarthrites et aux maladies inflammatoires de l’intestin.",
+  "phacoémulsification": "Technique de la chirurgie de la cataracte : par une petite incision, une sonde à ultrasons fragmente et aspire le cristallin, remplacé par un implant dans son sac.",
+  "biométrie": "Mesures de l’œil (longueur, courbure de la cornée) prises avant la chirurgie de la cataracte pour calculer la puissance de l’implant.",
+  "iris flasque": "Complication de la chirurgie de la cataracte liée aux alpha-bloquants, surtout la tamsulosine ; l’arrêt du médicament ne la prévient pas : prévenir le chirurgien.",
+  "laser YAG": "Laser qui ouvre, sans incision, la capsule postérieure devenue opaque derrière l’implant, des mois ou des années après la chirurgie de la cataracte.",
+  "reflet rouge": "Lueur orangée de la pupille éclairée à l’ophtalmoscope ; une cataracte y projette des ombres sombres, et un reflet blanc ou absent chez l’enfant est un signal d’alarme.",
+  "parafovéal": "Situé juste autour de la fovéa : zone où la toxicité de l’hydroxychloroquine apparaît d’abord (plus loin, près des arcades, chez les patients d’origine asiatique).",
+  "ERG multifocal": "Électrorétinogramme qui mesure la réponse de nombreuses petites zones de la macula : test de confirmation de la toxicité de l’hydroxychloroquine, chez le rétinologue.",
+  "autofluorescence": "Photo du fond d’œil qui montre la fluorescence naturelle de la rétine externe ; un anneau anormal autour de la fovéa confirme une toxicité de l’hydroxychloroquine (rétinologue)."
+});

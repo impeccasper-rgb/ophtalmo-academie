@@ -1,0 +1,291 @@
+{
+ "vw": 432,
+ "vh": 960,
+ "shots": {
+  "fiche": {
+   "f": "fiche.jpg",
+   "rects": {
+    "btn": [
+     327.046875,
+     138.453125,
+     88.953125,
+     44
+    ],
+    "h1": [
+     16,
+     148.53125,
+     301.046875,
+     23.84375
+    ]
+   }
+  },
+  "saved": {
+   "f": "saved.jpg",
+   "rects": {
+    "btn": [
+     327.046875,
+     138.453125,
+     88.953125,
+     44
+    ],
+    "toast": [
+     108,
+     772.625,
+     216,
+     109.375
+    ]
+   }
+  },
+  "revoir": {
+   "f": "revoir.jpg",
+   "rects": {
+    "row": [
+     16,
+     590.015625,
+     350,
+     91.875
+    ],
+    "title": [
+     87,
+     620.359375,
+     270,
+     18.1875
+    ],
+    "start": [
+     35,
+     473.671875,
+     275.96875,
+     40
+    ],
+    "sum": [
+     16,
+     327.53125,
+     400,
+     234.484375
+    ],
+    "startText": "Commencer la séance du soir · 6 min",
+    "n": null
+   }
+  },
+  "stages1": {
+   "f": "stages1.jpg",
+   "rects": {
+    "card": [
+     16,
+     329.609375,
+     400,
+     268.40625
+    ],
+    "row": [
+     35,
+     435.328125,
+     362,
+     39.6875
+    ],
+    "sel": [
+     35,
+     437.171875,
+     163.859375,
+     36
+    ],
+    "save": [
+     174.421875,
+     487.015625,
+     166.15625,
+     40
+    ],
+    "date": [
+     206.859375,
+     435.328125,
+     146.140625,
+     39.6875
+    ]
+   }
+  },
+  "plan1": {
+   "f": "plan1.jpg",
+   "rects": {
+    "card": [
+     16,
+     95.96875,
+     400,
+     472.5625
+    ],
+    "stage": [
+     67,
+     525.734375,
+     273.09375,
+     21
+    ],
+    "stageText": "Début du stage : Cornée et cristallin",
+    "dates": [
+     [
+      "dim. 20 déc.",
+      [
+       67,
+       146.3125,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "jeu. 24 déc.",
+      [
+       67,
+       228.046875,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "lun. 28 déc.",
+      [
+       67,
+       309.78125,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "sam. 2 janv.",
+      [
+       67,
+       366.71875,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "mer. 6 janv.",
+      [
+       67,
+       448.453125,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "lun. 11 janv.",
+      [
+       67,
+       505.390625,
+       330,
+       19.34375
+      ]
+     ]
+    ],
+    "text": "PLAN JUSQU’AUX STAGES\ndim. 20 déc.\nModule A1–A2 : anatomie et physiologie (simulations PIO, œdème)\njeu. 24 déc.\nModule A3–A5 : examen, imagerie, rétine et cristallin + quiz A\nlun. 28 déc.\nCornée et cristallin : Fondations + fiches 1 à 8\nsam. 2 janv.\nCornée et cristallin : fiches 9 à 15 + cas cliniques + quiz B\nmer. 6 janv.\nRévision ciblée de mes erreurs (tous modules)\n★\nlun. 11 janv.\nDébut du stage : Cornée et cristallin"
+   }
+  },
+  "stages2": {
+   "f": "stages2.jpg",
+   "rects": {
+    "card": [
+     16,
+     329.59375,
+     400,
+     268.40625
+    ],
+    "row": [
+     35,
+     435.3125,
+     362,
+     39.6875
+    ],
+    "sel": [
+     35,
+     437.15625,
+     163.859375,
+     36
+    ],
+    "save": [
+     174.421875,
+     487,
+     166.15625,
+     40
+    ],
+    "date": [
+     206.859375,
+     435.3125,
+     146.140625,
+     39.6875
+    ]
+   }
+  },
+  "plan2": {
+   "f": "plan2.jpg",
+   "rects": {
+    "card": [
+     16,
+     95.96875,
+     400,
+     472.5625
+    ],
+    "stage": [
+     67,
+     525.734375,
+     273.09375,
+     21
+    ],
+    "stageText": "Début du stage : Cornée et cristallin",
+    "dates": [
+     [
+      "dim. 20 déc.",
+      [
+       67,
+       146.3125,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "mer. 30 déc.",
+      [
+       67,
+       228.046875,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "sam. 9 janv.",
+      [
+       67,
+       309.78125,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "mar. 19 janv.",
+      [
+       67,
+       366.71875,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "ven. 29 janv.",
+      [
+       67,
+       448.453125,
+       330,
+       19.34375
+      ]
+     ],
+     [
+      "lun. 8 févr.",
+      [
+       67,
+       505.390625,
+       330,
+       19.34375
+      ]
+     ]
+    ],
+    "text": "PLAN JUSQU’AUX STAGES\ndim. 20 déc.\nModule A1–A2 : anatomie et physiologie (simulations PIO, œdème)\nmer. 30 déc.\nModule A3–A5 : examen, imagerie, rétine et cristallin + quiz A\nsam. 9 janv.\nCornée et cristallin : Fondations + fiches 1 à 8\nmar. 19 janv.\nCornée et cristallin : fiches 9 à 15 + cas cliniques + quiz B\nven. 29 janv.\nRévision ciblée de mes erreurs (tous modules)\n★\nlun. 8 févr.\nDébut du stage : Cornée et cristallin"
+   }
+  }
+ }
+}

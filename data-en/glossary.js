@@ -370,3 +370,20 @@ Object.assign(G.OPH_EN.glossary, {
   "haptiques": { term: "haptics", def: "Arms of an intraocular lens that keep it centered in the capsular bag or in the sulcus." },
   "monobloc": { term: "single-piece IOL", def: "IOL made of a single piece of acrylic, with thick square-edged haptics, designed for the capsular bag and not for the sulcus (risk of UGH syndrome)." },
 });
+
+// Glossary entries of the 20 Dec 2026 topics (u-uveite, c-cataracte, r-hcq), appended by opus-contenu; FR at the end of data/capsules.js.
+Object.assign(G.OPH_EN.glossary, {
+  "Tyndall": { term: "flare", def: "Milky haze of the slit-lamp beam in the anterior chamber: protein that has leaked from the vessels, a sign of inflammation inside the eye." },
+  "injection ciliaire": { term: "ciliary injection", def: "A tight red ring around the cornea from dilated deep limbal vessels: the inflammation is inside the eye (iritis, keratitis, angle closure)." },
+  "synéchie postérieure": { term: "posterior synechia", def: "Adhesion of the iris margin to the lens, left by iritis: the pupil then dilates irregularly." },
+  "graisse de mouton": { term: "mutton-fat", def: "Describes large, greasy keratic precipitates, a sign of granulomatous uveitis (sarcoidosis, tuberculosis, syphilis, herpes)." },
+  "HLA-B27": { term: "HLA-B27", def: "Genetic marker found in about half of acute anterior uveitis cases; linked to spondyloarthritis and inflammatory bowel disease." },
+  "phacoémulsification": { term: "phacoemulsification", def: "The cataract operation: through a small incision, an ultrasound probe breaks up and aspirates the lens, which is replaced by an implant in its bag." },
+  "biométrie": { term: "biometry", def: "Measurements of the eye (length, corneal curvature) taken before cataract surgery to calculate the implant power." },
+  "iris flasque": { term: "floppy iris", def: "A complication of cataract surgery linked to alpha-blockers, especially tamsulosin; stopping the drug does not prevent it: tell the surgeon." },
+  "laser YAG": { term: "YAG laser", def: "A laser that opens, without an incision, a posterior capsule that has clouded behind the implant, months or years after cataract surgery." },
+  "reflet rouge": { term: "red reflex", def: "Orange glow of the pupil lit by the ophthalmoscope; a cataract casts dark shadows in it, and a white or absent reflex in a child is a warning sign." },
+  "parafovéal": { term: "parafoveal", def: "Just around the fovea: where hydroxychloroquine toxicity appears first (farther out, near the arcades, in patients of Asian origin)." },
+  "ERG multifocal": { term: "multifocal ERG", def: "Electroretinogram that measures the response of many small areas of the macula: a confirmation test for hydroxychloroquine toxicity, done by a retina specialist." },
+  "autofluorescence": { term: "autofluorescence", def: "Fundus photo that shows the natural fluorescence of the outer retina; an abnormal ring around the fovea confirms hydroxychloroquine toxicity (retina specialist)." }
+});

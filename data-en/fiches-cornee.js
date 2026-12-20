@@ -6,6 +6,11 @@ G.OPH_EN.fiches = G.OPH_EN.fiches || {};
 
 // c-bacterienne
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-bacterienne": {
+ sources: [
+  "AAO PPP Bacterial Keratitis (2023)",
+  "SCUT (Srinivasan M et al., Arch Ophthalmol 2012)",
+  "SCUT II (Prajna NV et al., JAMA Ophthalmol 2026)"
+ ],
   title: "Bacterial keratitis",
   oneLiner: "Painful red eye, white infiltrate under an epithelial defect, especially in a contact lens wearer: scrape, culture, treat hourly.",
   definition: "A stromal abscess from bacteria entering through an epithelial break. An emergency: it can perforate.",
@@ -55,7 +60,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-bacterienne": {
   ],
   redFlags: [
     "1-2-3 criterion or hypopyon: cultures and fortified drops the same day",
-    "Thinning, descemetocele or positive Seidel: shield, no pressure, call your staff",
+    "Thinning, descemetocele or positive Seidel: shield, no pressure, call your supervisor",
     "Worse after 48 h: resistant bacterium, fungus or ameba"
   ],
   cat: {
@@ -103,7 +108,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-bacterienne": {
       "**You (first line)**: remove the lens; moxifloxacin 0.5% hourly for a small peripheral ulcer.",
       "**Ophthalmologist**: scraping, cultures, hourly fortified drops."
     ],
-    refer: ["Same day for any ulcer — it can perforate within days.", "Immediately if perforation or descemetocele — an open globe."],
+    refer: ["Same day for any ulcer: it can perforate within days.", "Immediately if perforation or descemetocele: an open globe."],
     pitfall: ["Pressure patch in a lens wearer: favors Pseudomonas.", "Topical steroid before cultures: worsens the infection."],
     qc: ["Fortified drops come from hospital pharmacies: refer to a center."]
   },
@@ -130,6 +135,12 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-bacterienne": {
 
 // c-herpes
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-herpes": {
+ sources: [
+  "Herpetic Eye Disease Study (HEDS Group, N Engl J Med 1998; Wilhelmus KR et al., Ophthalmology 1994)",
+  "Herpes Simplex Virus Keratitis: A Treatment Guideline (White ML, Chodosh J, AAO 2014)",
+  "ZEDS (Cohen EJ et al., JAMA Ophthalmol 2025)",
+  "NACI recommendations on herpes zoster vaccines (2018)"
+ ],
   title: "Herpetic keratitis (HSV) and herpes zoster ophthalmicus",
   oneLiner: "Dendrite with terminal bulbs and reduced corneal sensation: herpes; forehead rash with Hutchinson sign: zoster. Never a steroid without an antiviral.",
   definition: "HSV lies dormant in the trigeminal ganglion and reactivates in the cornea. Zoster is VZV reactivating in V1.",
@@ -185,7 +196,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-herpes": {
   ],
   cat: {
     algo: [
-      { q: "One-sided vesicular V1 rash?", yes: "Zoster: valacyclovir 1 g TID × 7 days, as soon as possible (< 72 h).", no: "", yesGo: 1, noGo: 1 },
+      { q: "One-sided vesicular V1 rash?", yes: "Zoster: valacyclovir 1 g TID × 7 days, within 72 h.", no: "", yesGo: 1, noGo: 1 },
       { q: "Dendrite with terminal bulbs or geographic ulcer?", yes: "Epithelial HSV: antiviral ± debridement; stop any steroid.", no: "", yesGo: 3, noGo: 2 },
       { q: "Stromal haze, disciform edema or precipitates?", yes: "Immune form: slow steroid under oral antiviral.", no: "Watch; review if redness or vision loss.", yesGo: 3 },
       { q: "Recurrences, stromal disease or graft?", yes: "Long-term oral prophylaxis (HEDS); zoster: discuss valacyclovir 1 year.", no: "Treat each episode." }
@@ -230,7 +241,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-herpes": {
       "**You (first line)**: dendrite: acyclovir 400 mg 5×/day or valacyclovir 500 mg TID; zoster: valacyclovir 1 g TID × 7 days, ideally within 72 h of rash onset.",
       "**Ophthalmologist**: steroid under antiviral for stromal disease; prophylaxis (acyclovir 400 mg BID)."
     ],
-    refer: ["Within 24 h for any herpetic keratitis — confirm the form and check IOP.", "Same day for zoster with a red eye, vision loss or Hutchinson sign."],
+    refer: ["Within 24 h for any herpetic keratitis: confirm the form and check IOP.", "Same day for zoster with a red eye, vision loss or Hutchinson sign."],
     pitfall: ["Prednisolone on a dendrite: geographic ulcer.", "Zoster seen after 72 h: still treat if vesicles are recent or the eye is involved.", "Trifluridine beyond 14–21 days: toxic to the epithelium."],
     qc: ["Shingrix recommended from age 50 (NACI); coverage depends on the provincial program."]
   },
@@ -257,6 +268,12 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-herpes": {
 
 // c-secheresse
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-secheresse": {
+ sources: [
+  "TFOS DEWS III (Wolffsohn JS et al., Am J Ophthalmol 2025)",
+  "AAO PPP Dry Eye Syndrome (2023)",
+  "DREAM (Asbell PA et al., N Engl J Med 2018)",
+  "TFOS International Workshop on Meibomian Gland Dysfunction (Nichols KK et al., Invest Ophthalmol Vis Sci 2011)"
+ ],
   title: "Dry eye disease and meibomian gland dysfunction",
   oneLiner: "Burning, gritty feeling, vision that fluctuates with blinking: look for an unstable tear film, plugged meibomian glands or a toxic drop.",
   definition: "An unstable tear film that irritates the surface. Most often, meibomian gland oil is the culprit.",
@@ -357,7 +374,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-secheresse": {
       "**You (first line)**: preservative-free tears 4–6×/day, warm compresses once or twice a day.",
       "**Ophthalmologist**: cyclosporine or lifitegrast, punctal plugs, IPL."
     ],
-    refer: ["This week if ulcer, thinning or dry mouth (Sjögren) — the cornea is at risk.", "Otherwise routine follow-up — a chronic disease treated step by step."],
+    refer: ["This week if ulcer, thinning or dry mouth (Sjögren): the cornea is at risk.", "Otherwise routine follow-up: a chronic disease treated step by step."],
     pitfall: ["BAK-preserved tears more than 4×/day: toxic to the surface."],
     qc: ["Optometrists manage most cases; IPL is mostly private."]
   },
@@ -384,10 +401,16 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-secheresse": {
 
 // c-surface
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-surface": {
+ sources: [
+  "AAO PPP Conjunctivitis (2023; Cheung AY et al., Ophthalmology 2024)",
+  "AAO PPP Blepharitis (2023; Lin A et al., Ophthalmology 2024)",
+  "AAO BCSC Section 8: External Disease and Cornea",
+  "Canadian Guidelines on Sexually Transmitted and Blood-Borne Infections (Public Health Agency of Canada)"
+ ],
   title: "Conjunctivitis and ocular surface inflammation",
   oneLiner: "Red eye: read the conjunctiva first (texture, discharge, node, limbus), then always check the cornea with fluorescein.",
   definition: "Viral, bacterial, allergic or mechanical conjunctivitis. Usually benign, unless the cornea is involved.",
-  anatomy: { text: "The palpebral (over the tarsus) and bulbar (over the sclera) conjunctiva contain lymphoid tissue, mast cells (allergy cells) and goblet cells (mucus). The limbus houses the stem cells of the corneal epithelium: limbal inflammation can therefore damage the cornea, as in vernal keratoconjunctivitis, superior limbic keratoconjunctivitis (SLK) and rosacea. Forms that involve the cornea: vernal, atopic, rosacea, gonococcal." },
+  anatomy: { text: "The palpebral (over the tarsus) and bulbar (over the sclera) conjunctiva contain lymphoid tissue, mast cells (allergy cells) and goblet cells (mucus). The limbus houses the stem cells of the corneal epithelium: limbal inflammation can therefore damage the cornea, as in vernal keratoconjunctivitis, superior limbic keratoconjunctivitis (SLK) and rosacea; atopic and gonococcal forms also involve the cornea." },
   causal: {
     title: "From conjunctival insult to the cornea",
     steps: [
@@ -490,7 +513,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-surface": {
       "**You (first line)**: viral: cold compresses, tears, hygiene; allergic: olopatadine 0.1% BID.",
       "**Ophthalmologist**: short steroid, cyclosporine or tacrolimus for vernal and atopic disease."
     ],
-    refer: ["Same day for pain, photophobia, vision loss, newborn or copious pus — cornea at risk.", "This week for vernal, atopic or more than 3–4 weeks."],
+    refer: ["Same day for pain, photophobia, vision loss, newborn or copious pus: cornea at risk.", "This week for vernal, atopic or more than 3–4 weeks."],
     pitfall: ["Fluorometholone or prednisolone without follow-up: raised IOP, worse herpes.", "Antibiotic for viral conjunctivitis: useless."],
     qc: ["Chlamydia and gonorrhea: reportable in Quebec."]
   },
@@ -516,6 +539,12 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-surface": {
 
 // c-erosion
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-erosion": {
+ sources: [
+  "Watson SL, Leung V, Interventions for recurrent corneal erosions (Cochrane Database Syst Rev 2018)",
+  "Lim CHL, Turner A, Lim BX, Patching for corneal abrasion (Cochrane Database Syst Rev 2016)",
+  "Doxycycline and steroid for refractory corneal erosions (Am J Ophthalmol 2001)",
+  "IC3D Classification of Corneal Dystrophies, 2nd ed. (Weiss JS et al., Cornea 2015)"
+ ],
   title: "Recurrent erosion, abrasion and epithelial basement membrane dystrophy",
   oneLiner: "Sharp pain on waking, on opening the eyes, weeks after a fingernail scratch: the poorly anchored epithelium tears off.",
   definition: "Abrasion: scratched epithelium. Recurrent erosion: poorly anchored epithelium that tears off on waking.",
@@ -616,8 +645,8 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-erosion": {
       "**Ophthalmologist**: polishing, stromal puncture or PTK for recurrences."
     ],
     refer: [
-      "Same day for infiltrate, hypopyon or high-velocity injury — infection or intraocular foreign body.",
-      "Within 48 h if not healed — look for another cause."
+      "Same day for infiltrate, hypopyon or high-velocity injury: infection or intraocular foreign body.",
+      "Within 48 h if not healed: look for another cause."
     ],
     pitfall: ["Topical anesthetic sent home: ulcer, perforation.", "Pressure patch in a lens wearer: Pseudomonas."],
     qc: ["Work injury: CNESST forms."]
@@ -645,6 +674,13 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-erosion": {
 
 // c-keratocone
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-keratocone": {
+ sources: [
+  "Global Consensus on Keratoconus, 2nd edition (ESCRS 2025)",
+  "Global Consensus on Keratoconus and Ectatic Diseases (Cornea 2015)",
+  "AAO PPP Corneal Ectasia (2023)",
+  "Dresden crosslinking protocol (Am J Ophthalmol 2003)",
+  "FDA approval of Epioxa, epithelium-on CXL (Oct 20, 2025)"
+ ],
   title: "Keratoconus",
   oneLiner: "Young eye rubber with increasing irregular astigmatism: tomography, then cross-linking if it progresses, and right at diagnosis in children.",
   definition: "The cornea thins and bulges into a cone. It starts in adolescence and progresses mainly until 30.",
@@ -729,10 +765,10 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-keratocone": {
         ]
       }
     ],
-    local: "In Quebec, CXL is offered in specialized centers (public coverage varies by centre); optometrists often detect keratoconus and fit the lenses. Epioxa (epi-on): FDA-approved in 2025."
+    local: "In Quebec, CXL is offered in specialized centers (public coverage varies by center); optometrists often detect keratoconus and fit the lenses. Epioxa (epi-on): FDA-approved in 2025."
   },
   treatments: [
-    { name: "Corneal collagen cross-linking (CXL)", dose: "Riboflavin 0.1% + UVA, after epithelial removal.", pitfall: "Halts the disease; doesn’t restore lost vision.", qc: "Public coverage varies by centre.", how: "The epithelium is removed (epi-off), the stroma is soaked with riboflavin (vitamin B2) 0.1%, then exposed to UVA: excited riboflavin releases oxygen radicals that weld the collagen fibers together.", why: "Progressive keratoconus; children at diagnosis.", pros: "Halts progression in most cases; can be repeated.", cons: "Does not restore lost vision; pain for a few days; stroma ≥ 400 µm required to protect the endothelium from UV.", cx: "Infection, stromal haze (often transient), herpetic reactivation, rarely scarring." },
+    { name: "Corneal collagen cross-linking (CXL)", dose: "Riboflavin 0.1% + UVA, after epithelial removal.", pitfall: "Halts the disease; doesn’t restore lost vision.", qc: "Public coverage varies by center.", how: "The epithelium is removed (epi-off), the stroma is soaked with riboflavin (vitamin B2) 0.1%, then exposed to UVA: excited riboflavin releases oxygen radicals that weld the collagen fibers together.", why: "Progressive keratoconus; children at diagnosis.", pros: "Halts progression in most cases; can be repeated.", cons: "Does not restore lost vision; pain for a few days; stroma ≥ 400 µm required to protect the endothelium from UV.", cx: "Infection, stromal haze (often transient), herpetic reactivation, rarely scarring." },
     { name: "Rigid and scleral lenses", dose: "Rigid gas-permeable or scleral lenses, fitted by the optometrist.", pitfall: "Don’t stop progression: keep following tomography.", how: "Tears, or the fluid in the scleral lens reservoir, fill in the irregularities: the smooth lens surface becomes the new optical surface.", why: "Inadequate vision with glasses.", pros: "Much better vision than glasses; no surgery.", cons: "Lengthy fitting, cost; does not stop progression.", cx: "Abrasion, infection, scar at the cone apex." },
     { name: "Corneal graft (DALK or PK)", dose: "DALK preferred; PK if Descemet is involved.", pitfall: "Recovery takes a year or more.", how: "DALK: diseased stroma removed down to Descemet and replaced, the patient’s endothelium preserved; PK: full thickness replaced, sutured.", why: "Central scar, contact lens intolerance.", pros: "Very good prognosis; DALK: no endothelial rejection, stronger globe.", cons: "Recovery over a year or more, astigmatism; DALK is technically difficult (conversion to PK if Descemet perforates).", cx: "PK: rejection, glaucoma, wound dehiscence with the slightest blow, lifelong." }
   ],
@@ -741,7 +777,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-keratocone": {
       "**You (first line)**: stop eye rubbing, treat allergy, order tomography.",
       "**Ophthalmologist**: cross-linking (riboflavin + UVA); rigid lenses, graft if scarred."
     ],
-    refer: ["Within 24 h for sudden vision loss with a white cornea — acute hydrops; rule out infection and perforation.", "This week for a young patient who progresses — CXL halts the disease."],
+    refer: ["Within 24 h for sudden vision loss with a white cornea: acute hydrops; rule out infection and perforation.", "This week for a young patient who progresses: CXL halts the disease."],
     pitfall: ["LASIK with abnormal tomography: risk of ectasia."],
     qc: ["CXL: public coverage varies by center."]
   },
@@ -763,6 +799,12 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-keratocone": {
 
 // c-fuchs
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-fuchs": {
+ sources: [
+  "AAO PPP Corneal Edema and Opacification (2023)",
+  "IC3D Classification of Corneal Dystrophies, 2nd ed. (Weiss JS et al., Cornea 2015)",
+  "Subclinical edema on Scheimpflug imaging in Fuchs dystrophy (Ophthalmology 2019)",
+  "Melles GR et al., Descemet membrane endothelial keratoplasty (Cornea 2006)"
+ ],
   title: "Fuchs endothelial dystrophy and corneal edema",
   oneLiner: "Woman aged 50 or older, blurred vision on waking that clears during the day: the endothelium pumps poorly, the cornea swells.",
   definition: "An inherited loss of the endothelium, the cornea's pump. The cornea swells, first in the morning.",
@@ -868,7 +910,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-fuchs": {
       "**You (first line)**: 5% NaCl drops QID or ointment at bedtime; hair dryer on waking.",
       "**Ophthalmologist**: endothelial graft (DMEK), sometimes with cataract surgery."
     ],
-    refer: ["This week if edema blurs vision — discuss a graft.", "Routine follow-up for guttae without symptoms, and before any cataract surgery."],
+    refer: ["This week if edema blurs vision: discuss a graft.", "Routine follow-up for guttae without symptoms, and before any cataract surgery."],
     pitfall: ["Dorzolamide or brinzolamide drops: slow the endothelial pump."]
   },
   pearls: [
@@ -895,6 +937,12 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-fuchs": {
 
 // c-atypiques
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-atypiques": {
+ sources: [
+  "MUTT I (Prajna NV et al., JAMA Ophthalmol 2013)",
+  "MUTT II (Prajna NV et al., JAMA Ophthalmol 2016)",
+  "Akantior (polihexanide 0.08%): European Commission approval (2024)",
+  "AAO PPP Bacterial Keratitis (2023): when to culture"
+ ],
   title: "Acanthamoeba and fungal keratitis",
   oneLiner: "Ulcer that does not heal on antibiotics: think ameba (contact lenses + water, severe pain) or fungus (branch, feathery borders). Never a steroid.",
   definition: "Ameba (Acanthamoeba) or fungal keratitis. Slow, resistant, often mistaken for herpes.",
@@ -992,7 +1040,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-atypiques": {
       "**You (first line)**: remove the lens, no steroid, refer the same day.",
       "**Ophthalmologist**: specific sampling; biguanide (ameba) or natamycin 5% (fungus)."
     ],
-    refer: ["Same day — specific treatment, often in a cornea center."],
+    refer: ["Same day: specific treatment, often in a cornea center."],
     pitfall: ["Prednisolone or any steroid: makes a fungus flare.", "Topical anesthetic for ameba pain: never."],
     qc: ["Biguanides are compounded by hospital pharmacies."]
   },
@@ -1019,6 +1067,12 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-atypiques": {
 
 // c-brulure
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-brulure": {
+ sources: [
+  "Roper-Hall MJ, Thermal and chemical burns (Trans Ophthalmol Soc UK 1965)",
+  "Dua HS, King AJ, Joseph A, A new classification of ocular surface burns (Br J Ophthalmol 2001)",
+  "Wagoner MD, Chemical injuries of the eye: current concepts in pathophysiology and therapy (Surv Ophthalmol 1997)",
+  "Sangwan VS et al., Simple limbal epithelial transplantation (SLET) (Br J Ophthalmol 2012)"
+ ],
   title: "Chemical burn",
   oneLiner: "Chemical in the eye: irrigate immediately, before the history and exam, until pH 7.0–7.5; alkalis are the worst.",
   definition: "A burn from an alkali or an acid. Alkalis penetrate and kill the limbus: irrigate immediately.",
@@ -1060,7 +1114,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-brulure": {
     tests: [
       { test: "pH paper in the inferior fornix", when: "On arrival without delaying irrigation, then 5–10 min after it ends", read: "Target 7.0–7.5; otherwise resume irrigation and look for particles." },
       { test: "Roper-Hall (or Dua) classification", when: "After irrigation", read: "I: clear cornea, no ischemia; II: iris visible, ischemia < 1/3 of the limbus; III: iris hazy, 1/3 to 1/2; IV: opaque cornea, > 1/2. Dua (I–VI): clock hours of limbus and % of conjunctiva involved; name the scale, the numbers differ." },
-      { test: "Identification of the agent", when: "During irrigation", read: "Label, safety data sheet (SDS), Centre antipoison du Québec (poison control): alkali, acid, hydrofluoric." }
+      { test: "Identification of the agent", when: "During irrigation", read: "Label, safety data sheet (SDS), Center antipoison du Québec (poison control): alkali, acid, hydrofluoric." }
     ]
   },
   ddx: [
@@ -1087,7 +1141,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-brulure": {
           "**Irrigate first**: ≥ 30 min and several liters, topical anesthetic, lid speculum or irrigating lens",
           "Double eversion, removal of particles with a moistened cotton tip, sweeping of the fornices",
           "Preservative-free antibiotic, cycloplegic, IOP control",
-          "Grades II–IV: steroid ≤ 10–14 days, doxycycline, ascorbate; topical citrate (compounded, depending on the centre)"
+          "Grades II–IV: steroid ≤ 10–14 days, doxycycline, ascorbate; topical citrate (compounded, depending on the center)"
         ]
       },
       {
@@ -1103,10 +1157,10 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-brulure": {
         items: ["Limbal stem cell deficiency: limbal graft, then corneal graft; keratoprosthesis (artificial cornea) after repeated failures"]
       }
     ],
-    local: "In Quebec, a work-related burn requires CNESST forms; the Centre antipoison du Québec (poison control) helps identify the agent and its toxicity."
+    local: "In Quebec, a work-related burn requires CNESST forms; the Center antipoison du Québec (poison control) helps identify the agent and its toxicity."
   },
   treatments: [
-    { name: "Copious irrigation", dose: "0.9% saline or Ringer’s lactate ≥ 30 min, to pH 7.0–7.5.", pitfall: "Recheck pH 5–10 min after stopping.", qc: "At work: CNESST forms; Québec Poison Control Centre.", how: "Rinsing with IV solution (NaCl 0.9% or Ringer lactate) via tubing, irrigating lens or under a lid speculum, ≥ 30 min, lids everted, until pH 7.0–7.5: dilutes and washes away the agent.", why: "Any burn, on site then in the ED.", pros: "The single most effective step.", cons: "Uncomfortable.", cx: "Chemosis (conjunctival edema)." },
+    { name: "Copious irrigation", dose: "0.9% saline or Ringer’s lactate ≥ 30 min, to pH 7.0–7.5.", pitfall: "Recheck pH 5–10 min after stopping.", qc: "At work: CNESST forms; Québec Poison Control Center.", how: "Rinsing with IV solution (NaCl 0.9% or Ringer lactate) via tubing, irrigating lens or under a lid speculum, ≥ 30 min, lids everted, until pH 7.0–7.5: dilutes and washes away the agent.", why: "Any burn, on site then in the ED.", pros: "The single most effective step.", cons: "Uncomfortable.", cx: "Chemosis (conjunctival edema)." },
     { name: "Short topical steroid", dose: "Prednisolone 1%, QID to hourly, ≤ 10–14 days.", pitfall: "Prolonged, it promotes melting.", how: "Prednisolone acetate 1% (from 4 times a day to hourly) for 10–14 days at most, then a rapid taper: suppresses neutrophils and inflammation.", why: "Grades II–IV.", pros: "Less inflammation and neovascularization.", cons: "Prolonged use promotes melting.", cx: "Melt, perforation, ↑ IOP." },
     { name: "Oral doxycycline and ascorbate", dose: "Doxycycline 100 mg BID + vitamin C 1–2 g/day.", pitfall: "Doxycycline: not in pregnancy or under age 8.", how: "Doxycycline 100 mg BID: inhibits collagenases; vitamin C 1–2 g/day: needed for collagen synthesis, depleted in the aqueous after an alkali burn.", why: "Grades II–IV, persistent defect.", pros: "Oral, inexpensive.", cons: "Doxycycline: not in pregnancy or before age 8.", cx: "Photosensitivity; kidney stones (vitamin C)." },
     { name: "Amniotic membrane", dose: "Early amniotic membrane, glued, sutured or ring-mounted.", pitfall: "Doesn’t replace stem cells.", how: "Inner layer of a donor placenta, glued, sutured or mounted on a ring: an anti-inflammatory biological dressing.", why: "Grades II–IV, early; persistent defect.", pros: "Faster closure, less pain.", cons: "Does not replace the stem cells.", cx: "Infection, displacement." },
@@ -1117,9 +1171,9 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-brulure": {
       "**You (first line)**: irrigate with 0.9% saline ≥ 30 min to pH 7.0–7.5, lids everted.",
       "**Ophthalmologist**: short steroid, doxycycline + vitamin C, amniotic membrane."
     ],
-    refer: ["Immediately if white limbus, hazy cornea (Roper-Hall ≥ II) or rising pH — sight-threatening.", "Within 24 h for any alkali burn, even mild."],
+    refer: ["Immediately if white limbus, hazy cornea (Roper-Hall ≥ II) or rising pH: sight-threatening.", "Within 24 h for any alkali burn, even mild."],
     pitfall: ["Waiting for acuity or the product name before irrigating: minutes lost.", "Prednisolone beyond 10–14 days: corneal melting."],
-    qc: ["At work: CNESST; Québec Poison Control Centre for the product."]
+    qc: ["At work: CNESST; Québec Poison Control Center for the product."]
   },
   pearls: [
     { q: "What do you do first?", a: "**I irrigate**, before the history, acuity and exam; only the pH paper may come first. At least 30 min, until pH 7.0–7.5 rechecked 5–10 min later, with double eversion." },
@@ -1144,6 +1198,11 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-brulure": {
 
 // c-pterygion
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-pterygion": {
+ sources: [
+  "Kaufman SC et al., Options and adjuvants in surgery for pterygium: a report by the AAO (Ophthalmology 2013)",
+  "Clearfield E et al., Conjunctival autograft for pterygium (Cochrane Database Syst Rev 2016)",
+  "Shields CL, Shields JA, Tumors of the conjunctiva and cornea (Surv Ophthalmol 2004)"
+ ],
   title: "Pterygium and ocular surface lesions (pinguecula, OSSN)",
   oneLiner: "Pinkish wing advancing from the nasal side onto the cornea after years of sun; atypical: think neoplasia.",
   definition: "A wing-shaped fold of conjunctiva growing onto the cornea, nasally (UV). Rule out a surface neoplasia.",
@@ -1243,7 +1302,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-pterygion": {
       "**You (first line)**: UV-blocking glasses, tears; fluorometholone for a few days in flares.",
       "**Ophthalmologist**: excision with conjunctival autograft; biopsy if atypical."
     ],
-    refer: ["This week if gelatinous, white, pigmented or fast-growing — possible cancer.", "Otherwise routine follow-up; sooner if the visual axis is threatened."],
+    refer: ["This week if gelatinous, white, pigmented or fast-growing: possible cancer.", "Otherwise routine follow-up; sooner if the visual axis is threatened."],
     pitfall: ["Bare-sclera excision without graft: frequent recurrence."]
   },
   pearls: [
@@ -1269,10 +1328,15 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-pterygion": {
 
 // c-peripherie
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-peripherie": {
+ sources: [
+  "AAO BCSC Section 8: External Disease and Cornea",
+  "Watson PG, Hayreh SS. Scleritis and episcleritis (Br J Ophthalmol 1976;60:163-91)",
+  "Foster CS, Forstot SL, Wilson LA. Mortality rate in rheumatoid arthritis patients developing necrotizing scleritis or peripheral ulcerative keratitis (Ophthalmology 1984;91:1253-63)"
+ ],
   title: "Peripheral ulcerative keratitis, Terrien and scleritis",
   oneLiner: "Thinning peripheral cornea: lucid interval and blepharitis = marginal keratitis; crescent hugging the limbus with an epithelial defect = PUK, urgent systemic workup.",
   definition: "Diseases of the cornea near the limbus. Inflammatory (PUK, Mooren) or degenerative (Terrien).",
-  anatomy: { text: "The peripheral cornea is nourished by the limbal vascular arcades: complement and immune complexes (antibodies bound to their target) deposit there, and inflammatory cells release collagenases that dissolve the stroma. The sclera shares the same collagen and the same vessels: PUK and scleritis often go together. Scleritis is often associated; dellen is a mechanical cause." },
+  anatomy: { text: "The peripheral cornea is nourished by the limbal vascular arcades: complement and immune complexes (antibodies bound to their target) deposit there, and inflammatory cells release collagenases that dissolve the stroma. The sclera shares the same collagen and the same vessels: PUK and scleritis often go together. Dellen is a mechanical cause." },
   causal: {
     title: "From systemic disease to perforation",
     steps: [
@@ -1329,7 +1393,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-peripherie": {
   redFlags: [
     "Defect and thinning against the limbus: PUK, same-day rheumatology",
     "Night pain, violaceous redness that doesn’t blanch, white patch: scleritis",
-    "Descemetocele or positive Seidel: shield, no pressure, call your staff"
+    "Descemetocele or positive Seidel: shield, no pressure, call your supervisor"
   ],
   cat: {
     algo: [
@@ -1376,7 +1440,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-peripherie": {
       "**You (first line)**: marginal keratitis: lid hygiene; scleritis: oral ibuprofen or naproxen.",
       "**Ophthalmologist**: mild steroid, systemic steroids with rheumatology, glue if perforated."
     ],
-    refer: ["Same day for a thinning crescent, painful scleritis or white patch — PUK or necrosis.", "Immediately for descemetocele or positive Seidel — open globe."],
+    refer: ["Same day for a thinning crescent, painful scleritis or white patch: PUK or necrosis.", "Immediately for descemetocele or positive Seidel: open globe."],
     pitfall: ["Ketorolac or another topical NSAID on a thinned cornea: melting."],
     qc: ["PUK and necrotizing scleritis: center rheumatology the same day."]
   },
@@ -1403,10 +1467,16 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-peripherie": {
 
 // c-depots
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-depots": {
+ sources: [
+  "AAO Basic and Clinical Science Course, Section 8: External Disease and Cornea",
+  "AAO PPP Corneal Edema and Opacification (2023; Mian SI et al., Ophthalmology 2024)",
+  "Najjar DM et al., EDTA chelation for calcific band keratopathy: results and long-term follow-up (Am J Ophthalmol 2004;137:1056-64)",
+  "EyeRounds Online Atlas of Ophthalmology (University of Iowa)"
+ ],
   title: "Corneal opacities, deposits and degenerations",
   oneLiner: "Facing an opacity: which layer, which color, which context? These three questions lead to the deposit, the workup and the treatment.",
   definition: "Degeneration: an acquired change. Deposit: a substance from elsewhere, with its own layer and color.",
-  anatomy: { text: "Each layer retains its own deposits: epithelium (whorl-like drug deposits, iron lines), Bowman (calcium), stroma (lipid, blood, scars), peripheral Descemet (copper). The normal cornea has no vessels: the lipid in lipid keratopathy leaks from abnormal vessels growing in from the limbus (corneal arcus, by contrast, forms without vessels). To localize the layer: thin slit beam and retroillumination (lighting by the reflex from the iris or fundus). Layer + color + context: chalky white in Bowman = calcium (band); gray-white peripheral ring = lipid (arcus); yellow at vessel tips = lipid keratopathy; golden brown whorl = drug or Fabry, Descemet ring = copper (Wilson), around a foreign body = rust; diffuse red-brown to green = blood; crystals in a graft = infection. Peripheral brown ring with liver or nervous system involvement: Wilson disease." },
+  anatomy: { text: "Each layer retains its own deposits: epithelium (whorl-like drug deposits, iron lines), Bowman (calcium), stroma (lipid, blood, scars), peripheral Descemet (copper). The normal cornea has no vessels: the lipid in lipid keratopathy leaks from abnormal vessels growing in from the limbus (corneal arcus, by contrast, forms without vessels). To localize the layer: thin slit beam and retroillumination (lighting by the reflex from the iris or fundus). Layer + color + context: chalky white in Bowman = calcium (band); gray-white peripheral ring = lipid (arcus); yellow at vessel tips = lipid keratopathy; golden brown whorl = drug or Fabry, Descemet ring = copper (Wilson), around a foreign body = rust; diffuse red-brown to green = blood; crystals in a graft = infection." },
   causal: {
     title: "From context to visible deposit",
     steps: [
@@ -1515,7 +1585,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-depots": {
       "**You (first line)**: remove a superficial foreign body; blood tests by color (lipids, calcium, copper).",
       "**Ophthalmologist**: rust ring removal, EDTA for calcium, vessel closure."
     ],
-    refer: ["Same day for crystals or infiltrate on a graft — infection.", "This week for a rust ring or a bothersome calcium band — office procedure."],
+    refer: ["Same day for crystals or infiltrate on a graft: infection.", "This week for a rust ring or a bothersome calcium band: office procedure."],
     pitfall: ["Digging out deep rust with a needle: risk of perforation."]
   },
   pearls: [
@@ -1541,6 +1611,12 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-depots": {
 
 // c-dystrophies
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-dystrophies": {
+ sources: [
+  "IC3D Classification of Corneal Dystrophies, 2nd ed. (Weiss JS et al., Cornea 2015)",
+  "IC3D Classification of Corneal Dystrophies, 3rd ed. (Weiss JS et al., Cornea 2024;43:466-527)",
+  "AAO Basic and Clinical Science Course, Section 8: External Disease and Cornea",
+  "AAO PPP Corneal Edema and Opacification (2023; Mian SI et al., Ophthalmology 2024)"
+ ],
   title: "Corneal dystrophies",
   oneLiner: "Bilateral, symmetric opacities, without vessels or inflammation, often familial: think dystrophy, localize the layer, then protect the surface.",
   definition: "Inherited: an abnormal substance builds up in one corneal layer. Both eyes, without inflammation.",
@@ -1590,7 +1666,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-dystrophies": {
     ]
   },
   ddx: [
-    { dx: "Reminders: epithelial basement membrane dystrophy (EBMD) and Fuchs", clue: "EBMD: maps, dots, fingerprints in the epithelium (see Recurrent erosion fiche). Fuchs: guttae and edema after age 50 (see Fuchs fiche)." },
+    { dx: "Reminders: epithelial basement membrane dystrophy (EBMD) and Fuchs", clue: "EBMD: maps, dots, fingerprints in the epithelium (see Recurrent erosion topic). Fuchs: guttae and edema after age 50 (see Fuchs topic)." },
     { dx: "Degenerations and deposits", clue: "Acquired, asymmetric or peripheral, with a context: age, uveitis, drug." },
     { dx: "Scar from infection, trauma or interstitial keratitis", clue: "Unilateral, history of red eye, vessels." },
     { dx: "Infectious crystalline keratopathy", clue: "Branching crystals in a graft on steroids." },
@@ -1645,7 +1721,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-dystrophies": {
       "**You (first line)**: erosions: 5% NaCl ointment at bedtime; avoid refractive surgery.",
       "**Ophthalmologist**: PTK for superficial opacities; DALK or PK if deep."
     ],
-    refer: ["Routine ophthalmology follow-up — sooner if vision ↓, repeated erosions or planned LASIK."],
+    refer: ["Routine ophthalmology follow-up: sooner if vision ↓, repeated erosions or planned LASIK."],
     pitfall: ["LASIK or PRK with a TGFBI dystrophy: deposits proliferate.", "PTK: deposits come back over time."]
   },
   pearls: [
@@ -1671,6 +1747,12 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-dystrophies": {
 
 // c-greffe
 G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-greffe": {
+ sources: [
+  "AAO PPP Corneal Edema and Opacification (2023)",
+  "Anshu A, Price MO, Price FW Jr, Risk of corneal transplant rejection significantly reduced with DMEK (Ophthalmology 2012)",
+  "Deng SX et al., DMEK: safety and outcomes, a report by the AAO (Ophthalmology 2018)",
+  "Collaborative Corneal Transplantation Studies Research Group (Arch Ophthalmol 1992)"
+ ],
   title: "Corneal graft: rejection and complications (PK, DSAEK, DMEK)",
   oneLiner: "Corneal graft patient with a red eye, photophobia, ↓ vision or pain: rejection until proven otherwise, intensive steroids the same day.",
   definition: "A graft replaces the diseased cornea, whole or one layer. Rejection treated early is often reversible.",
@@ -1777,7 +1859,7 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-greffe": {
       "**You (first line)**: check the steroid drops are being used; never stop them.",
       "**Ophthalmologist**: prednisolone 1% hourly for rejection; cultures if infiltrate."
     ],
-    refer: ["Same day for any graft patient with RSVP — rejection treated early is reversible.", "Immediately after a blow to a PK — the wound can open."],
+    refer: ["Same day for any graft patient with RSVP: rejection treated early is reversible.", "Immediately after a blow to a PK: the wound can open."],
     pitfall: ["Raising prednisolone on an uncultured infiltrate: masked infection."],
     qc: ["Grafts come from tissue donation after death."]
   },
@@ -1822,3 +1904,118 @@ G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-greffe": {
   };
   Object.keys(V).forEach(function (id) { var f = G.OPH_EN.fiches[id] = G.OPH_EN.fiches[id] || {}; f.cat = f.cat || {}; f.cat.vignette = V[id]; });
 })();
+
+// c-cataracte (20 Dec 2026), appended: English overlay, same keys as data/fiches-cornee-2.js.
+G.OPH_EN.fiches = Object.assign(G.OPH_EN.fiches || {}, { "c-cataracte": {
+ title: "Adult cataract",
+ oneLiner: "Slow, painless vision loss, glare at night: cataract; operate when it limits daily life. A recently operated eye that hurts: immediately.",
+ definition: "The lens clouds with age: vision falls slowly, without pain, and lights cause glare. It is replaced by an implant when daily life is affected.",
+ anatomy: { text: "The crystalline lens, clear and behind the iris, hangs from the zonules inside its bag, the capsule. Its center, the nucleus, compacts and yellows with age; its flexibility serves accommodation, lost with presbyopia." },
+ compare: {
+  title: "Red reflex: normal or cataract?",
+  normal: { caption: "Even red reflex" },
+  patho: { caption: "Dull reflex, dark shadows",
+   reveal: ["A duller, uneven reflex: light passes poorly through the lens.", "A dark central shadow: a dense nucleus or a posterior subcapsular plaque, the most disabling.", "Dark spokes coming in from the edge: cortical cataract. Ophthalmoscope at about 30 cm, pupil dilated."] }
+ },
+ causal: {
+  title: "From an aging lens to an implant",
+  steps: [
+   { label: "The lens ages", detail: "Its proteins clump and yellow; smoking, UV, diabetes, steroids, trauma or uveitis speed this up.", kind: "cause" },
+   { label: "An opacity that scatters light", detail: "Nuclear (center), cortical (spokes) or posterior subcapsular (a plaque; steroids, diabetes): blur, reduced contrast, glare at night.", kind: "mecanisme" },
+   { label: "Dense nucleus: a more myopic eye", detail: "The nucleus refracts more: distance vision falls and the presbyope reads again without glasses (“second sight”).", kind: "signe" },
+   { label: "Impact on daily life", detail: "Reading, night driving, work: it is the impact on daily life, not an acuity number, that leads to surgery.", kind: "signe" },
+   { label: "After surgery: rare but serious", detail: "Endophthalmitis in the following days or weeks; later, macular edema, retinal detachment, a clouding capsule.", kind: "complication" }
+  ],
+  levers: [
+   { at: 1, label: "Glasses and lighting", detail: "Early on, a new glasses prescription and better lighting are often enough; then monitor." },
+   { at: 3, label: "Surgery", detail: "Phacoemulsification: the lens is broken up with ultrasound and aspirated, then replaced by an implant in its bag, under topical or local anesthesia." },
+   { at: 4, label: "Return advice", detail: "After surgery: pain, redness, falling vision or a curtain, come back immediately; new flashes, dilated exam within 24 h." }
+  ]
+ },
+ risk: [
+  "Age: the main cause (about half of people aged 60 and over have a cataract, often with no symptoms)",
+  "Smoking, alcohol, UV exposure",
+  "Diabetes",
+  "Systemic corticosteroids (posterior subcapsular cataract)",
+  "Eye trauma, sometimes years earlier; uveitis; radiation"
+ ],
+ presentation: [
+  "Vision falling slowly, without pain, often in both eyes, asymmetrically",
+  "Glare and halos around headlights at night; needing more light to read",
+  "Faded contrast and colors: dark blue merges with black",
+  "“Second sight”: the presbyope reads again without glasses (dense nucleus)",
+  "Rarely, double vision in one eye"
+ ],
+ exam: {
+  signs: [
+   { sign: "Acuity of each eye, with correction and with a pinhole", why: "Measures the impairment; low acuity can also come from the macula or the nerve." },
+   { sign: "Dull red reflex with the ophthalmoscope (about 30 cm)", why: "Dark shadows against the red: the first-line way to spot a cataract." },
+   { sign: "Pupils: normal reflexes, no RAPD", why: "An RAPD comes from the retina or optic nerve: look for another cause." },
+   { sign: "Slit lamp, pupil dilated", why: "Type and density: yellow or brown nucleus, cortical spokes, posterior subcapsular plaque (A5 cards)." },
+   { sign: "Fundus: macula and disc", why: "AMD, glaucoma or retinopathy limit the gain." }
+  ],
+  tests: [
+   { test: "Refraction", when: "Any slow loss of vision", read: "Updated glasses are sometimes enough; a rapid myopic shift suggests a dense nucleus." },
+   { test: "Biometry (eye length, corneal curvature)", when: "Before surgery", read: "Calculates the implant power; the target (distance or near) is chosen with the patient." },
+   { test: "Macular OCT", when: "Vision lower than the cataract explains; diabetes", read: "Macular edema, AMD, a membrane: treat it or warn the patient before surgery." },
+   { test: "Binocular acuity in a driver", when: "A patient who drives", read: "Class 5: at least 6/15 (20/50), both eyes open, with correction (SAAQ); below that, driving is in principle incompatible." }
+  ]
+ },
+ ddx: [
+  { dx: "AMD, membrane, macular edema", clue: "Distorted lines, an abnormal macula on fundus exam or OCT." },
+  { dx: "Glaucoma", clue: "Narrowed visual field, cupped disc; central vision stays good for a long time." },
+  { dx: "Refractive error, presbyopia", clue: "The pinhole corrects it: glasses are enough." },
+  { dx: "Sudden loss of vision", clue: "A cataract does not lower vision within hours: look for another cause (Sudden loss of vision topic)." },
+  { dx: "Cataract in a child", clue: "Absent or white red reflex in a baby: an emergency, risk of amblyopia (Congenital cataract topic)." }
+ ],
+ redFlags: [
+  "Recently operated eye with pain, redness or falling vision: endophthalmitis, ophthalmologist immediately",
+  "Operated eye with a curtain or a shower of floaters: immediately; flashes alone: dilated exam within 24 h",
+  "Sudden loss, or a painful red eye without surgery: another cause, immediately"
+ ],
+ cat: {
+  vignette: "A 74-year-old woman: blurred vision getting worse for 2 years, dazzled by headlights at night; she still drives. Dull red reflex in both eyes.",
+  algo: [
+   { q: "Recent surgery with pain, redness or loss?", yes: { t: "Endophthalmitis until proven otherwise: ophthalmologist immediately.", urgent: true }, no: "", noGo: 1 },
+   { q: "Sudden loss, or a painful red eye?", yes: { t: "Not a cataract: another cause, ophthalmologist immediately.", urgent: true }, no: "", noGo: 2 },
+   { q: "Dull red reflex, slow blur, glare?", yes: "", yesGo: 3, no: "Another cause likely: check refraction, macula or nerve." },
+   { q: "Does vision limit daily life or driving?", yes: "Ophthalmology, routine referral: discuss surgery.", no: "Updated glasses, lighting; routine follow-up of vision." }
+  ],
+  phases: [
+   { phase: "observation", items: ["Mild impairment: updated glasses, good lighting; recheck acuity regularly, as the cataract progresses", "Driver: check binocular acuity (SAAQ, class 5: 6/15)"] },
+   { phase: "chirurgie", items: ["Phacoemulsification through a small incision, implant in the bag, under topical or local anesthesia; one eye at a time, the second depending on remaining impairment", "Tell the surgeon about tamsulosin (floppy iris); stopping it beforehand is not enough"] },
+   { phase: "suivi", items: ["First visit within 24 to 48 h; antibiotic, steroid and anti-inflammatory drops for up to 4 weeks; shield at night, no rubbing", "Glasses updated once the eye is stable; a clouded capsule months or years later: YAG laser"] }
+  ],
+  local: "In Quebec, a non-urgent request goes through the CRDS (“Ophtalmologie” form); an optometrist can also refer to the ophthalmologist. Driving, class 5: binocular acuity of at least 6/15 (20/50) per the SAAQ."
+ },
+ treatments: [
+  { name: "Glasses and lighting", how: "New refraction, better light for reading.", why: "Early cataract, mild impairment.", pros: "Simple, risk-free.", cons: "Temporary: the cataract progresses.", cx: "None." },
+  { name: "Phacoemulsification with an implant", how: "The lens is broken up with ultrasound, aspirated, then replaced by an implant in the bag.", why: "Vision that no longer meets the patient’s needs, with a likely gain.", pros: "About 95% of eyes without other disease see 6/12 (20/40) or better.", cons: "One eye at a time; drops for several weeks.", cx: "Endophthalmitis (rare), macular edema, retinal detachment, clouded capsule, raised IOP." },
+  { name: "YAG laser (capsulotomy)", how: "Opens the posterior capsule that has clouded behind the implant.", why: "A clouded capsule that bothers the patient, months or years later.", pros: "Quick, no incision; vision returns almost at once.", cons: "Never done preventively.", cx: "Raised IOP, macular edema, retinal detachment (rare)." }
+ ],
+ pearls: [
+  { q: "At what acuity is a cataract operated on?", a: "There is no threshold: surgery is done when vision no longer meets the patient’s needs (reading, driving, work) and surgery is likely to improve it. A cataract that causes no impairment is not operated on." },
+  { q: "Operated on 5 days ago, she has had pain and blurred vision since yesterday: what do you do?", a: "Endophthalmitis until proven otherwise: call the surgeon or the on-call ophthalmologist, immediately. No blind antibiotic drops: a tap and antibiotics into the vitreous are needed." },
+  { q: "Your patient takes tamsulosin and is waiting for cataract surgery: what do you tell him?", a: "Tell the surgeon: tamsulosin causes a floppy iris during surgery, and stopping it beforehand does not prevent it." }
+ ],
+ sources: [
+  "AAO PPP Cataract in the Adult Eye (2021); Summary Benchmarks (Dec 2023)",
+  "SAAQ, Guide explicatif du Règlement relatif à la santé des conducteurs (updated Sept 2021), art. 4 and 5",
+  "Merck Manual (MSD), Cataract, professional edition (accessed 20 Dec 2026)",
+  "EyeWiki (AAO): Cataract Surgery Complications; Posterior Capsule Opacification; Endophthalmitis Following Cataract Surgery (accessed 20 Dec 2026)",
+  "ASCRS and AAO, Intraoperative Floppy Iris Syndrome, clinical statement (revised 2014)"
+ ],
+ treatment: {
+  delai: "suivi",
+  first: [
+   "**You**: acuity of each eye, pinhole, red reflex, pupils; ask about the impact (reading, night driving) and tamsulosin.",
+   "**Ophthalmologist**: slit lamp, fundus, biometry; surgery if the impairment warrants it, then postoperative follow-up."
+  ],
+  refer: "Refer to ophthalmology: routine follow-up (non-urgent request) when vision limits daily life or driving; immediately if a recently operated patient has pain, a red eye, falling vision or a curtain, or if vision drops suddenly; within 24 h for new flashes after surgery.",
+  pitfall: [
+   "**Antibiotic drops** for a “red eye” after recent surgery: missed endophthalmitis.",
+   "**Blaming everything on the cataract**: AMD, glaucoma or retinopathy limit the gain; fundus first."
+  ],
+  qc: ["Class 5: the SAAQ requires a binocular acuity of at least 6/15 (20/50); night driving may be restricted.", "Non-urgent request: CRDS (“Ophtalmologie” form) or an optometrist."]
+ }
+} });
