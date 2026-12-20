@@ -1,0 +1,40 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "composedMessage CONTAINS "SELFTEST""
+Timestamp               Ty Process[PID:TID]
+2026-12-20 11:11:13.175 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST NOTE start (9 steps)
+2026-12-20 11:11:13.182 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST NOTE ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)
+2026-12-20 11:11:13.200 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST NOTE navigator.language=fr-FR app lang=fr url=
+2026-12-20 11:11:13.206 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST NOTE capacitor=true native=true nativeOverlay=true screenshotAcks=true
+2026-12-20 11:11:15.484 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 01-boot
+2026-12-20 11:11:41.761 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST PASS boot
+2026-12-20 11:11:41.780 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST PASS locale-autodetect navigator.language=fr-FR -> fr
+2026-12-20 11:11:44.081 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 02-home-fr
+2026-12-20 11:11:56.596 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST PASS home-fr
+2026-12-20 11:11:56.603 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST NOTE lang toggle: <button type="button" data-act="lang" data-v="en" lang="en" aria-pressed="false" title="English">
+2026-12-20 11:11:57.283 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST NOTE resume at step lang-en after reload
+2026-12-20 11:11:59.292 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 03-home-en
+2026-12-20 11:12:12.225 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST PASS lang-en via ui
+2026-12-20 11:12:15.668 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 04-fiche-top
+2026-12-20 11:12:30.356 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 05-fiche-mid
+2026-12-20 11:12:34.799 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST PASS fiche c-secheresse "Dry eye disease and meibomian gland dysfunction"
+2026-12-20 11:12:39.022 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 06-investigations
+2026-12-20 11:12:43.061 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST PASS investigations 7 exams: bscan-sim, bscan, ascan, oct, gonio, fondoeil, cv
+2026-12-20 11:12:46.286 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 07-inv-bscan
+2026-12-20 11:12:53.117 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 07-inv-ascan
+2026-12-20 11:12:57.551 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 07-inv-oct
+2026-12-20 11:13:04.810 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 07-inv-gonio
+2026-12-20 11:13:20.925 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 07-inv-fondoeil
+2026-12-20 11:13:32.235 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 07-inv-cv
+2026-12-20 11:13:33.853 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST PASS inv-pages 6/6 pages
+2026-12-20 11:13:37.054 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 09-practice-answer
+2026-12-20 11:13:37.870 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST NOTE practice answering "1 Fluorescein angiography" on #inv-bscan
+2026-12-20 11:13:41.518 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 10-practice-reveal
+2026-12-20 11:13:42.327 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST PASS practice #inv-bscan -> Not quite, saved
+2026-12-20 11:13:44.932 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 12-card-front
+2026-12-20 11:13:47.018 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 13-card-back
+2026-12-20 11:13:49.070 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SHOT 14-card-next
+2026-12-20 11:13:49.879 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST PASS flashcards
+2026-12-20 11:13:49.881 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST PASS offline 0 resources, 0 remote host(s)
+2026-12-20 11:13:49.881 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST SUMMARY {"pass":9,"fail":0,"results":[["boot","PASS"],["home-fr","PASS"],["lang-en","PASS"],["fiche","PASS"],["investigations","PASS"],["inv-pages","PASS"],["practice","PASS"],["flashcards","PASS"],["offline","PASS"]],"seconds":157}
+2026-12-20 11:13:49.881 Df App[23118:11b47] [ocelle.selftest:selftest] SELFTEST PASS done 9/9
+Child process terminated with signal 15: Terminated

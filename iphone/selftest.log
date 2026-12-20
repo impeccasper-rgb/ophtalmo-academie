@@ -1,0 +1,73 @@
+[ 235.7s p1 console] SELFTEST NOTE start (9 steps)
+[ 236.8s p1 console] SELFTEST NOTE ua=Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+[ 236.8s p1 console] SELFTEST NOTE navigator.language=fr-FR app lang=fr url=
+[ 236.8s p1 console] SELFTEST NOTE capacitor=true native=true nativeOverlay=true screenshotAcks=true
+[ 237.5s p1 console] SELFTEST SHOT 01-boot
+[ 277.2s p1 console] SELFTEST PASS boot
+[ 277.2s p1 console] SELFTEST PASS locale-autodetect navigator.language=fr-FR -> fr
+[ 282.5s p1 console] SELFTEST SHOT 02-home-fr
+[ 287.6s p1 console] SELFTEST PASS home-fr
+[ 287.6s p1 console] SELFTEST NOTE lang toggle: <button type="button" data-act="lang" data-v="en" lang="en" aria-pressed="false" title="English">
+[ 291.9s p1 unified] SELFTEST NOTE resume at step lang-en after reload
+[ 292.9s p1 console] SELFTEST SHOT 03-home-en
+[ 297.7s p1 console] SELFTEST PASS lang-en via ui
+[ 301.1s p1 console] SELFTEST SHOT 04-fiche-top
+[ 308.9s p1 console] SELFTEST SHOT 05-fiche-mid
+[ 315.4s p1 console] SELFTEST PASS fiche c-secheresse "Dry eye disease and meibomian gland dysfunction"
+[ 317.0s p1 console] SELFTEST SHOT 06-investigations
+[ 320.4s p1 console] SELFTEST PASS investigations 7 exams: bscan-sim, bscan, ascan, oct, gonio, fondoeil, cv
+[ 323.3s p1 console] SELFTEST SHOT 07-inv-bscan
+[ 328.0s p1 console] SELFTEST SHOT 07-inv-ascan
+[ 332.3s p1 console] SELFTEST SHOT 07-inv-oct
+[ 336.3s p1 console] SELFTEST SHOT 07-inv-gonio
+[ 340.3s p1 console] SELFTEST SHOT 07-inv-fondoeil
+[ 354.9s p1 console] SELFTEST SHOT 07-inv-cv
+[ 357.0s p1 console] SELFTEST PASS inv-pages 6/6 pages
+[ 360.3s p1 console] SELFTEST SHOT 09-practice-answer
+[ 362.7s p1 console] SELFTEST NOTE practice answering "1 Fluorescein angiography" on #inv-bscan
+[ 366.2s p1 console] SELFTEST SHOT 10-practice-reveal
+[ 370.8s p1 console] SELFTEST PASS practice #inv-bscan -> Not quite, saved
+[ 372.8s p1 console] SELFTEST SHOT 12-card-front
+[ 374.8s p1 console] SELFTEST SHOT 13-card-back
+[ 377.0s p1 console] SELFTEST SHOT 14-card-next
+[ 378.3s p1 console] SELFTEST PASS flashcards
+[ 378.3s p1 console] SELFTEST PASS offline 0 resources, 0 remote host(s)
+[ 378.3s p1 console] SELFTEST SUMMARY {"pass":9,"fail":0,"results":[["boot","PASS"],["home-fr","PASS"],["lang-en","PASS"],["fiche","PASS"],["investigations","PASS"],["inv-pages","PASS"],["practice","PASS"],["flashcards","PASS"],["offline","PASS"]],"seconds":147}
+[ 378.3s p1 console] SELFTEST PASS done 9/9
+[ 399.2s p2 console] SELFTEST NOTE start (9 steps)
+[ 399.2s p2 console] SELFTEST NOTE ua=Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+[ 399.2s p2 console] SELFTEST NOTE navigator.language=fr-FR app lang=en url=
+[ 399.2s p2 console] SELFTEST NOTE capacitor=true native=true nativeOverlay=true screenshotAcks=false
+[ 401.2s p2 console] SELFTEST SHOT 01-boot
+[ 403.3s p2 console] SELFTEST PASS boot
+[ 403.3s p2 unified] SELFTEST WARN home-fr app started in en although the simulator was launched in French; forcing FR
+[ 403.7s p2 console] SELFTEST NOTE resume at step home-fr after reload
+[ 405.4s p2 console] SELFTEST SHOT 02-home-fr
+[ 407.5s p2 console] SELFTEST PASS home-fr
+[ 407.5s p2 console] SELFTEST NOTE lang toggle: <button type="button" data-act="lang" data-v="en" lang="en" aria-pressed="false" title="English">
+[ 408.2s p2 console] SELFTEST NOTE resume at step lang-en after reload
+[ 410.0s p2 console] SELFTEST SHOT 03-home-en
+[ 412.3s p2 console] SELFTEST PASS lang-en via ui
+[ 418.0s p2 console] SELFTEST SHOT 04-fiche-top
+[ 422.6s p2 console] SELFTEST SHOT 05-fiche-mid
+[ 424.6s p2 unified] SELFTEST PASS fiche c-secheresse "Dry eye disease and meibomian gland dysfunction"
+[ 427.1s p2 console] SELFTEST SHOT 06-investigations
+[ 429.5s p2 console] SELFTEST PASS investigations 7 exams: bscan-sim, bscan, ascan, oct, gonio, fondoeil, cv
+[ 432.0s p2 console] SELFTEST SHOT 07-inv-bscan
+[ 437.1s p2 console] SELFTEST SHOT 07-inv-ascan
+[ 442.2s p2 unified] SELFTEST SHOT 07-inv-oct
+[ 447.4s p2 console] SELFTEST SHOT 07-inv-gonio
+[ 452.9s p2 console] SELFTEST SHOT 07-inv-fondoeil
+[ 458.0s p2 console] SELFTEST SHOT 07-inv-cv
+[ 460.1s p2 console] SELFTEST PASS inv-pages 6/6 pages
+[ 463.1s p2 console] SELFTEST SHOT 09-practice-answer
+[ 465.2s p2 console] SELFTEST NOTE practice answering "1 Fluorescein angiography" on #inv-bscan
+[ 469.3s p2 console] SELFTEST SHOT 10-practice-reveal
+[ 471.3s p2 console] SELFTEST PASS practice #inv-bscan -> Not quite, saved
+[ 473.6s p2 console] SELFTEST SHOT 12-card-front
+[ 476.7s p2 console] SELFTEST SHOT 13-card-back
+[ 480.0s p2 console] SELFTEST SHOT 14-card-next
+[ 481.7s p2 console] SELFTEST PASS flashcards
+[ 481.7s p2 console] SELFTEST PASS offline 0 resources, 0 remote host(s)
+[ 481.7s p2 console] SELFTEST SUMMARY {"pass":9,"fail":0,"results":[["boot","PASS"],["home-fr","PASS"],["lang-en","PASS"],["fiche","PASS"],["investigations","PASS"],["inv-pages","PASS"],["practice","PASS"],["flashcards","PASS"],["offline","PASS"]],"seconds":83}
+[ 481.7s p2 console] SELFTEST PASS done 9/9
